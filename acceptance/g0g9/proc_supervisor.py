@@ -138,19 +138,32 @@ class SupervisedProcess:
             t.start()
             self._threads.append(t)
         if self.registry is not None:
-            self._await_exec()
+            # Identity is final at fork: the kernel assigns starttime then and
+            # never changes it, so the record is safe to take immediately.
+            # Waiting for exec first is what lost fast-failing children - they
+            # exited before register() could read /proc, and the evidence of a
+            # worker that died in its first millisecond was thrown away.
             self.registry.register(self.proc.pid, self.role)
+            # The argv label, unlike identity, is only right after execve.
+            # Refreshing it is bounded and cosmetic: ownership never depends
+            # on it.
+            if self._await_exec():
+                self.registry.refresh_cmd(self.proc.pid)
         return self.proc
 
     def _await_exec(self, timeout=5.0):
-        """Block until the child has replaced the parent's image.
+        """Wait until the child has replaced the parent's image, for the label.
 
         Between fork and execve the child still carries the parent's argv, so
         /proc/<pid>/cmdline reports the pytest (or agent) command that spawned
-        it. Registering in that window records a worker under the wrong command
-        line, and a later cleanup reads the same stale argv, classifies its own
-        worker as protected, and refuses to kill it. Under concurrent load the
-        window is wide enough to hit reliably.
+        it. Recording that string is harmless now that ownership is (pid,
+        starttime); it only makes the report wrong. Waiting is therefore
+        cosmetic and bounded - an exec that never happens costs 5 seconds and
+        the child is still tracked correctly.
+
+        argv equality is not a proof of exec either: a re-exec with identical
+        arguments looks unchanged. That is precisely why nothing load-bearing
+        is allowed to depend on this.
         """
         if self.proc is None:
             return False
