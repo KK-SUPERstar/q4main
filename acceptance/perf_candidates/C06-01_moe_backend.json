@@ -1,0 +1,34 @@
+{
+ "id": "C06-01",
+ "title": "MoE backend: vllm_fl default vs BoltOPs fused_experts",
+ "domain": "moe_backend",
+ "independent_toggle": true,
+ "baseline": "vllm_fl dispatch (Triton/FlagGems)",
+ "options": [
+  "vllm_fl_default",
+  "boltops_fused_experts"
+ ],
+ "change_point": "Switch grouped-GEMM backend between vLLM vllm_fl dispatch and BoltOPs tuned fused_experts (gfx936 BF16, E256/N512/K2048/topk8 anchor).",
+ "expected_benefit_direction": "Move MoE grouped GEMM off naive/reference path toward matrix-core tuned kernel; magnitude N/A (not measured).",
+ "risks": [
+  "BoltOPs exact coverage only K=2048/topk=8; other K/topk reuse unverified.",
+  "Numerical alignment must be checked parameter-by-parameter.",
+  "Backend routing and CachedOp lifecycle need regression."
+ ],
+ "rollback": {
+  "to": "vllm_fl default dispatch",
+  "conditions": [
+   "Numerical tolerance breach vs gate atol/rtol.",
+   "gfx936 acceptance correct/stable/perf_ok not true.",
+   "Real decode throughput not above baseline.",
+   "Startup or precision probe failure."
+  ]
+ },
+ "gate_checks": [
+  "D3 kernel class recorded",
+  "D4 dtype signature match",
+  "precision gate"
+ ],
+ "static_basis": "third_party/boltops/docs/ops/fused_moe/performance_report_qwen35_20260919.md; libq4*.so FP16-signed candidate must NOT be a BF16 fallback.",
+ "status": "规划候选, 待真机实测"
+}

@@ -1,0 +1,16 @@
+{
+ "schema_version": "1.0",
+ "suite": "C06 roofline perf candidates",
+ "note": "Planning candidates, not throughput promises; all measured metrics N/A until real machine.",
+ "candidates": [
+  "C06-01",
+  "C06-02",
+  "C06-03",
+  "C06-04",
+  "C06-05",
+  "C06-06",
+  "C06-07",
+  "C06-08",
+  "C06-09"
+ ]
+}

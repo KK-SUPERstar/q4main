@@ -1,0 +1,34 @@
+{
+ "id": "C06-06",
+ "title": "TP2 communication/computation overlap",
+ "domain": "comm_compute_overlap",
+ "independent_toggle": true,
+ "baseline": "serial: compute then all-reduce",
+ "options": [
+  "serial",
+  "overlap"
+ ],
+ "change_point": "Overlap RowParallel/MoE output all-reduce with expert/projection compute; evaluate kernel/runtime interleaving (currently eager, serial, no in-graph overlap).",
+ "expected_benefit_direction": "Hide RCCL all-reduce time over PCIe; N/A (not measured), requires real timeline confirmation.",
+ "risks": [
+  "Overlap needs kernel/runtime support.",
+  "Wrong overlap may change reduction order or add transient buffers.",
+  "Requires HSA_FORCE_FINE_GRAIN_PCIE=1."
+ ],
+ "rollback": {
+  "to": "serial compute -> all-reduce baseline",
+  "conditions": [
+   "Reduction sum numerical mismatch.",
+   "Communication block or hang.",
+   "No improvement or regression after overlap.",
+   "Transient buffer VRAM over line."
+  ]
+ },
+ "gate_checks": [
+  "reduction correctness",
+  "no hang",
+  "transient VRAM"
+ ],
+ "static_basis": "memory_audit B24/B25: all-reduce serial in eager; RCCL fine-grain required.",
+ "status": "规划候选, 待真机实测"
+}

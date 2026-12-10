@@ -1,0 +1,43 @@
+{
+ "id": "C06-02",
+ "title": "GEMM micro-kernel: pk_fma naive vs mmac matrix-core probe",
+ "domain": "gemm_kernel_path",
+ "independent_toggle": true,
+ "baseline": "pk_fma / scalar FMA naive path",
+ "options": [
+  "pk_fma_naive",
+  "dumma_mmac_probe",
+  "boltops_gemm"
+ ],
+ "change_point": "Switch matrix multiply between packed-FMA/scalar FMA and DCU v_mmac matrix core (offline gemm_dumma probe); mainline prefers BoltOPs coverage, self-built mmac is candidate only.",
+ "expected_benefit_direction": "Move matrix multiply to the matrix-core path (mmac 16x16x16 = 8192 FLOP/wave vs packed FMA ~2 FLOP/thread-lane). Benefit assessed by dynamic executed instruction counts and occupancy, NOT static v_mmac count (llc re-roll makes static counts non-comparable); real utilization occupancy/bandwidth-bound, N/A (not measured).",
+ "risks": [
+  "gemm_dumma VGPR 243, ~3 resident waves/SIMD occupancy killer.",
+  "mmac only bf16/f16 path opened offline.",
+  "FP16-signed libs mismatch BF16 model => numerical error if enabled.",
+  "No gfx936 acceptance yet."
+ ],
+ "rollback": {
+  "to": "vllm_fl / BoltOPs GEMM path; disable self-built mmac probe",
+  "conditions": [
+   "Numerical tolerance breach.",
+   "Spill/occupancy worsens or real throughput regresses.",
+   "IR has no mmac call site, or runtime does not reach the matrix-core path.",
+   "dtype signature mismatches BF16 model."
+  ]
+ },
+ "tuning_directions": [
+  "K-loop software pipelining: LDS double buffering, overlap load and mma across K steps.",
+  "Move ds_read earlier and balance waitcnt dependency boundaries.",
+  "Eliminate LDS bank conflicts; respect 64 KiB/CU budget.",
+  "Tail handling: separate path for non-divisible M/N/K remainder tiles.",
+  "Register/occupancy cleanup: shrink M/N tile, reduce pipeline depth, spill fragments to LDS if needed; trade double buffering vs VGPR on real card."
+ ],
+ "gate_checks": [
+  "D4 dtype match",
+  "kernel mmac/mfma/FlagGems/Triton class recorded",
+  "occupancy/spill measured"
+ ],
+ "static_basis": "gemm_dumma: 1597 inst; IR llvm.amdgcn.mmac call sites 33; llc static v_mmac 5 (loop body 1, runtime 32 executions); VGPR 243, SGPR 90, LDS 18944B, spill 0; LDS via flat_load/store, ds_ count 0 is compiler choice. roofline_model.md §4-§5.",
+ "status": "规划候选, 待真机实测"
+}

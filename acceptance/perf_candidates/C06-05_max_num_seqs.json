@@ -1,0 +1,30 @@
+{
+ "id": "C06-05",
+ "title": "max_num_seqs concurrency",
+ "domain": "max_num_seqs",
+ "independent_toggle": true,
+ "baseline": 128,
+ "options": [
+  128
+ ],
+ "change_point": "Baseline 128; tune up/down against real decode latency and KV capacity.",
+ "expected_benefit_direction": "Pick throughput/latency operating point; N/A (not measured).",
+ "risks": [
+  "Too high batches lengthen per-sequence decode and TTFT.",
+  "Too low wastes batched-GEMM efficiency."
+ ],
+ "rollback": {
+  "to": "128 baseline",
+  "conditions": [
+   "P95 TTFT / decode latency breaches gate.",
+   "VRAM peak over line.",
+   "Batching efficiency drops."
+  ]
+ },
+ "gate_checks": [
+  "D2 no silent concurrency downgrade",
+  "latency and VRAM recorded"
+ ],
+ "static_basis": "vLLM DEFAULT_MAX_NUM_SEQS=128; serve_config.py.",
+ "status": "规划候选, 待真机实测"
+}

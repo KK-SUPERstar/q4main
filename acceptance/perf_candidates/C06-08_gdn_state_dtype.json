@@ -1,0 +1,30 @@
+{
+ "id": "C06-08",
+ "title": "GDN recurrent state dtype FP32 -> BF16 (precision gated)",
+ "domain": "gdn_state_dtype",
+ "independent_toggle": true,
+ "baseline": "fp32",
+ "options": [
+  "fp32",
+  "bf16"
+ ],
+ "change_point": "Cast 30-layer linear-attention recurrent state FP32 to BF16, roughly halving state occupancy.",
+ "expected_benefit_direction": "Cut state bandwidth/VRAM; must pass precision validation first. N/A (not measured).",
+ "risks": [
+  "Recurrent accumulation error amplifies over long sequences/many layers.",
+  "Numeric drift affects generation quality."
+ ],
+ "rollback": {
+  "to": "FP32 recurrent state",
+  "conditions": [
+   "Long-sequence output quality / numeric tolerance breach.",
+   "Recurrent state convergence anomaly.",
+   "Keep FP32 until real-machine validation passes."
+  ]
+ },
+ "gate_checks": [
+  "D4 precision validation before dtype switch"
+ ],
+ "static_basis": "budget.py mamba_ssm_dtype=float32; memory_audit B17 state 3.838 GiB.",
+ "status": "规划候选, 待真机实测"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "C06-09",
+ "title": "enforce_eager / CUDA graph capture (evaluate only, default unchanged)",
+ "domain": "graph_capture",
+ "independent_toggle": true,
+ "baseline": "enforce_eager=True",
+ "options": [
+  "eager",
+  "cudagraph"
+ ],
+ "change_point": "Evaluate disabling eager and enabling CUDA/HIP graph capture to cut launch overhead; currently eager, graph pool budget 0.",
+ "expected_benefit_direction": "Reduce launch fraction in small-M decode; N/A (not measured).",
+ "risks": [
+  "Graph capture adds VRAM and init time.",
+  "Dynamic shapes / speculative verify may not be capturable.",
+  "Current acceptance baseline is eager."
+ ],
+ "rollback": {
+  "to": "enforce_eager=True",
+  "conditions": [
+   "Graph capture fails or shape incompatible.",
+   "Graph pool VRAM over line.",
+   "No latency improvement on real machine."
+  ]
+ },
+ "gate_checks": [
+  "graph pool VRAM",
+  "shape compatibility"
+ ],
+ "static_basis": "serve_config.py ENFORCE_EAGER=True; memory_audit B20 graph_bytes=0.",
+ "status": "规划候选, 待真机评估"
+}
