@@ -50,8 +50,16 @@ def required_free_gib(total_gib: float) -> float:
     This is the admission threshold, not a target to negotiate with. If a card
     cannot meet it, startup is refused and the shortfall is reported; lowering
     the utilization to fit would hide a dirty card or a foreign process.
+
+    Computed the way vLLM computes it - in bytes, ceiling the product - because
+    the engine refuses on `free_bytes < ceil(total_bytes * util)`. Rounding in
+    GiB here would let the gate say "admitted" on a card the engine then
+    rejects, and the launch would fail after the expensive part had run.
     """
-    return round(GPU_MEMORY_UTILIZATION * total_gib, 3)
+    import math
+
+    total_bytes = int(round(total_gib * 2 ** 30))
+    return math.ceil(total_bytes * GPU_MEMORY_UTILIZATION) / 2 ** 30
 
 
 def apply_env(environ) -> list:

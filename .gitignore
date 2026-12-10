@@ -18,3 +18,9 @@ acceptance/g0g9/tests/
 
 # legacy fakes dir is root-owned on the shared filesystem; fakes/ supersedes it
 acceptance/g0g9/sim/
+
+# compile caches and stray scheduler logs are reproducible, not deliverables
+**/triton_cache/
+__pycache__/
+slurm-*.out
+libs/gcc13/libglog.so.1
