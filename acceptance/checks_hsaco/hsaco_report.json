@@ -1,0 +1,964 @@
+{
+ "env": {
+  "python": "3.10.12",
+  "torch": "2.10.0",
+  "triton": "3.6.0",
+  "triton_file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
+  "clang17": "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+  "clang18": "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+  "llc17": "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+  "llc18": "/public/software/compiler/dtk-26.04/aillvm/bin/llc"
+ },
+ "toolchain": {
+  "clang17_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?",
+   "out_exists": false,
+   "out_bytes": 0
+  },
+  "clang17_no_hcu_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 29562
+  },
+  "clang18_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
+   "out_exists": true,
+   "out_bytes": 27303
+  },
+  "llc17_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 6816
+  },
+  "llc18_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 5776
+  }
+ },
+ "minimal_dot": {
+  "compiled": false,
+  "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmp84ueyf9j.amdgcn'\")",
+  "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
+  "ir": {
+   "hcu_mmac_sites": 4,
+   "hcu_mfma_sites": 0,
+   "amdgcn_mmac_sites": 0,
+   "mmac_decl": true
+  },
+  "loop": {
+   "loop_headers": [
+    "%.lr.ph",
+    "%131"
+   ],
+   "mmac_blocks": [
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ]
+   ],
+   "nesting_note": "single K-loop expected; nesting depth not unrolled in this probe"
+  }
+ },
+ "boltops": {
+  "import": "ok",
+  "E256_N512_K2048": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 4,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmpcouufem6.amdgcn'\")",
+   "note": "IR captured before the amdgcn stage if present",
+   "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.llir",
+   "ir": {
+    "hcu_mmac_sites": 8,
+    "hcu_mfma_sites": 0,
+    "amdgcn_mmac_sites": 0,
+    "mmac_decl": true
+   },
+   "loop": {
+    "loop_headers": [
+     "%._crit_edge",
+     "%.lr.ph",
+     "%42",
+     "%448",
+     "%452",
+     "%456",
+     "%460",
+     "%464",
+     "%468",
+     "%472",
+     "%476",
+     "%51",
+     "%653",
+     "%common.ret"
+    ],
+    "mmac_blocks": [
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ],
+     [
+      "entry",
+      "straight-line"
+     ]
+    ],
+    "nesting_note": "single K-loop expected; nesting depth not unrolled in this probe"
+   },
+   "dynamic_estimate": {
+    "mmac_sites_in_body": 8,
+    "k_tiles": 16,
+    "mmac_per_wave_k_step": 8,
+    "note": "callsites per K-loop step; mmac is 16x16x16. Full dynamic count = sites * k_tiles * wave-level repetition; unrolled bodies counted site-by-site."
+   },
+   "llc_rc": 0,
+   "obj_bytes": 13840,
+   "meta": [
+    {
+     "lds_bytes": 0,
+     "name": "fused_moe_kernel_bot",
+     "scratch_bytes": 0,
+     "sgpr": 31,
+     "vgpr": 176
+    }
+   ],
+   "isa": {
+    "instructions": 1146,
+    "unknown": 0,
+    "v_mmac": 0,
+    "v_mfma": 0,
+    "v_pk_fma": 0,
+    "v_fma": 0,
+    "v_dot": 0,
+    "ds_": 81,
+    "by_mnemonic": {
+     "v_mov_b32_e32": 148,
+     "s_waitcnt": 52,
+     "s_mov_b64": 50,
+     "s_mov_b32": 50,
+     "v_ashrrev_i32_e32": 43,
+     "v_lshlrev_b64": 41,
+     "v_add_co_u32_e32": 41,
+     "v_addc_co_u32_e32": 41,
+     "s_nop": 40,
+     "v_or_b32_e32": 40,
+     "global_load_ushort": 40,
+     "ds_write_b16": 40,
+     "buffer_load_dword": 37,
+     "ds_read_u16": 36,
+     "v_mad_u64_u32": 35,
+     "buffer_store_dword": 33,
+     "s_add_i32": 25,
+     "v_add_u32_e32": 22,
+     "s_ashr_i32": 18,
+     "v_perm_b32": 18
+    },
+    "by_function": {
+     "fused_moe_kernel_bot": {
+      "ins": 1146,
+      "v_mmac": 0,
+      "v_mfma": 0
+     }
+    },
+    "static_note": "static mnemonic counts, affected by llc loop re-roll; do NOT infer dynamic matrix-core utilization from them."
+   },
+   "obj_hcu18": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.hcu18.o",
+   "isa_hcu18": {
+    "instructions": 778,
+    "v_mmac": 8,
+    "v_mfma": 0,
+    "v_pk_fma": 0,
+    "v_fma": 0,
+    "v_fmac": 0,
+    "v_dot": 0,
+    "ds_": 81,
+    "by_mnemonic": {
+     "v_ashrrev_i32_e32": 42,
+     "v_lshlrev_b64": 41,
+     "v_add_co_u32_e64": 41,
+     "v_addc_co_u32_e64": 41,
+     "global_load_ushort": 40,
+     "ds_write_b16": 40,
+     "v_or_b32_e32": 39,
+     "ds_read_u16": 36,
+     "v_mad_u64_u32": 35,
+     "v_mov_b32_e32": 29,
+     "s_add_i32": 25,
+     "s_nop": 25,
+     "v_add_u32_e32": 22,
+     "s_waitcnt": 20,
+     "v_perm_b32": 18,
+     "s_ashr_i32": 17,
+     "s_sub_i32": 17,
+     "v_xor_b32_e32": 12,
+     "s_mul_i32": 11,
+     "s_cselect_b32": 9
+    },
+    "static_note": "static mnemonic counts, affected by llc loop re-roll; do NOT infer dynamic matrix-core utilization from them.",
+    "lowering": "aillvm/bin/llc (HCU LLVM18 fork)"
+   },
+   "isa_note": "isa (llc17) in this file used the generic llc which silently scalarizes hcu.mmac; use isa_hcu18 (HCU fork) for the static ISA."
+  },
+  "M1_decode": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 1,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmpiuxqv44w.amdgcn'\")",
+   "note": "IR captured before the amdgcn stage if present",
+   "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.llir",
+   "ir": {
+    "hcu_mmac_sites": 0,
+    "hcu_mfma_sites": 0,
+    "amdgcn_mmac_sites": 0,
+    "mmac_decl": false
+   },
+   "loop": {
+    "loop_headers": [
+     "%._crit_edge",
+     "%.lr.ph",
+     "%1345",
+     "%363",
+     "%40",
+     "%49",
+     "%common.ret"
+    ],
+    "mmac_blocks": [],
+    "nesting_note": "single K-loop expected; nesting depth not unrolled in this probe"
+   },
+   "dynamic_estimate": {
+    "mmac_sites_in_body": 0,
+    "k_tiles": 16,
+    "mmac_per_wave_k_step": 0,
+    "note": "callsites per K-loop step; mmac is 16x16x16. Full dynamic count = sites * k_tiles * wave-level repetition; unrolled bodies counted site-by-site."
+   },
+   "llc_rc": 0,
+   "obj_bytes": 11856,
+   "meta": [
+    {
+     "lds_bytes": 0,
+     "name": "fused_moe_kernel_bot",
+     "scratch_bytes": 0,
+     "sgpr": 29,
+     "vgpr": 178
+    }
+   ],
+   "isa": {
+    "instructions": 858,
+    "unknown": 0,
+    "v_mmac": 0,
+    "v_mfma": 0,
+    "v_pk_fma": 0,
+    "v_fma": 0,
+    "v_dot": 0,
+    "ds_": 73,
+    "by_mnemonic": {
+     "v_fmac_f32_e32": 128,
+     "v_lshlrev_b32_e32": 99,
+     "v_and_b32_e32": 67,
+     "ds_read_b128": 48,
+     "s_waitcnt": 45,
+     "v_or_b32_e32": 41,
+     "v_add_co_u32_e32": 34,
+     "v_addc_co_u32_e32": 34,
+     "v_ashrrev_i32_e32": 33,
+     "v_lshlrev_b64": 33,
+     "global_load_ushort": 33,
+     "v_mad_u64_u32": 32,
+     "v_mov_b32_e32": 25,
+     "s_add_i32": 17,
+     "s_ashr_i32": 17,
+     "ds_write_b32": 16,
+     "v_add_u32_e32": 13,
+     "s_mul_i32": 10,
+     "s_add_u32": 9,
+     "s_addc_u32": 9
+    },
+    "by_function": {
+     "fused_moe_kernel_bot": {
+      "ins": 858,
+      "v_mmac": 0,
+      "v_mfma": 0
+     }
+    },
+    "static_note": "static mnemonic counts, affected by llc loop re-roll; do NOT infer dynamic matrix-core utilization from them."
+   },
+   "obj_hcu18": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.hcu18.o",
+   "isa_hcu18": {
+    "instructions": 820,
+    "v_mmac": 0,
+    "v_mfma": 0,
+    "v_pk_fma": 0,
+    "v_fma": 0,
+    "v_fmac": 128,
+    "v_dot": 0,
+    "ds_": 69,
+    "by_mnemonic": {
+     "v_fmac_f32_e32": 128,
+     "v_lshlrev_b32_e32": 99,
+     "v_and_b32_e32": 67,
+     "ds_read_b128": 48,
+     "s_waitcnt": 43,
+     "v_or_b32_e32": 41,
+     "v_add_co_u32_e32": 34,
+     "v_addc_co_u32_e32": 34,
+     "v_ashrrev_i32_e32": 33,
+     "v_lshlrev_b64": 33,
+     "global_load_ushort": 33,
+     "v_mad_u64_u32": 32,
+     "s_add_i32": 18,
+     "s_ashr_i32": 17,
+     "v_add_u32_e32": 13,
+     "ds_write2st64_b32": 12,
+     "s_mul_i32": 10,
+     "s_sub_i32": 8,
+     "v_mov_b32_e32": 8,
+     "ds_write_b32": 8
+    },
+    "static_note": "static mnemonic counts, affected by llc loop re-roll; do NOT infer dynamic matrix-core utilization from them.",
+    "lowering": "aillvm/bin/llc (HCU LLVM18 fork)"
+   },
+   "isa_note": "isa (llc17) in this file used the generic llc which silently scalarizes hcu.mmac; use isa_hcu18 (HCU fork) for the static ISA."
+  }
+ },
+ "q4moe_so": {
+  "path": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+  "note": "fatbin section; host stubs only, ISA not decoded from the .so here. Prior offline HIP-source audit: v_mmac=0, v_mfma=0 for q4moe kernels.",
+  "meta": [],
+  "isa": {
+   "instructions": 0,
+   "unknown": 0,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "ds_": 0,
+   "by_mnemonic": {},
+   "by_function": {
+    "deregister_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "register_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__do_global_dtors_aux": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "frame_dummy": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z22__device_stub__gemv_m1PK6__halfS1_Pfi": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_fused": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_pick": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_ctor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_dtor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "atexit": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_init": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_fini": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    ".plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_finalize@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPopCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipLaunchKernel@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPushCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipGetLastError@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFunction@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipUnregisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_atexit@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    }
+   },
+   "caveat": "host-stub disassembly only; counts do not cover the fatbin device code."
+  }
+ },
+ "notes": [],
+ "subprocess": [
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\n"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\\nTarget: x86_64-unknown-linux-gnu\\nThread model: posix\\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\\n'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "",
+    "-mllvm=-support-768-vgprs=true",
+    "-O3",
+    "/tmp/tmp7197uwr7.ll",
+    "-S",
+    "-o",
+    "/tmp/tmp84ueyf9j.amdgcn"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "hipconfig",
+    "--rocmpath"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'/public/software/compiler/dtk-26.04'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\n"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\\nTarget: x86_64-unknown-linux-gnu\\nThread model: posix\\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\\n'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "",
+    "-mllvm=-support-768-vgprs=true",
+    "-O3",
+    "/tmp/tmpujrnwa8i.ll",
+    "-S",
+    "-o",
+    "/tmp/tmpcouufem6.amdgcn"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.llir",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
+    "-n",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "Displaying notes found in: .note\n  Owner                Data size \tDescription\n  AMDGPU               0x00000b63\tNT_AMDGPU_METADATA (AMDGPU Metadata)\n    AMDGPU Metadata:\n        ---\namdhsa.kernels:\n  - .args:\n      - .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
+    "-d",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "\n/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_E256_N512_K2048.o:\tfile format elf64-amdgpu\n\nDisassembly of section .text:\n\n0000000000000000 <fused_moe_kernel_bot>:\n\ts_add_u32 flat_scratch_lo, s10, s15                        // 000000000000: 80660F0A\n\ts_addc_u32 flat_scratch_hi, s11, 0                         // 000000000004: 8267800B\n\ts_add_u32 s0, s0, s15                                      // 000000000008: 80000F00\n\ts_addc_u32 s1, s1, 0                               "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\n"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\\nTarget: x86_64-unknown-linux-gnu\\nThread model: posix\\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\\n'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "",
+    "-mllvm=-support-768-vgprs=true",
+    "-O3",
+    "/tmp/tmp2zwv3t54.ll",
+    "-S",
+    "-o",
+    "/tmp/tmpiuxqv44w.amdgcn"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.llir",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
+    "-n",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "Displaying notes found in: .note\n  Owner                Data size \tDescription\n  AMDGPU               0x000007cf\tNT_AMDGPU_METADATA (AMDGPU Metadata)\n    AMDGPU Metadata:\n        ---\namdhsa.kernels:\n  - .args:\n      - .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .address_space:  global\n        "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
+    "-d",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "\n/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/boltops_M1_decode.o:\tfile format elf64-amdgpu\n\nDisassembly of section .text:\n\n0000000000000000 <fused_moe_kernel_bot>:\n\ts_add_u32 flat_scratch_lo, s6, s9                          // 000000000000: 80660906\n\ts_addc_u32 flat_scratch_hi, s7, 0                          // 000000000004: 82678007\n\ts_add_u32 s0, s0, s9                                       // 000000000008: 80000900\n\ts_mov_b32 s33, s8                                        "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
+    "-n",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "Displaying notes found in: .gnu.build.attributes\n  Owner                Data size \tDescription\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 00 c0 b6 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: 94 c4 00 00 00 00 00 00 aa c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: b0 c4 00 00 00 00 00 00 b8 c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
+    "-d",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "\n/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
+  }
+ ]
+}
