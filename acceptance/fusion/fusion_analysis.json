@@ -1,0 +1,146 @@
+{
+  "status": "analytical estimate only; 待真机 profiler 验证",
+  "config": {
+    "H": 2048,
+    "L": 40,
+    "E": 256,
+    "topk": 8,
+    "N": 512,
+    "Ns": 512,
+    "NH": 16,
+    "KV": 2,
+    "head_dim": 256,
+    "vocab": 248320,
+    "TP": 2,
+    "HC": 4,
+    "hc_lowrank": 256,
+    "GDN_KI": 2048,
+    "GDN_VI": 4096,
+    "bytes_per_elem": 2,
+    "T_prefill": 2048,
+    "T_decode": 1,
+    "full_attn_layers": 10,
+    "gdn_layers": 30
+  },
+  "decode_step_launches": {
+    "per_gdn_layer": 30,
+    "per_qsa_layer": 31,
+    "global_per_step": 8,
+    "full_attn_layers": 10,
+    "gdn_layers": 30,
+    "total_decode_step_estimate": 1218,
+    "note": "静态分析推算（非 profiler 实测）；实际 launch 次数取决于后端 (Triton/aiter/BoltOPs)、CUDA graph 融合与调度，需真机 profiler 核实。"
+  },
+  "candidates": [
+    {
+      "cid": "C5",
+      "title": "残差累加 + RMSNorm 融合",
+      "launches_saved_decode": 40,
+      "hbm_saved_bytes_prefill": 67108864,
+      "intermediate_bytes_prefill": 33554432,
+      "boltops_status": "部分覆盖（自研 hc_combine_norm，attn 路径待推广）",
+      "risk": "低-中：涉及多流 HC 状态的累加顺序，需保证 delayed combine 语义不被破坏。"
+    },
+    {
+      "cid": "C1",
+      "title": "RMSNorm + RoPE 融合（Q/K 侧）",
+      "launches_saved_decode": 20,
+      "hbm_saved_bytes_prefill": 37748736,
+      "intermediate_bytes_prefill": 18874368,
+      "boltops_status": "部分覆盖（需移植到 QSA 主路径）",
+      "risk": "低：只改 elementwise/旋转，不动 GEMM 形状与权重；RoPE 半维旋转边界需对拍。"
+    },
+    {
+      "cid": "C4",
+      "title": "SiLU(gate) × up（SwiGLU）激活融合",
+      "launches_saved_decode": 80,
+      "hbm_saved_bytes_prefill": 18874368,
+      "intermediate_bytes_prefill": 9437184,
+      "boltops_status": "未覆盖（需自研 epilogue/prologue 融合）",
+      "risk": "中：epilogue 融合受 GEMM tile/累加器布局约束；若不改 GEMM，也可先做独立 silu_mul 合并版，数值需对拍 BF16。"
+    },
+    {
+      "cid": "C6",
+      "title": "MoE 路由 top-k + 专家重排/对齐融合",
+      "launches_saved_decode": 40,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "未覆盖（需自研路由-重排融合）",
+      "risk": "中：重排与分组块大小(BLOCK_SIZE_M)对齐耦合，改动需覆盖 padding 与无效专家分支。"
+    },
+    {
+      "cid": "C7",
+      "title": "PLE 分组归一 + 空洞短卷积融合",
+      "launches_saved_decode": 1,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "未覆盖（自研 PLE 内核内融合）",
+      "risk": "中：短卷积为 dilation=ngram 的分组卷积，归一化维与卷积分组需对齐；仅单层，影响面小。"
+    },
+    {
+      "cid": "C2",
+      "title": "QKV 三合一投影 + 拆分",
+      "launches_saved_decode": 0,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "已由 BoltOPs / vLLM 封装覆盖，无需自研",
+      "risk": "无。"
+    },
+    {
+      "cid": "C3",
+      "title": "MoE 专家 gate+up 投影融合",
+      "launches_saved_decode": 0,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "已由 BoltOPs / FusedMoE 覆盖，无需自研",
+      "risk": "无。"
+    },
+    {
+      "cid": "C8",
+      "title": "KV cache 写入 + RoPE 融合（decode）",
+      "launches_saved_decode": 0,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "部分覆盖（主路径已融合，回退路径待评估）",
+      "risk": "低-中：cache 写入与 slot_mapping 绑定，需保证并发写无覆盖。"
+    },
+    {
+      "cid": "C9",
+      "title": "AllReduce + 残差累加（TP2 通信侧，非算子融合）",
+      "launches_saved_decode": 0,
+      "hbm_saved_bytes_prefill": 0,
+      "intermediate_bytes_prefill": 0,
+      "boltops_status": "未覆盖（通信调度项，非算子侧）",
+      "risk": "中-高：通信正确性与 TP 同步语义敏感，需真机验证不串 rank。"
+    }
+  ],
+  "summary": {
+    "candidate_total": 9,
+    "already_covered_count": 2,
+    "partial_covered_count": 3,
+    "not_covered_count": 4,
+    "top3": [
+      {
+        "cid": "C5",
+        "title": "残差累加 + RMSNorm 融合",
+        "launches_saved_decode": 40,
+        "intermediate_bytes_prefill": 33554432,
+        "hbm_saved_bytes_prefill": 67108864
+      },
+      {
+        "cid": "C1",
+        "title": "RMSNorm + RoPE 融合（Q/K 侧）",
+        "launches_saved_decode": 20,
+        "intermediate_bytes_prefill": 18874368,
+        "hbm_saved_bytes_prefill": 37748736
+      },
+      {
+        "cid": "C4",
+        "title": "SiLU(gate) × up（SwiGLU）激活融合",
+        "launches_saved_decode": 80,
+        "intermediate_bytes_prefill": 9437184,
+        "hbm_saved_bytes_prefill": 18874368
+      }
+    ]
+  }
+}
