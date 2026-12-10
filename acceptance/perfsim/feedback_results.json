@@ -1,0 +1,47 @@
+{
+  "change": "MoE routed/shared SiLU 激活 + residual add 融合；每层 -2 launch，去激活中间量往返",
+  "tier": "typical",
+  "baseline": {
+    "total_ms": 12.1768,
+    "tok_s": 82.12,
+    "breakdown": {
+      "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）": 2.7289,
+      "MoE 算力定性（小 M 利用率）": 0.0,
+      "QSA 投影权重流（10 层）": 0.2517,
+      "QSA KV 读取（含 top-512 block 稀疏选块）": 0.0056,
+      "GDN 权重流（30 层）": 1.0066,
+      "GDN 递归态读写（固定状态，无 KV cache）": 0.0859,
+      "lm_head 权重流（H→V_p 词表分片）": 0.6781,
+      "N-gram host 表侧流（host→device，预取流水）": 0.03,
+      "Kernel launch（1218 次/step）": 6.09,
+      "逐元素算子（RMSNorm / SiLU / residual add）": 0.3,
+      "TP2 AllReduce（80 次/step）": 0.8,
+      "Gated residual 4-stream（rank-256 门控）": 0.1,
+      "Sampling（top-p / argmax 248320 词表）": 0.1
+    }
+  },
+  "after_fusion": {
+    "total_ms": 11.6768,
+    "tok_s": 85.64,
+    "breakdown": {
+      "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）": 2.7289,
+      "MoE 算力定性（小 M 利用率）": 0.0,
+      "QSA 投影权重流（10 层）": 0.2517,
+      "QSA KV 读取（含 top-512 block 稀疏选块）": 0.0056,
+      "GDN 权重流（30 层）": 1.0066,
+      "GDN 递归态读写（固定状态，无 KV cache）": 0.0859,
+      "lm_head 权重流（H→V_p 词表分片）": 0.6781,
+      "N-gram host 表侧流（host→device，预取流水）": 0.03,
+      "Kernel launch（1218 次/step）": 5.69,
+      "逐元素算子（RMSNorm / SiLU / residual add）": 0.2,
+      "TP2 AllReduce（80 次/step）": 0.8,
+      "Gated residual 4-stream（rank-256 门控）": 0.1,
+      "Sampling（top-p / argmax 248320 词表）": 0.1
+    }
+  },
+  "delta": {
+    "ms_per_token_saved": 0.5,
+    "tok_s_gain": 3.52
+  },
+  "note": "未修改任何生产算子源码；本结果为仿真等效成本，落点见 production_feedback.md"
+}

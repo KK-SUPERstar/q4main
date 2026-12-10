@@ -1,0 +1,823 @@
+{
+  "total_combos": 2304,
+  "feasible_count": 432,
+  "rejected_count": 1872,
+  "reason_summary": {
+    "激活 0.448 GiB > 上限 0.388 GiB": 576,
+    "激活 0.508 GiB > 上限 0.388 GiB": 576,
+    "激活 0.568 GiB > 上限 0.388 GiB": 576,
+    "T1 DUMMA VGPR 243 占用 30%，wave16 无并发余量（roofline §4.2）": 256,
+    "block256 + LDS 双缓冲": 192,
+    "block256×wave16": 192
+  },
+  "budget": {
+    "weights_per_card_gib": 33.082,
+    "budget_per_card_gib": 48.208,
+    "activation_cap_gib": 0.388,
+    "source": "acceptance/reports/b07_model_results.json:383; profile_run_budget.md:23,27"
+  },
+  "top_candidates": [
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 8,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 8,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 16,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 16,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 4,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 8,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 8,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 16,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 64,
+        "wave": 16,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 4,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 8,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 8,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 16,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 128,
+        "wave": 16,
+        "lds": "double",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 256,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 256,
+        "wave": 8,
+        "lds": "single",
+        "mtp_drafts": 0,
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.4028,
+      "theory_tok_s": 135.08,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "breakdown_ms": {
+        "launch": 4.872,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    }
+  ],
+  "rejected_sample": [
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": false,
+        "moe_impl": "T1_dumma"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 14.0664,
+      "theory_tok_s": 71.09,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.8,
+        "weight_stream": 4.1104,
+        "moe": 4.1104,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": false,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 12.4222,
+      "theory_tok_s": 80.5,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.8,
+        "weight_stream": 2.4662,
+        "moe": 2.4662,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": false,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 11.8568,
+      "theory_tok_s": 84.34,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.8,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": true,
+        "moe_impl": "T1_dumma"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 12.0324,
+      "theory_tok_s": 83.11,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 6.8208,
+        "comm": 0.8,
+        "weight_stream": 3.7816,
+        "moe": 3.7816,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 10.5197,
+      "theory_tok_s": 95.06,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 6.8208,
+        "comm": 0.8,
+        "weight_stream": 2.2689,
+        "moe": 2.2689,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": false,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 10.1516,
+      "theory_tok_s": 98.51,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 6.8208,
+        "comm": 0.8,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": true,
+        "persistent": false,
+        "moe_impl": "T1_dumma"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 13.2664,
+      "theory_tok_s": 75.38,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.0,
+        "weight_stream": 4.1104,
+        "moe": 4.1104,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": true,
+        "persistent": false,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 11.6222,
+      "theory_tok_s": 86.04,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.0,
+        "weight_stream": 2.4662,
+        "moe": 2.4662,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": true,
+        "persistent": false,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 11.0568,
+      "theory_tok_s": 90.44,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 8.526,
+        "comm": 0.0,
+        "weight_stream": 1.9008,
+        "moe": 1.9008,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    },
+    {
+      "params": {
+        "block": 32,
+        "wave": 4,
+        "lds": "single",
+        "mtp_drafts": 1,
+        "hip_graph": false,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T1_dumma"
+      },
+      "feasible": false,
+      "reject_reasons": [
+        "激活 0.448 GiB > 上限 0.388 GiB"
+      ],
+      "theory_ms": 11.2324,
+      "theory_tok_s": 89.03,
+      "mtp_overhead_ms": 1.3333,
+      "activation_gib": 0.448,
+      "breakdown_ms": {
+        "launch": 6.8208,
+        "comm": 0.0,
+        "weight_stream": 3.7816,
+        "moe": 3.7816,
+        "elementwise": 0.3,
+        "other": 0.33
+      }
+    }
+  ]
+}
