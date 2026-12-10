@@ -1,0 +1,227 @@
+{
+ "arch": "gfx936:sramecc+:xnack-",
+ "generated_at": "2026-12-10T21:38:30.406648+00:00",
+ "summary": {
+  "sources": 3,
+  "ok": 3,
+  "failed": 0,
+  "host_only": 0,
+  "missing": 0,
+  "kernels": 5,
+  "instructions": 1553,
+  "v_mfma": 0,
+  "v_mmac": 0,
+  "v_mac": 2,
+  "v_fma": 48,
+  "v_pk_fma": 0,
+  "v_dot": 0,
+  "ds": 20,
+  "global_load": 34,
+  "global_load_wide": 5,
+  "buffer_load": 0,
+  "flat_load": 0
+ },
+ "sources": [
+  {
+   "source_rel": "ops/gfx906/src/engram/engram_gather.hip",
+   "tag": "engram_engram_gather",
+   "source_kernel_decls": 2,
+   "failures": [],
+   "warnings": [
+    "lld packaging failed; retained llc ELF"
+   ],
+   "kernels": [
+    {
+     "name": "_Z22engram_hash_idx_kernelPKlS0_S0_S0_S0_S0_Pliiiiil",
+     "instructions": 409,
+     "vgpr": 43,
+     "sgpr": 54,
+     "agpr": null,
+     "lds_bytes": 0,
+     "scratch_bytes": 0,
+     "kernarg_bytes": 344,
+     "wavefront": 64,
+     "counts": {
+      "v_mfma": 0,
+      "v_mmac": 0,
+      "v_mac": 2,
+      "v_fma": 0,
+      "v_pk_fma": 0,
+      "v_dot": 0,
+      "ds": 0,
+      "global_load": 5,
+      "global_load_wide": 4,
+      "buffer_load": 0,
+      "flat_load": 0
+     }
+    },
+    {
+     "name": "_Z20engram_gather_kernelPK14__hip_bfloat16PKlPS_iill",
+     "instructions": 114,
+     "vgpr": 48,
+     "sgpr": 59,
+     "agpr": null,
+     "lds_bytes": 0,
+     "scratch_bytes": 0,
+     "kernarg_bytes": 304,
+     "wavefront": 64,
+     "counts": {
+      "v_mfma": 0,
+      "v_mmac": 0,
+      "v_mac": 0,
+      "v_fma": 0,
+      "v_pk_fma": 0,
+      "v_dot": 0,
+      "ds": 0,
+      "global_load": 2,
+      "global_load_wide": 1,
+      "buffer_load": 0,
+      "flat_load": 0
+     }
+    }
+   ],
+   "totals": {
+    "instructions": 523,
+    "kernels": 2,
+    "v_mfma": 0,
+    "v_mmac": 0,
+    "v_mac": 2,
+    "v_fma": 0,
+    "v_pk_fma": 0,
+    "v_dot": 0,
+    "ds": 0,
+    "global_load": 7,
+    "global_load_wide": 5,
+    "buffer_load": 0,
+    "flat_load": 0
+   },
+   "status": "ok"
+  },
+  {
+   "source_rel": "ops/gfx906/src/mtp/mtp_verify.hip",
+   "tag": "mtp_mtp_verify",
+   "source_kernel_decls": 1,
+   "failures": [],
+   "warnings": [
+    "lld packaging failed; retained llc ELF"
+   ],
+   "kernels": [
+    {
+     "name": "_Z24mtp_verify_greedy_kernelPKiS0_S0_S0_PKbPiS3_ii",
+     "instructions": 265,
+     "vgpr": 32,
+     "sgpr": 44,
+     "agpr": null,
+     "lds_bytes": 0,
+     "scratch_bytes": 0,
+     "kernarg_bytes": 320,
+     "wavefront": 64,
+     "counts": {
+      "v_mfma": 0,
+      "v_mmac": 0,
+      "v_mac": 0,
+      "v_fma": 0,
+      "v_pk_fma": 0,
+      "v_dot": 0,
+      "ds": 0,
+      "global_load": 14,
+      "global_load_wide": 0,
+      "buffer_load": 0,
+      "flat_load": 0
+     }
+    }
+   ],
+   "totals": {
+    "instructions": 265,
+    "kernels": 1,
+    "v_mfma": 0,
+    "v_mmac": 0,
+    "v_mac": 0,
+    "v_fma": 0,
+    "v_pk_fma": 0,
+    "v_dot": 0,
+    "ds": 0,
+    "global_load": 14,
+    "global_load_wide": 0,
+    "buffer_load": 0,
+    "flat_load": 0
+   },
+   "status": "ok"
+  },
+  {
+   "source_rel": "ops/gfx906/src/ple/ple_shortconv.hip",
+   "tag": "ple_ple_shortconv",
+   "source_kernel_decls": 2,
+   "failures": [],
+   "warnings": [
+    "lld packaging failed; retained llc ELF"
+   ],
+   "kernels": [
+    {
+     "name": "_Z15ple_gate_kernelPK14__hip_bfloat16S1_S1_S1_S1_S1_PS_S2_iiif",
+     "instructions": 501,
+     "vgpr": 75,
+     "sgpr": 66,
+     "agpr": null,
+     "lds_bytes": 8192,
+     "scratch_bytes": 0,
+     "kernarg_bytes": 336,
+     "wavefront": 64,
+     "counts": {
+      "v_mfma": 0,
+      "v_mmac": 0,
+      "v_mac": 0,
+      "v_fma": 40,
+      "v_pk_fma": 0,
+      "v_dot": 0,
+      "ds": 20,
+      "global_load": 6,
+      "global_load_wide": 0,
+      "buffer_load": 0,
+      "flat_load": 0
+     }
+    },
+    {
+     "name": "_Z18ple_conv_dw_kernelPK14__hip_bfloat16S1_S1_S1_PS_iiiii",
+     "instructions": 264,
+     "vgpr": 47,
+     "sgpr": 56,
+     "agpr": null,
+     "lds_bytes": 0,
+     "scratch_bytes": 0,
+     "kernarg_bytes": 320,
+     "wavefront": 64,
+     "counts": {
+      "v_mfma": 0,
+      "v_mmac": 0,
+      "v_mac": 0,
+      "v_fma": 8,
+      "v_pk_fma": 0,
+      "v_dot": 0,
+      "ds": 0,
+      "global_load": 7,
+      "global_load_wide": 0,
+      "buffer_load": 0,
+      "flat_load": 0
+     }
+    }
+   ],
+   "totals": {
+    "instructions": 765,
+    "kernels": 2,
+    "v_mfma": 0,
+    "v_mmac": 0,
+    "v_mac": 0,
+    "v_fma": 48,
+    "v_pk_fma": 0,
+    "v_dot": 0,
+    "ds": 20,
+    "global_load": 13,
+    "global_load_wide": 0,
+    "buffer_load": 0,
+    "flat_load": 0
+   },
+   "status": "ok"
+  }
+ ]
+}
