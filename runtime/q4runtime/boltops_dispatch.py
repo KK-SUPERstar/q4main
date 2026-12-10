@@ -2,13 +2,14 @@
 
 Production chain (read-only reference, this repo does not reshape it):
 
-  qwen4_vllm/vendor_patches/vllm_fl/ops/fused_moe/fused_moe.py
+  upstream vllm_fl fused_moe entry
     -> vllm_fl.dispatch.CachedOp -> vllm_fl.dispatch registry / policy
 
 This module lives in q4main because the vLLM plugin is not ours to reshape.
-It records which backend a given operator resolves to, behind an explicit
-environment switch. The default path is the unchanged original vllm_fl
-dispatch (Triton / FlagGems); BoltOPs is neither imported nor active unless
+It records which backend a given operator resolves to, behind BOTH an explicit
+environment switch and the unified ``opt_registry`` gate. The default path is
+the unchanged original vllm_fl dispatch (Triton / FlagGems); BoltOPs is
+neither imported nor active unless the registry resolves the feature ON and
 ``Q4_MOE_BACKEND=boltops`` is set explicitly.
 
 Safety contract
@@ -16,20 +17,48 @@ Safety contract
 * Default (env unset / empty / ``default``): resolve to the original backend.
   The BoltOPs module is NOT imported at resolve time, and the resolved target
   string never references ``boltops``.
-* Explicit ``Q4_MOE_BACKEND=boltops``: resolve to the BoltOPs implementation.
-* Any other value fails closed (raises ``ValueError``) instead of silently
+* Explicit ``Q4_MOE_BACKEND=boltops`` AND the registry feature enabled: resolve
+  to the BoltOPs implementation.
+* Registry OFF even when env asks for boltops: downgrade to the original
+  backend and record a gate warning (never silently on).
+* Any other env value fails closed (raises ``ValueError``) instead of silently
   falling back to the original path.
+
+Registry mapping
+----------------
+The registry fids that gate this backend live in
+``ops/common/opt_registry.py`` (``b01.boltops_moe``, ``b01.boltops_gdn``).
+When :mod:`ops.common.opt_boot` has not run yet (e.g. standalone selector
+unit tests), the gate reports ``None`` and the legacy env-only semantics are
+preserved; once the Boot singleton has resolved the registry, its decision
+overrides the env switch.
 """
 
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass
-from typing import Dict, Mapping, Optional
+from typing import Dict, List, Mapping, Optional
 
 ENV_VAR = "Q4_MOE_BACKEND"
 DEFAULT_BACKEND = "default"
 BOLTOPS_BACKEND = "boltops"
+
+log = logging.getLogger("q4.boltops")
+
+# op_name -> registry fid that gates the third-party BoltOPs backend.
+OP_FID: Dict[str, str] = {
+    "fused_moe": "b01.boltops_moe",
+    "fused_recurrent_gated_delta_rule_packed_decode": "b01.boltops_gdn",
+    "chunk_fwd_o": "b01.boltops_gdn",
+    "recompute_w_u_fwd": "b01.boltops_gdn",
+    "gdn_qkvzba_split": "b01.boltops_gdn",
+}
+
+# Gate warnings collected when an explicit BoltOPs pick is downgraded by the
+# registry. Read by acceptance / status reporting.
+gate_warnings: List[str] = []
 
 
 @dataclass(frozen=True)
@@ -134,8 +163,38 @@ def selected_backend(op_name: str, env: Optional[Mapping[str, str]] = None) -> s
     return _normalize(_env_get(env, ENV_VAR))
 
 
-def resolve(op_name: str, env: Optional[Mapping[str, str]] = None) -> BackendImpl:
-    """Resolve ``op_name`` to its ``BackendImpl`` for the current env.
+def _registry_state(fid: str,
+                    registry_res: Optional[Mapping[str, object]]) -> Optional[bool]:
+    """Registry enabled decision for ``fid``.
+
+    * ``True``  - registry resolved the feature ON.
+    * ``False`` - registry resolved the feature OFF.
+    * ``None``  - registry not consulted (Boot not run / resolution absent);
+                  callers fall back to the env-only legacy semantics.
+    """
+    if registry_res is not None:
+        res = registry_res.get(fid)
+    else:
+        try:
+            from ops.common import opt_boot
+            res = opt_boot.BOOT.res.get(fid)
+        except Exception:
+            res = None
+    if res is None:
+        return None
+    enabled = getattr(res, "enabled", None)
+    return bool(enabled) if enabled is not None else None
+
+
+def resolve(op_name: str,
+            env: Optional[Mapping[str, str]] = None,
+            registry_res: Optional[Mapping[str, object]] = None) -> BackendImpl:
+    """Resolve ``op_name`` to its ``BackendImpl`` for the current env + registry.
+
+    The registry gate overrides the env switch: a registry that resolved the
+    feature OFF downgrades an explicit BoltOPs pick to the original backend and
+    records a warning. The fail-closed semantics for unknown env values are
+    unchanged.
 
     Raises:
         KeyError: if ``op_name`` is not registered.
@@ -150,9 +209,22 @@ def resolve(op_name: str, env: Optional[Mapping[str, str]] = None) -> BackendImp
             f"Unknown {ENV_VAR}={backend!r} for op {op_name!r}; "
             f"expected one of {sorted(table)}"
         )
+    if backend == BOLTOPS_BACKEND:
+        fid = OP_FID.get(op_name)
+        gate = _registry_state(fid, registry_res)
+        if gate is False:
+            msg = (f"{ENV_VAR}=boltops for {op_name!r} refused: registry feature "
+                   f"{fid} is OFF; downgrading to the original vllm_fl path")
+            gate_warnings.append(msg)
+            log.warning("[boltops] %s", msg)
+            return _ORIGIN
     return table[backend]
 
 
 def is_boltops_active(env: Optional[Mapping[str, str]] = None) -> bool:
-    """True only when the env switch explicitly selects BoltOPs."""
+    """True only when the env switch explicitly selects BoltOPs.
+
+    This reflects the env switch alone; the final backend decision also applies
+    the registry gate via :func:`resolve`.
+    """
     return _normalize(_env_get(env, ENV_VAR)) == BOLTOPS_BACKEND
