@@ -181,16 +181,17 @@ class Qwen4Graph:
 
         # 1. MoE grouped GEMM（T3 BoltOPs 实测 M-µs 表插值；禁止用 245 TFLOPS 解析值）
         moe_bytes = self.moe_weight_bytes()
-        t_draft = self.Lall * MOE_US_TABLE[1] / 1000.0    # 草稿步 M=1
-        t_verify = self.Lall * MOE_US_TABLE[4] / 1000.0  # 验证步 M=4
+        # 口径修正：MTP drafter 是 1 层 MTP head，草稿只计 1 层，不乘 40；验证步按 40 层。
+        t_draft = 1 * MOE_US_TABLE[1] / 1000.0           # 草稿：1 层 MTP head, M=1
+        t_verify = self.Lall * MOE_US_TABLE[4] / 1000.0  # 验证：40 层, M=4
         t_moe_blend = (t_draft + t_verify) / MTP_ACCEPT_TOKENS
         rows.append(BudgetRow(
-            "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+            "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
             round(t_moe_blend, 4),
             "实测引用",
-            "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；"
-            f"草稿步 {t_draft:.3f} ms + 验证步 {t_verify:.3f} ms，÷ 接受 {MTP_ACCEPT_TOKENS}；"
-            "CUDA Graph 计时，不含 JIT/routing/shuffle",
+            "BoltOPs 官方表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；"
+            f"验证步 {t_verify:.3f} ms（40 层）+ 草稿 {t_draft:.4f} ms（1 层 MTP head），"
+            f"÷ 接受 {MTP_ACCEPT_TOKENS}；CUDA Graph 计时，不含 JIT/routing/shuffle",
             detail={"draft_ms": round(t_draft, 4), "verify_ms": round(t_verify, 4),
                     "accept": MTP_ACCEPT_TOKENS, "bytes": moe_bytes},
         ))

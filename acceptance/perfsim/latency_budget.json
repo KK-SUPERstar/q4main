@@ -2,21 +2,21 @@
   "conservative": {
     "tier": "conservative",
     "context_len": 2048,
-    "total_ms_per_token": 18.2025,
-    "single_user_tok_s": 54.94,
-    "aggregate_tok_s_tp2": 109.88,
+    "total_ms_per_token": 17.3792,
+    "single_user_tok_s": 57.54,
+    "aggregate_tok_s_tp2": 115.08,
     "mfu": 0.2,
     "effective_hbm_gbps": 450.0,
     "launch_us": 8.0,
     "rows": [
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
         "basis": "实测引用",
-        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "source": "BoltOPs 官方表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；验证步 4.240 ms（40 层）+ 草稿 0.0475 ms（1 层 MTP head），÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
         "bottleneck": false,
         "detail": {
-          "draft_ms": 1.9,
+          "draft_ms": 0.0475,
           "verify_ms": 4.24,
           "accept": 2.25,
           "bytes": 1174405120
@@ -164,48 +164,48 @@
       {
         "module": "Kernel launch（1218 次/step）",
         "ms": 9.744,
-        "share": 0.5353
+        "share": 0.5607
       },
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
-        "share": 0.1499
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
+        "share": 0.1096
       },
       {
         "module": "GDN 权重流（30 层）",
         "ms": 1.6777,
-        "share": 0.0922
+        "share": 0.0965
       },
       {
         "module": "TP2 AllReduce（80 次/step）",
         "ms": 1.6,
-        "share": 0.0879
+        "share": 0.0921
       },
       {
         "module": "lm_head 权重流（H→V_p 词表分片）",
         "ms": 1.1301,
-        "share": 0.0621
+        "share": 0.065
       }
     ]
   },
   "typical": {
     "tier": "typical",
     "context_len": 2048,
-    "total_ms_per_token": 12.1768,
-    "single_user_tok_s": 82.12,
-    "aggregate_tok_s_tp2": 164.25,
+    "total_ms_per_token": 11.3535,
+    "single_user_tok_s": 88.08,
+    "aggregate_tok_s_tp2": 176.16,
     "mfu": 0.35,
     "effective_hbm_gbps": 750.0,
     "launch_us": 5.0,
     "rows": [
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
         "basis": "实测引用",
-        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "source": "BoltOPs 官方表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；验证步 4.240 ms（40 层）+ 草稿 0.0475 ms（1 层 MTP head），÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
         "bottleneck": false,
         "detail": {
-          "draft_ms": 1.9,
+          "draft_ms": 0.0475,
           "verify_ms": 4.24,
           "accept": 2.25,
           "bytes": 1174405120
@@ -353,48 +353,48 @@
       {
         "module": "Kernel launch（1218 次/step）",
         "ms": 6.09,
-        "share": 0.5001
+        "share": 0.5364
       },
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
-        "share": 0.2241
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
+        "share": 0.1678
       },
       {
         "module": "GDN 权重流（30 层）",
         "ms": 1.0066,
-        "share": 0.0827
+        "share": 0.0887
       },
       {
         "module": "TP2 AllReduce（80 次/step）",
         "ms": 0.8,
-        "share": 0.0657
+        "share": 0.0705
       },
       {
         "module": "lm_head 权重流（H→V_p 词表分片）",
         "ms": 0.6781,
-        "share": 0.0557
+        "share": 0.0597
       }
     ]
   },
   "ideal": {
     "tier": "ideal",
     "context_len": 2048,
-    "total_ms_per_token": 8.6513,
-    "single_user_tok_s": 115.59,
-    "aggregate_tok_s_tp2": 231.18,
+    "total_ms_per_token": 7.828,
+    "single_user_tok_s": 127.75,
+    "aggregate_tok_s_tp2": 255.49,
     "mfu": 0.5,
     "effective_hbm_gbps": 1050.0,
     "launch_us": 3.0,
     "rows": [
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
         "basis": "实测引用",
-        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "source": "BoltOPs 官方表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；验证步 4.240 ms（40 层）+ 草稿 0.0475 ms（1 层 MTP head），÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
         "bottleneck": false,
         "detail": {
-          "draft_ms": 1.9,
+          "draft_ms": 0.0475,
           "verify_ms": 4.24,
           "accept": 2.25,
           "bytes": 1174405120
@@ -542,27 +542,27 @@
       {
         "module": "Kernel launch（1218 次/step）",
         "ms": 3.654,
-        "share": 0.4224
+        "share": 0.4668
       },
       {
-        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
-        "ms": 2.7289,
-        "share": 0.3154
+        "module": "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）",
+        "ms": 1.9056,
+        "share": 0.2434
       },
       {
         "module": "GDN 权重流（30 层）",
         "ms": 0.719,
-        "share": 0.0831
+        "share": 0.0918
       },
       {
         "module": "lm_head 权重流（H→V_p 词表分片）",
         "ms": 0.4843,
-        "share": 0.056
+        "share": 0.0619
       },
       {
         "module": "TP2 AllReduce（80 次/step）",
         "ms": 0.4,
-        "share": 0.0462
+        "share": 0.0511
       }
     ]
   }
