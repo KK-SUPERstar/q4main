@@ -1,13 +1,14 @@
 """A miniature engine that runs several fake workers and reports what broke.
 
-This exists to prove one thing the real node could not: that a failure is
+The point is to prove one thing the real node could not: a failure is
 attributed to a named stage and a named worker, instead of collapsing into
 "Engine core initialization failed".
 
-Workers are waited on concurrently, so a hang in one does not hide a failure in
-another. When any worker fails, the remaining ones are cancelled through their
-own process groups, and the registry is then re-checked to prove nothing of this
-run survived.
+Two rules keep the drill honest:
+  * every worker has a hard timeout, so a hung fake can never outlive the
+    scenario and leave an orphan behind
+  * the first failure cancels the rest at once, the way a real engine does,
+    and the cancellation is recorded separately from the original fault
 """
 from __future__ import annotations
 
@@ -16,7 +17,6 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))))))
@@ -24,6 +24,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
 from acceptance.g0g9.crash_guard import CrashGuard  # noqa: E402
 from acceptance.g0g9.proc_registry import Registry  # noqa: E402
 from acceptance.g0g9.proc_supervisor import SupervisedProcess  # noqa: E402
+
+HARD_TIMEOUT = 8.0
+SCENARIO_DEADLINE = 40.0
 
 SCENARIOS = {
     "normal": ["normal", "normal"],
@@ -41,7 +44,7 @@ def build(scenario, workdir, worker_py, registry, state_dir):
     for i, mode in enumerate(modes):
         role = f"worker{i}"
         state = os.path.join(state_dir, f"{role}.state.json")
-        timeout = 3.0 if (scenario == "timeout" and i == 0) else None
+        timeout = 2.0 if (scenario == "timeout" and i == 0) else HARD_TIMEOUT
         sp = SupervisedProcess(
             [sys.executable, worker_py, "--mode", mode, "--state", state,
              "--role", role, "--tag", scenario],
@@ -72,30 +75,50 @@ def run_scenario(scenario, workdir, worker_py):
         sp.start()
     registry.save()
 
-    infos, stages = {}, {}
-    with ThreadPoolExecutor(max_workers=len(procs)) as pool:
-        futures = {pool.submit(sp.wait): (role, state)
-                   for role, state, sp in procs}
-        for fut, (role, state) in futures.items():
-            try:
-                infos[role] = fut.result(timeout=30).as_dict()
-            except Exception as e:  # noqa: BLE001
-                infos[role] = {"role": role, "error": repr(e)}
-            stages[role] = worker_stage(state)
+    infos, stages, cancelled = {}, {}, []
+    cancel_set = set()
+    pending = {sp: (role, state) for role, state, sp in procs}
+    deadline = time.time() + SCENARIO_DEADLINE
 
-    # Any failure cancels whatever is still running in this run's groups.
-    failed = [r for r, i in infos.items()
-              if i.get("exit_kind") in ("python_error", "nonzero", "signalled",
-                                        "timeout", "unknown")]
-    cancelled = []
-    if failed:
-        for role, _, sp in procs:
-            if sp.proc and sp.proc.poll() is None:
+    def collect(sp):
+        role, state = pending.pop(sp)
+        infos[role] = sp.wait().as_dict()
+        stages[role] = worker_stage(state)
+        return infos[role]
+
+    while pending and time.time() < deadline:
+        stop_rest = False
+        for sp in list(pending):
+            if sp.proc.poll() is None:
+                sp.ensure_timeout()
+            if sp.proc.poll() is None:
+                continue
+            info = collect(sp)
+            if info.get("exit_kind") != "exited":
+                stop_rest = True
+        if stop_rest:
+            for sp in list(pending):
+                role, _ = pending[sp]
+                cancel_set.add(role)
                 sp.terminate_group(grace=2.0)
+                collect(sp)
                 cancelled.append(role)
+            break
+        if pending:
+            time.sleep(0.05)
 
-    left = registry.owned()
-    leaked = [o.as_dict() for o in left]
+    for sp in list(pending):
+        role, _ = pending[sp]
+        cancel_set.add(role)
+        sp.terminate_group(grace=2.0)
+        collect(sp)
+        cancelled.append(role)
+
+    # A worker we cancelled after another one broke is collateral, not a fault.
+    # Counting it as failed would blame the wrong worker for the scenario.
+    failed = [r for r, i in infos.items()
+              if i.get("exit_kind") not in ("exited",) and r not in cancel_set]
+    leaked = [o.as_dict() for o in registry.owned()]
 
     culprit = None
     for role in failed:

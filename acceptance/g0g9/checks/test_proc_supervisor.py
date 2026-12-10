@@ -10,7 +10,7 @@ import pytest
 from ..proc_supervisor import SupervisedProcess, run_supervised
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKER = os.path.join(os.path.dirname(HERE), "sim", "fake_worker.py")
+WORKER = os.path.join(os.path.dirname(HERE), "fakes", "fake_worker.py")
 
 
 def run(tmp_path, mode, timeout=None, role="w", state=None):

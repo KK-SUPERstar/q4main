@@ -18,7 +18,7 @@ from ..proc_registry import Registry
 from ..proc_supervisor import SupervisedProcess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKER = os.path.join(os.path.dirname(HERE), "sim", "fake_worker.py")
+WORKER = os.path.join(os.path.dirname(HERE), "fakes", "fake_worker.py")
 
 
 def test_protected_markers():
@@ -69,19 +69,22 @@ def test_registered_child_is_killed(tmp_path):
                             "--state", str(tmp_path / "s.json"), "--role", "w"],
                            role="w", workdir=str(tmp_path), registry=reg)
     sp.start()
-    assert reg.check(sp.proc.pid).owned
-
-    out = proc_guard.cleanup_owned(reg, grace=3.0)
-    assert out["signalled"]
-    assert out["still_alive"] == []
-    time.sleep(0.2)
-    assert sp.proc.poll() is not None
+    try:
+        assert reg.check(sp.proc.pid).owned
+        out = proc_guard.cleanup_owned(reg, grace=3.0)
+        assert out["signalled"], out
+        assert out["still_alive"] == []
+        time.sleep(0.2)
+        assert sp.proc.poll() is not None
+    finally:
+        sp.terminate_group(grace=2.0)
 
 
 def test_unregistered_process_survives(tmp_path):
     """A process we never started is none of our business."""
     other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],
                              start_new_session=True)
+    sp = None
     try:
         reg = Registry(path=str(tmp_path / "r.json"))
         sp = SupervisedProcess([sys.executable, WORKER, "--mode", "hang",
@@ -91,6 +94,8 @@ def test_unregistered_process_survives(tmp_path):
         proc_guard.cleanup_owned(reg, grace=3.0)
         assert other.poll() is None, "cleanup killed an unrelated process"
     finally:
+        if sp is not None:
+            sp.terminate_group(grace=2.0)
         other.kill()
         other.wait(timeout=10)
 
