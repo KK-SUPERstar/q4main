@@ -1,0 +1,66 @@
+{
+  "note": "Pending real-DCU benchmark. Shapes below are recorded only; this repo run is CPU/offline and does not open a device. Acceptance thresholds are relative to the CPU reference computed in acceptance/checks_b12.",
+  "config": {
+    "vocab": 248320,
+    "hidden": 2048,
+    "experts": 256,
+    "top_k": 8,
+    "kv_heads": 2,
+    "head_dim": 256,
+    "ngram_size": 3,
+    "heads_per_ngram": 8,
+    "ngram_heads": 16,
+    "ngram_head_dim": 128,
+    "ngram_vocab_base": 10000000,
+    "split_ngram_parts": 128,
+    "ngram_table_shard_rows": 1250028,
+    "ple_channels": 8192,
+    "ple_conv_kernel": 4,
+    "ple_conv_dilation": 3,
+    "ple_state_len": 9,
+    "dtype": "bf16 in, fp32 accumulate"
+  },
+  "engram": {
+    "kernels": ["engram_hash_idx_kernel", "engram_gather_kernel"],
+    "shapes": [
+      {"tag": "decode_t1", "T": 1, "heads": 16, "D": 128, "table_rows": 1250028},
+      {"tag": "prefill_t512", "T": 512, "heads": 16, "D": 128, "table_rows": 1250028},
+      {"tag": "prefill_t2048", "T": 2048, "heads": 16, "D": 128, "table_rows": 1250028}
+    ],
+    "metrics": ["gather_BW_GBs", "hash_index_us", "row_gather_coalescing_eff"],
+    "criteria": [
+      "gather rows match CPU reference_b12.gather_vec element-wise within BF16 tolerance",
+      "hash ids match reference_b12.ngram_ids_naive on the same suffixes",
+      "gather BW reported against DRAM roofline; no UVA host-pointer dereference in kernel"
+    ]
+  },
+  "mtp": {
+    "kernels": ["mtp_verify_greedy_kernel"],
+    "shapes": [
+      {"tag": "beam1_single", "B": 1, "max_spec_len": 5},
+      {"tag": "batch8", "B": 8, "max_spec_len": 5},
+      {"tag": "batch32", "B": 32, "max_spec_len": 5},
+      {"tag": "long_spec", "B": 8, "max_spec_len": 7}
+    ],
+    "metrics": ["verify_us", "accepted_tokens", "acceptance_rate_position_level", "fully_accepted_fraction"],
+    "criteria": [
+      "accepted prefix and bonus token match reference_b12.verify_greedy_naive exactly (integer)",
+      "acceptance rate recomputed on device matches reference_b12.acceptance_stats within 1e-9",
+      "bonus emitted iff whole draft matched"
+    ]
+  },
+  "ple": {
+    "kernels": ["ple_gate_kernel", "ple_conv_dw_kernel"],
+    "shapes": [
+      {"tag": "decode_t1", "T": 1, "C": 8192, "head": 2048, "K": 4, "dilation": 3},
+      {"tag": "prefill_t512", "T": 512, "C": 8192, "head": 2048, "K": 4, "dilation": 3},
+      {"tag": "prefill_t2048", "T": 2048, "C": 8192, "head": 2048, "K": 4, "dilation": 3}
+    ],
+    "metrics": ["gate_us", "conv_us", "conv_state_continuation_max_rel"],
+    "criteria": [
+      "gate output matches reference_b12.ple_gate_vec within 8*BF16_EPS*sqrt(head)",
+      "conv matches reference_b12.ple_conv_prefill_vec; streaming continuation equals single prefill",
+      "no fast-math; accumulation stays fp32"
+    ]
+  }
+}
