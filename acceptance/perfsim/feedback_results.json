@@ -2,10 +2,10 @@
   "change": "MoE routed/shared SiLU 激活 + residual add 融合；每层 -2 launch，去激活中间量往返",
   "tier": "typical",
   "baseline": {
-    "total_ms": 12.1768,
-    "tok_s": 82.12,
+    "total_ms": 11.3535,
+    "tok_s": 88.08,
     "breakdown": {
-      "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）": 2.7289,
+      "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）": 1.9056,
       "MoE 算力定性（小 M 利用率）": 0.0,
       "QSA 投影权重流（10 层）": 0.2517,
       "QSA KV 读取（含 top-512 block 稀疏选块）": 0.0056,
@@ -21,10 +21,10 @@
     }
   },
   "after_fusion": {
-    "total_ms": 11.6768,
-    "tok_s": 85.64,
+    "total_ms": 10.8535,
+    "tok_s": 92.14,
     "breakdown": {
-      "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）": 2.7289,
+      "MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算）": 1.9056,
       "MoE 算力定性（小 M 利用率）": 0.0,
       "QSA 投影权重流（10 层）": 0.2517,
       "QSA KV 读取（含 top-512 block 稀疏选块）": 0.0056,
@@ -41,7 +41,7 @@
   },
   "delta": {
     "ms_per_token_saved": 0.5,
-    "tok_s_gain": 3.52
+    "tok_s_gain": 4.06
   },
   "note": "未修改任何生产算子源码；本结果为仿真等效成本，落点见 production_feedback.md"
 }

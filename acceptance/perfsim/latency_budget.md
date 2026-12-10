@@ -14,8 +14,9 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | µs | 47.5 | 69 | 106 | 178 | 285 | 466 | 575 | 665 | 932 | 1612 | 4260 |
 
-- 按 MTP 平均接受 2.25 token/step：草稿步 M=1（40×47.5 µs = 1.900 ms）+ 验证步 M=4（40×106 µs = 4.240 ms），折算每接受 token **(1.900+4.240)/2.25 ≈ 2.73 ms**。
-- **单 MoE 一项已占 10 ms 预算的 27%**；小 M 下矩阵核利用率天然极低（见 §2），带宽与 launch 主导。
+- 按 MTP 平均接受 2.25 token/step：**验证步** M=4（40 层 ×106 µs = 4.240 ms）+ **草稿** 1 层 MTP head（1 层 ×47.5 µs = 0.0475 ms；MTP drafter 不是 40 层，草稿不乘 40），折算每接受 token **(4.240+0.0475)/2.25 ≈ 1.906 ms**。
+- **单 MoE 一项占 10 ms 预算的 19%**；小 M 下矩阵核利用率天然极低（见 §2），带宽与 launch 主导。
+- 口径修正记录：早期草稿误把草稿步按 40 层全模型乘 47.5 µs（得 2.73 ms），已按 v0 锚点口径改为草稿 1 层；差异来源：`perf_budget_v0.md §1`（MTP drafter 1 层）。
 - 交叉印证：M=4096 反推 `8×2M×4×8 FLOP / 1612 µs ≈ 13 TFLOPS`，仍远低于峰值，**即使 M=4096 MoE kernel 仍受带宽限制**。
 - 注：active 参数口径（3B 营销 vs 本仓逐层形状 ≈1.13B）缺口见 README 清单 #E2；本表为当前唯一 decode M=1/4 MoE 实测基准。
 
@@ -23,7 +24,7 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 
 | # | 模块 | 耗时(ms) | 依据类型 | 来源 | 是否瓶颈 |
 |---|---|---:|---|---|---|
-| 1 | MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算） | 2.729 | 实测引用 | BoltOPs 官方表：M=1 47.5 µs、M=4 106 µs；40 层×两步 ÷2.25；见 §0 表 | 是（单项占 27%） |
+| 1 | MoE grouped GEMM（verify 40 层 M=4 + draft 1 层 M=1，按接受 2.25 折算） | 1.906 | 实测引用 | BoltOPs 官方表：M=1 47.5 µs、M=4 106 µs；验证 40 层 + 草稿 1 层 ÷2.25；见 §0 表 | 是（单项占 19%） |
 | 2 | MoE 算力定性（小 M 利用率） | 0.0 | 实测反推 | M=1 ~1.4 TFLOPS、M=4 ~2.5 TFLOPS；带宽/launch 主导，非算力（见 §2） | 否 |
 | 3 | QSA 投影权重流（10 层） | 0.378 | 解析推算 | 形状解析 Wq/Wk/Wv/Wo，TP2 分片；带宽档位同行 1 | 否 |
 | 4 | QSA KV 读取（top-512 block 稀疏选块） | 0.008 | 解析推算 | KV=4.19 MiB/token@L=2048（2 KV 头/卡 1 头、dim 256、BF16）；选块收益与选块路由开销 **N/A 未实测** | 否 |
@@ -44,11 +45,25 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 |---|---|---|---:|---|
 | **T1** 自研 DUMMA | `ops/gfx906/src/gemm/gemm_dumma.hip` | IR 层 33 个 `llvm.amdgcn.mmac` 调用点；llc 静态 `v_mmac` 5（动态 32 次）；VGPR **243** / SGPR 90 / LDS 18944 B / spill 0；驻留 3 wave/SIMD = **30% 占用**（roofline §4.1/§4.2） | N/A（无本仓实测 µs；带宽模型受 30% 占用折扣） | 解析推算；真机 `waves_per_eu` 待补 |
 | **T2** Triton HCU | 生产默认 backend：`vendor_patches/vllm_fl/ops/fused_moe`，CachedOp→vllm_fl，Triton/FlagGems | Job 1397930：HCU Triton 3.6.0 + 海光 fork clang-18 离线编译 gfx936 成功，LLIR 5 / amdgcn 4 个 `v_mmac` | N/A（无本仓实测 µs；默认走 T3 同型表模型） | 解析推算 |
-| **T3** 海光官方库 | hipBLAS / BoltOPs（gfx936 有实测） | §0 全 M 实测表；M=1 47.5 µs、M=4 106 µs（E256/N512/K2048/topk8/BF16，CUDA Graph） | **2.729 ms**（草稿+验证 ÷2.25） | 实测引用（上游官方）；JIT/routing/shuffle 不计时 |
+| **T3** 海光官方库 | hipBLAS / BoltOPs（gfx936 有实测） | §0 全 M 实测表；M=1 47.5 µs、M=4 106 µs（E256/N512/K2048/topk8/BF16，CUDA Graph） | **1.906 ms**（验证 40 层 + 草稿 1 层 ÷2.25） | 实测引用（上游官方）；JIT/routing/shuffle 不计时 |
 
 > T1 的 VGPR 243 是占用率杀手：静态推算仅 3 wave/SIMD（30%），tighter 预算下可能 1 wave（10%）；搜索矩阵已在 T1×wave16 组合上标注无并发余量。T2 为生产正式路径；T3 表是当前唯一可引用的 decode M=1/4 MoE 实测基准。
 
-**typical 合计（不含 MTP，T3 表口径）：12.177 ms/token → 82.12 tok/s（单用户）；TP2 聚合 164.25 tok/s。** 三档完整数值见 `predictions.md §1` 与 `latency_budget.json`。
+**typical 合计（不含 MTP，T3 表口径）：11.354 ms/token → 88.08 tok/s（单用户）；TP2 聚合 176.16 tok/s。** 三档完整数值见 `predictions.md §1` 与 `latency_budget.json`。
+
+### 1.2 与 v0 初始锚点（`acceptance/reports/perf_budget_v0.md`）逐项对照
+
+| 模块 | v0 锚点（µs/步） | 本模型（typical，ms/步） | 差异来源 / 口径 |
+|---|---:|---:|---|
+| MoE（verify M=4） | 40×106 = 4240 | 4.240 验证 + 0.048 草稿，÷2.25 = 1.906 | 同源 S1 表；本模型按接受率折算到单 token |
+| MTP 草稿（1 层） | ~200（M=1 47.5×2~3 + indexer） | 0.0475（仅 M=1 47.5，indexer N/A） | v0 含 indexer 与 ×2~3 冗余；本模型未计 indexer，标 N/A |
+| GDN 30 层 | 30×70 ≈ 2100 | 1.007（权重流模型） | 真实形状 HV=32；BoltOPs S2 实测 HV=16，state 流量精确 ×2；v0 的 ×1.6~2 按 2 取定；本模型走带宽模型，未用 S2 µs 直读；×2 后 GDN 项待真机复核 |
+| QSA 10 层 | 10×30 ≈ 300 | 0.378（权重流模型） | BoltOPs `qsa.md` 实测表：M=4 opt **22.9 µs**（gfx938/TP4 目标 shape，非 gfx936/TP2，仅作锚点）；10×22.9=229 µs |
+| Gated residual 40 层 | 40×12 ≈ 480 | 0.100（占位 N/A） | 小 GEMM 实测 N/A；v0 按 N=256 粗估 |
+| N-gram 侧流 | ~150 | 0.030 | v0 按 PCIe 预取；本模型往返 30 µs 占位，字节数 N/A |
+| TP2 通信 | ~600 | 0.800 | v0 历史 RCCL 待回填；本模型用 G5 小消息延迟档位 |
+| 采样 + 调度 + launch | ~800 | 6.090 launch + 0.300 逐元素 + 0.100 采样 | 分歧最大项：v0 假设 HIP Graph 后 launch ≤0.8 ms；本模型典型档 launch 6.09 ms（1218×5µs），未达 graph 后水平 |
+| **单步合计** | **≈ 8870 µs → 254 tok/s 上限** | **11.354 ms → 88.08 tok/s** | 分歧集中在 launch/通信假设；以本模型为准，v0 为优化后上界锚点 |
 
 ## 2. 算力定性：小 M 矩阵核利用率极低，带宽/launch 主导
 
