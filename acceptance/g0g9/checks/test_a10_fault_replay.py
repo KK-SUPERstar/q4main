@@ -6,12 +6,16 @@
 档位：全部为 CPU / 静态 / 仿真覆盖；不申请 GPU/DCU，不加载正式模型权重。
 涉及的进程状态均来自伪造的 /proc 形状树或 FakeProc，不 spawn 真机算子。
 
+本模块不持有任何可变的模块级全局状态；跨用例唯一的补丁是
+``proc_supervisor._read_cmdline``，由 pytest 的 ``monkeypatch`` fixture 打桩，
+在用例结束后自动还原，不留下跨用例污染。
+
 回放台账见 ``acceptance/reports/a10_fault_replay.md``。
 """
 from __future__ import annotations
 
 import json
-import os
+import signal
 import time
 from pathlib import Path
 
@@ -42,18 +46,64 @@ def _write_stat(root: Path, pid: int, state: str, ppid: int = 1,
 
 
 class _FakeProc:
-    """Stand-in for subprocess.Popen that never touches a real process."""
+    """Complete stand-in for subprocess.Popen; never touches a real process.
 
-    def __init__(self, poll_rc=None, returncode=None, pid=4321):
+    Models the Popen public surface the supervisor reads: identity
+    (``pid``/``ppid``/``starttime``/``status``/``cmdline``), exit state
+    (``returncode``), and the control calls (``poll``/``wait``/``send_signal``/
+    ``terminate``/``kill``/``communicate``).
+
+    A field the stand-in does not model raises an explicit ``AttributeError``
+    instead of silently reading back as ``None``, so a missing field fails
+    loudly here rather than surfacing later as a vague "None has no attribute"
+    error. Earlier versions only implemented the fields a single case touched,
+    which made the two supervisor paths that read ``proc.pid`` raise
+    ``AttributeError: '_FakeProc' object has no attribute 'pid'`` under mixed
+    collection; the stand-in now mirrors the real process object instead.
+    """
+
+    def __init__(self, poll_rc=None, returncode=None, pid=4321, ppid=1,
+                 starttime=1000, status="R", cmdline=(), stdout=None,
+                 stderr=None):
         self._poll_rc = poll_rc
         self.returncode = returncode
         self.pid = pid
+        self.ppid = ppid
+        self.starttime = starttime
+        self.status = status
+        self.cmdline = list(cmdline)
+        self.stdout = stdout
+        self.stderr = stderr
+        self._signals = []
+
+    # -- Popen control surface --------------------------------------------- #
 
     def poll(self):
         return self._poll_rc
 
     def wait(self, timeout=None):
         return self.returncode
+
+    def send_signal(self, sig):
+        self._signals.append(sig)
+
+    def terminate(self):
+        self.send_signal(signal.SIGTERM)
+
+    def kill(self):
+        self.send_signal(signal.SIGKILL)
+
+    def communicate(self, input=None, timeout=None):
+        return ("", "")
+
+    def __getattr__(self, name):
+        # Double-underscore names are looked up on the type by the runtime;
+        # do not intercept those with the strict stand-in contract.
+        if name.startswith("__") and name.endswith("__"):
+            raise AttributeError(name)
+        raise AttributeError(
+            f"_FakeProc does not model attribute {name!r}; extend the "
+            f"stand-in explicitly instead of silently returning None.")
 
 
 # --------------------------------------------------------------------------- #
