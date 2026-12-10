@@ -1,0 +1,89 @@
+{
+  "schema_version": "b11-1",
+  "description": "B11 固定口径 benchmark 配置。本文件口径硬编码，任何一项缺失即视为配置非法；禁止在真机对比中改动口径。",
+
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "layers": 40,
+    "hidden_size": 2048,
+    "num_experts": 256,
+    "top_k": 8,
+    "kv_heads": 2,
+    "head_dim": 256,
+    "vocab_size": 248320,
+    "weights_path": "N/A（占位：真机窗口填入与基准相同的权重目录；dry-run 不加载权重）"
+  },
+
+  "calibration": {
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 2,
+    "same_weights_required": true,
+    "input_token_lengths": [128, 512, 1024],
+    "output_tokens": 64,
+    "warmup_runs": 3,
+    "cold_start_policy": "首请求计入冷启动，TTFT 与加载耗时单独记录，不并入稳态窗口",
+    "steady_window_policy": "预热之后的稳态 decode 段；延迟取窗口内样本 P50/P95",
+    "concurrency_levels": [1, 2, 4, 8, 16],
+    "stability_duration_s": 7200,
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 64
+    },
+    "comparability_note": "BF16 / TP2 / 相同权重 / 固定输入输出长度；冷启动与稳态分开统计。口径外数据不得并入同一张对比表。"
+  },
+
+  "targets": {
+    "decode_tok_s": {
+      "minimum": 5.5,
+      "target": 10.0,
+      "challenge": 15.0,
+      "note": "单用户稳态 decode tok/s；目标是努力方向，不是承诺。"
+    }
+  },
+
+  "criteria": [
+    {
+      "id": "decode_tok_s",
+      "name": "Decode 吞吐",
+      "unit": "tok/s",
+      "collection": "client SSE 流，稳态窗口 P50"
+    },
+    {
+      "id": "ttft_p50_p95",
+      "name": "首 token 延迟 TTFT",
+      "unit": "ms",
+      "collection": "client SSE 流，稳态窗口 P50 / P95"
+    },
+    {
+      "id": "prefill_throughput",
+      "name": "Prefill 吞吐（按输入长度）",
+      "unit": "tok/s",
+      "collection": "按 128 / 512 / 1024 三档输入长度分别统计"
+    },
+    {
+      "id": "vram_peak",
+      "name": "显存峰值",
+      "unit": "GiB",
+      "collection": "设备采样器在稳态与稳定性窗口内取峰值"
+    }
+  ],
+
+  "historical_reference": {
+    "vllm_tok_s": 1.96,
+    "transformers_tok_s": 5.19,
+    "note": "测试条件不一致，禁止并入同口径对比；仅作为历史参考（条件不同）单独标注。"
+  },
+
+  "dataset_path": "acceptance/datasets/capability_set.jsonl",
+  "report": {
+    "dir": "acceptance/reports/benchmark",
+    "json_pattern": "capability-benchmark-<stamp>.json",
+    "md_pattern": "capability-benchmark-<stamp>.md"
+  },
+
+  "anti_fraud": {
+    "missing_metric_policy": "指标缺失时报告必须写 N/A（未实测），禁止填 0、估算值或历史值。",
+    "na_token": "N/A（未实测）"
+  }
+}
