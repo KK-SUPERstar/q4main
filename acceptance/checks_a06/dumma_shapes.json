@@ -1,0 +1,18 @@
+{
+  "kernel": "gemm_bf16_dumma_kernel",
+  "host_entry": "q4_gemm_bf16_dumma",
+  "note": "M or N not a multiple of 64 -> host wrapper returns -1 and keeps the FMA fallback; these are the negative dispatch cases.",
+  "tolerance": {"rtol": 0.0078125, "atol": 0.001, "accum": "fp32", "in": "bf16", "out": "fp32"},
+  "shapes": [
+    {"name": "tile_128x128x32", "M": 128, "N": 128, "K": 32, "expect": "dumma"},
+    {"name": "tile_128x128x64", "M": 128, "N": 128, "K": 64, "expect": "dumma"},
+    {"name": "rect_256x128x64", "M": 256, "N": 128, "K": 64, "expect": "dumma"},
+    {"name": "square_64x64x32", "M": 64, "N": 64, "K": 32, "expect": "dumma"},
+    {"name": "aligned_192x192x48", "M": 192, "N": 192, "K": 48, "expect": "dumma"},
+    {"name": "neg_M100x128x32", "M": 100, "N": 128, "K": 32, "expect": "fallback"},
+    {"name": "neg_N128x100x32", "M": 128, "N": 100, "K": 32, "expect": "fallback"},
+    {"name": "neg_96x96x32", "M": 96, "N": 96, "K": 32, "expect": "fallback"},
+    {"name": "neg_33x33x16", "M": 33, "N": 33, "K": 16, "expect": "fallback"},
+    {"name": "kedge_128x128x24", "M": 128, "N": 128, "K": 24, "expect": "dumma"}
+  ]
+}
