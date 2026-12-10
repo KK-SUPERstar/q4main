@@ -1,0 +1,9 @@
+[regression] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress_r1] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress_r2] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress_r3] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress_r4] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress_r5] collected=270 passed=269 failed=0 error=0 skipped=1
+[stress] collected=0 passed=0 failed=0 error=0 skipped=0
+[c01] discovered 30 test files
+[c01] done. orphans_final= 0 flaky= 0

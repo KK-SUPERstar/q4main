@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "qwen4-35b-a3b-bf16-tp2-gfx936",
+  "frozen_at": "2026-12-10",
+  "head": "caee2ad8c8b1b6d9257031e8226cb2fa75157e32",
+  "status": {
+    "label": "历史已验证基线冻结（CPU/仿真口径；真机性能与显存待 gfx936 复核）",
+    "accuracy_prerequisite": "frozen",
+    "performance_tunable": "tunable"
+  },
+  "model": {
+    "architecture": "Qwen4ExpForConditionalGeneration",
+    "model_type": "qwen4_exp",
+    "num_hidden_layers": 40,
+    "hidden_size": 2048,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "head_dim": 256,
+    "num_experts": 256,
+    "num_experts_per_tok": 8,
+    "moe_intermediate_size": 512,
+    "shared_expert_intermediate_size": 512,
+    "vocab_size": 248320,
+    "tie_word_embeddings": false,
+    "mtp_num_hidden_layers": 1,
+    "ple_layer_ids": [2],
+    "full_attention_interval": 4,
+    "layer_types_note": "30 linear_attention + 10 full_attention (layer_types in config.json)",
+    "dtype": "bfloat16",
+    "mamba_ssm_dtype": "float32",
+    "vision_config": "multimodal checkpoint; served text-only in this baseline"
+  },
+  "parallelism": {
+    "tensor_parallel_size": 2,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "worker_multiproc_method": "spawn"
+  },
+  "software_versions": {
+    "python": "3.10.22",
+    "torch": "2.10.0+das.opt1.dtk2604.2608131652.g28498c",
+    "torch_hip": "6.3.26113",
+    "vllm": "0.32.0+flagos",
+    "triton": "3.6.0+das185.dtk2604.torch2100.2608131719.gb796b1",
+    "vllm_plugin_fl": "0.5.0.dev0+g4856534.d20261125.dtk26.4",
+    "flash_attn": "2.8.3+das185.dtk2604.torch2100.2608132155.g9febea",
+    "xgrammar": "0.2.8+flagos",
+    "dtk": "26.04-rc4",
+    "galaxyhip": "5.2.26113.2065",
+    "hip_runtime": "6.3.26113"
+  },
+  "serve_args": {
+    "host": "0.0.0.0",
+    "port": 8001,
+    "trust_remote_code": true,
+    "served_model_name": "qwen4",
+    "tensor_parallel_size": 2,
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.95,
+    "enforce_eager": true,
+    "chat_template": "chat_template_official.jinja",
+    "enable_auto_tool_choice": true,
+    "tool_call_parser": "qwen3_xml",
+    "engram_config": {"cpu_offload": false},
+    "api_key_env": "VLLM_API_KEY",
+    "model_path": "model_qwen4_exp"
+  },
+  "environment_variables": {
+    "HSA_FORCE_FINE_GRAIN_PCIE": "1",
+    "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+    "QWEN4_MOE_FAST": "1",
+    "QWEN4_MOE_TRITON": "1",
+    "QWEN4_MOE_PROF": "0",
+    "QWEN4_MOE_VERIFY": "1",
+    "QWEN4_MOE_FAST_MAX_TOKENS": "4",
+    "PYTHONFAULTHANDLER": "1",
+    "QWEN4_PROF": "unset"
+  },
+  "memory_budget_per_card_gib": {
+    "weights": 33.074,
+    "kv_cache": 10.000,
+    "hybrid_state": 3.838,
+    "activation": 0.388,
+    "capture_pool": 0.000,
+    "engram_ple": 0.900,
+    "runner_buffer": 0.008,
+    "total": 48.208,
+    "request_budget": 60.781,
+    "headroom": 12.573,
+    "card_capacity_gib": 63.98,
+    "gpu_memory_utilization": 0.95,
+    "note": "仿真推算，非真机实测；真机须用 memory_stats 复核"
+  },
+  "frozen_prerequisites": [
+    "num_hidden_layers=40, hidden_size=2048, num_experts=256, top-8, vocab 248320, head_dim 256, KV heads 2",
+    "dtype=bfloat16; mamba_ssm_dtype=float32",
+    "tensor_parallel_size=2, pipeline_parallel_size=1",
+    "worker_multiproc_method=spawn",
+    "HSA_FORCE_FINE_GRAIN_PCIE=1 (gfx936 RCCL all-reduce 依赖)",
+    "gpu_memory_utilization=0.95, enforce_eager=true",
+    "tool_call_parser=qwen3_xml, chat_template=chat_template_official.jinja",
+    "DTK 26.04-rc4 / HIP 6.3.26113 / torch 2.10.0 / vllm 0.32.0 / triton 3.6.0 版本对齐"
+  ],
+  "tunable_performance_knobs": [
+    "max_model_len (默认 4096; 上调线性增加 KV cache)",
+    "max_num_seqs / max_num_batched_tokens (调度并发; 影响激活与 GDN 态常驻)",
+    "gpu_memory_utilization (上限受 60.781 GiB 门槛约束)",
+    "QWEN4_MOE_FAST_MAX_TOKENS (MoE fast 路径批量)",
+    "KV cache 块大小 / 注意力后端选择 (在不改变正确性分片口径前提下)",
+    "engram cpu_offload 开关 (默认 false; 切换影响显存驻留)"
+  ],
+  "verify_status": {
+    "model_config": "CPU 已验证 (config.json 读取)",
+    "memory_budget": "仿真已验证 (acceptance/memory/budget.py)",
+    "weight_sharding": "待真机",
+    "kv_and_gdn_state_shape": "待真机",
+    "kernel_scratch": "待真机",
+    "all_reduce_communication": "待真机",
+    "measured_peak_memory": "待真机"
+  }
+}

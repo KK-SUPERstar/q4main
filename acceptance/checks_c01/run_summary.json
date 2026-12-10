@@ -1,0 +1,820 @@
+{
+ "head": "caee2ad",
+ "head_full": "caee2ad8c8b1b6d9257031e8226cb2fa75157e32",
+ "host": "f11r1n06",
+ "nproc": 128,
+ "glibc": "ldd (GNU libc) 2.28",
+ "test_files": [
+  "acceptance/g0g9/checks/test_a05_scenarios.py",
+  "acceptance/g0g9/checks/test_a10_fault_replay.py",
+  "acceptance/g0g9/checks/test_cleanup_safety.py",
+  "acceptance/g0g9/checks/test_crash_guard.py",
+  "acceptance/g0g9/checks/test_fake_enginecore.py",
+  "acceptance/g0g9/checks/test_gpu_gate.py",
+  "acceptance/g0g9/checks/test_instrument.py",
+  "acceptance/g0g9/checks/test_probe_wiring.py",
+  "acceptance/g0g9/checks/test_proc_identity.py",
+  "acceptance/g0g9/checks/test_proc_registry.py",
+  "acceptance/g0g9/checks/test_proc_supervisor.py",
+  "acceptance/g0g9/checks/test_runtime_sim.py",
+  "acceptance/memory/tests/test_budget.py",
+  "acceptance/model/test_deform.py",
+  "acceptance/model/test_layer_diff.py",
+  "acceptance/model/test_structure_audit.py",
+  "acceptance/model/test_tiny_consistency.py",
+  "acceptance/ops_cpu/test_ops_cpu.py",
+  "acceptance/ops_cpu/test_tiny_model.py",
+  "acceptance/ops_cpu/test_triton_interpret.py",
+  "acceptance/tests/test_base.py",
+  "acceptance/tests/test_fault_injection.py",
+  "acceptance/tests/test_native_refs.py",
+  "acceptance/tests/test_report.py",
+  "acceptance/tests/test_runner.py",
+  "runtime/tests/test_controller.py",
+  "runtime/tests/test_envcheck.py",
+  "runtime/tests/test_hwcheck.py",
+  "runtime/tests/test_proc.py",
+  "runtime/tests/test_state.py"
+ ],
+ "n_test_files": 30,
+ "excluded_files": [
+  {
+   "file": "acceptance/checks_b12/test_engram.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  },
+  {
+   "file": "acceptance/checks_b12/test_mtp.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  },
+  {
+   "file": "acceptance/checks_b12/test_ple.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  },
+  {
+   "file": "acceptance/checks_boltops/test_boltops_dispatch.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  },
+  {
+   "file": "acceptance/checks_boltops/test_boltops_vendor.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_cleanup_safety.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_crash_guard.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_fake_enginecore.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_gpu_gate.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_proc_guard.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_proc_registry.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/g0g9/tests_rootlegacy_0121/test_proc_supervisor.py",
+   "reason": "rotted legacy snapshot: its sim runner hangs the runner on hang/SIGKILL workers (defect D-legacy); see report"
+  },
+  {
+   "file": "acceptance/tools/g_gate/tests/test_g_gate.py",
+   "reason": "another agent's WIP suite (C01 does not own)"
+  }
+ ],
+ "orphans_initial": 0,
+ "regression": {
+  "shards": [
+   {
+    "tag": "reg-s0",
+    "rc": 0,
+    "elapsed_s": 16.079,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard0.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard0.xml"
+   },
+   {
+    "tag": "reg-s1",
+    "rc": 0,
+    "elapsed_s": 11.987,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard1.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard1.xml"
+   },
+   {
+    "tag": "reg-s2",
+    "rc": 0,
+    "elapsed_s": 5.702,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard2.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard2.xml"
+   },
+   {
+    "tag": "reg-s3",
+    "rc": 0,
+    "elapsed_s": 1.526,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard3.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard3.xml"
+   },
+   {
+    "tag": "reg-s4",
+    "rc": 0,
+    "elapsed_s": 26.488,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard4.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard4.xml"
+   },
+   {
+    "tag": "reg-s5",
+    "rc": 0,
+    "elapsed_s": 2.208,
+    "n_files": 4,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard5.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard5.xml"
+   },
+   {
+    "tag": "reg-s6",
+    "rc": 0,
+    "elapsed_s": 2.055,
+    "n_files": 3,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard6.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard6.xml"
+   },
+   {
+    "tag": "reg-s7",
+    "rc": 0,
+    "elapsed_s": 38.154,
+    "n_files": 3,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard7.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/regression/shard7.xml"
+   }
+  ],
+  "outcomes": {
+   "acceptance.g0g9.checks.test_a05_scenarios::test_explicit_bootstrap_markers_without_sitecustomize": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_both_routes_install_once_without_duplicate_records": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_fallback_inert_without_trace_dir": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_nested_exception_propagation": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_sigkill_leaves_unfinished_trace": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_sigsegv_leaves_unfinished_trace": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_silent_disappearance_after_timeout": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_die_during_is_unfinished": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_multi_workers_resolve_independently": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_scenario_concurrent_faults_pick_deeper_frame": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_worker_probe_missing_required_arg_fails_readably": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_worker_probe_illegal_rank_value_fails_readably": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_bootstrap_requires_entry": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_bootstrap_bad_entry_fails_readably": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_ensure_trace_dir_reports_unwritable": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_ensure_trace_dir_ok": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_bootstrap_argv_shape_is_stable": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_attribute_empty_traces_is_not_a_crash": "passed",
+   "acceptance.g0g9.checks.test_a05_scenarios::test_probe_env_layout_puts_hooks_first": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_matching_starttime_is_the_same_process": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_different_starttime_is_a_reused_pid": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_absent_entry_is_gone": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_zombie_is_not_gone": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_unreadable_is_unknown_not_gone": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_signal_refused_for_reused_gone_and_zombie": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_group_signal_needs_the_leader": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_empty_cmdline_child_is_a_zombie_and_gets_reaped": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_bash_wrapped_worker_is_still_ours": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_ancestor_is_refused_even_if_registered": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_reused_pid_is_reported_not_killed": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_scan_without_registry_claims_nothing": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_admission_refuses_a_suspect_without_claiming_it": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_admission_uses_the_registry_for_residues": "passed",
+   "acceptance.g0g9.checks.test_proc_identity::test_probe_env_and_cleanup_agree_on_identity": "passed",
+   "acceptance.model.test_tiny_consistency::test_formal_baseline_values_match_mapping": "passed",
+   "acceptance.model.test_tiny_consistency::test_kept_modules_present_and_omitted_listed": "passed",
+   "acceptance.model.test_tiny_consistency::test_scale_risks_documented": "passed",
+   "acceptance.model.test_tiny_consistency::test_conclusion_states_tiny_is_not_formal_pass": "passed",
+   "acceptance.tests.test_runner::test_select_single_stage": "passed",
+   "acceptance.tests.test_runner::test_select_comma_list": "passed",
+   "acceptance.tests.test_runner::test_select_from_stage": "passed",
+   "acceptance.tests.test_runner::test_select_unknown_stage_exits": "passed",
+   "acceptance.tests.test_runner::test_fail_fast_stops_after_first_failure": "passed",
+   "acceptance.tests.test_runner::test_keep_going_runs_rest": "passed",
+   "acceptance.tests.test_runner::test_all_pass_returns_zero": "passed",
+   "acceptance.tests.test_runner::test_gpu_stage_skipped_without_device": "passed",
+   "acceptance.tests.test_runner::test_resume_skips_passed": "passed",
+   "acceptance.tests.test_runner::test_report_written_on_every_run": "passed",
+   "acceptance.tests.test_runner::test_dry_run_executes_nothing": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_749540f_liveness_state_not_proc_presence": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_3469890_poller_enforces_timeout_and_keeps_flag": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_3469890_handler_exit_still_names_the_signal": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_d4f1182_only_exit_phases_count_completed": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_4e3bbb9_await_exec_blocks_until_divergence": "passed",
+   "acceptance.g0g9.checks.test_a10_fault_replay::test_replay_4e3bbb9_missing_cmdline_is_gone_not_protected": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_register_then_owned": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_pid_reuse_is_detected": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_gone_process_not_owned": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_owned_filters_reused_and_dead": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_prune_drops_invalid": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_save_load_roundtrip": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_save_leaves_no_temp_files": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_load_missing_file_is_empty": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_load_corrupt_file_is_empty": "passed",
+   "acceptance.g0g9.checks.test_proc_registry::test_ancestors_contains_self": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_gemv_naive_matches_vectorised": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_gemv_fp16_path_stays_inside_fp16_error": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_moe_grouped_matches_naive_and_plain_gemm": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_moe_with_one_expert_is_a_plain_matmul": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_attention_matches_and_rows_are_a_distribution": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_attention_bf16_storage_error_is_bounded": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_gdn_recurrence_agrees_with_its_vectorised_form": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_gdn_state_continuation_equals_a_single_run": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_gdn_gate_zero_beta_one_is_the_plain_delta_rule": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_ple_box_filter_matches_the_definition": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_ple_window_pads_at_the_start_only": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_ple_streaming_matches_a_single_pass": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_mtp_accept_three_cases": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_tensor_parallel_sharding_reconstructs_the_full_matmul": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_uneven_row_shards_still_reconstruct": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_offload_roundtrip_is_bit_exact": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_bf16_round_keeps_the_exponent_and_trims_the_mantissa": "passed",
+   "acceptance.ops_cpu.test_ops_cpu::test_fp16_round_is_the_identity_on_representable_values": "passed",
+   "runtime.tests.test_controller::test_full_lifecycle_with_fake_worker": "passed",
+   "runtime.tests.test_controller::test_dead_child_detected_fast": "passed",
+   "runtime.tests.test_controller::test_health_timeout_produces_evidence": "passed",
+   "runtime.tests.test_controller::test_env_gate_blocks_before_spawn": "passed",
+   "runtime.tests.test_controller::test_hw_gate_blocks_on_wrong_arch": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_protected_markers": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_task_markers_exclude_runner": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_pytest_itself_is_refused": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_no_registry_means_no_action": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_marker_fallback_excludes_ancestors": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_registered_child_is_killed": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_unregistered_process_survives": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_reused_pid_is_not_signalled": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_fallback_skips_protected_process": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_wait_vram_released_polls_until_enough": "passed",
+   "acceptance.g0g9.checks.test_cleanup_safety::test_wait_vram_released_gives_up": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_normal_exit": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_exception_is_python_error": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_nonzero_exit_code": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_sigterm_is_attributed_to_child": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_sigkill_keeps_last_stage": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_sigsegv_is_signalled_and_has_fault_output": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_timeout_is_attributed_to_supervisor": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_die_during_leaves_snapshot": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_spawn_failure_is_reported": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_stdout_and_stderr_are_separate_files": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_child_runs_in_its_own_group": "passed",
+   "acceptance.g0g9.checks.test_proc_supervisor::test_terminate_group_leaves_nothing": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_incremental_decode_matches_one_full_forward": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_cache_grows_by_exactly_one_per_step": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_a_prefix_then_the_rest_equals_the_whole_sequence": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_tensor_parallel_sharding_does_not_change_the_logits": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_each_layer_is_the_documented_composition": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_forward_is_deterministic_and_seed_sensitive": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_a_lone_token_cannot_equal_a_tail_that_had_history": "passed",
+   "acceptance.ops_cpu.test_tiny_model::test_rms_norm_has_unit_power": "passed",
+   "runtime.tests.test_envcheck::test_missing_model_dir_is_fatal": "passed",
+   "runtime.tests.test_envcheck::test_dir_without_config_is_fatal": "passed",
+   "runtime.tests.test_envcheck::test_incomplete_copy_caught_by_size_floor": "passed",
+   "runtime.tests.test_envcheck::test_complete_model_passes": "passed",
+   "runtime.tests.test_envcheck::test_port_conflict_detected": "passed",
+   "runtime.tests.test_envcheck::test_gate_blocks_on_any_fatal": "passed",
+   "runtime.tests.test_envcheck::test_non_fatal_warning_does_not_block": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_enter_exit_records_duration": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_fail_captures_traceback_and_stage": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_snapshot_is_atomic": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_note_is_persisted": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_summary_names_completed_and_failed": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_sigterm_handler_writes_final_snapshot": "passed",
+   "acceptance.g0g9.checks.test_crash_guard::test_load_returns_none_for_missing": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_card_capacity_and_utilization_gate": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_allocate_and_free_recovers_space": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_fragmentation_reports_largest_block_vs_total_free": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_ooms_raise_explicitly_instead_of_silently_succeeding": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_allocator_rejects_non_positive_size": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_cross_stream_with_event_synchronisation_passes": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_cross_stream_data_dep_without_event_fails": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_wait_on_unrecorded_event_fails": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_same_stream_fifo_order_is_valid": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_event_double_record_is_rejected": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_injected_oom_at_threshold_is_surfaced_explicitly": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_oom_does_not_silently_fall_back_to_lower_perf_path": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_device_lost_blocks_both_allocation_and_stream_ops": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_device_lost_error_is_locatable": "passed",
+   "acceptance.g0g9.checks.test_runtime_sim::test_simulator_opens_no_real_device": "passed",
+   "acceptance.ops_cpu.test_triton_interpret::test_audit_report_covers_enumerated_kernels": "passed",
+   "acceptance.ops_cpu.test_triton_interpret::test_interpreter_env_block_is_skipped_not_failed": "passed",
+   "acceptance.ops_cpu.test_triton_interpret::test_cpu_reference_families_are_present": "passed",
+   "runtime.tests.test_hwcheck::test_matching_device_passes": "passed",
+   "runtime.tests.test_hwcheck::test_wrong_arch_is_refused": "passed",
+   "runtime.tests.test_hwcheck::test_too_few_cards_refused": "passed",
+   "runtime.tests.test_hwcheck::test_no_device_raises_unavailable": "passed",
+   "runtime.tests.test_hwcheck::test_mixed_arch_string_never_matches": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_normal_all_clean": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_one_fails_names_the_stage": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_cancel_all_after_first_failure": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_timeout_names_profile_run": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_sudden_exit_reports_last_stage": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_segv_is_signal_not_cleanup": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_no_leaks_in_any_scenario": "passed",
+   "acceptance.g0g9.checks.test_fake_enginecore::test_verdict_is_not_generic": "passed",
+   "acceptance.memory.tests.test_budget::test_components_sum_to_total": "passed",
+   "acceptance.memory.tests.test_budget::test_default_snapshot_is_within_gate": "passed",
+   "acceptance.memory.tests.test_budget::test_real_config_loads_and_is_finite": "passed",
+   "acceptance.memory.tests.test_budget::test_tp2_weights_no_larger_than_tp1": "passed",
+   "acceptance.memory.tests.test_budget::test_extreme_max_model_len_kv_dominates": "passed",
+   "acceptance.memory.tests.test_budget::test_kv_scales_linearly_with_context": "passed",
+   "acceptance.memory.tests.test_budget::test_just_under_gate": "passed",
+   "acceptance.memory.tests.test_budget::test_just_over_gate": "passed",
+   "acceptance.memory.tests.test_budget::test_headroom_sign_matches_gate": "passed",
+   "acceptance.memory.tests.test_budget::test_engram_offload_removes_device_table": "passed",
+   "acceptance.tests.test_base::test_pass_carries_metrics": "passed",
+   "acceptance.tests.test_base::test_exception_becomes_error_with_traceback": "passed",
+   "acceptance.tests.test_base::test_deadline_is_enforced": "passed",
+   "acceptance.tests.test_base::test_wrong_return_type_is_an_error": "passed",
+   "acceptance.tests.test_base::test_result_roundtrips_to_dict": "passed",
+   "acceptance.tests.test_base::test_checkpoint_marks_and_persists": "passed",
+   "acceptance.tests.test_base::test_checkpoint_fail_does_not_mark_passed": "passed",
+   "acceptance.tests.test_base::test_fingerprint_change_invalidates": "passed",
+   "acceptance.tests.test_base::test_same_fingerprint_keeps_state": "passed",
+   "runtime.tests.test_proc::test_child_gets_its_own_session": "passed",
+   "runtime.tests.test_proc::test_teardown_kills_whole_group": "passed",
+   "runtime.tests.test_proc::test_teardown_grandchild_too": "passed",
+   "runtime.tests.test_proc::test_refuses_to_kill_own_group": "passed",
+   "runtime.tests.test_proc::test_unknown_child_is_reported_not_raised": "passed",
+   "runtime.tests.test_proc::test_orphan_definition_holds": "passed",
+   "runtime.tests.test_proc::test_real_orphan_is_detected": "passed",
+   "runtime.tests.test_proc::test_second_teardown_is_idempotent": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_clean_pair_passes": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_requirement_is_never_lowered": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_single_card_rejected": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_wrong_arch_rejected": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_shortfall_reported_per_device": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_residual_process_blocks_startup": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_foreign_process_is_not_a_residue": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_port_conflict_rejected": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_unstable_vram_rejected": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_stable_within_tolerance": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_serialization_is_json_safe": "passed",
+   "acceptance.g0g9.checks.test_gpu_gate::test_scan_ignores_self": "passed",
+   "acceptance.model.test_deform::test_all_deformations_equivalent": "passed",
+   "acceptance.model.test_deform::test_deformation_declaration_is_random_weight": "passed",
+   "acceptance.tests.test_fault_injection::test_hang_becomes_timeout_error_not_a_pass": "passed",
+   "acceptance.tests.test_fault_injection::test_exception_carries_the_original_message": "passed",
+   "acceptance.tests.test_fault_injection::test_none_return_is_rejected": "passed",
+   "acceptance.tests.test_fault_injection::test_dict_return_is_rejected_not_trusted": "passed",
+   "acceptance.tests.test_fault_injection::test_evidence_survives_a_stage_crash": "passed",
+   "acceptance.tests.test_fault_injection::test_timeout_does_not_leak_the_alarm": "passed",
+   "acceptance.tests.test_fault_injection::test_status_values_are_the_documented_strings": "passed",
+   "runtime.tests.test_state::test_happy_path_reaches_stopped": "passed",
+   "runtime.tests.test_state::test_cannot_skip_phases": "passed",
+   "runtime.tests.test_state::test_failed_is_terminal_except_cleanup": "passed",
+   "runtime.tests.test_state::test_stopped_accepts_nothing": "passed",
+   "runtime.tests.test_state::test_deadline_expires": "passed",
+   "runtime.tests.test_state::test_phase_without_budget_never_expires": "passed",
+   "runtime.tests.test_state::test_listener_observes_every_edge": "passed",
+   "runtime.tests.test_state::test_every_phase_reachable": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_wrap_records_enter_and_exit": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_wrap_records_failure_with_traceback": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_wrap_is_idempotent": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_install_patches_and_reports_what_it_did": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_deepest_stage_reports_nested_failure": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_deepest_stage_tolerates_missing_and_torn_files": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_sink_never_raises_when_it_cannot_write": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_stage_context_records_fail_then_reraises": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_stage_context_records_exit_on_success": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_failing_stage_is_the_frame_that_raised": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_worker_killed_without_exit_is_reported_as_unfinished": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_concurrent_workers_in_one_file_keep_their_own_nesting": "passed",
+   "acceptance.g0g9.checks.test_instrument::test_each_worker_file_resolves_on_its_own": "passed",
+   "acceptance.model.test_layer_diff::test_tiny_layer_diff_all_within_tolerance": "passed",
+   "acceptance.model.test_layer_diff::test_first_over_tolerance_layer_is_none_or_recorded": "passed",
+   "acceptance.model.test_layer_diff::test_formal_width_operator_equivalence": "passed",
+   "acceptance.model.test_layer_diff::test_diff_declares_random_weight_only": "passed",
+   "acceptance.tests.test_native_refs::test_gemv_matches_hand_product": "passed",
+   "acceptance.tests.test_native_refs::test_moe_indexing_is_expert_major": "passed",
+   "acceptance.tests.test_native_refs::test_conv1d_is_causal_and_zero_padded": "passed",
+   "acceptance.tests.test_native_refs::test_conv1d_includes_bias_every_step": "passed",
+   "acceptance.tests.test_native_refs::test_gdn_decode_hand_traced": "passed",
+   "acceptance.tests.test_native_refs::test_gdn_decode_does_not_mutate_input": "passed",
+   "acceptance.tests.test_native_refs::test_gdn_decode_decay_shrinks_state": "passed",
+   "acceptance.tests.test_native_refs::test_rel_err_scale_and_zero": "passed",
+   "acceptance.tests.test_native_refs::test_rel_err_is_relative_not_absolute": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_hooks_are_inert_without_trace_dir": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_hooks_wrap_every_target_and_record_the_deep_failure": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_real_vllm_still_cannot_be_imported_here": "skipped",
+   "acceptance.g0g9.checks.test_probe_wiring::test_targets_match_the_installed_vllm_source": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_model_probe_refuses_without_cards_and_keeps_the_threshold": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_g8_attribute_prefers_the_worker_trace": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_g8_attribute_without_evidence_is_not_a_crash": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_probe_env_puts_hooks_first_and_pins_the_serving_config": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_explicit_bootstrap_markers_without_sitecustomize_wiring": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_both_routes_wrap_once_no_duplicate_records_wiring": "passed",
+   "acceptance.g0g9.checks.test_probe_wiring::test_child_runner_takes_no_positional_arguments": "passed",
+   "acceptance.model.test_structure_audit::test_seven_structural_assertions_pass": "passed",
+   "acceptance.model.test_structure_audit::test_param_mapping_is_complete": "passed",
+   "acceptance.model.test_structure_audit::test_meta_tensors_have_no_real_storage": "passed",
+   "acceptance.model.test_structure_audit::test_budget_cross_check_within_tolerance": "passed",
+   "acceptance.model.test_structure_audit::test_tp2_no_replicated_blow_up": "passed",
+   "acceptance.model.test_structure_audit::test_normal_weight_bytes_match_budget_components": "passed",
+   "acceptance.model.test_structure_audit::test_optional_manifest_check_is_offline_safe": "passed",
+   "acceptance.tests.test_report::test_json_is_parseable_and_complete": "passed",
+   "acceptance.tests.test_report::test_markdown_has_verdict_and_table": "passed",
+   "acceptance.tests.test_report::test_markdown_reports_failure_prominently": "passed",
+   "acceptance.tests.test_report::test_markdown_lists_skips_with_reason": "passed",
+   "acceptance.tests.test_report::test_empty_run_is_not_reported_as_pass": "passed",
+   "acceptance.tests.test_report::test_markdown_survives_pipes_in_detail": "passed"
+  }
+ },
+ "concurrency": {
+  "results": [
+   {
+    "tag": "conc_a",
+    "rc": 0,
+    "elapsed_s": 66.976,
+    "n_files": 15,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/conc_a.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/conc_a.xml"
+   },
+   {
+    "tag": "conc_b",
+    "rc": 0,
+    "elapsed_s": 40.64,
+    "n_files": 15,
+    "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/conc_b.log",
+    "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/conc_b.xml"
+   }
+  ],
+  "elapsed_s": 66.982,
+  "orphans": 0
+ },
+ "stress": {
+  "rounds": [
+   {
+    "round": 1,
+    "results": [
+     {
+      "tag": "round1-s0",
+      "rc": 0,
+      "elapsed_s": 23.891,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard0.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard0.xml"
+     },
+     {
+      "tag": "round1-s1",
+      "rc": 0,
+      "elapsed_s": 11.857,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard1.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard1.xml"
+     },
+     {
+      "tag": "round1-s2",
+      "rc": 0,
+      "elapsed_s": 5.571,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard2.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard2.xml"
+     },
+     {
+      "tag": "round1-s3",
+      "rc": 0,
+      "elapsed_s": 1.566,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard3.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard3.xml"
+     },
+     {
+      "tag": "round1-s4",
+      "rc": 0,
+      "elapsed_s": 26.668,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard4.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard4.xml"
+     },
+     {
+      "tag": "round1-s5",
+      "rc": 0,
+      "elapsed_s": 1.858,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard5.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard5.xml"
+     },
+     {
+      "tag": "round1-s6",
+      "rc": 0,
+      "elapsed_s": 1.734,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard6.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard6.xml"
+     },
+     {
+      "tag": "round1-s7",
+      "rc": 0,
+      "elapsed_s": 31.033,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard7.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round1/shard7.xml"
+     }
+    ],
+    "elapsed_s": 104.178
+   },
+   {
+    "round": 2,
+    "results": [
+     {
+      "tag": "round2-s0",
+      "rc": 0,
+      "elapsed_s": 14.092,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+     },
+     {
+      "tag": "round2-s1",
+      "rc": 0,
+      "elapsed_s": 11.977,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+     },
+     {
+      "tag": "round2-s2",
+      "rc": 0,
+      "elapsed_s": 5.494,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+     },
+     {
+      "tag": "round2-s3",
+      "rc": 0,
+      "elapsed_s": 1.348,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+     },
+     {
+      "tag": "round2-s4",
+      "rc": 0,
+      "elapsed_s": 26.252,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+     },
+     {
+      "tag": "round2-s5",
+      "rc": 0,
+      "elapsed_s": 2.046,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+     },
+     {
+      "tag": "round2-s6",
+      "rc": 0,
+      "elapsed_s": 1.898,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+     },
+     {
+      "tag": "round2-s7",
+      "rc": 0,
+      "elapsed_s": 33.789,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+     }
+    ],
+    "elapsed_s": 96.896
+   },
+   {
+    "round": 3,
+    "results": [
+     {
+      "tag": "round3-s0",
+      "rc": 0,
+      "elapsed_s": 16.109,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard0.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard0.xml"
+     },
+     {
+      "tag": "round3-s1",
+      "rc": 0,
+      "elapsed_s": 11.819,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard1.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard1.xml"
+     },
+     {
+      "tag": "round3-s2",
+      "rc": 0,
+      "elapsed_s": 5.35,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard2.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard2.xml"
+     },
+     {
+      "tag": "round3-s3",
+      "rc": 0,
+      "elapsed_s": 1.23,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard3.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard3.xml"
+     },
+     {
+      "tag": "round3-s4",
+      "rc": 0,
+      "elapsed_s": 26.578,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard4.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard4.xml"
+     },
+     {
+      "tag": "round3-s5",
+      "rc": 0,
+      "elapsed_s": 1.911,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard5.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard5.xml"
+     },
+     {
+      "tag": "round3-s6",
+      "rc": 0,
+      "elapsed_s": 1.857,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard6.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard6.xml"
+     },
+     {
+      "tag": "round3-s7",
+      "rc": 0,
+      "elapsed_s": 36.628,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard7.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round3/shard7.xml"
+     }
+    ],
+    "elapsed_s": 101.482
+   },
+   {
+    "round": 4,
+    "results": [
+     {
+      "tag": "round4-s0",
+      "rc": 0,
+      "elapsed_s": 23.808,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard0.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard0.xml"
+     },
+     {
+      "tag": "round4-s1",
+      "rc": 0,
+      "elapsed_s": 11.916,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard1.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard1.xml"
+     },
+     {
+      "tag": "round4-s2",
+      "rc": 0,
+      "elapsed_s": 5.45,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard2.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard2.xml"
+     },
+     {
+      "tag": "round4-s3",
+      "rc": 0,
+      "elapsed_s": 1.396,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard3.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard3.xml"
+     },
+     {
+      "tag": "round4-s4",
+      "rc": 0,
+      "elapsed_s": 26.395,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard4.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard4.xml"
+     },
+     {
+      "tag": "round4-s5",
+      "rc": 0,
+      "elapsed_s": 1.985,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard5.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard5.xml"
+     },
+     {
+      "tag": "round4-s6",
+      "rc": 0,
+      "elapsed_s": 1.666,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard6.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard6.xml"
+     },
+     {
+      "tag": "round4-s7",
+      "rc": 0,
+      "elapsed_s": 38.736,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard7.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round4/shard7.xml"
+     }
+    ],
+    "elapsed_s": 111.352
+   },
+   {
+    "round": 5,
+    "results": [
+     {
+      "tag": "round5-s0",
+      "rc": 0,
+      "elapsed_s": 18.343,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard0.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard0.xml"
+     },
+     {
+      "tag": "round5-s1",
+      "rc": 0,
+      "elapsed_s": 11.828,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard1.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard1.xml"
+     },
+     {
+      "tag": "round5-s2",
+      "rc": 0,
+      "elapsed_s": 5.375,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard2.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard2.xml"
+     },
+     {
+      "tag": "round5-s3",
+      "rc": 0,
+      "elapsed_s": 1.091,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard3.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard3.xml"
+     },
+     {
+      "tag": "round5-s4",
+      "rc": 0,
+      "elapsed_s": 26.264,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard4.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard4.xml"
+     },
+     {
+      "tag": "round5-s5",
+      "rc": 0,
+      "elapsed_s": 1.811,
+      "n_files": 4,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard5.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard5.xml"
+     },
+     {
+      "tag": "round5-s6",
+      "rc": 0,
+      "elapsed_s": 1.669,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard6.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard6.xml"
+     },
+     {
+      "tag": "round5-s7",
+      "rc": 0,
+      "elapsed_s": 41.408,
+      "n_files": 3,
+      "log": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard7.log",
+      "junit": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round5/shard7.xml"
+     }
+    ],
+    "elapsed_s": 107.789
+   }
+  ],
+  "orphans": 0
+ },
+ "flaky": [],
+ "injection": {
+  "rc": 0,
+  "stdout": "{\"sequential_all_ok\": true, \"concurrent_orphans\": 0, \"orphan_count\": 0}\n",
+  "stderr": "",
+  "orphans": 0
+ },
+ "orphans_final": 0
+}

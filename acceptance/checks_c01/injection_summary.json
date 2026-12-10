@@ -1,0 +1,218 @@
+{
+ "sequential": [
+  {
+   "mode": "normal",
+   "elapsed_s": 0.153,
+   "exit_kind": "exited",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": 0,
+   "signal_no": null,
+   "duration_s": 0.153,
+   "snapshot_stage": null,
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-wkf9r3gs/child.w.out",
+   "stderr_tail": ""
+  },
+  {
+   "mode": "exception",
+   "elapsed_s": 0.153,
+   "exit_kind": "python_error",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": 1,
+   "signal_no": null,
+   "duration_s": 0.152,
+   "snapshot_stage": null,
+   "snapshot_failure": "RuntimeError: simulated profile_run failure: out of memory",
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-uw4xbd9p/child.w.out",
+   "stderr_tail": "/fakes/fake_worker.py\", line 118, in <module>\n    raise SystemExit(main())\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 66, in main\n    raise RuntimeError(\"simulated profile_run failure: out of memory\")\nRuntimeError: simulated profile_run failure: out of memory\n"
+  },
+  {
+   "mode": "nonzero",
+   "elapsed_s": 0.153,
+   "exit_kind": "nonzero",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": 3,
+   "signal_no": null,
+   "duration_s": 0.152,
+   "snapshot_stage": null,
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-yi3927pm/child.w.out",
+   "stderr_tail": ""
+  },
+  {
+   "mode": "sigterm",
+   "elapsed_s": 0.103,
+   "exit_kind": "signalled",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": 143,
+   "signal_no": 15,
+   "duration_s": 0.102,
+   "snapshot_stage": "PROFILE_RUN",
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-7c77f611/child.w.out",
+   "stderr_tail": ""
+  },
+  {
+   "mode": "sigkill",
+   "elapsed_s": 0.103,
+   "exit_kind": "signalled",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": -9,
+   "signal_no": 9,
+   "duration_s": 0.102,
+   "snapshot_stage": "PROFILE_RUN",
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-3u3b9a24/child.w.out",
+   "stderr_tail": ""
+  },
+  {
+   "mode": "sigsegv",
+   "elapsed_s": 0.203,
+   "exit_kind": "signalled",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": -11,
+   "signal_no": 11,
+   "duration_s": 0.202,
+   "snapshot_stage": "PROFILE_RUN",
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-bmoe8bxg/child.w.out",
+   "stderr_tail": "Fatal Python error: Segmentation fault\n\nCurrent thread 0x00007efd4ae47b80 (most recent call first):\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 95 in main\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 118 in <module>\n"
+  },
+  {
+   "mode": "hang",
+   "elapsed_s": 10.068,
+   "exit_kind": "timeout",
+   "terminated_by": "supervisor:timeout",
+   "timed_out": true,
+   "returncode": 143,
+   "signal_no": null,
+   "duration_s": 10.068,
+   "snapshot_stage": "PROFILE_RUN",
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-6xefsd85/child.w.out",
+   "stderr_tail": ""
+  },
+  {
+   "mode": "die_during",
+   "elapsed_s": 0.104,
+   "exit_kind": "nonzero",
+   "terminated_by": "child",
+   "timed_out": false,
+   "returncode": 7,
+   "signal_no": null,
+   "duration_s": 0.103,
+   "snapshot_stage": "MODEL_LOAD",
+   "snapshot_failure": null,
+   "checks": {
+    "kind_ok": true,
+    "signal_ok": true,
+    "rc_ok": true
+   },
+   "classification_ok": true,
+   "stdout_path": "/tmp/c01-inj-ft7bas8n/child.w.out",
+   "stderr_tail": ""
+  }
+ ],
+ "sequential_all_ok": true,
+ "concurrent": {
+  "spawned": 6,
+  "elapsed_s": 3.09,
+  "results": [
+   {
+    "mode": "sigsegv",
+    "exit_kind": "signalled",
+    "signal_no": 11,
+    "returncode": -11,
+    "snapshot_stage": "PROFILE_RUN"
+   },
+   {
+    "mode": "sigkill",
+    "exit_kind": "signalled",
+    "signal_no": 9,
+    "returncode": -9,
+    "snapshot_stage": "PROFILE_RUN"
+   },
+   {
+    "mode": "exception",
+    "exit_kind": "python_error",
+    "signal_no": null,
+    "returncode": 1,
+    "snapshot_stage": null
+   },
+   {
+    "mode": "sigterm",
+    "exit_kind": "signalled",
+    "signal_no": 15,
+    "returncode": 143,
+    "snapshot_stage": "PROFILE_RUN"
+   },
+   {
+    "mode": "die_during",
+    "exit_kind": "python_error",
+    "signal_no": null,
+    "returncode": 7,
+    "snapshot_stage": "MODEL_LOAD"
+   },
+   {
+    "mode": "hang",
+    "exit_kind": "timeout",
+    "signal_no": null,
+    "returncode": 143,
+    "snapshot_stage": "PROFILE_RUN"
+   }
+  ],
+  "orphan_pids": [],
+  "orphan_count": 0
+ },
+ "orphans_before": [],
+ "orphans_after": [],
+ "orphan_count": 0
+}
