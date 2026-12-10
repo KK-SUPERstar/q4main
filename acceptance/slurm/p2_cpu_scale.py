@@ -163,6 +163,9 @@ def main():
         "calibration": {"proc_iters": p_iters, "thread_iters": t_iters},
         "processes": scale(time_procs, p_iters, counts),
         "threads": scale(time_threads, t_iters, counts),
+        "threads_note": ("zlib holds the GIL for this buffer size, so these "
+                         "numbers bound the interpreter, not the core count; "
+                         "only the process rows measure cores"),
     }
 
     print(json.dumps(res, indent=2))

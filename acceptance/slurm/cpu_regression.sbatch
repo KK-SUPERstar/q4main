@@ -22,6 +22,7 @@ REPO=/public/home/ac9nhstknb/q4main
 PY=/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10
 SP=/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages
 CHECKS="$REPO/acceptance/g0g9/checks"
+OPS_CPU="$REPO/acceptance/ops_cpu"
 REPORT="$REPO/acceptance/reports"
 JOB="${SLURM_JOB_ID:-manual}"
 
@@ -53,7 +54,7 @@ run_round() {
     t0=$(date +%s)
     "$PY" -m pytest -v --no-header -p no:cacheprovider \
         --junitxml="$REPORT/junit-round$n.xml" \
-        "$CHECKS" > "$REPORT/pytest-round$n.log" 2>&1
+        "$CHECKS" "$OPS_CPU" > "$REPORT/pytest-round$n.log" 2>&1
     rc=$?
     t1=$(date +%s)
     line=$(grep -E "=+ .*(passed|failed|error).* =+$" "$REPORT/pytest-round$n.log" | tail -1)
