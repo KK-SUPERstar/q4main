@@ -8,3 +8,7 @@ evidence/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# acceptance runtime output (evidence/ is already ignored above)
+acceptance/state/
+acceptance/reports/
