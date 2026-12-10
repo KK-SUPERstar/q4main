@@ -138,11 +138,20 @@
 **与生产库对比**：`libq4moe.so` IR/元数据中 **0 个 mmac、0 个 mfma 调用点 → 确实未走矩阵核**（0 是可靠证据，优于静态条数）；`v_pk_fma=74` 仅为静态条数，**不得据此推断矩阵乘动态占比**。
 
 **生成的三个环境前置条件（必须进真机验收清单）**：
-1. **必须用海光 fork clang-18**（`$Q4DTK/aillvm/bin`），公开版 clang-17 **编不了** Triton HCU 参数；
+1. **Triton backend 必须用海光 fork clang-18**（`$Q4DTK/aillvm/bin`），公开版 clang-17 **编不了** Triton 高层 IR 的 HCU 参数；
 2. `LD_LIBRARY_PATH` 必须含 `$DTK/.hyhal/rocm_smi/lib`；
 3. `ROCM_PATH` 目录名必须**恰为 `/opt/dtk`**（bind 需双路径 `"$DTK","$DTK:/opt/dtk"`）。
 
 → 这三条**已被 HSACO 专项确认为根因**（`d774f05` / Job 1397924）：公开版 `llvm/bin/clang`（LLVM17/AOMP-16）把 triton HCU 后端下发的 **4 个 HCU 专用 `-mllvm` 开关判为 Unknown argument**，**选项解析在代码生成前中止、不写 `.amdgcn`**，triton `open()` 抛 FileNotFoundError 被包装成 HSACOError——这正是"clang 退出 0 却不产汇编"的机制。
+
+**⚠️ 编译链结论的精确边界（避免过度泛化，已由主 Agent 交叉验证确认）**：
+
+| 路线 | 工具链 | 结论 |
+|---|---|---|
+| **显式 intrinsic**（自研 DUMMA `du_mma.h` 的 `du_mma_sync`） | 公开链 `llvm/bin/clang`(LLVM17) 即可 | **可用**：已实测发射 32 条 `v_mmac`（A06 reroll Job 1397913，default/-O0/-O1/-O2/-O3 均 32；主 Agent 亦实测 gemm_dumma O3 IR 33 调用点经公开 llc17 发射 32 条） |
+| **高层 IR**（Triton backend 产物） | 海光 fork `aillvm/bin/clang-18` | **必须**：公开 clang-17 标量化/拒 HCU 参数；海光 fork llc18 对 Triton IR 发 8 条 `v_mmac` |
+
+→ 一句话：**"llc17 标量化"只对 Triton 高层 IR 成立，不对显式 intrinsic 成立**。自研 DUMMA 用默认 hipcc 链即可；只有 Triton backend 才强制 aillvm clang-18。三档编译对照（`acceptance/checks_isa/isa_levels.json`）记录的是显式 intrinsic 路线（gemm_dumma），三级 `v_mmac=32` 恒定的前提就是"显式 intrinsic 不受 llc17 标量化影响"。
 
 ### 4.6 B12 校准基准（BoltOPs 官方 gfx936 实测，2026-09-20）
 
