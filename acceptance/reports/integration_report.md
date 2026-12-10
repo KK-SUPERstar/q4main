@@ -110,7 +110,7 @@
 | B12 Engram / B13 MTP / PLE | 已达成（CPU 参考） | `9dde6be`+`63dc8fe`+`3a38984`，40 passed；MTP 接受率随机 batch 8/30=0.2667，手算锚点 0.8333 |
 | B14 算子融合 | 已达成（静态推算） | `d1ce454`；decode 约 1218 launch/step，9 条候选，前三 C5/C1/C4，落地顺序 C1→C4→C5 |
 | B11 能力回归数据集与基准 | 已达成（CPU 自测通过） | `95cbbd6`；**54 条 / 9 类各 6 条**（zh_qa、en_qa、math_reasoning、code_generation、long_context、instruction_following、safety_refusal、multi_turn_context、mtp_repeat_pattern）；自动可判 48 条，`judge_required` 6 条待人工。`judge.py --self-test` PASS，`run_bench.py --dry-run` PASS |
-| B12' 性能仿真（新增） | 待回报 | 见 §8 占位 |
+| B12' BW1000 性能仿真 | 已达成（解析+实测锚点混合） | `24bf3e0`（+`16a5f10`）；`acceptance/perfsim/` 12 文件。**100 tok/s 诚实判定：不可达**——保守 57.54 / 典型 88.08 / 理想 127.75 tok/s（单用户），仅理想档越线 |
 
 ### C 系列
 | 节点 | 状态 | 依据 |
@@ -163,6 +163,36 @@
 **交叉印证**：hcu `bw1000` 双卡 BF16 GEMM 245 TFLOPS 与大 M MoE 表互证——M=4096 时 `8×2M×4×8 FLOP / 1612µs ≈ 13 TFLOPS`，同样远低于峰值，说明**即使 M=4096，MoE kernel 仍受带宽限制**。
 
 **100 tok/s 的三条腿判据（须同时成立）**：① GDN/QSA 实测耗时可控；② MTP 接受率 **≥2.5**；③ persistent kernel 把 launch 开销压下去。**保守档不得假设三条腿全最优。**
+
+### 4.7 B12 性能仿真结论（`24bf3e0`）
+
+**100 tok/s 判定：诚实假设下不可达。**
+
+| 档 | 单 token 耗时 | 单用户 tok/s | TP2 聚合 tok/s |
+|---|---:|---:|---:|
+| 保守 | 17.379 ms | **57.54** | 115.08 |
+| 典型 | 11.354 ms | **88.08** | 176.16 |
+| 理想 | 7.828 ms | **127.75** | 255.49 |
+
+**典型档 top-5 耗时项**：kernel launch（1218 次/step）**6.090 ms / 53.6%** > MoE grouped GEMM 1.906 ms / 16.8% > GDN 权重流 1.007 ms / 8.9% > TP2 AllReduce 0.800 ms / 7.0% > lm_head 权重流 0.678 ms / 6.0%。
+
+**主导瓶颈**：launch/调度开销占半壁江山，其次 MoE/投影权重流带宽；小 M 下矩阵核仅 1.4–2.5 TFLOPS。
+**launch 硬结论**：要满足 10 ms，单次平均必须 **< 8.21 µs**；HIP Graph 必需。
+**搜索矩阵**：2304 组合 → 剪枝可行 432 → 最优 block=32 / wave=4 / LDS single / MTP=0 / Graph 开 / 通信重叠开 / persistent 开 / **T3 BoltOPs**，理论 **135.08 tok/s（7.40 ms）**。
+
+**⚠️ 与用户 v0 锚点的实质分歧（必须显式呈现，不得悄悄对齐）**
+
+| 项 | v0 锚点 | 本仿真 | 分歧来源 |
+|---|---|---|---|
+| 典型档 tok/s | ~190–225 | **88.08** | — |
+| launch + 采样 | 800 µs | **6.09 ms + 采样** | **主因**：v0 假设 launch 开销已被大幅压低，本仿真按 1218 次/step × 实测级单次开销算 |
+| 上限档 | 254 tok/s | 理想档 127.75 | 同上 |
+
+→ **分歧集中在 launch 一项**。这不是模型错误而是**假设差异**：v0 隐含"launch 已优化到可忽略"，本仿真按现状（裸 launch、无图捕获）计算。**两者并不矛盾：若 persistent kernel + HIP Graph 真能把 launch 压到 <0.8 ms，v0 的 190–225 才成立**——这正是真机第一优先要测的量。
+
+**另有一处口径未对齐（如实记录）**：本仓逐层形状 active 参数 ≈ **1.13B**，与营销口径 **3B active** 不一致，需真机/官方确认后统一。
+
+**N/A 清单（缺什么已列明）**：HBM spec 标称带宽与代际位宽、4 KiB RCCL 小消息延迟、decode 逐元素实测吞吐、MTP 真机接受率、T1/T2 的 MoE 实测 µs、N-gram 侧流字节数与 PCIe 代际、gated residual 小 GEMM 与 QSA gfx936/TP2 实测 µs。
 
 ## 5. 独立监督记分卡
 
@@ -231,7 +261,7 @@
 - **C01-C04 全量回归/并发/故障注入/生产入口契约/BF16 TP2 基线冻结**：**已回报并整合**（见 §4 C01 行、§6.2、§6.3；产物 `full_regression_report.md`、`production_entry_contract.md`、`baseline_freeze_bf16_tp2.{md,json}`）
 - **HSACO 汇编攻坚**：待回报（`.amdgcn` 未生成根因、BoltOPs MoE 内核 ISA 级 mmac 或明确阻塞、与 `libq4moe.so` 对比）
 - **B11 能力回归数据集**：**已回报并整合**（见 §4 B11 行；口径全部硬编码于 `bench_config.json`，缺项由 `run_bench.py` 抛 `ConfigError` 拦截；四项判据全为 `N/A（未实测）`，字符串 `"0"` 之类非数值占位被断言拒绝；与 C07 `perf_collector.py` 职责已划清，不重复实现采集器）
-- **B12' BW1000 性能仿真**：待回报（BW1000 硬件类、Qwen4 计算图、100 tok/s 延迟预算、三档预测、搜索矩阵、生产反馈）
+- **B12' BW1000 性能仿真**：**已回报并整合**（见 §4.6 与下方 §4.7；`acceptance/perfsim/` 12 文件，`bw1000.py` / `qwen4_config.json` / `qwen4_graph.py` / `latency_budget.{md,json}` / `predictions.md` / `search_matrix.{py,json}` / `feedback_sim.py` / `production_feedback.md` / `README.md`）
 - **编译级别对照 + 架构隔离**：待回报（-O0/-O2/-O3 三级别 ISA 对比、gfx906/gfx936 不互相污染判定）
 
 ## 9. Git Tag
