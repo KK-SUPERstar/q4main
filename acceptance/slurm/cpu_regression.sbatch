@@ -124,6 +124,8 @@ main() {
     run_round 2
     run_round 3
     run_concurrent
+    run_concurrent
+    run_concurrent
     run_injection
 
     t1=$(date +%s)

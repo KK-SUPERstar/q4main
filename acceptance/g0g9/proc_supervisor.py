@@ -63,6 +63,14 @@ class ExitInfo:
         return self.terminated_by == "child"
 
 
+def _read_cmdline(pid):
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            return f.read().replace(b"\0", b" ").decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+
+
 def _pump(pipe, path, sink_holder):
     """Copy a pipe to a file line by line, flushing as we go."""
     try:
@@ -130,8 +138,32 @@ class SupervisedProcess:
             t.start()
             self._threads.append(t)
         if self.registry is not None:
+            self._await_exec()
             self.registry.register(self.proc.pid, self.role)
         return self.proc
+
+    def _await_exec(self, timeout=5.0):
+        """Block until the child has replaced the parent's image.
+
+        Between fork and execve the child still carries the parent's argv, so
+        /proc/<pid>/cmdline reports the pytest (or agent) command that spawned
+        it. Registering in that window records a worker under the wrong command
+        line, and a later cleanup reads the same stale argv, classifies its own
+        worker as protected, and refuses to kill it. Under concurrent load the
+        window is wide enough to hit reliably.
+        """
+        if self.proc is None:
+            return False
+        parent_cmd = _read_cmdline(os.getpid())
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            cmd = _read_cmdline(self.proc.pid)
+            if cmd and cmd != parent_cmd:
+                return True
+            if self.proc.poll() is not None:
+                return False
+            time.sleep(0.005)
+        return False
 
     def _group_signal(self, sig):
         try:
