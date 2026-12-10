@@ -40,6 +40,9 @@ class GpuProc:
     belongs_to_task: bool = False
     starttime: int = 0
     marker_match: bool = False
+    # Device indices and VRAM this process actually holds, from fdinfo. Zero /
+    # empty means "not readable", never "holds nothing".
+    cards: list = field(default_factory=list)
 
     def as_dict(self):
         return {
@@ -48,6 +51,7 @@ class GpuProc:
             "belongs_to_task": self.belongs_to_task,
             "starttime": self.starttime,
             "marker_match": self.marker_match,
+            "cards": self.cards,
         }
 
 
@@ -85,6 +89,11 @@ class Admission:
     stable: bool = False
     samples: int = 0
     failures: list = field(default_factory=list)
+    # Where the used VRAM actually went, and what may be done about it. Filled
+    # by `attribute()`; a shortfall with an empty holder list is the signature
+    # of driver/firmware reserve, which no cleanup can reclaim.
+    attribution: dict = field(default_factory=dict)
+    cleanup: list = field(default_factory=list)
 
     def as_dict(self):
         return {
@@ -99,6 +108,8 @@ class Admission:
             "stable": self.stable,
             "samples": self.samples,
             "failures": self.failures,
+            "attribution": self.attribution,
+            "cleanup": self.cleanup,
         }
 
 
@@ -138,6 +149,45 @@ def _holds_gpu(pid):
     return False
 
 
+def _scan_fdinfo(pid):
+    """Per-process VRAM and device indices from /proc/<pid>/fdinfo.
+
+    Returns (gib_or_None, {device indices}). None means "no readable GPU fdinfo",
+    which the caller must keep distinct from "holds zero bytes": on a shared
+    node those two answers lead to opposite decisions.
+    """
+    fddir = f"/proc/{pid}/fdinfo"
+    total = 0.0
+    found = False
+    cards = set()
+    try:
+        names = os.listdir(fddir)
+    except OSError:
+        return None, cards
+    for n in names:
+        try:
+            with open(f"{fddir}/{n}", "r", errors="replace") as fh:
+                text = fh.read(4096)
+        except OSError:
+            continue
+        if "drm-" not in text and "amd-memory" not in text:
+            continue
+        for line in text.splitlines():
+            key, _, val = line.partition(":")
+            key = key.strip()
+            if key in ("drm-memory-vram", "amd-memory-visible-vram",
+                       "drm-total-vram0", "drm-total-visible-vram0"):
+                dig = "".join(ch for ch in val if ch.isdigit())
+                if dig:
+                    total += float(dig) / 2**30
+                    found = True
+            elif key.startswith("drm-client-id"):
+                dig = "".join(ch for ch in val if ch.isdigit())
+                if dig:
+                    cards.add(int(dig))
+    return (round(total, 3) if found else None), cards
+
+
 def scan_gpu_procs(proc_root="/proc", markers=("acceptance/g0g9", "run_acceptance.sh",
                                                "model_probe.py", "vllm.entrypoints"),
                    registry=None):
@@ -168,10 +218,13 @@ def scan_gpu_procs(proc_root="/proc", markers=("acceptance/g0g9", "run_acceptanc
         except OSError:
             ident = None
         own = registry.check(pid) if registry is not None else None
-        out.append(GpuProc(pid=pid, user=_read_proc_user(pid, proc_root), vram_mib=0,
+        gib, cards = _scan_fdinfo(pid)
+        out.append(GpuProc(pid=pid, user=_read_proc_user(pid, proc_root),
+                           vram_mib=int(round((gib or 0.0) * 1024)),
                            cmd=cmd, belongs_to_task=bool(own and own.owned),
                            starttime=ident.starttime if ident else 0,
-                           marker_match=any(m in cmd for m in markers)))
+                           marker_match=any(m in cmd for m in markers),
+                           cards=sorted(cards)))
     return out
 
 
@@ -261,9 +314,165 @@ def sample_cards(n=SAMPLES, interval=SAMPLE_INTERVAL, reader=read_cards, sleep=t
     return last, stable, n
 
 
+def attribute(cards, procs, utilization=None, self_uid=None, markers=None):
+    """Explain where the used VRAM went, and whether anything can be reclaimed.
+
+    The distinction that matters operationally:
+
+    * `process_owned` - a live process holds it. If that process is provably
+      ours it can be cleaned; if not, it must be reported and waited out.
+    * `driver_reserve` - nothing holds it. On gfx936 this is the ~4.3 GiB of
+      total-minus-free that exists before any workload starts (firmware, ECC /
+      carve-out, driver context). No amount of process hygiene returns it, so a
+      shortfall of this kind cannot be fixed by cleanup and must not be
+      "fixed" by lowering `gpu_memory_utilization` either: that trades KV cache
+      for a green light and hides the real headroom.
+    * `none` - nothing used, nothing to explain.
+
+    Returns a dict; `actionable_pids` lists only processes the caller may
+    signal, which is empty whenever ownership cannot be proven.
+    """
+    from . import serve_config
+    util = serve_config.GPU_MEMORY_UTILIZATION if utilization is None else utilization
+    self_uid = os.getuid() if self_uid is None else self_uid
+    markers = markers or {}
+
+    attributed_per_card = {}
+    for p in procs:
+        share = (p.vram_mib / 1024.0) / max(1, len(p.__dict__.get("cards", []) or [1]))
+        for c in (p.__dict__.get("cards") or []):
+            attributed_per_card[c] = attributed_per_card.get(c, 0.0) + share
+
+    rows, actionable, unexplained = [], [], 0.0
+    for c in cards:
+        requested = round(util * c.total_gib, 3)
+        short = max(0.0, round(requested - c.free_gib, 3))
+        held = round(attributed_per_card.get(c.index, 0.0), 3)
+        unaccounted = round(max(0.0, c.used_gib - held), 3)
+        unexplained += unaccounted if short > 0 else 0.0
+        rows.append({
+            "index": c.index,
+            "total_gib": round(c.total_gib, 3),
+            "free_gib": round(c.free_gib, 3),
+            "used_gib": round(c.used_gib, 3),
+            "requested_gib": requested,
+            "shortfall_gib": short,
+            "headroom_gib": round(c.free_gib - requested, 3),
+            "process_held_gib": held,
+            "unaccounted_gib": unaccounted,
+            # the utilization that would pass on this card as it stands now
+            "free_based_util": round(c.free_gib / c.total_gib, 5) if c.total_gib else None,
+        })
+
+    for p in procs:
+        owned = bool(p.belongs_to_task)
+        if owned:
+            actionable.append(p.pid)
+
+    short_cards = [r for r in rows if r["shortfall_gib"] > 0]
+    if not rows:
+        kind = "no_cards"
+        note = "no card was readable: absence of a shortfall proves nothing"
+    elif not short_cards:
+        kind = "none"
+        note = "every card meets the admission threshold"
+    elif any(r["process_held_gib"] > 0.01 for r in short_cards):
+        kind = "process_owned"
+        note = ("used VRAM is held by live processes; only provably-owned ones "
+                "may be cleaned (see cleanup)")
+    else:
+        kind = "driver_reserve"
+        note = ("no process holds the used VRAM: it is driver/firmware/ECC "
+                "reserve. Cleanup cannot reclaim it; do not lower "
+                "gpu_memory_utilization to pass - report and escalate")
+    return {
+        "utilization": util,
+        "cards": rows,
+        "verdict": "unknown" if not rows else ("pass" if not short_cards else "denied"),
+        "class": kind,
+        "unexplained_shortfall_gib": round(unexplained, 3),
+        "actionable_pids": sorted(actionable),
+        "note": note,
+    }
+
+
+def cleanup_plan(procs, registry=None, self_uid=None, markers=None, explicit=()):
+    """Which of the scanned GPU processes may be signalled. Dry run by nature.
+
+    A pid is only listed when ownership is proven by the registry (pid plus the
+    kernel start time) or the operator names it explicitly. Uid alone is not
+    authority: on a shared cluster it is normal for a colleague to run under the
+    same account.
+    """
+    self_uid = os.getuid() if self_uid is None else self_uid
+    plan = []
+    for p in procs:
+        owned = bool(p.belongs_to_task)
+        named = p.pid in explicit
+        if p.pid == os.getpid():
+            reason, allowed = "self (this process)", False
+        elif owned:
+            reason, allowed = "registry proves it is this task", True
+        elif named and not owned:
+            reason, allowed = "operator named it explicitly", True
+        else:
+            reason, allowed = ("no proof of ownership; another allocation or "
+                               "another user - report only"), False
+        plan.append({"pid": p.pid, "starttime": p.starttime, "cmd": p.cmd[:120],
+                     "allowed": allowed, "reason": reason,
+                     "marker_match": p.marker_match})
+    return plan
+
+
+def apply_cleanup(plan, yes=False, grace_s=3.0, sleep=time.sleep):
+    """Signal the allowed pids, re-checking (pid, starttime) before each shot."""
+    out = {"applied": bool(yes), "signalled": [], "skipped": []}
+    if not yes:
+        return out
+    import signal as _signal
+
+    def starttime_of(pid):
+        try:
+            ident = proc_identity.read(pid)
+            return ident.starttime if ident else None
+        except OSError:
+            return None
+
+    for rec in plan:
+        if not rec.get("allowed"):
+            continue
+        pid = rec["pid"]
+        now = starttime_of(pid)
+        if now is None:
+            out["skipped"].append({"pid": pid, "why": "gone before signal"})
+            continue
+        if rec.get("starttime") and now != rec["starttime"]:
+            out["skipped"].append({"pid": pid, "why": "pid recycled",
+                                   "want": rec["starttime"], "now": now})
+            continue
+        try:
+            os.kill(pid, _signal.SIGTERM)
+            out["signalled"].append({"pid": pid, "signal": "TERM"})
+        except ProcessLookupError:
+            out["skipped"].append({"pid": pid, "why": "gone"})
+        except PermissionError:
+            out["skipped"].append({"pid": pid, "why": "permission denied"})
+    if grace_s and out["signalled"]:
+        sleep(grace_s)
+        for rec in out["signalled"]:
+            if starttime_of(rec["pid"]) is not None:
+                try:
+                    os.kill(rec["pid"], _signal.SIGKILL)
+                    rec["signal"] = "TERM+KILL"
+                except OSError:
+                    pass
+    return out
+
+
 def check(util_required_gib=None, port=DEFAULT_PORT, reader=read_cards,
           proc_scanner=scan_gpu_procs, port_checker=port_is_free,
-          n=SAMPLES, interval=SAMPLE_INTERVAL, sleep=time.sleep, registry=None):
+          n=SAMPLES, interval=SAMPLE_INTERVAL, sleep=time.sleep, registry=None,
+          explicit=()):
     """Full admission check. Never lowers the requirement to pass.
 
     A GPU-holding process is a `residue` only when the registry proves it is
@@ -311,6 +520,12 @@ def check(util_required_gib=None, port=DEFAULT_PORT, reader=read_cards,
     res.residues = [p for p in procs if p.belongs_to_task]
     res.suspects = [p for p in procs if p.marker_match and not p.belongs_to_task]
 
+    # Attribution is always computed, even when admission passes: on a passing
+    # card the numbers are what proves the headroom is real rather than luck.
+    res.attribution = attribute(
+        cards, procs, utilization=serve_config.GPU_MEMORY_UTILIZATION)
+    res.cleanup = cleanup_plan(procs, registry=registry, explicit=explicit)
+
     for s in res.shortages:
         res.failures.append(
             f"device {s['device']}: free {s['free_gib']} GiB < required "
@@ -338,9 +553,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=DEFAULT_PORT)
     ap.add_argument("--out")
+    ap.add_argument("--pid", type=int, action="append", default=[],
+                    help="pid the operator vouches for (repeatable)")
+    ap.add_argument("--cleanup", action="store_true",
+                    help="signal provably-owned GPU processes, then re-check")
+    ap.add_argument("--yes", action="store_true",
+                    help="without this, --cleanup only prints the plan")
     a = ap.parse_args()
-    r = check(port=a.port)
-    text = json.dumps(r.as_dict(), indent=2, ensure_ascii=False)
+    r = check(port=a.port, explicit=tuple(a.pid))
+    payload = r.as_dict()
+    if a.cleanup:
+        # Identity is re-verified before every signal, and the decision to kill
+        # is taken only for entries the registry or the operator vouched for.
+        payload["cleanup_applied"] = apply_cleanup(r.cleanup, yes=a.yes)
+        if a.yes:
+            r = check(port=a.port, explicit=tuple(a.pid))
+            payload["after"] = r.as_dict()
+    text = json.dumps(payload, indent=2, ensure_ascii=False)
     if a.out:
         with open(a.out, "w") as f:
             f.write(text)
