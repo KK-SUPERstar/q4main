@@ -1,0 +1,256 @@
+"""Task-scoped process cleanup built on the ownership registry.
+
+Ownership is proven, not pattern-matched. A process is signalled only when the
+registry holds a record for that pid and the kernel still reports the same start
+time for it, which is what rules out a reused pid. Signalling the process group
+additionally requires that the group's current leader is that same validated
+record, so a recycled pgid cannot redirect the signal elsewhere.
+
+No pattern sweep is performed by default. Marker scanning still exists for the
+case where a previous run left no registry behind, but it is opt-in, it never
+returns the caller's own ancestry, and it refuses anything on the protected
+list — the acceptance runner, pytest, and the agent runtime among them.
+"""
+from __future__ import annotations
+
+import os
+import signal
+import time
+
+# Strings that mark a process as part of this task. The acceptance runner is
+# deliberately absent: it spawns the probe, and killing it destroys the report.
+TASK_MARKERS = (
+    "acceptance/g0g9",
+    "model_probe.py",
+    "enginecore_probe.py",
+    "worker_probe.py",
+    "vllm.entrypoints.openai.api_server",
+    "VLLM::EngineCore",
+    "VLLM::Worker",
+    "fake_worker.py",
+    "fake_enginecore.py",
+)
+
+# Never signalled, regardless of what a marker or a registry record says.
+PROTECTED_MARKERS = (
+    "run_acceptance.sh",
+    "pytest",
+    "doubao",
+    "agent_mode",
+    "mcp",
+    "sshd",
+    "systemd",
+    "bash -c",
+    "powershell",
+)
+
+
+def _cmdline(pid, proc_root="/proc"):
+    try:
+        with open(f"{proc_root}/{pid}/cmdline", "rb") as f:
+            return f.read().replace(b"\0", b" ").decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+
+
+def _uid(pid, proc_root="/proc"):
+    try:
+        with open(f"{proc_root}/{pid}/status") as f:
+            for line in f:
+                if line.startswith("Uid:"):
+                    return int(line.split()[1])
+    except OSError:
+        pass
+    return None
+
+
+def _pgid(pid):
+    try:
+        return os.getpgid(pid)
+    except OSError:
+        return None
+
+
+def ancestors(proc_root="/proc"):
+    """pids from here up to init. Never a target, always an exclusion."""
+    chain, cur = set(), os.getpid()
+    while cur and cur > 1:
+        chain.add(cur)
+        try:
+            with open(f"{proc_root}/{cur}/stat") as f:
+                fields = f.read().rsplit(")", 1)[1].split()
+            cur = int(fields[1])
+        except (OSError, IndexError, ValueError):
+            break
+    return chain
+
+
+def is_protected(cmd, extra=()):
+    lowered = cmd.lower()
+    return any(m in lowered for m in PROTECTED_MARKERS) or any(
+        m in lowered for m in extra)
+
+
+def find_task_procs(markers=TASK_MARKERS, proc_root="/proc", uid=None,
+                    exclude=(), protected_only=False):
+    """Candidate scan. Not authoritative: callers must still validate."""
+    if uid is None:
+        uid = os.getuid()
+    skip = set(exclude or ())
+    found = []
+    for entry in os.listdir(proc_root):
+        if not entry.isdigit():
+            continue
+        pid = int(entry)
+        if pid == os.getpid() or pid in skip:
+            continue
+        cmd = _cmdline(pid, proc_root)
+        if not cmd or not any(m in cmd for m in markers):
+            continue
+        if is_protected(cmd):
+            continue
+        if _uid(pid, proc_root) != uid:
+            continue
+        found.append({"pid": pid, "pgid": _pgid(pid), "cmd": cmd[:300], "uid": uid})
+    return found
+
+
+def kill_pids(pids, grace=10.0, sleep=time.sleep, alive=lambda p: os.path.exists(f"/proc/{p}")):
+    """SIGTERM, wait for grace, then SIGKILL. Individual pids only."""
+    pids = sorted({int(p) for p in pids})
+    report = {"termed": [], "killed": [], "gone": [], "errors": [], "still_alive": []}
+    for p in pids:
+        if not alive(p):
+            report["gone"].append(p)
+            continue
+        try:
+            os.kill(p, signal.SIGTERM)
+            report["termed"].append(p)
+        except OSError as e:
+            report["errors"].append({"pid": p, "signal": "TERM", "error": str(e)})
+
+    deadline = time.monotonic() + grace
+    while time.monotonic() < deadline:
+        if not any(alive(p) for p in report["termed"]):
+            break
+        sleep(0.5)
+
+    for p in report["termed"]:
+        if not alive(p):
+            continue
+        try:
+            os.kill(p, signal.SIGKILL)
+            report["killed"].append(p)
+        except OSError as e:
+            report["errors"].append({"pid": p, "signal": "KILL", "error": str(e)})
+
+    report["still_alive"] = [p for p in pids if alive(p)]
+    return report
+
+
+def cleanup_owned(registry, grace=10.0, sleep=None, dry=False,
+                  alive=lambda p: os.path.exists(f"/proc/{p}")):
+    """Stop exactly the registered, still-validated processes of this task."""
+    import time as _time
+    if sleep is None:
+        sleep = _time.sleep
+
+    plan, refused = [], []
+    for own in registry.owned():
+        rec = own.record
+        cmd = _cmdline(rec.pid)
+        if is_protected(cmd):
+            refused.append({"pid": rec.pid, "role": rec.role, "reason": "protected"})
+            continue
+        plan.append({"pid": rec.pid, "pgid": rec.pgid, "role": rec.role,
+                     "cmd": cmd[:200]})
+
+    result = {"plan": plan, "refused": refused, "dry": dry,
+              "signalled": [], "errors": [], "still_alive": []}
+    if dry:
+        return result
+
+    for item in plan:
+        pid, pgid = item["pid"], item["pgid"]
+        try:
+            current_pgid = os.getpgid(pid)
+        except OSError:
+            current_pgid = None
+        if current_pgid is not None and current_pgid == pgid and pgid == pid:
+            # Group leader is still the validated record: take the subtree.
+            try:
+                os.killpg(pgid, signal.SIGTERM)
+                result["signalled"].append({"pid": pid, "via": "pgid"})
+            except OSError as e:
+                result["errors"].append({"pid": pid, "error": str(e)})
+        else:
+            try:
+                os.kill(pid, signal.SIGTERM)
+                result["signalled"].append({"pid": pid, "via": "pid"})
+            except OSError as e:
+                result["errors"].append({"pid": pid, "error": str(e)})
+
+    deadline = time.monotonic() + grace
+    while time.monotonic() < deadline:
+        if not any(alive(i["pid"]) for i in plan):
+            break
+        sleep(0.3)
+
+    for item in plan:
+        pid = item["pid"]
+        if not alive(pid):
+            continue
+        try:
+            os.kill(pid, signal.SIGKILL)
+            result["signalled"].append({"pid": pid, "via": "sigkill"})
+        except OSError as e:
+            result["errors"].append({"pid": pid, "error": str(e)})
+
+    result["still_alive"] = [i["pid"] for i in plan if alive(i["pid"])]
+    return result
+
+
+def cleanup_task(registry=None, markers=TASK_MARKERS, dry=False, grace=10.0,
+                 sleep=None, allow_marker_fallback=False, exclude=(),
+                 finder=None, killer=None):
+    """Clear this task's leftovers.
+
+    With a registry, only registered and re-validated processes are touched.
+    Without one, nothing happens unless `allow_marker_fallback` is set, and even
+    then the caller's ancestry and the protected list are excluded.
+    """
+    if registry is not None:
+        return {"mode": "registry",
+                "result": cleanup_owned(registry, grace=grace, sleep=sleep, dry=dry)}
+
+    if not allow_marker_fallback:
+        return {"mode": "disabled",
+                "reason": "no registry; marker fallback not permitted",
+                "result": None}
+
+    import time as _time
+    if finder is None:
+        finder = find_task_procs
+    if killer is None:
+        killer = kill_pids
+    if sleep is None:
+        sleep = _time.sleep
+    skip = set(exclude) | ancestors()
+    targets = finder(markers=markers, exclude=skip)
+    out = {"mode": "marker-fallback", "found": targets, "dry": dry, "killed": None}
+    if not dry and targets:
+        out["killed"] = killer([t["pid"] for t in targets], grace=grace, sleep=sleep)
+    return out
+
+
+def wait_vram_released(free_reader, required_gib, timeout=60.0,
+                       interval=2.0, sleep=time.sleep, clock=time.monotonic):
+    """Poll until every card reports at least required_gib free."""
+    start = clock()
+    last = None
+    while clock() - start < timeout:
+        last = free_reader()
+        if last and all(f >= required_gib for f in last):
+            return True, last, round(clock() - start, 1)
+        sleep(interval)
+    return False, last, round(clock() - start, 1)
