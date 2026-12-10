@@ -1,0 +1,5830 @@
+{
+ "summary": {
+  "total_matches": 618,
+  "by_category": {
+   "other": 479,
+   "runtime_gate": 1,
+   "comment": 54,
+   "compile_target": 34,
+   "test_constant": 17,
+   "directory_path": 33
+  },
+  "runtime_device_branches": 0,
+  "checklist": [
+   {
+    "id": "C1",
+    "status": "PASS",
+    "check": "Build ARCH is parameterized, not a single hardcoded target"
+   },
+   {
+    "id": "C2",
+    "status": "PASS",
+    "check": "Per-arch build outputs land in separate directories (no overwrite)"
+   },
+   {
+    "id": "C3",
+    "status": "RISK",
+    "check": "multi target merges three archs into one fatbin by design"
+   },
+   {
+    "id": "C4",
+    "status": "PASS",
+    "check": "No runtime branch selects a kernel by a gfx906 device-name string"
+   },
+   {
+    "id": "C5",
+    "status": "PASS",
+    "check": "Hardware/env gates fail closed on arch mismatch"
+   },
+   {
+    "id": "C6",
+    "status": "RISK",
+    "check": "ops/gfx906 directory name vs actual gfx936 target: source-level coupling"
+   },
+   {
+    "id": "C7",
+    "status": "PASS",
+    "check": "FP16-signature q4gemv/q4moe/q4gdn libs are default-off"
+   },
+   {
+    "id": "C8",
+    "status": "PASS",
+    "check": "Runtime library resolution points only at lib_gfx936"
+   }
+  ]
+ },
+ "runtime_branches": [],
+ "release_artifacts": [
+  {
+   "artifact": "release/build_test/libq4gdn_gfx936.so",
+   "size_bytes": 48376,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/build_test/libq4gemv_gfx936.so",
+   "size_bytes": 28624,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/build_test/libq4moe_gfx936.so",
+   "size_bytes": 56280,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx906/libq4gdn.so",
+   "size_bytes": 43512,
+   "embedded_arch": [
+    "906"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx906/libq4gemv.so",
+   "size_bytes": 27840,
+   "embedded_arch": [
+    "906"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx906/libq4moe.so",
+   "size_bytes": 54392,
+   "embedded_arch": [
+    "906"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx936/libq4gdn.so",
+   "size_bytes": 48376,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx936/libq4gemv.so",
+   "size_bytes": 28624,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_gfx936/libq4moe.so",
+   "size_bytes": 56240,
+   "embedded_arch": [
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_multi/libq4gdn.so",
+   "size_bytes": 101624,
+   "embedded_arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_multi/libq4gemv.so",
+   "size_bytes": 49104,
+   "embedded_arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  },
+  {
+   "artifact": "release/lib_multi/libq4moe.so",
+   "size_bytes": 117720,
+   "embedded_arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "source": "offline strings snapshot"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "C1",
+   "check": "Build ARCH is parameterized, not a single hardcoded target",
+   "status": "PASS",
+   "evidence": "tools/build_ops.sh:6: TARGET=\"${1:-gfx936}\" | tools/build_ops.sh:29: gfx936) ARCH=\"--offload-arch=gfx936\" ;;",
+   "note": "TARGET defaults to gfx936 but accepts gfx906/gfx928/gfx936/multi."
+  },
+  {
+   "id": "C2",
+   "check": "Per-arch build outputs land in separate directories (no overwrite)",
+   "status": "PASS",
+   "evidence": "tools/build_ops.sh:7",
+   "note": "OUT=release/lib_${TARGET}; gfx906 and gfx936 writes never share a dir."
+  },
+  {
+   "id": "C3",
+   "check": "multi target merges three archs into one fatbin by design",
+   "status": "RISK",
+   "evidence": "tools/build_ops.sh:30: multi)  ARCH=\"--offload-arch=gfx906 --offload-arch=gfx928 --offload-arch=gfx936\" ;;",
+   "note": "lib_multi/*.so carry gfx906+gfx928+gfx936 in one file; runtime must never load lib_multi into the gfx936-only lib dir. See artifacts snapshot."
+  },
+  {
+   "id": "C4",
+   "check": "No runtime branch selects a kernel by a gfx906 device-name string",
+   "status": "PASS",
+   "evidence": "runtime branches on arch: []",
+   "note": "Dispatch in boltops_dispatch.py selects backend by env var Q4_MOE_BACKEND, default off; not by device name."
+  },
+  {
+   "id": "C5",
+   "check": "Hardware/env gates fail closed on arch mismatch",
+   "status": "PASS",
+   "evidence": "runtime/q4runtime/hwcheck.py:123 | runtime/q4runtime/envcheck.py:123",
+   "note": "hwcheck exact-equality raises; envcheck requires the arch substring in the .so blob. Both block rather than silently continue."
+  },
+  {
+   "id": "C6",
+   "check": "ops/gfx906 directory name vs actual gfx936 target: source-level coupling",
+   "status": "RISK",
+   "evidence": "tools/build_ops.sh:22: SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib",
+   "note": "Directory/legacy source name says gfx906 while the production offload target is gfx936. engram_gather / ple_shortconv are arch-agnostic; gemm_dumma hardcodes 64-lane wave (tid>>6) and depends on the du_mma matrix core, whose header gates to gfx926/928/936/938 (not gfx906). Several older bench/diag kernels use width-32 __shfl_down. Naming mismatch is a maintainability hazard, not a runtime cross-arch pollution on its own."
+  },
+  {
+   "id": "C7",
+   "check": "FP16-signature q4gemv/q4moe/q4gdn libs are default-off",
+   "status": "PASS",
+   "evidence": "runtime/q4runtime/boltops_dispatch.py:16",
+   "note": "Default backend is the original vllm_fl path; BoltOPs/native libs load only under explicit Q4_MOE_BACKEND=boltops. On a BF16 model an enabled FP16-signature kernel would be a numeric mismatch, but the default path never enables them."
+  },
+  {
+   "id": "C8",
+   "check": "Runtime library resolution points only at lib_gfx936",
+   "status": "PASS",
+   "evidence": "tools/activate_q4env.sh:31: export Q4OPS=$Q4HOME/q4main/release/lib_gfx936 | tools/q4ctl.py:33: op_lib_dir=str(home / \"q4main\" / \"release\" / \"lib_gfx936\"),",
+   "note": "Q4OPS and q4ctl op_lib_dir both resolve to release/lib_gfx936; the lib_gfx906 and lib_multi trees are not on the default load path."
+  }
+ ],
+ "findings": [
+  {
+   "file": "tools/q4ctl.py",
+   "line": 33,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "op_lib_dir=str(home / \"q4main\" / \"release\" / \"lib_gfx936\"),"
+  },
+  {
+   "file": "tools/q4ctl.py",
+   "line": 41,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "rows = envcheck.run_all(spec, \"gfx936\")"
+  },
+  {
+   "file": "tools/q4ctl.py",
+   "line": 53,
+   "category": "runtime_gate",
+   "arch": [
+    "936"
+   ],
+   "code": "if info.arch != \"gfx936\":"
+  },
+  {
+   "file": "tools/q4ctl.py",
+   "line": 54,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "print(f\"HW: REFUSING - expected gfx936, device says {info.arch}\")"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 3,
+   "category": "comment",
+   "arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "code": "# usage: ./build_ops.sh [gfx906|gfx928|gfx936|multi] [outdir]"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "TARGET=\"${1:-gfx936}\""
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 27,
+   "category": "compile_target",
+   "arch": [
+    "906"
+   ],
+   "code": "gfx906) ARCH=\"--offload-arch=gfx906\" ;;"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 28,
+   "category": "compile_target",
+   "arch": [
+    "928"
+   ],
+   "code": "gfx928) ARCH=\"--offload-arch=gfx928\" ;;"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 29,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936) ARCH=\"--offload-arch=gfx936\" ;;"
+  },
+  {
+   "file": "tools/build_ops.sh",
+   "line": 30,
+   "category": "compile_target",
+   "arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "code": "multi)  ARCH=\"--offload-arch=gfx906 --offload-arch=gfx928 --offload-arch=gfx936\" ;;"
+  },
+  {
+   "file": "tools/activate_q4env.sh",
+   "line": 31,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "export Q4OPS=$Q4HOME/q4main/release/lib_gfx936"
+  },
+  {
+   "file": "runtime/q4runtime/hwcheck.py",
+   "line": 3,
+   "category": "other",
+   "arch": [
+    "928",
+    "936"
+   ],
+   "code": "What this prevents: a gfx928 card was treated as gfx936 and every test after"
+  },
+  {
+   "file": "runtime/q4runtime/controller.py",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "expected_arch: str = \"gfx936\""
+  },
+  {
+   "file": "runtime/q4runtime/boltops_dispatch.py",
+   "line": 80,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"BoltOPs fused MoE experts (gfx936 tuned).\","
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 8,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "info = DeviceInfo(arch=\"gfx936\", count=2, vram_bytes=64 * 2**30, source=\"fake\")"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 9,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "assert require(\"gfx936\", 2, info=info) is info"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 13,
+   "category": "test_constant",
+   "arch": [
+    "928"
+   ],
+   "code": "info = DeviceInfo(arch=\"gfx928\", count=2, vram_bytes=32 * 2**30, source=\"fake\")"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 15,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "require(\"gfx936\", 2, info=info)"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 20,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "info = DeviceInfo(arch=\"gfx936\", count=1, vram_bytes=64 * 2**30, source=\"fake\")"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 22,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "require(\"gfx936\", 2, info=info)"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 29,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "require(\"gfx936\", 2, info=None)"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 33,
+   "category": "test_constant",
+   "arch": [
+    "928",
+    "936"
+   ],
+   "code": "info = DeviceInfo(arch=\"gfx928/gfx936\", count=2, vram_bytes=1, source=\"fake\")"
+  },
+  {
+   "file": "runtime/tests/test_hwcheck.py",
+   "line": 35,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "require(\"gfx936\", 2, info=info)"
+  },
+  {
+   "file": "runtime/tests/test_controller.py",
+   "line": 44,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "(ops / n).write_bytes(b\"ELF gfx936 payload\")"
+  },
+  {
+   "file": "runtime/tests/test_controller.py",
+   "line": 65,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "expected_arch=\"gfx936\","
+  },
+  {
+   "file": "runtime/tests/test_controller.py",
+   "line": 125,
+   "category": "test_constant",
+   "arch": [
+    "928"
+   ],
+   "code": "arch=\"gfx928\", count=2, vram_bytes=0, source=\"fake\"))"
+  },
+  {
+   "file": "docs/TEST_REPORT.md",
+   "line": 3,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "Round: 2026-12-10 (CPU-side, gfx936 target, no GPU)"
+  },
+  {
+   "file": "docs/TEST_REPORT.md",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 2 | gfx936 op build | `build_ops.sh gfx936` | PASS | 3 libs, arch=[gfx936], sizes 48376/28624/56280 |"
+  },
+  {
+   "file": "docs/TEST_REPORT.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "code": "| 3 | multi-arch op build | `build_ops.sh multi` | PASS | arch=[gfx906 gfx928 gfx936], 101624/49104/117720 |"
+  },
+  {
+   "file": "docs/TEST_REPORT.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "| 4 | gfx906 op build | `build_ops.sh gfx906` | PASS | arch=[gfx906], 43512/27840/54392 |"
+  },
+  {
+   "file": "docs/TEST_REPORT.md",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- gfx936 op actual execution and numerical correctness"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 3,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "Updated 2026-12-10 23:30 CST. Based on freeze-20261210-gfx936-runtime (1f1216f)."
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- HEAD: 05dcde6 feat(gfx936): reproducible CPU-side op build + venv activation"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- tag: gfx936-cpu-build-v1"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- previous tags untouched (freeze-20261210-gfx936-runtime etc.)"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. DTK 26.04 compiles for gfx936 on a CPU-only login node. No container needed."
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906",
+    "928"
+   ],
+   "code": "2. Three op libs (gemv/moe/gdn) build reproducibly for gfx906, gfx928,"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936 and multi-arch. Symbols exported, no missing dyn deps."
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906",
+    "936"
+   ],
+   "code": "4. All op sources live under ops/gfx906/; gfx936/ holds only artifacts,"
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- CU count / VRAM / RCCL version on gfx936: require powered-on GPU node."
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- gfx936 op runtime correctness: requires GPU."
+  },
+  {
+   "file": "docs/DEVELOPMENT_STATUS.md",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "Step 2 onwards: all require real gfx936 cards."
+  },
+  {
+   "file": "docs/RUNTIME_CONTROLLER.md",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "928",
+    "936"
+   ],
+   "code": "| arch identity | gfx928 treated as gfx936 | hwcheck reads the device |"
+  },
+  {
+   "file": "docs/ACCEPTANCE.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收系统"
+  },
+  {
+   "file": "docs/ACCEPTANCE.md",
+   "line": 3,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "一旦分配到 gfx936 双卡，**只需要一条命令**，不需要临时拼命令："
+  },
+  {
+   "file": "docs/ACCEPTANCE.md",
+   "line": 84,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**尚未验证**：G1–G6、G8、G9 全部。这些阶段的代码按真实接口写，但没在 gfx936 上跑过一次，任何“已支持”的说法到此为止。"
+  },
+  {
+   "file": "docs/HARDWARE_MATRIX.md",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906",
+    "926",
+    "928",
+    "936",
+    "938"
+   ],
+   "code": "- AMDGPU_TARGETS=`gfx906;gfx926;gfx928;gfx936;gfx938`"
+  },
+  {
+   "file": "docs/HARDWARE_MATRIX.md",
+   "line": 46,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| arch | gfx936 |"
+  },
+  {
+   "file": "ops/gfx906/src/gdn/gdn_ops.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// Qwen4 GDN 算子微基准（gfx906 / FP16，SSM state 用 FP32 与生产 mamba_ssm_dtype 一致）"
+  },
+  {
+   "file": "ops/gfx906/src/mtp/mtp_verify.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// MTP (B13): greedy speculative verification, gfx936."
+  },
+  {
+   "file": "ops/gfx906/src/fuse/fuse_ops.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// Qwen4 融合类算子微基准（gfx906 / FP16）"
+  },
+  {
+   "file": "ops/gfx906/src/qsa/qsa_ops.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// Qwen4 QSA 算子微基准（gfx906 / FP16）"
+  },
+  {
+   "file": "ops/gfx906/src/qsa/qsa_ops.hip",
+   "line": 89,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// return; on gfx906 (wave64) that retired half a wavefront and faulted the"
+  },
+  {
+   "file": "ops/gfx906/src/qsa/attn64.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// QSA sparse attention, wavefront-size-agnostic (gfx906 = wave64)."
+  },
+  {
+   "file": "ops/gfx906/src/qsa/attn64.hip",
+   "line": 2,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// Prior failures: kernels assumed 32-lane warps while gfx906 wavefronts are"
+  },
+  {
+   "file": "ops/gfx906/src/engram/engram_gather.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// Engram (B12): n-gram hash index + embedding gather, gfx936 (offload-arch"
+  },
+  {
+   "file": "ops/gfx906/src/engram/engram_gather.hip",
+   "line": 2,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// gfx936:sramecc+:xnack-)."
+  },
+  {
+   "file": "ops/gfx906/src/ple/ple_shortconv.hip",
+   "line": 2,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// gfx936. The kv_proj / value_proj GEMMs are generic linears (BoltOPs) and"
+  },
+  {
+   "file": "ops/gfx906/src/gemm/gemm_bench.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 dense FP16 GEMM baseline via rocBLAS/hipBLAS (official math library), Qwen4 FFN shapes."
+  },
+  {
+   "file": "ops/gfx906/src/gemm/gemm_dumma_candidates.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// Parameterized DUMMA GEMM candidate matrix for gfx936."
+  },
+  {
+   "file": "ops/gfx906/src/gemm/gemm_dumma.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// BF16 GEMM on the gfx936 matrix core (DUMMA), with the FMA path kept as the"
+  },
+  {
+   "file": "ops/gfx906/src/gemm/gemm_dumma.hip",
+   "line": 6,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// scalar FMA, so the matrix core - which gfx936 does have, du_mma.h gates"
+  },
+  {
+   "file": "ops/gfx906/src/gemm/gemm_dumma.hip",
+   "line": 7,
+   "category": "directory_path",
+   "arch": [
+    "926"
+   ],
+   "code": "// itself to gfx926/928/936/938 - was idle. This is the first kernel that"
+  },
+  {
+   "file": "ops/gfx906/src/gemv/gemv_dispatch.h",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// qwen4 GEMV FP16 dispatch —— gfx906 实测调优结果的生产化封装"
+  },
+  {
+   "file": "ops/gfx906/src/gemv/gemv_dispatch.h",
+   "line": 2,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// 数据: ops/gfx906/results/gemv_disp_*.jsonl, gemv_bench sweep (N=256..248320)"
+  },
+  {
+   "file": "ops/gfx906/src/gemv/gemv_dispatch.h",
+   "line": 3,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 结论 (单次定型, 20 warm + 9x20 median):"
+  },
+  {
+   "file": "ops/gfx906/src/gemv/gemv_dispatch.h",
+   "line": 8,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "// gfx936 未验证: 阈值必须在目标卡重测, 不得沿用 (见 ops/gfx936/README.md)"
+  },
+  {
+   "file": "ops/gfx906/src/gemv/gemv_bench.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 FP16 GEMV: hipBLAS baseline vs custom kernels, Qwen4 real shapes."
+  },
+  {
+   "file": "ops/gfx906/src/bench/bw_bench.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 microbenchmark: HBM copy/read/write, PCIe H2D/D2H, kernel launch overhead"
+  },
+  {
+   "file": "ops/gfx906/src/bench/bw_bench.hip",
+   "line": 2,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// Build: hipcc --offload-arch=gfx906 -O3 -std=c++17"
+  },
+  {
+   "file": "ops/gfx906/src/moe/moe_grouped.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 MoE grouped GEMV: host-loop launches vs single fused launch, M tokens per expert."
+  },
+  {
+   "file": "ops/gfx906/src/moe/expert_pipe.hip",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "906"
+   ],
+   "code": "// gfx906 expert-weight transfer pipeline: serial vs 2-stream overlapped, real Qwen4 expert size."
+  },
+  {
+   "file": "acceptance/run_acceptance.sh",
+   "line": 2,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# Single entry point for the gfx936 dual-card acceptance suite."
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004001.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004001.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004001.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 55,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- Slurm 相关内容只出现在研发设施目录 `acceptance/slurm/`（sbatch、p2/p3 驱动脚本），产品代码 `runtime/q4runtime/`（controller/envcheck/evidence/hwcheck/proc/state）与 `ops/gfx906/` 均无 Slurm"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 104,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| G1 | gfx936×2，64.0 GiB/卡，80 CU | `evidence/20261211-003534-G1/hardware.json`、`torch_devices.json`：2×63.98 GiB、80 CU、arch gfx936:sramecc+ | 一致（64.0 为 63.98 取整）"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 228,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "| 5 | `ops/gfx906/src/ple/ple_shortconv.hip` | **PLE / b12 线** | 门控归一 + 空洞短卷积内核 |"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 294,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| A07 全量 HSACO 离线编译与反汇编 | **部分达成** | `evidence/hsaco_gfx936/`、`hsaco_manifest.json`、`isa_audit.md` 反汇编指令桶；离线探针 `gemm_dumma.hip` 32 条 v_mmac | 生产库仅 9 内核解包；全量 HSA"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 296,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| A09/A11 gem5 / MGPUSim / 官方模拟器适用性 | **已达成（适用性评估）** | `reports/gem5_mgpusim_assessment.md`：结论 (b) 只能局部建模、不做 cycle-accurate；本机/集群均未装 gem5/MGPUSim/海光官方模拟器；llvm-m"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 305,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "| B02 通用算子优化（GEMM/GEMV/GroupedGEMM/MoE-Decode/Router-TopK/RMSNorm/RoPE/Softmax/QSA/GDN/Conv1D） | **部分达成** | `ops/gfx906/src/` 多类源码（gemm/gemv/moe/gdn/qsa/router/"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 317,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "| B14 算子融合 | **未达成** | `ops/gfx906/src/fuse/fuse_ops.hip`（326 行，router_fused/router_topk/rmsnorm/silu/combine/hc_fused 等内核）为源码占位 | 无 Python/运行时接线引用；无任何调用/数值/性能验"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 330,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| C08 最终报告与 Tag | **部分达成** | tag `gfx936-acceptance-v1` → `61c00df`（tag message: \"CPU-side verified only\"）；多份阶段报告落库 | 无汇总性最终验收报告；C 线真机未过，Tag 仅标记 CPU 侧状态 |"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 354,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 4 | 算子库齐备（release/lib_gfx936 三 .so 符号可解析） | A | **1** | `release/lib_gfx936/` 三 .so 在；G2 `dlopen.json`：gemv/moe/gdn loaded=true，9 符号全部 true，probe arch gfx936 "
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 362,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 12 | 双卡身份一致（同型号同 VRAM，卡数 ≥2） | C | **1** | G1 `hardware.json`：2× BW gfx936:sramecc+:xnack-，80 CU，63.98 GiB |"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 386,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **`isa_audit` v_mmac=32** 为离线反汇编计数，虽已注明离线静态，但后续报告引用该数字时须避免被读成“已在 gfx936 实跑矩阵核”。"
+  },
+  {
+   "file": "acceptance/reports/supervisor_audit.md",
+   "line": 414,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "a228624 feat(ops): offline ISA/ABI audit for gfx936, and CPU references for the maths"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=0 mmac=0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=0 mmac=0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=0 mmac=0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  2034 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  1722 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  1088 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  3064 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=0 mmac=0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=0 mmac=0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=0 mmac=0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=0 mmac=0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=0 mmac=0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=0 mmac=0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=0 mmac=0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=0 mmac=0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397663.audit.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=  1360 mfma=0 mmac=0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_diag.hip    k= 4 ins=  2880 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  2943 mfma=0 mmac=0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_v2.hip      k= 2 ins=  2284 mfma=0 mmac=0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  4758 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  6378 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  5718 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  5316 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  2788 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  8910 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=  1656 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  8910 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  3673 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=  2173 mfma=0 mmac=0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=  1181 mfma=0 mmac=0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_multi.hip    k=20 ins= 19793 mfma=0 mmac=0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  4282 mfma=0 mmac=0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   749 mfma=0 mmac=0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   845 mfma=0 mmac=0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  3286 mfma=0 mmac=0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  4048 mfma=0 mmac=0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397777.audit.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=  2171 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# A11 GLIBC / ABI 差异审计报告（Qwen4-35B-A3B, gfx936, TP2）"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| q4 自研算子 (`$Q4OPS`, `release/lib_gfx936`) | 6 | 2.2.5 | 无 | 无 | **满足** |"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 178,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 项 | 无卡裸机（实测） | 容器内（实测，见容器报告） | 真机预期（gfx936） |"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 184,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| DTK | **26.04-rc4**（rocm 26.04；galaxyhip 5.2.26113.2065） | 镜像内 **25.04.2-beta-bugfix-0921-ubuntu20.04**（galaxyhip 5.2.25376.1548） | 26.04 / gfx936 |"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 198,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| DTK | 26.04-rc4 / galaxyhip 5.2.26113.2065 | 镜像 25.04.2 beta / galaxyhip 5.2.25376.1548 | 26.04 / gfx936 | 次版本 + beta 漂移；HIP/HSA 库对齐与算子兼容风险 | 算子/特性不可直接对齐 | **"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 201,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| GPU 驱动 / HSA 设备侧（单列） | 宿主 kernel 模块 + `/usr/local/hyhal` + firmware | 容器不可见 | DCU / gfx936 真机 | 设备内核态、固件、硬件 | 无卡阶段无法触及 | **不可消除** |"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 205,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. 真机 gfx936 上 torch / vllm / triton 全链路导入与 HSA 初始化、设备枚举结果。"
+  },
+  {
+   "file": "acceptance/reports/glibc_abi_audit.md",
+   "line": 209,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "5. RCCL 多卡通信、显存/带宽、gfx936 专属指令与算子表现。"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# C06 Roofline 性能模型（gfx936 / BW1000，Qwen4-35B-A3B，TP2）"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 口径：**解析上限推算（analytical upper-bound）**，不是真机实测；`llvm-mca` 无 gfx936 调度模型（另一专项结论），离线拿不到精确周期数，本报告只用解析 Roofline + 静态 ISA 计数。"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 静态佐证来源：`acceptance/reports/hsaco_manifest.json`（25 源 / 110 内核 / 72500 指令，离线 `-O3` 修正基线）；生产库解包证据 `acceptance/evidence/hsaco_gfx936/production_libq4moe.json`。"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 30,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### 1.1 已引用的公开结构参数（gfx936 档案）"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 34,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| CU 数 | 80 CU，4 SIMD/CU | FlagGems Hygon gfx936 档案；BoltOPs gfx936 报告（80 CU，约 64 GiB）互证 |"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 42,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- BoltOPs, *Fused MoE gfx936 vs Aiter*（E256/N512/K2048/topk=8，BF116 输入输出，CUDA Graph 中位 µs）：`third_party/boltops/docs/ops/fused_moe/performance_report_qwen35_202"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 48,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| BF16/FP16 峰值算力 | **N/A（无公开规格）** | 本 64 GiB gfx936/BW1000 SKU 的公开资料未钉死每周期 FLOP / 主频 / 峰值 TFLOPS |"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 260,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### 4.2 占用率推算（按 FlagGems gfx936 档案结构参数）"
+  },
+  {
+   "file": "acceptance/reports/roofline_model.md",
+   "line": 343,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "3. **正确性前置阻断**：该库内核签名为 `__half`（FP16），而模型为 BF16；补齐 dtype 匹配与 gfx936 验收记录前，不得在 BF16 模型启用。主线矩阵能力优先对接 BoltOPs 已覆盖的 `fused_experts`，自研 `gemm_dumma` 仅作候选。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 离线 HSACO 汇编阶段取证：`.amdgcn` 缺失根因 + BoltOPs MoE 内核矩阵核证据"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 最终作业：**Job 1397924**（`COMPLETED 0:0`，Elapsed 00:00:46，8 CPUS），运行时 HEAD `bf74b596612e48272a41383c146a16a7c42b8c28`；同构闭环对照 Job 1397930（见 2.5）；本报告提交基于基线 HEAD `95"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "2. **官方 BoltOPs MoE 内核在 gfx936 上用了矩阵核**：基线形状配置（E256/N512/K2048/topk8、BF16、BLOCK_M16/N64/K128）IR 层检出 **8 个 `llvm.hcu.mmac.f32.16x16x16.bf16` 调用点、0 个 `hcu.mfma`**"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 17,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "最小 BF16 `tl.dot` 内核经 `triton.compiler.compile(ASTSource(...), target=GPUTarget(\"hip\",\"gfx936\",64))` 离线编译，在 HCU 后端 amdgcn 汇编阶段失败。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 30,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "-target amdgcn-amd-amdhsa -mcpu=gfx936:xnack- -O3 \\"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 63,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "- **arch 串不匹配（`gfx936:sramecc+:xnack-` vs `gfx936`）**：排除。命令行用 `-mcpu=gfx936:xnack-`；clang17 去掉 HCU 开关后同参数出汇编；llc 用 `-mcpu=gfx936` 出对象正常。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 70,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "另一条独立作业 `1397930`（`hx1hdtest`，2 CPU，Elapsed 00:01:19，`COMPLETED 0:0`）在 Apptainer sandbox（Ubuntu 22.04.5 / glibc 2.35）内跑通了 triton 3.6.0 完整四层代码生成（source→ttir→ttgi"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 79,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "手工旁路命令（作业输出留档）：`/opt/dtk/aillvm/bin/clang-18 --target=amdgcn-amd-amdhsa -mcpu=gfx936 -c /tmp/t.ll -o /tmp/t.o`。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 133,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 对照结论：**BoltOPs 基线形状 MoE 内核在 gfx936 的 IR 层发射了 HCU mmac（8 调用点/ K 步），生产 `libq4moe.so` 未发射任何 mmac/mfma 调用点**；两者矩阵核路径选择不同。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 149,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "- 离线审计旁路：IR 落缓存后直接 `aillvm/bin/llc -march=amdgcn -mcpu=gfx936 -filetype=obj`，不要再走 `llvm/bin/llc`（后者会把 `hcu.mmac` 静默标量化，给出 0 mmac 的误导结果）。"
+  },
+  {
+   "file": "acceptance/reports/hsaco_assembly_finding.md",
+   "line": 158,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 作业：`1397924`（`hx1hdtest`, 8 CPU, 24G, `--gres=none`, 00:00:46, `COMPLETED 0:0`）；过程迭代 1397903（脚本类型错误 FAILED）、1397916（heuristics 包装未解开）。同构容器闭环对照：`1397930`（2 CPU"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-002313.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003615.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003615.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003615.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003615.md",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "摘要：seed=20261210，probe={\"arch\":\"gfx936:sramecc+:xnack-\",\"wave\":64,\"cu\":80}"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003615.md",
+   "line": 68,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"probe\": \"{\\\"arch\\\":\\\"gfx936:sramecc+:xnack-\\\",\\\"wave\\\":64,\\\"cu\\\":80}\""
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003808.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003808.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003808.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003808.md",
+   "line": 107,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"gfx936:sramecc+:xnack-\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003808.md",
+   "line": 108,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-011345.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-011345.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-011345.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-011345.md",
+   "line": 58,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"arch\": \"gfx936:sramecc+:xnack-\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-011345.md",
+   "line": 68,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"arch\": \"gfx936:sramecc+:xnack-\","
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=    0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=    0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=    0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  2034 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  1722 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  1088 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=    0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=    0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=    0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=    0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=    0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=    0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=    0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=    0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397607.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/profile_run_budget.md",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 目标环境：Qwen4-35B-A3B，BF16，TP2，海光 gfx936 BW，单卡 63.98 GiB，"
+  },
+  {
+   "file": "acceptance/reports/profile_run_budget.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "（分片/dtype/工作区尺寸须在 gfx936 上实测确认）。"
+  },
+  {
+   "file": "acceptance/reports/profile_run_budget.md",
+   "line": 152,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "“gfx936: RCCL all_reduce hangs without fine-grained PCIe mapping”。若该环境"
+  },
+  {
+   "file": "acceptance/reports/boltops_perf_baseline.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# BoltOPs 官方 gfx936 性能基线（锚点）"
+  },
+  {
+   "file": "acceptance/reports/boltops_perf_baseline.md",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 架构 | gfx936（BW 系列，80 CU，约 64 GiB） |"
+  },
+  {
+   "file": "acceptance/reports/boltops_perf_baseline.md",
+   "line": 20,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "## 2. gfx936 BF16 W16A16 通用配置（官方实测）"
+  },
+  {
+   "file": "acceptance/reports/boltops_perf_baseline.md",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "来源：`docs/ops/fused_moe/performance_report.md`，gfx936 小节。"
+  },
+  {
+   "file": "acceptance/reports/boltops_perf_baseline.md",
+   "line": 96,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "> 结论：内核层面 BoltOPs 支持该形状，但 **gfx936 上没有为 E256/N512(256)/K2048 专项调优的精确配置**；"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# A11：gem5 / MGPUSim / 海光官方模拟器对 gfx936 的适用性评估"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 目标架构：海光 gfx936（CDNA 类，双卡 TP2）"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "里的 `llvm-mca` 虽能解析 `gfx936` 名字并映射 VALU/XDL 等通用资源大类，"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "但**没有 gfx936 专属调度表**，其延迟/派发宽度/吞吐为默认模型输出，不能用于"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 31,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "未来需要周期级建模，唯一可达路径是海光官方提供 gfx936 建模数据/调度表/"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 46,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### 3.1 gem5 —— 不可用于 gfx936（公开资料判断 + 本机/集群实测未安装）"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 50,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "覆盖 CDNA 或海光 gfx936。"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 51,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 对 gfx936 要素的建模能力：CU/SIMD 阵列、wavefront 调度、VGPR/SGPR"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 55,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### 3.2 MGPUSim —— 不支持 gfx936（公开资料判断 + 集群实测未安装）"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 58,
+   "category": "other",
+   "arch": [
+    "90a",
+    "942"
+   ],
+   "code": "功能模拟器，官方支持型号为 gfx908 / gfx90a / gfx940 / gfx941 / gfx942"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 59,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "等；**发布列表不含海光 gfx936**。"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 60,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- gfx936 的 HSA 运行时、内核 ABI、寄存器/调度表与上述 AMD 型号存在私有"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 72,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 公开渠道未见 gfx936 周期模拟器发布。周期级建模若需要，须由海光官方提供"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 79,
+   "category": "compile_target",
+   "arch": [
+    "90a",
+    "936"
+   ],
+   "code": "- 注册目标含 `amdgcn`；`-mcpu=help` 列出 `gfx936`（同时列 gfx908/gfx90a/"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 80,
+   "category": "other",
+   "arch": [
+    "942"
+   ],
+   "code": "gfx940/gfx942 等）。"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 86,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "`AMDGPUCustomBehaviour.cpp.o`。即**没有 gfx936 专属调度模型**，派发宽度、"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 87,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "延迟、吞吐均为默认值；资源大类标签不能等价于 gfx936 的真实峰值算力/带宽。"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 89,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| gfx936 建模要素 | gem5 | MGPUSim | llvm-mca(gfx936) |"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 102,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "2. llvm-mca 对 gfx936 **无专属调度表**：延迟、RThroughput、IPC、派发宽度"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 104,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "3. MGPUSim 不覆盖 gfx936；其 AMD 型号资源模型不能外推到海光部件。"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 133,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# 官方 gfx936 算子库；scripts/run_operator_benchmarks.py、docs/optest_perf.md"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 167,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### A.4 llvm-mca 实测（gfx936）"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 175,
+   "category": "other",
+   "arch": [
+    "906",
+    "90a"
+   ],
+   "code": "gfx900 gfx902 gfx904 gfx906 gfx908 gfx909 gfx90a gfx90c gfx916"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 176,
+   "category": "other",
+   "arch": [
+    "926",
+    "928",
+    "936",
+    "938",
+    "942"
+   ],
+   "code": "gfx926 gfx928 gfx92a gfx936 gfx938 gfx938-v2 gfx940 gfx941 gfx942 gfx946"
+  },
+  {
+   "file": "acceptance/reports/gem5_mgpusim_assessment.md",
+   "line": 179,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "$ llvm-mca -mtriple=amdgcn-amd-amdhsa -mcpu=gfx936 g.s"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004402.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004402.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-004402.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=  1360 mfma=0 mmac=0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_diag.hip    k= 4 ins=  2880 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  2943 mfma=0 mmac=0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/diag/router_v2.hip      k= 2 ins=  2284 mfma=0 mmac=0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  4758 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  6378 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/gemm/gemm_dumma.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemm/gemm_dumma.hip:90:48: error: 'row_major' does not refer to a value"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  5718 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  5316 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  2788 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  8910 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST_ONLY ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=     0 mfma=0 mmac=0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=  1656 mfma=0 mmac=0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  8910 mfma=0 mmac=0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  3673 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=  2173 mfma=0 mmac=0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=  1181 mfma=0 mmac=0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_multi.hip    k=20 ins= 19793 mfma=0 mmac=0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  4282 mfma=0 mmac=0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   749 mfma=0 mmac=0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   845 mfma=0 mmac=0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  3286 mfma=0 mmac=0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  4048 mfma=0 mmac=0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397677.audit.summary.txt",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK        ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=  2171 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# A11 Apptainer 无卡同构研发环境可行性评估（Qwen4-35B-A3B, gfx936, TP2）"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 108,
+   "category": "other",
+   "arch": [
+    "906",
+    "926",
+    "928",
+    "936",
+    "938"
+   ],
+   "code": "| 目标 ISA | `gfx906;gfx926;gfx928;gfx936;gfx938`（`AMDGPU_TARGETS`） | 镜像 25.04.2 清单 | gfx936 支持需真机确认 |"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 123,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| DTK | 26.04-rc4 / galaxyhip 5.2.26113.2065 | 镜像 25.04.2 beta / galaxyhip 5.2.25376.1548 | 26.04 / gfx936 | 次版本 + beta 漂移；HIP/HSA 对齐与算子兼容风险 | 算子/特性不可直接对齐 | **不"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 126,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| GPU 驱动 / HSA 设备侧（单列） | 宿主 kernel 模块 + `/usr/local/hyhal` + firmware | 容器不可见 | DCU / gfx936 真机 | 设备内核态、固件、硬件 | 无卡阶段无法触及 | **不可消除** |"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 136,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "精度比对与性能测量；真机结论一律待 G0 之后在 gfx936 双卡验收。"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 185,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. 真机 gfx936 上 torch/vllm/triton 全链路导入、HSA 初始化与设备枚举。"
+  },
+  {
+   "file": "acceptance/reports/apptainer_feasibility.md",
+   "line": 189,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "5. RCCL 多卡通信、显存/带宽、gfx936 专属算子与 kernel 表现。"
+  },
+  {
+   "file": "acceptance/reports/production_entry_contract.md",
+   "line": 47,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| **环境/硬件闸门** | vLLM 内部初始化设备；仓库 `Controller.preflight` 做 env 闸门 + hw 闸门（gfx936×2） | `runtime/tests/test_envcheck/test_hwcheck/test_controller` 直接覆盖 | 闸门规则、状态机、证"
+  },
+  {
+   "file": "acceptance/reports/production_entry_contract.md",
+   "line": 50,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| **算子调用** | MoE/注意力走 vllm_fl + FlagGems + triton/HIP 原生 kernel（`QWEN4_MOE_TRITON=1`） | ops_cpu 为参考解释实现；triton 解释用例 | 算子语义参考、MoE 路由参考 | **原生 kernel、Triton 编译、HI"
+  },
+  {
+   "file": "acceptance/reports/production_entry_contract.md",
+   "line": 126,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "3. triton 编译链路与 HSA 初始化在 gfx936 真机的导入结果。"
+  },
+  {
+   "file": "acceptance/reports/production_entry_contract.md",
+   "line": 140,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. vLLM 引擎/Worker/RCCL 在 gfx936 双卡的初始化与设备枚举。"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-002118.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-010925.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-010925.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-010925.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/triton_gfx936_codegen_probe.md",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "# Triton gfx936 codegen 判定（已闭环，job 1397930）"
+  },
+  {
+   "file": "acceptance/reports/triton_gfx936_codegen_probe.md",
+   "line": 6,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "对 GPUTarget(backend=hip, arch=gfx936, warp_size=64) 离线编译成功，"
+  },
+  {
+   "file": "acceptance/reports/triton_gfx936_codegen_probe.md",
+   "line": 8,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "生产 Triton MoE 路径（vllm_fl dispatch → Triton backend）有能力在 gfx936 上吃矩阵核。"
+  },
+  {
+   "file": "acceptance/reports/triton_gfx936_codegen_probe.md",
+   "line": 21,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "- 手工 clang-18 --target=amdgcn-amd-amdhsa -mcpu=gfx936 最小 kernel 编译 ok（4896B 产物）。"
+  },
+  {
+   "file": "acceptance/reports/triton_gfx936_codegen_probe.md",
+   "line": 22,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "- 完整四层 IR 统计见 acceptance/reports/triton-gfx936-1397930.json。"
+  },
+  {
+   "file": "acceptance/reports/perf_budget_v0.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# Qwen4-35B-A3B 在 BW1000×2 (gfx936) 的 100 tok/s 性能预算（v0，证据驱动）"
+  },
+  {
+   "file": "acceptance/reports/perf_budget_v0.md",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- S1 BoltOPs gfx936 Fused MoE 实测（E256/N512/K2048/topk8/BF16，2026-09-20，CUDA Graph）："
+  },
+  {
+   "file": "acceptance/reports/perf_budget_v0.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- S2 BoltOPs gfx936 GDN 实测：`BoltOPs/docs/ops/fla/gdn.md`"
+  },
+  {
+   "file": "acceptance/reports/perf_budget_v0.md",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- S3 gfx936 HBM copy ceiling 1.35 TB/s（BW151 实测 1.22 TB/s=90%，`hc_combine_norm.md`）"
+  },
+  {
+   "file": "acceptance/reports/perf_budget_v0.md",
+   "line": 39,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "MoE 走 FMA（历史 gfx906 慢 3~6×）→ 单步 ≈ 20~30ms → **≈ 80~110 tok/s 的 1/10，"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-002007.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=    0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=    0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=    0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- front-end: 1 error generated when compiling for gfx936."
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemv/gemv_bench.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- front-end: 3 errors generated when compiling for gfx936."
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  1722 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  1088 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=   201 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=    0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=    0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=    0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=    0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=    0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=    0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=    0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=    0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397570.summary.txt",
+   "line": 30,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=    0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=    0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=    0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- host: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemm/gemm_bench.hip:43:11: error: no matching function for call to 'hipblasGemmEx'"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemv/gemv_bench.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:217:9: error: no matching function for call to 'hipblasGemmEx'"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:232:9: error: no matching function for call to 'hipblasGemmEx'"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:238:11: error: no matching function for call to 'hipblasGemmEx'"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/lib/q4gdn_api.hip       k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/lib/q4gemv_api.hip      k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/lib/q4moe_api.hip       k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "HOST ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=     0 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=    0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=    0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=    0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=    0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=    0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=    0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=    0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 30,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=    0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397582.summary.txt",
+   "line": 31,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 47,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 22 | `_grouped_gemma_rmsnorm_kernel` | nvidia | `nvidia/ops/hc.py:13` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 48,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 23 | `_hc_silu_kernel` | nvidia | `nvidia/ops/hc.py:82` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 49,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 24 | `_hc_gate_mix_kernel` | nvidia | `nvidia/ops/hc.py:126` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 50,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 25 | `_hc_combine_kernel` | nvidia | `nvidia/ops/hc.py:189` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 51,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 26 | `_hc_combine_norm_kernel` | nvidia | `nvidia/ops/hc.py:273` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 52,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 27 | `_qsa_sparse_paged_gqa_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:32` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 53,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 28 | `_qsa_merge_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:237` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 54,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 29 | `_store_qsa_rows_kernel` | nvidia | `nvidia/ops/qsa.py:294` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 55,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 30 | `_compress_qsa_groups_kernel` | nvidia | `nvidia/ops/qsa.py:331` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 56,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 31 | `_qsa_mqa_paged_uniform_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:19` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 57,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 32 | `_qsa_mqa_paged_prefill_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:111` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 58,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 33 | `_expand_qsa_indices_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:222` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 59,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 34 | `_norm_rope` | nvidia | `nvidia/ops/qsa_prepare.py:11` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 60,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 35 | `_to_dst_dtype` | nvidia | `nvidia/ops/qsa_prepare.py:84` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 61,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 36 | `_store_rotated` | nvidia | `nvidia/ops/qsa_prepare.py:94` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/triton_coverage.md",
+   "line": 62,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 37 | `_qsa_prepare_kernel` | nvidia | `nvidia/ops/qsa_prepare.py:112` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |"
+  },
+  {
+   "file": "acceptance/reports/spawn_audit.md",
+   "line": 138,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **待真机验证**：真机（gfx936 / 海光 DCU 双卡）上 vLLM `WorkerProc.worker_main` spawn 出的真实 Worker，其 8 个目标方法的包装与 stage 序列，CPU 节点无法导入验证，需在真机加速器节点补测。"
+  },
+  {
+   "file": "acceptance/reports/spawn_audit.md",
+   "line": 216,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 真机 Worker（vLLM `WorkerProc.worker_main` 真实 spawn）8 个目标方法的包装与 stage 序列 | **待真机验证** | CPU 节点不可导入 vllm worker 模块；需在 gfx936 / 海光 DCU 双卡真机节点补测 |"
+  },
+  {
+   "file": "acceptance/reports/layer_diff_report.md",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "> **重要声明**: 本报告使用固定 seed 的**随机权重**，比对的是两条 CPU 实现路径是否数学等价。**这不是真实权重精度验收**；真实权重精度、算子 GEMM/注意力数值正确性必须在真机（gfx936/DCU）上验证。"
+  },
+  {
+   "file": "acceptance/reports/production_compile_audit.md",
+   "line": 6,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "- 生产算子构建：`hipcc --offload-arch=gfx936 -O3 -std=c++17 -fPIC -shared`（tools/build_ops.sh）。"
+  },
+  {
+   "file": "acceptance/reports/production_compile_audit.md",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "--targets=hipv4-amdgcn-amd-amdhsa--gfx936 --type=o"
+  },
+  {
+   "file": "acceptance/reports/production_compile_audit.md",
+   "line": 33,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 矩阵核：gfx936 用 `v_mmac`（intrinsic: llvm.amdgcn.mmac.f32.16x16x16bf16/16f16）。"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# A06 gfx936 ISA 静态审计报告（生产口径 -O3 修正基线）"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 机器可读清单：`acceptance/reports/hsaco_manifest.json`；生产库解包证据：`acceptance/evidence/hsaco_gfx936/production_libq4moe.json`。"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "3. **矩阵核关键词**：旧器只统计 `v_mfma`；gfx936 的 DCU 方言是 `v_mmac`，本次主统计 `v_mmac`，并补 `v_pk_fma`/`v_pk_mul`/`v_dot`/`v_mac` 桶。"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 60,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 这些库在 registry 中为候选（`b01.gemv_dispatch` / `b04.moe_grouped` / `b05.gdn_decode`），`default_policy=AUTO`，但 gfx936 验收记录 `correct=False / stable=False / perf_ok=Fal"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 124,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936 每工作组 LDS 上限需在真机/平台手册最终核实；当前最大 18944 B，未见越界迹象。"
+  },
+  {
+   "file": "acceptance/reports/isa_audit.md",
+   "line": 140,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "4. **正确性前置**：`libq4*.so` 为 FP16 签名，BF16 模型下不得启用；任何候选库接入前先补 dtype 匹配与 gfx936 验收记录。"
+  },
+  {
+   "file": "acceptance/reports/fusion_opportunities.md",
+   "line": 109,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "源码：`ops/gfx906/src/ple/`（`ple_shortconv.hip`、`ngram_transfer.hip`、`ple_mtp.hip`）。阶段：ngram 查表 / 转移 → key/value 投影 → 三路归一（query/key/conv）→ 空洞短卷积。归一与短卷积当前为分段 HIP k"
+  },
+  {
+   "file": "acceptance/reports/fusion_opportunities.md",
+   "line": 301,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **gfx936 调优**：BoltOPs fused_moe 在 gfx936 上对 E256/N512/K2048/topk8 的 TP2 形状**无专项 autotune 配置**，上线前需真机窗口选优（见 boltops_integration.md §4）。"
+  },
+  {
+   "file": "acceptance/reports/fusion_opportunities.md",
+   "line": 307,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. **decode step 实际 launch 次数**：本报告推算 ≈1218 次/step；需 rocProfiler / torch profiler 在 gfx936 真机计数，区分 GEMM / 逐点 / 集合通信。"
+  },
+  {
+   "file": "acceptance/reports/fusion_opportunities.md",
+   "line": 310,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "4. **BoltOPs 后端数值与性能**：BF16 权重 / 激活对拍、gfx936 HSACO 编译与专项 autotune（当前 HSACO 离线未通，待真机）。"
+  },
+  {
+   "file": "acceptance/reports/vram_threshold_gap.md",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 目标环境：Qwen4-35B-A3B，BF16，TP2，海光 gfx936 BW×2，`enforce_eager=True`"
+  },
+  {
+   "file": "acceptance/reports/baseline_freeze_bf16_tp2.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# C04 BF16 TP2 基线冻结（Qwen4-35B-A3B，gfx936）"
+  },
+  {
+   "file": "acceptance/reports/baseline_freeze_bf16_tp2.md",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 硬件目标 | 海光 gfx936 BW，单卡 63.98 GiB |"
+  },
+  {
+   "file": "acceptance/reports/baseline_freeze_bf16_tp2.md",
+   "line": 78,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| `HSA_FORCE_FINE_GRAIN_PCIE` | 1 | gfx936：RCCL all-reduce 缺细粒度 PCIe 映射会挂起 |"
+  },
+  {
+   "file": "acceptance/reports/baseline_freeze_bf16_tp2.md",
+   "line": 112,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- `HSA_FORCE_FINE_GRAIN_PCIE=1`（gfx936 RCCL 依赖）。"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| G1 | 通过 | 2.1 | gfx936 x2, 64.0 GiB/card, 80 CU |"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 63,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "摘要：arch=gfx936，card_count=2，dtk=/opt/dtk"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 69,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"arch\": \"gfx936\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 71,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"rocminfo\": \"gfx936\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 74,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"torch\": \"gfx936\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 81,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"arch\": \"gfx936:sramecc+:xnack-\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 88,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"arch\": \"gfx936:sramecc+:xnack-\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 116,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "摘要：probe={\"arch\":\"gfx936:sramecc+:xnack-\",\"wave\":64,\"cu\":80}"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-003536.md",
+   "line": 122,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"probe\": \"{\\\"arch\\\":\\\"gfx936:sramecc+:xnack-\\\",\\\"wave\\\":64,\\\"cu\\\":80}\","
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005028.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005028.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005028.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005702.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 双卡验收报告"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005702.md",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 0：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/acceptance-20261211-005702.md",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 卡 1：BW，gfx936:sramecc+:xnack-，80 CU，63.98 GiB"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=    0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=    0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=    0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=   201 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  2034 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  1722 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  1088 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=   201 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=    0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=    0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=    0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=    0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=    0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=    0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=    0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=    0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397589.summary.txt",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/memory_audit.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# B15–B26 内存 / 通信审计报告（Qwen4-35B-A3B, gfx936, TP2）"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# A06 矩阵核专项结论（gfx936：DCU `v_mmac`，标准 `v_mfma` 不可用）"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 生产库证据：`acceptance/evidence/hsaco_gfx936/production_libq4moe.json`（解包 `$HOME/moe_dev.s`，未重新解包）。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 12,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**生产 `libq4moe.so` 的 2874 条指令中，矩阵乘由 `v_pk_fma_f32` 承担（74 条，占 2.57%），`v_mmac`/`v_mfma`/`v_dot`/`v_mac` 全部为 0；该库是 FP16（`__half`）签名的 registry 候选，未通过 gfx936 验收、不在生产"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 31,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 三个候选库 `libq4gemv/libq4moe/libq4gdn.so` 内核签名全部为 `__half`。**BF16 模型下若 registry 启用，输入按 FP16 解释即数值错误**；在补齐 dtype 匹配与 gfx936 验收记录前，不得作为 BF16 优化路径上线。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 32,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- registry 记录：`b01.gemv_dispatch` / `b04.moe_grouped` / `b05.gdn_decode`，`default_policy=AUTO`，但 gfx936 验收 `correct=False / stable=False / perf_ok=False`（\"gfx93"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 33,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 生产 MoE 默认路径：vLLM `vendor_patches/vllm_fl/ops/fused_moe`（CachedOp → vllm_fl dispatch，Triton/FlagGems），与 `libq4*.so` 候选相互独立。BoltOPs（HYGON-AI/BoltOPs）已按 gfx936 实"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 35,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "## 2. (a) gfx936 后端到底有没有标准 MFMA？"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 40,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936-insts   - Additional instructions for GFX936."
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 47,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "`mai-insts` 不在 gfx936 默认指令集包内；DCU 矩阵能力由 `mmop2/mmop3` + `matrix_load` 提供。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 49,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "### 2.2 llvm-mc 实测汇编（`-triple=amdgcn-amd-amdhsa -mcpu=gfx936`）"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 62,
+   "category": "other",
+   "arch": [
+    "906",
+    "90a",
+    "936",
+    "942"
+   ],
+   "code": "- `v_mfma` 报 not supported；`v_mmac` 报 invalid operand（特性在、操作数布局不符）。对照组 `v_mmac` 在 gfx906/gfx90a/gfx942 上均 not supported，印证 mmop2 为 gfx936（DCU）专属。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 63,
+   "category": "other",
+   "arch": [
+    "90a",
+    "936"
+   ],
+   "code": "- 强制叠加 `-mattr=+mai-insts` / `+gfx90a-insts` 后 `v_mfma` **仍被拒**，说明门禁深于特性开关，标准 mAI 无法靠加选项在 gfx936 打开。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 67,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- `$Q4DTK/include/du_mma.hpp:67`：`#define __DU_MMA_F32_16x16x16BF16(a,b,c) __builtin_amdgcn_mmac_f32_16x16x16bf16((a),(b),(c))`（`__gfx936__` 分支）。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 69,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 预处理器实测 gfx936 目标 `__gfx936__=1`、`__AMDGCN_WAVEFRONT_SIZE=64`。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 71,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "## 3. (b) llvm-mca 是否有 gfx936 调度模型？"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 73,
+   "category": "comment",
+   "arch": [
+    "90a",
+    "936",
+    "942"
+   ],
+   "code": "**没有。** 同一段 100 条 `s_nop` 程序在 gfx936/gfx90a/gfx942 上给出完全相同的通用回退："
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 79,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "无 gfx936 专属流水线宽度/资源表；离线不能用 mca 估真实周期/占用，此类判断必须真机 profiling。注意 mca 三元组参数为 `--mtriple=amdgcn-amd-amdhsa`（非 `-triple`）。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 88,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| (iv) gfx936 后端不暴露标准 MFMA | **成立** | `mai-insts` 不在 gfx936 包；MC 拒绝标准 `v_mfma`；叠加特性仍拒绝。 |"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 96,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "标准 ROCm mAI（`v_mfma_f32/i32/f64`、bf16/fp8 mAI）在 gfx936 + DTK 26.04 上无法汇编/lowering；换写法、换 `-mattr` 均不能解除。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 100,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "诊断对象：`ops/gfx906/src/gemm/gemm_dumma.hip`（`gemm_bf16_dumma_kernel`）。IR 取自离线基线作业工作目录 `$HOME/q4work/a06-manifest-1397824/gemm_gemm_dumma.ll`。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 113,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "离线两段式工具链（`clang++ -emit-llvm` → `llc -march=amdgcn -mcpu=gfx936`）重卷作业 `1397913` 复核各 llc 优化级别："
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 155,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. **点积指令**：`v_dot2_f32_f16`、`v_dot4_i32_i8` gfx936 可汇编，可作小通道聚合点积过渡（数值/吞吐待真机）。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 162,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- [ ] `gemm_bf16_dumma_kernel` 及 mmac 变体在真实 gfx936 DCU 上的数值正确性（bf16 输入、fp32 累加、fp32 输出；容差见 `acceptance/checks_a06/dumma_shapes.json` 与 `ref_gemm_dumma.py`）。"
+  },
+  {
+   "file": "acceptance/reports/matrix_core_finding.md",
+   "line": 166,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- [ ] `libq4*.so` FP16 签名在 BF16 模型下的错配风险复测；任何 registry 启用前补齐 dtype 匹配与 gfx936 验收记录。"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 架构目标：gfx936:sramecc+:xnack-，DTK 26.04，编译 `-O3 -std=c++17 -fPIC -shared`"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "状态档位：**已实现**（代码落库）/ **CPU 已验证**（pytest 真算通过）/ **编译已验证**（离线编到 gfx936 出产物并审计）/ **待真机验证**（需 DCU 实跑）/ **待 16GB 卡验证**（受显存容量限制）。"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 92,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "## 5. 编译产物审计（离线 gfx936，`compile_audit_b12.py` → `audit_b12.json`）"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 94,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "管线：`.hip --clang++ -x hip --cuda-device-only -O3 -S -emit-llvm--> .ll --llc -mcpu=gfx936--> .o --readelf/objdump--> 清单`。未开设备、未载权重。"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 127,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- `ops/gfx906/src/engram/engram_gather.hip`"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 128,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- `ops/gfx906/src/mtp/mtp_verify.hip`"
+  },
+  {
+   "file": "acceptance/reports/engram_mtp_ple_audit.md",
+   "line": 129,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- `ops/gfx906/src/ple/ple_shortconv.hip`"
+  },
+  {
+   "file": "acceptance/reports/full_regression_report.md",
+   "line": 198,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "1. 真机 gfx936 上 torch / vllm / triton 全链路导入与 HSA 初始化、设备枚举。"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# Qwen4-35B-A3B @ gfx936 BW 双卡 — 第一阶段末 / 第二阶段 整合验收报告"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 52,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 12 | `2b7cb92` | feat | A06 gfx936 离线 ISA 基线 + 矩阵核发现 |"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 58,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 6 | `d740bd9` | feat | **首个真正发射矩阵核的 gfx936 内核** |"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 65,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**已有 tag**：`gfx936-acceptance-v1`（来源未确认，本轮未打新 tag，见 §9）。"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 132,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| **T2 Triton HCU** | **已证能发矩阵核** | Job 1397930：容器内 HCU Triton 3.6.0 + 海光 fork clang-18 离线编译 gfx936 成功，LLIR 层 `v_mmac=5`、amdgcn 层 `v_mmac=4` |"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 134,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| **T3 海光官方库** | 有 gfx936 实测 | hipBLAS / BoltOPs；BoltOPs 官方锚点 E256/N512/K2048/topk8、INT8 权重 + BF16 激活 SiLU、**M=1 → 47.519 µs** |"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 147,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "### 4.6 B12 校准基准（BoltOPs 官方 gfx936 实测，2026-09-20）"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 149,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "来源：`/home/user/BoltOPs/docs/ops/fused_moe/performance_report_qwen35_20260919.md`、`performance_report.md`（含 Aiter 对比，gfx936 上 BoltOPs 多数形状 +3%~20%）。"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 157,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**gfx936 HBM copy ceiling = 1.35 TB/s**；`hc_combine_norm` 实测 **1.22 TB/s = 90% ceiling**（BW151 数据）。"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 195,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**N/A 清单（缺什么已列明）**：HBM spec 标称带宽与代际位宽、4 KiB RCCL 小消息延迟、decode 逐元素实测吞吐、MTP 真机接受率、T1/T2 的 MoE 实测 µs、N-gram 侧流字节数与 PCIe 代际、gated residual 小 GEMM 与 QSA gfx936/TP2 实"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 201,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 达成：#3 固定解释器、#4 三 .so 符号可解析、#6 RCCL+FINE_GRAIN、#8 CPU 可导入、#11 进程回收、#12 双卡身份一致（2×gfx936 80CU 63.98GiB）、#15 服务环境变量"
+  },
+  {
+   "file": "acceptance/reports/integration_report.md",
+   "line": 265,
+   "category": "other",
+   "arch": [
+    "906",
+    "936"
+   ],
+   "code": "- **编译级别对照 + 架构隔离**：待回报（-O0/-O2/-O3 三级别 ISA 对比、gfx906/gfx936 不互相污染判定）"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   469 mfma=    0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   918 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=  1000 mfma=    0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 7,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   819 mfma=    0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=  1572 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  2103 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/gemm/gemm_bench.hip     k= 0 ins=   201 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/gemv/gemv_bench.hip     k= 8 ins=  2034 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 13,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gdn_api.hip       k= 6 ins=  1722 mfma=    0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4gemv_api.hip      k= 3 ins=  1088 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 15,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/lib/q4moe_api.hip       k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 16,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAIL ops/gfx906/src/lib/q4ops_smoke.hip     k= 0 ins=   201 mfma=    0 scratch=0B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 18,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/expert_pipe.hip     k= 1 ins=   644 mfma=    0 scratch=424B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_grouped.hip     k= 9 ins=  3064 mfma=    0 scratch=504B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 20,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/moe/moe_mlp.hip         k= 5 ins=  1124 mfma=    0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/fc_rows.hip         k= 2 ins=   795 mfma=    0 scratch=392B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 22,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/state_v2.hip        k= 1 ins=   442 mfma=    0 scratch=264B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_multi.hip    k=20 ins=  6916 mfma=    0 scratch=952B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 24,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/mtp/verify_tmpl.hip     k= 4 ins=  1485 mfma=    0 scratch=376B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 25,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_host.hip      k= 1 ins=   216 mfma=    0 scratch=112B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ngram_transfer.hip  k= 1 ins=   263 mfma=    0 scratch=144B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/ple/ple_mtp.hip         k= 7 ins=  1017 mfma=    0 scratch=248B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/attn64.hip          k= 3 ins=  1301 mfma=    0 scratch=488B"
+  },
+  {
+   "file": "acceptance/reports/p3-1397592.summary.txt",
+   "line": 29,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "OK   ops/gfx906/src/qsa/qsa_ops.hip         k= 2 ins=   789 mfma=    0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/bench/bw_bench.hip      k= 4 ins=   188 mfma=0 mmac=0 scratch=288B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/diag/router_diag.hip    k= 4 ins=   658 mfma=0 mmac=0 scratch=280B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 8,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/diag/router_fp32.hip    k= 3 ins=   524 mfma=0 mmac=0 scratch=296B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 10,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/diag/router_v2.hip      k= 2 ins=   357 mfma=0 mmac=0 scratch=312B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/fuse/fuse_ops.hip       k= 7 ins=   894 mfma=0 mmac=0 scratch=440B"
+  },
+  {
+   "file": "acceptance/reports/a06-1397649.audit.summary.txt",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "FAILED    ops/gfx906/src/gdn/gdn_ops.hip         k= 7 ins=  1806 mfma=0 mmac=0 scratch=704B"
+  },
+  {
+   "file": "acceptance/reports/real_machine_runbook.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# 真机窗口操作手册（gfx936 双卡 TP2 准入验收）"
+  },
+  {
+   "file": "acceptance/reports/real_machine_runbook.md",
+   "line": 26,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 4 | 算子库齐备 | A | `release/lib_gfx936/` 三个 `.so` 存在，符号可解析（G2 复核） |"
+  },
+  {
+   "file": "acceptance/reports/real_machine_runbook.md",
+   "line": 34,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 12 | 双卡身份一致 | C | 双来源一致报告 `gfx936`；两卡同型号、VRAM 一致；卡数 ≥2（TP2） |"
+  },
+  {
+   "file": "acceptance/reports/real_machine_runbook.md",
+   "line": 130,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 双卡型号/显存/架构一致，且为 gfx936（条件 12）。"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 14,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| gfx936 离线编译 | **部分 CPU 已验证** | import 成功；HSACO 未通，IR 级 hcu.mmac=4；见 §5 |"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 90,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 量化 | 无 | FP8 W8A8；INT8 W8A8 / W8A16；INT4 W4A16 / W4A8；MXFP4 W4A8；MXFP8；`per_channel_quant`、`block_shape`、ue8m0 | 模型本身不量化，无需启用；**gfx936 不支持 FP8** |"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 93,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 形状 E256/N512/K2048/topk8 | 同上 | 内核支持；gfx936 无该形状精确 tuned 配置 | 见下 |"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 95,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "**gfx936 配置覆盖**（`docs/ops/fused_moe/model_matrix.md`，`qwen3.5_35b_a3b` BF16）："
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 113,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "| 最小 BF16 tl.dot → gfx936 HSACO | **离线未成功**：HSACO 链接阶段未产出汇编文件（`HSACOError: File operation failed .../tmp/tmp*.amdgcn`）；clang 汇编/OCML 链路在该 CPU 环境未打通 |"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 128,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "最接近目标形状（E256/N512/K2048/topk8，gfx936，BF16 激活，INT8 通道权重）M=1 ≈ **47.519 µs/MoE 调用**；纯 BF16 W16A16 预计更慢。5.5 tok/s 端到端目标对应单 token ≈181.8 ms，MoE 仅其中一段。"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 137,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- 现状：`ops/gfx906/src/ple/{ngram_host,ngram_transfer,ple_mtp}.hip` 骨架。"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 143,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "- 现状：`ops/gfx906/src/mtp/{verify_multi,state_v2,fc_rows,verify_tmpl}.hip` 骨架。"
+  },
+  {
+   "file": "acceptance/reports/boltops_integration.md",
+   "line": 164,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- KDA / MLA / QSA / Triangle Attention / MQA logits 在 gfx936 实测。"
+  },
+  {
+   "file": "acceptance/reports/perf_candidates.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# C06 性能候选配置与回退方案（gfx936 / BW1000，Qwen4-35B-A3B，TP2）"
+  },
+  {
+   "file": "acceptance/reports/perf_candidates.md",
+   "line": 30,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **改动点**：MoE 分组 GEMM 后端在 vLLM `vllm_fl` dispatch（Triton/FlagGems，默认）与 BoltOPs 已调优 `fused_experts`（gfx936 BF16，E256/N512/K2048/topk=8 有官方锚点）之间切换。"
+  },
+  {
+   "file": "acceptance/reports/perf_candidates.md",
+   "line": 34,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **回退判定条件**：任一项命中即回退——(a) 数值超差超过门禁 atol/rtol；(b) gfx936 验收记录 `correct/stable/perf_ok` 非真；(c) 真机 decode 吞吐不高于基线；(d) 启动/精度探针失败。"
+  },
+  {
+   "file": "acceptance/reports/perf_candidates.md",
+   "line": 41,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- **风险**：`gemm_dumma` VGPR 243（占用率仅约 3 wave/SIMD，见 roofline §4）；mmac 仅 bf16/f16 一路离线打通；FP16 签名库在 BF16 模型下错配即数值错误；未做 gfx936 验收。"
+  },
+  {
+   "file": "acceptance/checks_a06/production_fatbin_audit.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"Read-only audit of the already-unpacked libq4moe.so fatbin (gfx936)."
+  },
+  {
+   "file": "acceptance/checks_a06/production_fatbin_audit.py",
+   "line": 19,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "SO = REPO / \"release\" / \"lib_gfx936\" / \"libq4moe.so\""
+  },
+  {
+   "file": "acceptance/checks_a06/production_fatbin_audit.py",
+   "line": 21,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "OUT = REPO / \"acceptance\" / \"evidence\" / \"hsaco_gfx936\" / \"production_libq4moe.json\""
+  },
+  {
+   "file": "acceptance/checks_a06/ref_gemm_dumma.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"CPU reference and comparison harness for the gfx936 DUMMA BF16 GEMM."
+  },
+  {
+   "file": "acceptance/checks_a06/ref_gemm_dumma.py",
+   "line": 5,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936 DCU, and this repository's offline Slurm jobs are CPU-only. It is landed"
+  },
+  {
+   "file": "acceptance/checks_a06/ref_gemm_dumma.py",
+   "line": 9,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "Kernel contract (see ops/gfx906/src/gemm/gemm_dumma.hip):"
+  },
+  {
+   "file": "acceptance/checks_a06/diag_dumma.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"B01 diagnostic: compile one gfx936 source and capture where the matrix MMA"
+  },
+  {
+   "file": "acceptance/checks_a06/diag_dumma.py",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/checks_a06/diag_dumma.py",
+   "line": 35,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/checks_a06/diag_dumma.py",
+   "line": 101,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "rc, _, err = run([LLC, \"-march=amdgcn\", \"-mcpu=gfx936\", \"-filetype=obj\","
+  },
+  {
+   "file": "acceptance/checks_a06/reroll_probe.py",
+   "line": 17,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/checks_a06/reroll_probe.py",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/checks_a06/reroll_probe.py",
+   "line": 61,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "llc_argv = [LLC, \"-march=amdgcn\", \"-mcpu=gfx936\", \"-filetype=obj\"]"
+  },
+  {
+   "file": "acceptance/checks_c01/abi_scan.py",
+   "line": 63,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"/public/home/ac9nhstknb/q4main/release/lib_gfx936\"))"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"Offline HSACO/ISA audit for gfx936, CPU node, no GPU/DCU requested."
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 45,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936\""
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 83,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "gcnArchName = \"gfx936\""
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 84,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "arch_name = \"gfx936\""
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 85,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "name = \"gfx936\""
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 130,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "target = GPUTarget(\"hip\", \"gfx936\", 64)"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_probe.py",
+   "line": 483,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "so = REPO / \"release\" / \"lib_gfx936\" / \"libq4moe.so\""
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# gfx936 离线 HSACO 汇编阶段取证：`.amdgcn` 缺失根因 + BoltOPs MoE 内核矩阵核证据"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "2. **官方 BoltOPs MoE 内核在 gfx936 上用了矩阵核**：基线形状配置（E256/N512/K2048/topk8、BF16、BLOCK_M16/N64/K128）IR 层检出 **8 个 `llvm.hcu.mmac.f32.16x16x16.bf16` 调用点、0 个 `hcu.mfma`**"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 17,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "最小 BF16 `tl.dot` 内核经 `triton.compiler.compile(ASTSource(...), target=GPUTarget(\"hip\",\"gfx936\",64))` 离线编译，在 HCU 后端 amdgcn 汇编阶段失败。"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 30,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "-target amdgcn-amd-amdhsa -mcpu=gfx936:xnack- -O3 \\"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 63,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "- **arch 串不匹配（`gfx936:sramecc+:xnack-` vs `gfx936`）**：排除。命令行用 `-mcpu=gfx936:xnack-`；clang17 去掉 HCU 开关后同参数出汇编；llc 用 `-mcpu=gfx936` 出对象正常。"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 116,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "- 对照结论：**BoltOPs 基线形状 MoE 内核在 gfx936 的 IR 层发射了 HCU mmac（8 调用点/ K 步），生产 `libq4moe.so` 未发射任何 mmac/mfma 调用点**；两者矩阵核路径选择不同。"
+  },
+  {
+   "file": "acceptance/checks_hsaco/hsaco_assembly_finding.md",
+   "line": 132,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "- 离线审计旁路：IR 落缓存后直接 `aillvm/bin/llc -march=amdgcn -mcpu=gfx936 -filetype=obj`，不要再走 `llvm/bin/llc`（后者会把 `hcu.mmac` 静默标量化，给出 0 mmac 的误导结果）。"
+  },
+  {
+   "file": "acceptance/tests/test_report.py",
+   "line": 19,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "{\"index\": 0, \"name\": \"gfx936\", \"arch\": \"gfx936:xnack-\","
+  },
+  {
+   "file": "acceptance/tests/test_report.py",
+   "line": 21,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "{\"index\": 1, \"name\": \"gfx936\", \"arch\": \"gfx936:xnack-\","
+  },
+  {
+   "file": "acceptance/tests/test_report.py",
+   "line": 30,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "\"detail\": \"gfx936 x2\", \"metrics\": {\"cu\": 80},"
+  },
+  {
+   "file": "acceptance/tests/test_report.py",
+   "line": 51,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "assert \"# gfx936 双卡验收报告\" in text"
+  },
+  {
+   "file": "acceptance/tests/test_report.py",
+   "line": 55,
+   "category": "test_constant",
+   "arch": [
+    "936"
+   ],
+   "code": "assert \"gfx936\" in text"
+  },
+  {
+   "file": "acceptance/slurm/triton_gfx936_probe.py",
+   "line": 1,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"Offline-compile a BF16 dot through Triton for gfx936 and inspect the codegen."
+  },
+  {
+   "file": "acceptance/slurm/triton_gfx936_probe.py",
+   "line": 6,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "llvm.amdgcn.mmac (the gfx936 matrix core) for a BF16 dot?"
+  },
+  {
+   "file": "acceptance/slurm/triton_gfx936_probe.py",
+   "line": 95,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "target = GPUTarget(\"hip\", \"gfx936\", 64)"
+  },
+  {
+   "file": "acceptance/slurm/triton_gfx936_probe.py",
+   "line": 123,
+   "category": "directory_path",
+   "arch": [
+    "936"
+   ],
+   "code": "out = os.environ.get(\"Q4_TRITON_REPORT\", \"/tmp/triton_gfx936_report.json\")"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"A06: full HSACO compilation + gfx936 MFMA/ISA audit."
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "acceptance/evidence/hsaco_gfx936 and acceptance/reports. It reuses the source"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 6,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "(24 .hip sources under ops/gfx906/src)."
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 11,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "--(llc -march=amdgcn -mcpu=gfx936 -filetype=obj)--> .o"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 12,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "--(ld.lld -shared)--> .hsaco (gfx936 code object)"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 30,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 43,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "EVIDENCE = REPO / \"acceptance\" / \"evidence\" / \"hsaco_gfx936\""
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 45,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_hsaco_audit.py",
+   "line": 88,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "argv = [LLC, \"-march=amdgcn\", \"-mcpu=gfx936\", \"-filetype=obj\", ll, \"-o\", obj]"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mmac_probe.py",
+   "line": 3,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "Records whether __builtin_amdgcn_mmac_* lowers to v_mmac_* on gfx936. Evidence"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mmac_probe.py",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "goes to acceptance/evidence/hsaco_gfx936/mmac_probe.json. Audit-only; this file"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mfma_probe.sh",
+   "line": 11,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "OUT=/public/home/ac9nhstknb/q4main/acceptance/evidence/hsaco_gfx936/mc_mca_probe.txt"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mfma_probe.sh",
+   "line": 32,
+   "category": "other",
+   "arch": [
+    "906",
+    "90a",
+    "936",
+    "942"
+   ],
+   "code": "for cpu in gfx936 gfx90a gfx942 gfx906; do"
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mfma_probe.sh",
+   "line": 45,
+   "category": "other",
+   "arch": [
+    "90a",
+    "936"
+   ],
+   "code": "\"$LLC\" -march=amdgcn -mattr=help 2>&1 | grep -Ei \"mai-insts|mmop|bowen-mls|hcu-mls|gfx936-insts|gfx90a-insts|gfx940-insts\" >> \"$OUT\""
+  },
+  {
+   "file": "acceptance/gpu_offline/a06_mfma_probe.sh",
+   "line": 55,
+   "category": "other",
+   "arch": [
+    "90a",
+    "936",
+    "942"
+   ],
+   "code": "for cpu in gfx936 gfx90a gfx942; do"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "906",
+    "936"
+   ],
+   "code": "\"\"\"Compile the gfx906 sources for gfx936 offline, then audit what came out."
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 6,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "--(llc -march=amdgcn -mcpu=gfx936)--> relocatable ELF"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 16,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "* the source compiles for gfx936 at all;"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 17,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "* the emitted code object declares gfx936 and wavefront 64;"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 27,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "gfx936 in this DTK), or plain FMA is a design fact. The audit reports which"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 41,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 49,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 76,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# Build flags mirror tools/build_ops.sh (production gfx936 build):"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 106,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "return run([LLC, \"-march=amdgcn\", \"-mcpu=gfx936\", \"-filetype=obj\", ir,"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 330,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "# libq4*.so are registry candidates behind dispatch.py; on gfx936 their"
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 334,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"lib/q4gemv_api.hip\": \"b01.gemv_dispatch (AUTO, gfx936 acceptance not passed; FP16 sig)\","
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 335,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"lib/q4moe_api.hip\": \"b04.moe_grouped (AUTO, gfx936 acceptance not passed; FP16 sig)\","
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 336,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"lib/q4gdn_api.hip\": \"b05.gdn_decode (AUTO, gfx936 acceptance not passed; FP16 sig)\","
+  },
+  {
+   "file": "acceptance/gpu_offline/offline_audit.py",
+   "line": 345,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "r[\"production_note\"] = \"not in registry; first gfx936 mmac probe kernel\""
+  },
+  {
+   "file": "acceptance/gpu_offline/mmac_probe.hip",
+   "line": 1,
+   "category": "comment",
+   "arch": [
+    "936"
+   ],
+   "code": "// A06 probe: does the DCU-native matrix builtin lower to v_mmac on gfx936?"
+  },
+  {
+   "file": "acceptance/ops_cpu/triton_interpret_audit.py",
+   "line": 241,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "reasons.append(\"NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围\")"
+  },
+  {
+   "file": "acceptance/ops_cpu/reference.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "\"\"\"CPU references for the operator families the gfx906 sources implement."
+  },
+  {
+   "file": "acceptance/tools/env_probe.sh",
+   "line": 23,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "Q4OPS=${Q4OPS:-$Q4HOME/q4main/release/lib_gfx936}"
+  },
+  {
+   "file": "acceptance/checks_boltops/boltops_offline_probe.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"BoltOPs offline-compile probe for gfx936 (CPU node, inside apptainer)."
+  },
+  {
+   "file": "acceptance/checks_boltops/boltops_offline_probe.py",
+   "line": 4,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "(hip, gfx936), which does not require a device."
+  },
+  {
+   "file": "acceptance/checks_boltops/boltops_offline_probe.py",
+   "line": 130,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "target = GPUTarget(\"hip\", \"gfx936\", 64)"
+  },
+  {
+   "file": "acceptance/checks_b12/test_engram.py",
+   "line": 47,
+   "category": "comment",
+   "arch": [
+    "906"
+   ],
+   "code": "# constant VOC=1250028 (ops/gfx906/src/ple/ngram_host.hip:16)."
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"\"\"B12/B13/PLE offline gfx936 compile audit (CPU-only, no accelerator)."
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 6,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "--(llc -march=amdgcn -mcpu=gfx936 -filetype=obj)--> .o"
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 28,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 40,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "EVIDENCE = REPO / \"acceptance\" / \"evidence\" / \"hsaco_gfx936_b12\""
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 41,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/checks_b12/compile_audit_b12.py",
+   "line": 186,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "rc2, _, err2 = run([LLC, \"-march=amdgcn\", \"-mcpu=gfx936\","
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 6,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "clang++ -x hip --offload-arch=gfx936:sramecc+:xnack- --cuda-device-only"
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 8,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "llc -march=amdgcn -mcpu=gfx936 <level> -filetype=obj  ->  relocatable ELF"
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 30,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "SRC = REPO / \"ops\" / \"gfx906\" / \"src\""
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 36,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "ARCH = \"gfx936:sramecc+:xnack-\""
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 162,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "\"pipeline\": \"clang++ -S -emit-llvm (IR @ -O3) -> llc -mcpu=gfx936 <level> -filetype=obj\","
+  },
+  {
+   "file": "acceptance/checks_isa/isa_levels.py",
+   "line": 189,
+   "category": "compile_target",
+   "arch": [
+    "936"
+   ],
+   "code": "llc_argv = [LLC, \"-march=amdgcn\", \"-mcpu=gfx936\", lv,"
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 1,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "\"\"\"Static architecture-isolation audit: do gfx906-era sources/artifacts leak into"
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 2,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "the gfx936 production target?"
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 141,
+   "category": "other",
+   "arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "code": "\"note\": \"TARGET defaults to gfx936 but accepts gfx906/gfx928/gfx936/multi.\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 148,
+   "category": "other",
+   "arch": [
+    "906",
+    "936"
+   ],
+   "code": "\"note\": \"OUT=release/lib_${TARGET}; gfx906 and gfx936 writes never share a dir.\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 155,
+   "category": "other",
+   "arch": [
+    "906",
+    "928",
+    "936"
+   ],
+   "code": "\"note\": \"lib_multi/*.so carry gfx906+gfx928+gfx936 in one file; runtime must \""
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 156,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"never load lib_multi into the gfx936-only lib dir. See artifacts snapshot.\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 160,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "\"check\": \"No runtime branch selects a kernel by a gfx906 device-name string\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 176,
+   "category": "other",
+   "arch": [
+    "906",
+    "936"
+   ],
+   "code": "\"check\": \"ops/gfx906 directory name vs actual gfx936 target: source-level coupling\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 179,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "\"note\": \"Directory/legacy source name says gfx906 while the production offload \""
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 180,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"target is gfx936. engram_gather / ple_shortconv are arch-agnostic; \""
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 182,
+   "category": "other",
+   "arch": [
+    "906",
+    "926"
+   ],
+   "code": "\"matrix core, whose header gates to gfx926/928/936/938 (not gfx906). \""
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 198,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"check\": \"Runtime library resolution points only at lib_gfx936\","
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 201,
+   "category": "other",
+   "arch": [
+    "936"
+   ],
+   "code": "\"note\": \"Q4OPS and q4ctl op_lib_dir both resolve to release/lib_gfx936; the \""
+  },
+  {
+   "file": "acceptance/checks_isa/arch_isolation_scan.py",
+   "line": 202,
+   "category": "other",
+   "arch": [
+    "906"
+   ],
+   "code": "\"lib_gfx906 and lib_multi trees are not on the default load path.\","
+  }
+ ]
+}
