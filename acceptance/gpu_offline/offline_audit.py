@@ -224,7 +224,17 @@ def audit_one(src: Path, work: Path):
     kernels, meta_err = metadata(obj)
     rec["kernels"] = kernels
     if not kernels:
-        rec["failures"].append("no kernel metadata" + (f": {meta_err}" if meta_err else ""))
+        # A host driver compiles through the device front-end without emitting a
+        # kernel; that is not a failure of the source, it is a file with no
+        # device code. Anything that declares __global__ and still has no
+        # metadata is a real failure.
+        if "__global__" in text:
+            rec["failures"].append(
+                "no kernel metadata" + (f": {meta_err}" if meta_err else ""))
+        else:
+            rec["host_only"] = True
+            rec["notes"].append("host driver: compiled, no device kernel to audit")
+            return rec
 
     spans = arg_spans(obj)
     for k, args in zip(kernels, spans):
