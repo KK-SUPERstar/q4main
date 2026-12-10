@@ -1,0 +1,418 @@
+{
+ "method": {
+  "pipeline": "clang++ -S -emit-llvm (IR @ -O3) -> llc -mcpu=gfx936 <level> -filetype=obj",
+  "arch": "gfx936:sramecc+:xnack-",
+  "note": "Static instruction counts are a codegen snapshot, NOT a utilization or performance metric. mmac count can vary with codegen path and is not a matrix-core utilization indicator.",
+  "ir_optimization": "-O3 once; per-level re-roll happens in llc"
+ },
+ "kernels": [
+  {
+   "kernel": "gemm_dumma",
+   "source": "ops/gfx906/src/gemm/gemm_dumma.hip",
+   "levels": [
+    {
+     "level": "-O0",
+     "instructions": 5992,
+     "v_mmac": 32,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 40,
+     "ds_write": 32,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 32,
+     "global_store": 64,
+     "branches": 40,
+     "distinct_funcs": 1,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 111,
+      "sgpr": 42,
+      "lds_bytes": 18944,
+      "scratch_bytes": 2320,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 18944,
+        "name": "_Z22gemm_bf16_dumma_kernelPK14__hip_bfloat16S1_Pfiii",
+        "scratch_bytes": 2320,
+        "sgpr": 42,
+        "vgpr": 111,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": true
+    },
+    {
+     "level": "-O2",
+     "instructions": 1597,
+     "v_mmac": 32,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 38,
+     "ds_write": 32,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 32,
+     "global_store": 64,
+     "branches": 38,
+     "distinct_funcs": 1,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 243,
+      "sgpr": 90,
+      "lds_bytes": 18944,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 18944,
+        "name": "_Z22gemm_bf16_dumma_kernelPK14__hip_bfloat16S1_Pfiii",
+        "scratch_bytes": 0,
+        "sgpr": 90,
+        "vgpr": 243,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    },
+    {
+     "level": "-O3",
+     "instructions": 1597,
+     "v_mmac": 32,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 38,
+     "ds_write": 32,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 32,
+     "global_store": 64,
+     "branches": 38,
+     "distinct_funcs": 1,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 243,
+      "sgpr": 90,
+      "lds_bytes": 18944,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 18944,
+        "name": "_Z22gemm_bf16_dumma_kernelPK14__hip_bfloat16S1_Pfiii",
+        "scratch_bytes": 0,
+        "sgpr": 90,
+        "vgpr": 243,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    }
+   ]
+  },
+  {
+   "kernel": "engram_gather",
+   "source": "ops/gfx906/src/engram/engram_gather.hip",
+   "levels": [
+    {
+     "level": "-O0",
+     "instructions": 1665,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 0,
+     "ds_write": 0,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 7,
+     "global_store": 2,
+     "branches": 27,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 42,
+      "sgpr": 42,
+      "lds_bytes": 0,
+      "scratch_bytes": 192,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 0,
+        "name": "_Z22engram_hash_idx_kernelPKlS0_S0_S0_S0_S0_Pliiiiil",
+        "scratch_bytes": 192,
+        "sgpr": 42,
+        "vgpr": 42,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z20engram_gather_kernelPK14__hip_bfloat16PKlPS_iill",
+        "scratch_bytes": 80,
+        "sgpr": 42,
+        "vgpr": 41,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": true
+    },
+    {
+     "level": "-O2",
+     "instructions": 523,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 0,
+     "ds_write": 0,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 7,
+     "global_store": 2,
+     "branches": 19,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 48,
+      "sgpr": 59,
+      "lds_bytes": 0,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 0,
+        "name": "_Z22engram_hash_idx_kernelPKlS0_S0_S0_S0_S0_Pliiiiil",
+        "scratch_bytes": 0,
+        "sgpr": 54,
+        "vgpr": 43,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z20engram_gather_kernelPK14__hip_bfloat16PKlPS_iill",
+        "scratch_bytes": 0,
+        "sgpr": 59,
+        "vgpr": 48,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    },
+    {
+     "level": "-O3",
+     "instructions": 523,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 0,
+     "v_fmac": 0,
+     "ds_read": 0,
+     "ds_write": 0,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 7,
+     "global_store": 2,
+     "branches": 23,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 48,
+      "sgpr": 59,
+      "lds_bytes": 0,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 0,
+        "name": "_Z22engram_hash_idx_kernelPKlS0_S0_S0_S0_S0_Pliiiiil",
+        "scratch_bytes": 0,
+        "sgpr": 54,
+        "vgpr": 43,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z20engram_gather_kernelPK14__hip_bfloat16PKlPS_iill",
+        "scratch_bytes": 0,
+        "sgpr": 59,
+        "vgpr": 48,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    }
+   ]
+  },
+  {
+   "kernel": "ple_shortconv",
+   "source": "ops/gfx906/src/ple/ple_shortconv.hip",
+   "levels": [
+    {
+     "level": "-O0",
+     "instructions": 2071,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 27,
+     "v_fmac": 18,
+     "ds_read": 12,
+     "ds_write": 8,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 13,
+     "global_store": 3,
+     "branches": 50,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 42,
+      "sgpr": 42,
+      "lds_bytes": 8192,
+      "scratch_bytes": 192,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 8192,
+        "name": "_Z15ple_gate_kernelPK14__hip_bfloat16S1_S1_S1_S1_S1_PS_S2_iiif",
+        "scratch_bytes": 160,
+        "sgpr": 42,
+        "vgpr": 42,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z18ple_conv_dw_kernelPK14__hip_bfloat16S1_S1_S1_PS_iiiii",
+        "scratch_bytes": 192,
+        "sgpr": 42,
+        "vgpr": 41,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": true
+    },
+    {
+     "level": "-O2",
+     "instructions": 765,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 27,
+     "v_fmac": 21,
+     "ds_read": 12,
+     "ds_write": 8,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 13,
+     "global_store": 3,
+     "branches": 27,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 75,
+      "sgpr": 66,
+      "lds_bytes": 8192,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 8192,
+        "name": "_Z15ple_gate_kernelPK14__hip_bfloat16S1_S1_S1_S1_S1_PS_S2_iiif",
+        "scratch_bytes": 0,
+        "sgpr": 66,
+        "vgpr": 75,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z18ple_conv_dw_kernelPK14__hip_bfloat16S1_S1_S1_PS_iiiii",
+        "scratch_bytes": 0,
+        "sgpr": 56,
+        "vgpr": 47,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    },
+    {
+     "level": "-O3",
+     "instructions": 766,
+     "v_mmac": 0,
+     "v_mfma": 0,
+     "v_pk_fma": 0,
+     "v_fma": 27,
+     "v_fmac": 21,
+     "ds_read": 12,
+     "ds_write": 8,
+     "ds_other": 0,
+     "flat_load": 0,
+     "flat_store": 0,
+     "global_load": 13,
+     "global_store": 3,
+     "branches": 27,
+     "distinct_funcs": 2,
+     "spill_instructions": 0,
+     "resources": {
+      "vgpr": 75,
+      "sgpr": 66,
+      "lds_bytes": 8192,
+      "scratch_bytes": 0,
+      "wavefront": 64,
+      "agpr": null,
+      "kernels": [
+       {
+        "lds_bytes": 8192,
+        "name": "_Z15ple_gate_kernelPK14__hip_bfloat16S1_S1_S1_S1_S1_PS_S2_iiif",
+        "scratch_bytes": 0,
+        "sgpr": 66,
+        "vgpr": 75,
+        "wavefront": 64
+       },
+       {
+        "lds_bytes": 0,
+        "name": "_Z18ple_conv_dw_kernelPK14__hip_bfloat16S1_S1_S1_PS_iiiii",
+        "scratch_bytes": 0,
+        "sgpr": 56,
+        "vgpr": 47,
+        "wavefront": 64
+       }
+      ]
+     },
+     "spill": false
+    }
+   ]
+  }
+ ]
+}
