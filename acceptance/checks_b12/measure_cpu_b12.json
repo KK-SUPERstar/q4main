@@ -1,0 +1,36 @@
+{
+ "config": {
+  "vocab": 248320,
+  "hidden": 2048,
+  "heads": 16,
+  "head_dim": 128,
+  "ple_channels": 8192
+ },
+ "mtp": {
+  "accepted_tokens": 8,
+  "draft_positions": 30,
+  "acceptance_rate": 0.26666666666666666,
+  "fully_accepted": 1,
+  "fully_accepted_fraction": 0.125,
+  "verify_exact_match": true,
+  "hand_anchor": {
+   "accepted_tokens": 5,
+   "draft_positions": 6,
+   "acceptance_rate": 0.8333333333333334,
+   "fully_accepted": 1,
+   "fully_accepted_fraction": 0.5
+  }
+ },
+ "engram": {
+  "max_abs": 0.0078102148928791415,
+  "max_rel": 0.0020610874207118365,
+  "rows": 512,
+  "dim": 128
+ },
+ "ple": {
+  "gate_gated_max_rel": 0.0022450054672392573,
+  "gate_normed_max_rel": 0.001895956085672112,
+  "conv_max_rel": 0.0046327090142973815,
+  "bf16_eps": 0.00390625
+ }
+}
