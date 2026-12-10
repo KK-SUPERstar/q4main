@@ -1,0 +1,580 @@
+stages:
+  - quality-gate
+  - prepare
+  - build
+  - performance
+  - publish
+  - mirror
+
+variables:
+  GIT_DEPTH: "0"
+  # Set GITHUB_MIRROR_TOKEN as a masked, protected CI/CD variable (Contents: write).
+  GITHUB_MIRROR_REPO: "github.com/HYGON-AI/BoltOPs.git"
+  BASE_COMPILE_IMAGE_ROCKY_PY310: "image.sourcefind.cn:5000/dcu/admin/base/dev:rockylinux8.6-mpi5.0-gcc10.3-cmake3.29-py3.10-mkl2020.4.304"
+  BASE_COMPILE_IMAGE_ROCKY_PY312: "harbor.sourcefind.cn:5443/dcu/admin/base/dev:rockylinux8.6-mpi5.0-gcc10.3-cmake3.29-py3.12-mkl2020.4.304"
+  PIP_INDEX_URL: "http://12.12.12.201:9929/nightly/dtk2604/+simple/"
+  PIP_TRUSTED_HOST: "10.16.1.201"
+  TORCH_INDEX_URL: "http://12.12.12.201:9929/nightly/dtk2604/+simple/"
+  TRITON_INDEX_URL: "http://12.12.12.201:9929/das_nightly/dtk2604-rc4/+simple/"
+  # Torch wheels are larger than 1 GB. Tolerate transient stalls and let pip
+  # resume partial downloads instead of restarting the whole transfer.
+  PIP_DEFAULT_TIMEOUT: "600"
+  PIP_RETRIES: "10"
+  PIP_RESUME_RETRIES: "10"
+  DTK_VER: "2604"
+  DTK_PKG: "/ArchivedFile/dtk-pkg/dtk26.04/DTK-26.04-rc4-centos8-x86_64.tar.gz"
+  AICC_INSTALLER_URL: "http://42.228.13.241:18000/ai_cc/Nightly/hcu_llvm_installer.sh"
+  DEVPI_URL: "http://12.12.12.201:9929/"
+  CISMI_TIMEOUT: "3600"
+  # These two must be set as protected CI/CD secret variables in GitLab project settings.
+  devpi_nightly_user: ""
+  devpi_nightly_password: ""
+
+
+.hcu-runner:
+  tags:
+    - nmz
+  before_script:
+    # Keep the DTK/AICC setup aligned with triton-staging so both projects use
+    # the same compiler and runtime on the shared runner.
+    # Keep long package paths and URLs out of matrix job names.
+    - |
+      case "${DTK_VER}" in
+        2604) ;;
+        2610)
+          export DTK_PKG="/ArchivedFile/dtk-pkg/dtk26.10/DTK-26.10-Rocky8.6-x86_64.tar.gz"
+          export TORCH_INDEX_URL="http://12.12.12.201:9929/das_nightly/dtk2610/+simple/"
+          export TRITON_INDEX_URL="${TORCH_INDEX_URL}"
+          ;;
+        *)
+          echo "Unsupported DTK version: ${DTK_VER}" >&2
+          exit 1
+          ;;
+      esac
+      echo "DTK ${DTK_VER}; package=${DTK_PKG}; torch index=${TORCH_INDEX_URL}; general index=${PIP_INDEX_URL}"
+    - cp -f ${DTK_PKG} /opt/
+    - cd /opt && tar -xzf $(basename ${DTK_PKG}) && mv dtk-* dtk
+    - source /opt/dtk/env.sh && cd ${CI_PROJECT_DIR}
+    - |
+      case "${DTK_PKG,,}" in
+        *dtk26.04.2*|*dtk26042*) AICC_MAJOR_VERSION="2.0.0" ;;
+        *dtk26.10*|*dtk2610*) AICC_MAJOR_VERSION="2.0.0" ;;
+        *dtk26.04*|*dtk2604*) AICC_MAJOR_VERSION="1.0.0" ;;
+        *)
+          echo "Unsupported DTK package for AICC selection: ${DTK_PKG}" >&2
+          exit 1
+          ;;
+      esac
+      echo "Installing AICC ${AICC_MAJOR_VERSION} for ${DTK_PKG}"
+      curl -fsSL --retry 3 --retry-delay 2 \
+        -o /tmp/hcu_llvm_installer.sh "${AICC_INSTALLER_URL}"
+      bash /tmp/hcu_llvm_installer.sh \
+        --major "${AICC_MAJOR_VERSION}" \
+        --dtk-dir /opt/dtk
+      test -f /opt/dtk/hcu_llvm.info
+      cat /opt/dtk/hcu_llvm.info
+
+# Both Python versions use the interpreter and packages provided by their image.
+.python-env:
+  before_script:
+    - |
+      export CI_WORK_DIR="${CI_PROJECT_DIR}/.ci-work-${CI_JOB_ID}"
+      mkdir -p "${CI_WORK_DIR}"
+      echo "Using the Python ${PYTHON_VERSION} image environment"
+    - |
+      python - <<'PY'
+      import os
+      import sys
+      import sysconfig
+      from pathlib import Path
+
+      actual = f"{sys.version_info.major}.{sys.version_info.minor}"
+      assert actual == os.environ["PYTHON_VERSION"], sys.version
+      header = Path(sysconfig.get_path("include")) / "Python.h"
+      assert header.is_file(), f"Missing Python development header: {header}"
+      print(f"Python environment: {sys.executable} ({actual})")
+      PY
+
+.git-auth:
+  before_script:
+    - |
+      cat > /tmp/git-askpass.sh << 'SCRIPT'
+      #!/bin/sh
+      case "$1" in
+        *Username*) echo "gitlab-ci-token" ;;
+        *Password*) echo "$GIT_TOKEN" ;;
+      esac
+      SCRIPT
+    - chmod +x /tmp/git-askpass.sh
+    - export GIT_ASKPASS=/tmp/git-askpass.sh GIT_TERMINAL_PROMPT=0 GIT_TOKEN="${CI_JOB_TOKEN}"
+
+quality-gate:
+  stage: quality-gate
+  allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+  tags:
+    - nmz
+  before_script:
+    - !reference [.git-auth, before_script]
+  script:
+    - python -m pip install 'hygon_quality_gate[scanners]'
+    - python -m hygon_pr_gate.install_tools
+    # Fetch the target branch for incremental scanning against the MR commit.
+    - git fetch origin "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+    - quality-pr-scan --base "origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}" --head "${CI_COMMIT_SHA}"
+
+select:source:
+  stage: prepare
+  tags:
+    - nmz
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  before_script:
+    - !reference [.git-auth, before_script]
+  script:
+    - |
+      BOLTOPS_SOURCE_SHA="${CI_COMMIT_SHA}"
+      if [ "${CI_PIPELINE_SOURCE}" = "merge_request_event" ]; then
+        git fetch origin "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+        BOLTOPS_TARGET_SHA=$(git rev-parse FETCH_HEAD)
+      else
+        BOLTOPS_TARGET_SHA="${CI_COMMIT_SHA}"
+      fi
+      printf 'BOLTOPS_SOURCE_SHA=%s\n' "${BOLTOPS_SOURCE_SHA}" > source.env
+      printf 'BOLTOPS_TARGET_SHA=%s\n' "${BOLTOPS_TARGET_SHA}" >> source.env
+      echo "Source commit: ${BOLTOPS_SOURCE_SHA}"
+      echo "Target commit: ${BOLTOPS_TARGET_SHA}"
+  artifacts:
+    reports:
+      dotenv: source.env
+    expire_in: 1 day
+
+.build-wheel:
+  extends: .hcu-runner
+  image: "${BUILD_IMAGE}"
+  stage: build
+  timeout: 3h
+  needs:
+    - job: select:source
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  before_script:
+    - !reference [.hcu-runner, before_script]
+    - !reference [.git-auth, before_script]
+    - !reference [.python-env, before_script]
+    # All Python/Torch matrix jobs integrate the exact target commit selected once
+    # by select:source, matching the source selection used by HYGON-AI/lightop.
+    - |
+      test "$(git rev-parse HEAD)" = "${BOLTOPS_SOURCE_SHA}"
+      if [ "${CI_PIPELINE_SOURCE}" = "merge_request_event" ]; then
+        git config user.email "ci@local"
+        git config user.name "CI"
+        git fetch origin "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+        git cat-file -e "${BOLTOPS_TARGET_SHA}^{commit}"
+        git merge "${BOLTOPS_TARGET_SHA}" --no-edit
+      else
+        test "${BOLTOPS_SOURCE_SHA}" = "${BOLTOPS_TARGET_SHA}"
+      fi
+      echo "Source commit: ${BOLTOPS_SOURCE_SHA}"
+      echo "Target commit: ${BOLTOPS_TARGET_SHA}"
+      echo "Integrated commit: $(git rev-parse HEAD)"
+    # Keep pip from replacing the Torch/NumPy versions selected by this matrix job
+    # while resolving TileLang and its transitive dependencies.
+    - |
+      printf 'torch==%s\nnumpy==%s\n' "${TORCH_VERSION}" "${NUMPY_VERSION}" > "${CI_WORK_DIR}/constraints.txt"
+      cat "${CI_WORK_DIR}/constraints.txt"
+    # Select Torch only from its DTK-specific index. Resolve its dependencies
+    # and CI tools from the general index in the following command.
+    - python -m pip install --force-reinstall --no-deps --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TORCH_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "torch==${TORCH_VERSION}"
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" "torch==${TORCH_VERSION}" pytest PyYAML "numpy==${NUMPY_VERSION}" pandas build wheel ciupload cismi ninja
+    # Select the newest Torch-compatible Triton 3.6 build from the requested index.
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TRITON_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "triton==3.6.0"
+    - python -m pip show torch triton
+    # Match TileLang CI: apache-tvm-ffi comes from Aliyun, while the constraint
+    # makes pip choose the TileLang wheel compatible with this Torch matrix job.
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" "apache-tvm-ffi==0.1.11" -i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TRITON_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "tilelang==0.1.12" --extra-index-url https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
+    - python -m pip check
+    - python -m pip show torch triton tilelang apache-tvm-ffi numpy
+    - |
+      python - <<'PY'
+      import os
+      import sys
+      from importlib.metadata import version
+      import numpy
+      import torch
+      import triton
+
+      expected_torch = os.environ["TORCH_VERSION"]
+      actual_torch = torch.__version__.split("+", 1)[0]
+      assert actual_torch == expected_torch, (actual_torch, expected_torch)
+      # Vendor build tags are recorded in wheel metadata, not always in torch.__version__.
+      torch_package_version = version("torch")
+      assert torch_package_version.split("+", 1)[0] == expected_torch, (torch_package_version, expected_torch)
+      assert numpy.__version__ == os.environ["NUMPY_VERSION"], numpy.__version__
+      expected_dtk_tag = f"dtk{os.environ['DTK_VER']}"
+      assert expected_dtk_tag in torch_package_version, (torch_package_version, expected_dtk_tag)
+      triton_version = version("triton")
+      expected_torch_tag = "torch" + expected_torch.replace(".", "")
+      assert expected_torch_tag in triton_version, (triton_version, expected_torch_tag)
+      assert expected_dtk_tag in triton_version, (triton_version, expected_dtk_tag)
+      print(f"Validated dependency set: torch={torch.__version__}, numpy={numpy.__version__}")
+      print(f"Python runtime: {sys.executable}; version={sys.version}; prefix={sys.prefix}; base_prefix={sys.base_prefix}")
+      print(f"Torch runtime: version={version('torch')}; path={torch.__file__}")
+      print(f"Triton runtime: version={version('triton')}; path={triton.__file__}")
+      PY
+  script:
+    - GIT_COMMIT=$(git rev-parse --short=6 HEAD)
+    - export WHEEL_OUTPUT="${CI_PROJECT_DIR}/output/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}"
+    - mkdir -p "${WHEEL_OUTPUT}"
+    - bash .github/scripts/_build_hcu_wheel.sh --out-dir "${CI_WORK_DIR}/dist"
+    - CIUpload REPAIR --dtk_version ${DTK_VER} --torch_version ${TORCH_VERSION} --git_commit ${GIT_COMMIT} --outputdir "${WHEEL_OUTPUT}" -f "${CI_WORK_DIR}"/dist/*.whl
+  artifacts:
+    when: always
+    paths:
+      - output/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}/
+    expire_in: 7 days
+
+build:test-wheel:
+  extends: .build-wheel
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.10"]
+        BUILD_IMAGE: ["${BASE_COMPILE_IMAGE_ROCKY_PY310}"]
+        NUMPY_VERSION: ["1.24.3"]
+        TORCH_VERSION: ["2.10.0", "2.11.0"]
+        DTK_VER: ["2604"]
+      - PYTHON_VERSION: ["3.12"]
+        BUILD_IMAGE: ["${BASE_COMPILE_IMAGE_ROCKY_PY312}"]
+        NUMPY_VERSION: ["1.26.4"]
+        TORCH_VERSION: ["2.10.0", "2.11.0"]
+        DTK_VER: ["2604"]
+  script:
+    - !reference [.build-wheel, script]
+    - |
+      HIP_VISIBLE_DEVICES=$(CIsmi need 1 --timeout "${CISMI_TIMEOUT}")
+      test -n "${HIP_VISIBLE_DEVICES}"
+      export HIP_VISIBLE_DEVICES
+      echo "Allocated HCU: ${HIP_VISIBLE_DEVICES}"
+    - |
+      wheel_test_dir=$(mktemp -d)
+      python -m pip install --no-deps --target "${wheel_test_dir}" "${WHEEL_OUTPUT}"/*.whl
+      cp -r test "${wheel_test_dir}/test"
+      cp pyproject.toml "${wheel_test_dir}/pyproject.toml"
+      (
+        cd "${wheel_test_dir}"
+        python -m pytest test -s --tb=short -m "not slow" \
+          --junitxml="${WHEEL_OUTPUT}/boltops_test.xml"
+      )
+  artifacts:
+    reports:
+      junit: output/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}/boltops_test.xml
+
+# Temporary build-only coverage: publish this combination without test gates.
+build:wheel:dtk2610:
+  extends: .build-wheel
+  script:
+    - !reference [.build-wheel, script]
+    - echo "DTK 26.10 build-only mode; correctness and performance tests temporarily skipped"
+  variables:
+    DTK_VER: "2610"
+    PYTHON_VERSION: "3.12"
+    BUILD_IMAGE: "${BASE_COMPILE_IMAGE_ROCKY_PY312}"
+    NUMPY_VERSION: "1.26.4"
+    TORCH_VERSION: "2.11.0"
+
+performance:optest:
+  extends: .hcu-runner
+  image: "${BUILD_IMAGE}"
+  # Serialize performance jobs on this runner tag to reduce benchmark interference.
+  resource_group: boltops-performance-${RUNNER_TAG}
+  stage: performance
+  timeout: 3h
+  tags:
+    - ${RUNNER_TAG}
+  needs:
+    - job: select:source
+      artifacts: true
+    - job: build:test-wheel
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  # Reduced from 4 combos (py3.10/3.12 x torch 2.10.0/2.11.0) to one so the
+  # serialized performance stage (resource_group) stays short. Restore the
+  # dropped entries to widen coverage again.
+  parallel:
+    matrix:
+      - RUNNER_TAG: [nmz]
+        PYTHON_VERSION: ["3.12"]
+        BUILD_IMAGE: ["${BASE_COMPILE_IMAGE_ROCKY_PY312}"]
+        NUMPY_VERSION: ["1.26.4"]
+        TORCH_VERSION: ["2.13.0"]
+        DTK_VER: ["2610"]
+  before_script:
+    - !reference [.hcu-runner, before_script]
+    - !reference [.git-auth, before_script]
+    - !reference [.python-env, before_script]
+    # Use the same fixed source/target pair selected for the correctness jobs.
+    - |
+      test "$(git rev-parse HEAD)" = "${BOLTOPS_SOURCE_SHA}"
+      if [ "${CI_PIPELINE_SOURCE}" = "merge_request_event" ]; then
+        git config user.email "ci@local"
+        git config user.name "CI"
+        git fetch origin "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+        git cat-file -e "${BOLTOPS_TARGET_SHA}^{commit}"
+        git merge "${BOLTOPS_TARGET_SHA}" --no-edit
+      else
+        test "${BOLTOPS_SOURCE_SHA}" = "${BOLTOPS_TARGET_SHA}"
+      fi
+      echo "Performance source commit: ${BOLTOPS_SOURCE_SHA}"
+      echo "Performance target commit: ${BOLTOPS_TARGET_SHA}"
+      echo "Performance integrated commit: $(git rev-parse HEAD)"
+    # Protect the selected Torch/NumPy environment while installing optest and
+    # its transitive dependencies.
+    - |
+      printf 'torch==%s\nnumpy==%s\n' "${TORCH_VERSION}" "${NUMPY_VERSION}" > "${CI_WORK_DIR}/constraints.txt"
+      cat "${CI_WORK_DIR}/constraints.txt"
+    # Select Torch only from its DTK-specific index. Resolve its dependencies
+    # and CI tools from the general index in the following command.
+    - python -m pip install --force-reinstall --no-deps --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TORCH_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "torch==${TORCH_VERSION}"
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" "torch==${TORCH_VERSION}" "numpy==${NUMPY_VERSION}" pandas cismi ninja optest PyYAML
+    # Keep performance on the same newest Torch-compatible Triton 3.6 build.
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TRITON_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "triton==3.6.0"
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" "apache-tvm-ffi==0.1.11" -i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
+    - python -m pip install --constraint "${CI_WORK_DIR}/constraints.txt" --index-url "${TRITON_INDEX_URL}" --trusted-host "${PIP_TRUSTED_HOST}" "tilelang==0.1.12" --extra-index-url https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
+    - python -m pip check
+    # Install the exact repaired wheel produced and validated by build:test-wheel.
+    - |
+      set -- "${CI_PROJECT_DIR}/output/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}"/*.whl
+      test "$#" -eq 1
+      test -f "$1"
+      BOLTOPS_WHEEL="$1"
+      test -n "${BOLTOPS_WHEEL}"
+      echo "Performance wheel: ${BOLTOPS_WHEEL}"
+      python -m pip install --force-reinstall --no-deps "${BOLTOPS_WHEEL}"
+    - |
+      python - <<'PY'
+      import os
+      import sys
+      from importlib.metadata import version
+      import numpy
+      import torch
+      import triton
+
+      expected_torch = os.environ["TORCH_VERSION"]
+      actual_torch = torch.__version__.split("+", 1)[0]
+      assert actual_torch == expected_torch, (actual_torch, expected_torch)
+      # Vendor build tags are recorded in wheel metadata, not always in torch.__version__.
+      torch_package_version = version("torch")
+      assert torch_package_version.split("+", 1)[0] == expected_torch, (torch_package_version, expected_torch)
+      assert numpy.__version__ == os.environ["NUMPY_VERSION"], numpy.__version__
+      expected_dtk_tag = f"dtk{os.environ['DTK_VER']}"
+      assert expected_dtk_tag in torch_package_version, (torch_package_version, expected_dtk_tag)
+      triton_version = version("triton")
+      expected_torch_tag = "torch" + expected_torch.replace(".", "")
+      assert expected_torch_tag in triton_version, (triton_version, expected_torch_tag)
+      assert expected_dtk_tag in triton_version, (triton_version, expected_dtk_tag)
+      print(f"Performance dependency set: torch={torch.__version__}, numpy={numpy.__version__}")
+      print(f"Python runtime: {sys.executable}; version={sys.version}; prefix={sys.prefix}; base_prefix={sys.base_prefix}")
+      print(f"Torch runtime: version={version('torch')}; path={torch.__file__}")
+      print(f"Triton runtime: version={version('triton')}; path={triton.__file__}")
+      PY
+    # optest strips leading underscores from directory names. Use a safe,
+    # job-specific branch so collection cannot pick up another run's logs.
+    - export OPTEST_RUN_BRANCH="ci_performance_${RUNNER_TAG}_dtk${DTK_VER}_py${PYTHON_VERSION}_torch${TORCH_VERSION}_${CI_JOB_ID}"
+    - git checkout -B "${OPTEST_RUN_BRANCH}"
+  script:
+    - |
+      HIP_VISIBLE_DEVICES=$(CIsmi need 1 --timeout "${CISMI_TIMEOUT}")
+      test -n "${HIP_VISIBLE_DEVICES}"
+      export HIP_VISIBLE_DEVICES
+      echo "Allocated performance HCU: ${HIP_VISIBLE_DEVICES}"
+    - |
+      touch "${CI_WORK_DIR}/optest-start"
+      # Performance only: the accuracy suite still has pre-existing
+      # failures (see test/mqa_logits, test/qsa) that would gate every
+      # MR, so acc is not run by this job. --gpus pins the run to the
+      # HCU reserved by CIsmi above.
+      optest_rc=0
+      optest --op_name boltops --test_mode per --gpus "${HIP_VISIBLE_DEVICES}" \
+        --test_dir "${CI_PROJECT_DIR}" || optest_rc=$?
+
+      artifact_dir="${CI_PROJECT_DIR}/optest_artifacts/${RUNNER_TAG}/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}"
+      mkdir -p "${artifact_dir}"
+      result_pattern="/op_test_output/boltops/${OPTEST_RUN_BRANCH}_*/.optest-results.json"
+      echo "Looking for current-job results: ${result_pattern}" | tee "${artifact_dir}/collection.log"
+      latest_results=$(find /op_test_output/boltops -mindepth 2 -maxdepth 2 \
+        -path "${result_pattern}" \
+        -newer "${CI_WORK_DIR}/optest-start" -printf '%T@ %h\n' 2>/dev/null | \
+        sort -n | tail -n1 | cut -d' ' -f2-) || latest_results=""
+      results_file="${artifact_dir}/missing-optest-results.json"
+      if [ -n "${latest_results}" ]; then
+        results_file="${latest_results}/.optest-results.json"
+        echo "Selected results: ${results_file}" | tee -a "${artifact_dir}/collection.log"
+        cp -a "${latest_results}" "${artifact_dir}/results"
+      else
+        echo "ERROR: No current-job report matched ${result_pattern} after ${CI_WORK_DIR}/optest-start" \
+          | tee -a "${artifact_dir}/collection.log"
+      fi
+
+      # Collect logs independently: a crashed benchmark may not write JSON.
+      mkdir -p "${artifact_dir}/logs"
+      if [ -d /op_test_log/boltops ]; then
+        while IFS= read -r -d '' log_dir; do
+          echo "Collecting logs: ${log_dir}" | tee -a "${artifact_dir}/collection.log"
+          cp -a "${log_dir}" "${artifact_dir}/logs/"
+        done < <(find /op_test_log/boltops -mindepth 1 -maxdepth 1 -type d \
+          -name "${OPTEST_RUN_BRANCH}_*" -print0)
+      fi
+
+      report_rc=0
+      python scripts/ci/optest_to_junit.py "${CI_PROJECT_DIR}" "${RUNNER_TAG}_dtk${DTK_VER}_py${PYTHON_VERSION}_torch${TORCH_VERSION}" \
+        "${results_file}" || report_rc=$?
+      echo "optest exit=${optest_rc}; report exit=${report_rc}" | tee -a "${artifact_dir}/collection.log"
+      if [ "${optest_rc}" -ne 0 ] || [ "${report_rc}" -ne 0 ]; then
+        # Keep console output bounded; the complete logs remain in artifacts.
+        log_count=0
+        while IFS= read -r -d '' log_file; do
+          echo "===== Failure context: ${log_file} ====="
+          python scripts/ci/optest_to_junit.py --error-context "${log_file}"
+          log_count=$((log_count + 1))
+          if [ "${log_count}" -ge 10 ]; then
+            break
+          fi
+        done < <(find "${artifact_dir}/logs" -type f -name '*.log' -print0 | sort -z)
+        if [ "${log_count}" -eq 0 ]; then
+          echo "No benchmark logs found under /op_test_log/boltops/${OPTEST_RUN_BRANCH}_*" \
+            | tee -a "${artifact_dir}/collection.log"
+        fi
+      fi
+      if [ "${report_rc}" -ne 0 ]; then
+        exit "${report_rc}"
+      fi
+      if [ "${optest_rc}" -ne 0 ]; then
+        exit "${optest_rc}"
+      fi
+  artifacts:
+    when: always
+    paths:
+      - scripts/${RUNNER_TAG}_dtk${DTK_VER}_py${PYTHON_VERSION}_torch${TORCH_VERSION}_boltops_output.xml
+      - optest_artifacts/${RUNNER_TAG}/dtk${DTK_VER}/py${PYTHON_VERSION}/torch${TORCH_VERSION}/
+    reports:
+      junit: scripts/${RUNNER_TAG}_dtk${DTK_VER}_py${PYTHON_VERSION}_torch${TORCH_VERSION}_boltops_output.xml
+    expire_in: 7 days
+
+.publish-wheel:
+  stage: publish
+  tags:
+    - nmz
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  before_script:
+    - python -m pip install ciupload
+  script:
+    # Universal wheels may have the same name across Python jobs. Compare their
+    # unpacked contents before publishing each filename once (ZIP times differ).
+    - |
+      python - <<'PY'
+      from pathlib import Path
+      import shutil
+      import zipfile
+
+      def contents(path):
+          with zipfile.ZipFile(path) as wheel:
+              return {name: wheel.read(name) for name in wheel.namelist()}
+
+      import os
+
+      dtk_version = os.environ["DTK_VER"]
+      wheels = sorted(Path("output").glob(f"dtk{dtk_version}/py*/torch*/*.whl"))
+      assert wheels, f"No built wheels found for DTK {dtk_version}"
+      destination = Path("publish_wheels") / f"dtk{dtk_version}"
+      destination.mkdir(parents=True, exist_ok=True)
+      seen = {}
+      for wheel in wheels:
+          if wheel.name in seen:
+              assert contents(wheel) == contents(seen[wheel.name]), (
+                  f"Different contents for the same wheel filename: {wheel} and {seen[wheel.name]}"
+              )
+              continue
+          seen[wheel.name] = wheel
+          shutil.copy2(wheel, destination / wheel.name)
+          print(f"Publish wheel: {wheel}")
+      PY
+    - |
+      for wheel in "publish_wheels/dtk${DTK_VER}"/*.whl; do
+        CIUpload NIGHTLY \
+          --devpi_url "${DEVPI_URL}" \
+          --password "${devpi_nightly_password}" \
+          --dtk_pkg_name "${DTK_PKG_NAME}" \
+          --record \
+          -f "${wheel}"
+      done
+  artifacts:
+    paths:
+      - publish_wheels/dtk${DTK_VER}/*.whl
+    expire_in: 30 days
+
+publish:
+  extends: .publish-wheel
+  variables:
+    DTK_VER: "2604"
+    DTK_PKG_NAME: "DTK-26.04-rc4-centos8-x86_64.tar.gz"
+  needs:
+    - job: build:test-wheel
+      artifacts: true
+    - job: performance:optest
+      artifacts: false
+
+publish:dtk2610:
+  extends: .publish-wheel
+  variables:
+    DTK_VER: "2610"
+    DTK_PKG_NAME: "DTK-26.10-Rocky8.6-x86_64.tar.gz"
+  needs:
+    - job: build:wheel:dtk2610
+      artifacts: true
+
+# Publish the complete main history after the push pipeline succeeds.
+mirror:github:
+  stage: mirror
+  timeout: 30m
+  resource_group: boltops-github-mirror
+  tags:
+    - nmz
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+  before_script: !reference [.git-auth, before_script]
+  script:
+    - |
+      set -eu
+      test -n "${GITHUB_MIRROR_TOKEN:-}" || { echo "Set GITHUB_MIRROR_TOKEN in CI/CD variables"; exit 1; }
+      git fetch origin "+refs/heads/main:refs/remotes/origin/main"
+      if [ "$(git rev-parse refs/remotes/origin/main)" != "$CI_COMMIT_SHA" ]; then
+        echo "Skipping outdated main pipeline"
+        exit 0
+      fi
+
+      github_askpass=$(mktemp)
+      trap 'rm -f "$github_askpass"' EXIT
+      cat > "$github_askpass" << 'SCRIPT'
+      #!/bin/sh
+      case "$1" in
+        *Username*) printf '%s\n' 'x-access-token' ;;
+        *Password*) printf '%s\n' "$GITHUB_MIRROR_TOKEN" ;;
+      esac
+      SCRIPT
+      chmod 700 "$github_askpass"
+      export GIT_ASKPASS="$github_askpass" GIT_TERMINAL_PROMPT=0
+      mirror_url="https://${GITHUB_MIRROR_REPO}"
+      remote_tip=$(git -c credential.helper= ls-remote "$mirror_url" refs/heads/main)
+      expected_sha=$(printf '%s' "$remote_tip" | cut -f1)
+      git -c credential.helper= push \
+        "--force-with-lease=refs/heads/main:${expected_sha}" \
+        "$mirror_url" "${CI_COMMIT_SHA}:refs/heads/main"
+      echo "Mirrored main@${CI_COMMIT_SHA} to ${GITHUB_MIRROR_REPO}"

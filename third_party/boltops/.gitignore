@@ -1,0 +1,52 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Triton / local caches
+.triton/
+boltops/fused_moe/triton/configs/triton_*/tuned_fmoe_triton_*.lock
+boltops/fused_moe/triton/configs/triton_*/tuned_fmoe_*.writer-lock/
+*.ptx
+*.cubin
+*.hsaco
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local
+*.log
+tmp/
+temp/
+
+# optest perf artifacts (collected into optest result dirs)
+optest_results/
+
+# PMD perf-model run artifacts
+m5out/
