@@ -1,0 +1,1210 @@
++ module load apps/apptainer/1.3.4
++ unset _mlshdbg
++ '[' 0 = 1 ']'
++ unset _mlre _mlIFS
++ '[' -n x ']'
++ _mlIFS=' 	
+'
++ IFS=' '
++ for _mlv in ${MODULES_RUN_QUARANTINE:-}
++ '[' LD_LIBRARY_PATH = LD_LIBRARY_PATH -a LD_LIBRARY_PATH = LD_LIBRARY_PATH ']'
+++ eval 'echo ${LD_LIBRARY_PATH+x}'
++++ echo
++ '[' -n '' ']'
++ _mlrv=MODULES_RUNENV_LD_LIBRARY_PATH
+++ eval 'echo ${MODULES_RUNENV_LD_LIBRARY_PATH:-}'
++++ echo
++ _mlre='LD_LIBRARY_PATH='\'''\'' '
++ for _mlv in ${MODULES_RUN_QUARANTINE:-}
++ '[' LD_PRELOAD = LD_PRELOAD -a LD_PRELOAD = LD_PRELOAD ']'
+++ eval 'echo ${LD_PRELOAD+x}'
++++ echo
++ '[' -n '' ']'
++ _mlrv=MODULES_RUNENV_LD_PRELOAD
+++ eval 'echo ${MODULES_RUNENV_LD_PRELOAD:-}'
++++ echo
++ _mlre='LD_LIBRARY_PATH='\'''\'' LD_PRELOAD='\'''\'' '
++ '[' -n 'LD_LIBRARY_PATH='\'''\'' LD_PRELOAD='\'''\'' ' ']'
+++ eval 'LD_LIBRARY_PATH='\'''\''' 'LD_PRELOAD='\'''\''' /usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash '"$@"'
++++ LD_LIBRARY_PATH=
++++ LD_PRELOAD=
++++ /usr/bin/tclsh /usr/share/Modules/libexec/modulecmd.tcl bash load apps/apptainer/1.3.4
++ eval '_LMFILES__modshare=/public/software/modules/lagacy/apps/apptainer/1.3.4:1;' export '_LMFILES__modshare;
+LOADEDMODULES_modshare=apps/apptainer/1.3.4:1;' export 'LOADEDMODULES_modshare;
+MODULES_LMCONFLICT_modshare=apps/apptainer/1.3.4\&apptainer:1;' export 'MODULES_LMCONFLICT_modshare;
+PATH=/public/software/apps/apptainer/1.3.4/bin:/public/home/ac9nhstknb/.local/bin:/public/home/ac9nhstknb/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin;' export 'PATH;
+_LMFILES_=/public/software/modules/lagacy/apps/apptainer/1.3.4;' export '_LMFILES_;
+LOADEDMODULES=apps/apptainer/1.3.4;' export 'LOADEDMODULES;
+MODULES_LMCONFLICT=apps/apptainer/1.3.4\&apptainer;' export 'MODULES_LMCONFLICT;
+PATH_modshare=/usr/bin:1:/public/home/ac9nhstknb/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/public/home/ac9nhstknb/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1;' export 'PATH_modshare;
+test' '0;'
+++ _LMFILES__modshare=/public/software/modules/lagacy/apps/apptainer/1.3.4:1
+++ export _LMFILES__modshare
+++ LOADEDMODULES_modshare=apps/apptainer/1.3.4:1
+++ export LOADEDMODULES_modshare
+++ MODULES_LMCONFLICT_modshare='apps/apptainer/1.3.4&apptainer:1'
+++ export MODULES_LMCONFLICT_modshare
+++ PATH=/public/software/apps/apptainer/1.3.4/bin:/public/home/ac9nhstknb/.local/bin:/public/home/ac9nhstknb/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+++ export PATH
+++ _LMFILES_=/public/software/modules/lagacy/apps/apptainer/1.3.4
+++ export _LMFILES_
+++ LOADEDMODULES=apps/apptainer/1.3.4
+++ export LOADEDMODULES
+++ MODULES_LMCONFLICT='apps/apptainer/1.3.4&apptainer'
+++ export MODULES_LMCONFLICT
+++ PATH_modshare=/usr/bin:1:/public/home/ac9nhstknb/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/public/home/ac9nhstknb/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1
+++ export PATH_modshare
+++ test 0
++ _mlstatus=0
++ '[' -n x ']'
++ IFS=' 	
+'
++ unset _mlre _mlv _mlrv _mlIFS
++ '[' -n '' ']'
++ unset _mlshdbg
++ return 0
++ export APPTAINER_TMPDIR=/tmp/atmp-1397916
++ APPTAINER_TMPDIR=/tmp/atmp-1397916
++ export APPTAINER_CACHEDIR=/tmp/atmp-1397916
++ APPTAINER_CACHEDIR=/tmp/atmp-1397916
++ mkdir -p /tmp/atmp-1397916
++ Q4=/public/home/ac9nhstknb/q4main
++ DTK=/public/software/compiler/dtk-26.04
++ VENV=/public/home/ac9nhstknb/qwen4_vllm/venv310
++ IMG=/public/software/VersionHub/af3/ai4s-af3_dtk25042.sif
++ SANDBOX=/tmp/q4hsaco-1397916
+++ git -C /public/home/ac9nhstknb/q4main rev-parse --short HEAD
++ echo git_sha=d1ce454
+git_sha=d1ce454
+++ git -C /public/home/ac9nhstknb/q4main rev-parse HEAD
++ echo git_head=d1ce454b817137c4a0cc58d57193a0fdba5fd72f
+git_head=d1ce454b817137c4a0cc58d57193a0fdba5fd72f
+++ hostname
++ echo node=f11r1n06
+node=f11r1n06
++ source /public/home/ac9nhstknb/q4main/tools/activate_q4env.sh
++ set +u
++ . /public/software/compiler/dtk-26.04/env.sh
++ set -u
++ echo '== one-time sandbox unpack =='
+== one-time sandbox unpack ==
++ apptainer build --sandbox /tmp/q4hsaco-1397916 /public/software/VersionHub/af3/ai4s-af3_dtk25042.sif
+INFO:    Starting build...
+INFO:    Verifying bootstrap image /public/software/VersionHub/af3/ai4s-af3_dtk25042.sif
+INFO:    Extracting local image...
+INFO:    Creating sandbox directory...
+INFO:    Build complete: /tmp/q4hsaco-1397916
+
+real	0m24.565s
+user	1m5.270s
+sys	0m19.756s
++ echo '== offline probe inside container =='
+== offline probe inside container ==
++ apptainer exec --bind /public/home/ac9nhstknb/qwen4_vllm/venv310,/public/software/compiler/dtk-26.04,/public/home/ac9nhstknb/q4main,/public/home/ac9nhstknb/.q4lib,/public/home/ac9nhstknb/.q4py /tmp/q4hsaco-1397916 env ROCM_PATH=/public/software/compiler/dtk-26.04 TRITON_HIP_CLANG_PATH=/public/software/compiler/dtk-26.04/llvm/bin/clang Q4_HSACO_REPORT=/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json /public/home/ac9nhstknb/qwen4_vllm/venv310/bin/python3 /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_probe.py
+open hsa lib:libhsa-runtime64.so error
+load hsa library error
+open hydmilib:libhydmi.so error, reaseon:libhydmi.so: cannot open shared object file: No such file or directory
+load library error
+File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.amdgcn'
+{
+ "env": {
+  "python": "3.10.12",
+  "torch": "2.10.0",
+  "triton": "3.6.0",
+  "triton_file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
+  "clang17": "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+  "clang18": "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+  "llc17": "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+  "llc18": "/public/software/compiler/dtk-26.04/aillvm/bin/llc"
+ },
+ "toolchain": {
+  "clang17_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?",
+   "out_exists": false,
+   "out_bytes": 0
+  },
+  "clang17_no_hcu_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 29562
+  },
+  "clang18_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
+   "out_exists": true,
+   "out_bytes": 27303
+  },
+  "llc17_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 6816
+  },
+  "llc18_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 5776
+  }
+ },
+ "minimal_dot": {
+  "compiled": false,
+  "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.amdgcn'\")",
+  "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
+  "ir": {
+   "hcu_mmac_sites": 4,
+   "hcu_mfma_sites": 0,
+   "amdgcn_mmac_sites": 0,
+   "mmac_decl": true
+  },
+  "loop": {
+   "loop_headers": [
+    "%.lr.ph",
+    "%131"
+   ],
+   "mmac_blocks": [
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ]
+   ],
+   "nesting_note": "single K-loop expected; nesting depth not unrolled in this probe"
+  }
+ },
+ "boltops": {
+  "import": "ok",
+  "E256_N512_K2048": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 4,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "AttributeError(\"'Heuristics' object has no attribute '__name__'\")",
+   "note": "IR captured before the amdgcn stage if present"
+  },
+  "M1_decode": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 1,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "AttributeError(\"'Heuristics' object has no attribute '__name__'\")",
+   "note": "IR captured before the amdgcn stage if present"
+  }
+ },
+ "q4moe_so": {
+  "path": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+  "meta": [],
+  "isa": {
+   "instructions": 0,
+   "unknown": 0,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "ds_": 0,
+   "by_mnemonic": {},
+   "by_function": {
+    "deregister_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "register_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__do_global_dtors_aux": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "frame_dummy": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z22__device_stub__gemv_m1PK6__halfS1_Pfi": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_fused": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_pick": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_ctor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_dtor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "atexit": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_init": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_fini": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    ".plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_finalize@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPopCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipLaunchKernel@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPushCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipGetLastError@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFunction@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipUnregisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_atexit@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    }
+   }
+  }
+ },
+ "notes": [],
+ "subprocess": [
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\n"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\\nTarget: x86_64-unknown-linux-gnu\\nThread model: posix\\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\\n'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "",
+    "-mllvm=-support-768-vgprs=true",
+    "-O3",
+    "/tmp/tmp_63kbfl6.ll",
+    "-S",
+    "-o",
+    "/tmp/tmp445toza_.amdgcn"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "hipconfig",
+    "--rocmpath"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'/public/software/compiler/dtk-26.04'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
+    "-n",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "Displaying notes found in: .gnu.build.attributes\n  Owner                Data size \tDescription\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 00 c0 b6 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: 94 c4 00 00 00 00 00 00 aa c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: b0 c4 00 00 00 00 00 00 b8 c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
+    "-d",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "\n/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
+  }
+ ]
+}
+report written: /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json
++ rc=0
++ echo probe_rc=0
+probe_rc=0
++ echo '== cleanup sandbox =='
+== cleanup sandbox ==
++ rm -rf /tmp/q4hsaco-1397916 /tmp/atmp-1397916
++ echo '== report =='
+== report ==
++ cat /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json
+{
+ "env": {
+  "python": "3.10.12",
+  "torch": "2.10.0",
+  "triton": "3.6.0",
+  "triton_file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
+  "clang17": "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+  "clang18": "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+  "llc17": "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+  "llc18": "/public/software/compiler/dtk-26.04/aillvm/bin/llc"
+ },
+ "toolchain": {
+  "clang17_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?",
+   "out_exists": false,
+   "out_bytes": 0
+  },
+  "clang17_no_hcu_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 29562
+  },
+  "clang18_triton_flags": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
+   "out_exists": true,
+   "out_bytes": 27303
+  },
+  "llc17_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 6816
+  },
+  "llc18_obj": {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr_tail": "",
+   "out_exists": true,
+   "out_bytes": 5776
+  }
+ },
+ "minimal_dot": {
+  "compiled": false,
+  "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.amdgcn'\")",
+  "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
+  "ir": {
+   "hcu_mmac_sites": 4,
+   "hcu_mfma_sites": 0,
+   "amdgcn_mmac_sites": 0,
+   "mmac_decl": true
+  },
+  "loop": {
+   "loop_headers": [
+    "%.lr.ph",
+    "%131"
+   ],
+   "mmac_blocks": [
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ],
+    [
+     "entry",
+     "straight-line"
+    ]
+   ],
+   "nesting_note": "single K-loop expected; nesting depth not unrolled in this probe"
+  }
+ },
+ "boltops": {
+  "import": "ok",
+  "E256_N512_K2048": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 4,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "AttributeError(\"'Heuristics' object has no attribute '__name__'\")",
+   "note": "IR captured before the amdgcn stage if present"
+  },
+  "M1_decode": {
+   "constexprs": {
+    "group_n": 0,
+    "group_k": 0,
+    "block_k_diviable": true,
+    "block_n_diviable": true,
+    "BLOCK_SIZE_M": 1,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "COMBINE_SCALE_LOAD": false,
+    "USE_MLS_LOAD": false,
+    "MUL_ROUTED_WEIGHT": true,
+    "USE_ADDR_OFFSET_INT64_A": false,
+    "USE_ADDR_OFFSET_INT64_B": false,
+    "USE_ADDR_OFFSET_INT64_C": false,
+    "top_k": 8,
+    "compute_type": "bf16",
+    "use_fp8_w8a8": false,
+    "use_int8_w8a8": false,
+    "use_int8_w8a16": false,
+    "per_channel_quant": false,
+    "c_sorted": false,
+    "a_sorted": false,
+    "bottom_a_use_mls_load": false,
+    "ck_sorting": false,
+    "ck_topk": false,
+    "naive_block_assignment": false,
+    "NUM_XCDS": 4,
+    "SCALE_BIAS_WITH_ROUTED_WEIGHT": false,
+    "ADD_BIAS": false,
+    "single_k_tile": false,
+    "N_TILES_PER_CTA": 1,
+    "use_mxfp8": false
+   },
+   "compiled": false,
+   "error": "AttributeError(\"'Heuristics' object has no attribute '__name__'\")",
+   "note": "IR captured before the amdgcn stage if present"
+  }
+ },
+ "q4moe_so": {
+  "path": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+  "meta": [],
+  "isa": {
+   "instructions": 0,
+   "unknown": 0,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "ds_": 0,
+   "by_mnemonic": {},
+   "by_function": {
+    "deregister_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "register_tm_clones": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__do_global_dtors_aux": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "frame_dummy": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z22__device_stub__gemv_m1PK6__halfS1_Pfi": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_fused": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "q4_moe_pick": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_ctor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hip_module_dtor": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi4EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi1ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi2ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi4ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_Z24__device_stub__moe_fusedILi8ELi1EEvPK6__halfS2_Pfii": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "atexit": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_init": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "_fini": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    ".plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_finalize@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPopCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipLaunchKernel@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipPushCallConfiguration@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "hipGetLastError@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipRegisterFunction@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__hipUnregisterFatBinary@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    },
+    "__cxa_atexit@plt": {
+     "ins": 0,
+     "v_mmac": 0,
+     "v_mfma": 0
+    }
+   }
+  }
+ },
+ "notes": [],
+ "subprocess": [
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\n"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "--version"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'clang version 17.0.0 (http://112.11.119.99:55080/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\\nTarget: x86_64-unknown-linux-gnu\\nThread model: posix\\nInstalledDir: /public/software/compiler/dtk-26.04/llvm/bin\\n'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "",
+    "-mllvm=-support-768-vgprs=true",
+    "-O3",
+    "/tmp/tmp_63kbfl6.ll",
+    "-S",
+    "-o",
+    "/tmp/tmp445toza_.amdgcn"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+   ],
+   "rc": 0,
+   "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
+   "stdout": "USAGE: clang (LLVM option parsing) [options]\n\nOPTIONS:\n\nColor Options:\n\n  --color                                              - Use colors in output (default=autodetect)\n\nGeneral options:\n\n  --abort-on-max-devirt-iterations-reached             - Abort when the max iterations for devirtualization CGSCC repeat pass is reached\n  --allow-ginsert-as-artifact                          - Allow G_INSERT to be considered an artifact. Hack around AMDGPU test infinite loops.\n  --amdgpu-atomic-optimizer-str"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/clang",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
+    "-target",
+    "amdgcn-amd-amdhsa",
+    "-mcpu=gfx936:xnack-",
+    "-O3",
+    "-mllvm=-check-valu-data-forward-hazards=0",
+    "-mllvm=-disable-cluster-lds-memops=true",
+    "-mllvm=-hcu-pre-emit-load-store-opt=false",
+    "-mllvm=-support-768-vgprs=true",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-S",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+   ],
+   "rc": 0,
+   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llc",
+    "-march=amdgcn",
+    "-mcpu=gfx936",
+    "-filetype=obj",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "-o",
+    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": ""
+  },
+  {
+   "argv": [
+    "hipconfig",
+    "--rocmpath"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "b'/public/software/compiler/dtk-26.04'"
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
+    "-n",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "Displaying notes found in: .gnu.build.attributes\n  Owner                Data size \tDescription\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 00 c0 b6 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: 94 c4 00 00 00 00 00 00 aa c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: b0 c4 00 00 00 00 00 00 b8 c4 00 00 00 00 00 00\n  GA$\u00013a1              0x00000010\tOPEN\n   description data: c0 b6 00 00 00 00 00 "
+  },
+  {
+   "argv": [
+    "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
+    "-d",
+    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+   ],
+   "rc": 0,
+   "stderr": "",
+   "stdout": "\n/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
+  }
+ ]
+}+ exit 0

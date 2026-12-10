@@ -1,0 +1,7 @@
+job_id=1397875
+host=f11r1n06
+partition=hx1hdtest
+cpus=8 mem=24576 gres=none
+HEAD=a6f4401
+rc_model=0 rc_check=0
+elapsed=0s

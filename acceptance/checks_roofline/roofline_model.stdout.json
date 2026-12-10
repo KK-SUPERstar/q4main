@@ -1,0 +1,143 @@
+{
+ "model": "analytical roofline upper-bound; NOT measured throughput",
+ "config": {
+  "H": 2048,
+  "V": 248320,
+  "L": 40,
+  "E": 256,
+  "topk": 8,
+  "I": 512,
+  "Is": 512,
+  "Q": 4096,
+  "KV": 512,
+  "Ki": 2048,
+  "Vi": 4096,
+  "tp": 2,
+  "dtype": "bf16",
+  "bytes_per_elem": 2
+ },
+ "peak_limits": {
+  "compute_peak": "N/A（无公开规格）",
+  "hbm_bandwidth_peak": "N/A（无公开规格）",
+  "note": "gfx936/BW1000 64 GiB SKU 的公开资料未钉死 BF16/FP16 峰值算力与 HBM 带宽；结构参数（80 CU、4 SIMD/CU、wavefront 64、≤10 驻留 wave/SIMD、192 KB VGPR/SIMD、64 KiB LDS/CU）见 FlagGems gfx936 档案，占用率判断须真机复核。"
+ },
+ "per_card_tp2": [
+  {
+   "op": "MoE grouped GEMM (routed+shared+router, per token, per card)",
+   "flops": 29360128,
+   "bytes": 29360128,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 29.36,
+   "bytes_mib": 28.0,
+   "note": "routed 8 experts: 25.17 MF / 24.00 MiB; shared 3.15 MF / 3.00 MiB; router 1.05 MF"
+  },
+  {
+   "op": "Dense GEMM (QKV/O projection, per token, per card)",
+   "flops": 8388608,
+   "bytes": 8388608,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 8.389,
+   "bytes_mib": 8.0,
+   "note": "Q proj H->2048; O proj 2048->H; symmetric"
+  },
+  {
+   "op": "GEMV decode (lm_head H->V, per token, per card)",
+   "flops": 508559360,
+   "bytes": 508559360,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 508.559,
+   "bytes_mib": 485.0,
+   "note": "vocab-dim split; largest single weight stream per token"
+  },
+  {
+   "op": "QSA full attention (context L=128, per token, per card)",
+   "flops": 1048576,
+   "bytes": 131072,
+   "ai_flops_per_byte": 8.0,
+   "flops_mf": 1.049,
+   "bytes_mib": 0.125,
+   "note": "GQA 2 KV heads; KV read dominates decode"
+  },
+  {
+   "op": "QSA full attention (context L=1024, per token, per card)",
+   "flops": 8388608,
+   "bytes": 1048576,
+   "ai_flops_per_byte": 8.0,
+   "flops_mf": 8.389,
+   "bytes_mib": 1.0,
+   "note": "GQA 2 KV heads; KV read dominates decode"
+  },
+  {
+   "op": "QSA full attention (context L=4096, per token, per card)",
+   "flops": 33554432,
+   "bytes": 4194304,
+   "ai_flops_per_byte": 8.0,
+   "flops_mf": 33.554,
+   "bytes_mib": 4.0,
+   "note": "GQA 2 KV heads; KV read dominates decode"
+  },
+  {
+   "op": "GDN linear-attention recurrent step (per token, per card)",
+   "flops": 25165824.0,
+   "bytes": 25165824.0,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 25.166,
+   "bytes_mib": 24.0,
+   "note": "weight envelope 24.00 MiB; recurrent state rw 1073152 B/seq (conv 24576 + rec 1048576, fp32)"
+  },
+  {
+   "op": "RMSNorm (per token, H=2048)",
+   "flops": 10240,
+   "bytes": 12288,
+   "ai_flops_per_byte": 0.833,
+   "flops_mf": 0.01,
+   "bytes_mib": 0.012,
+   "note": "elementwise"
+  },
+  {
+   "op": "RoPE (per token, Q+K heads)",
+   "flops": 9216,
+   "bytes": 9216,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 0.009,
+   "bytes_mib": 0.009,
+   "note": "elementwise rotary"
+  },
+  {
+   "op": "Softmax (attention row L=128)",
+   "flops": 512,
+   "bytes": 512,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 0.001,
+   "bytes_mib": 0.0,
+   "note": "elementwise over row"
+  },
+  {
+   "op": "Softmax (attention row L=1024)",
+   "flops": 4096,
+   "bytes": 4096,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 0.004,
+   "bytes_mib": 0.004,
+   "note": "elementwise over row"
+  },
+  {
+   "op": "Engram / PLE n-gram lookup (per token)",
+   "flops": 0,
+   "bytes": 0,
+   "ai_flops_per_byte": null,
+   "flops_mf": 0.0,
+   "bytes_mib": 0.0,
+   "note": "0.90 GiB table device-resident; on-demand gather; arithmetic negligible vs lookup"
+  },
+  {
+   "op": "MTP drafter layer (one extra layer, per token, per card)",
+   "flops": 37748736,
+   "bytes": 37748736,
+   "ai_flops_per_byte": 1.0,
+   "flops_mf": 37.749,
+   "bytes_mib": 36.0,
+   "note": "one-layer MoE + Q proj + verify over draft tokens"
+  }
+ ]
+}
