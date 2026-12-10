@@ -155,10 +155,29 @@ def test_ple_box_filter_matches_the_definition():
     assert np.allclose(R.ple_ngram_vec(table, ids, kernel=1), table[ids])
 
 
-def test_ple_window_clamps_at_the_end():
+def test_ple_window_pads_at_the_start_only():
+    """The window is causal, so the first rows repeat the first embedding."""
     table = np.arange(12, dtype=np.float32).reshape(4, 3)
     out = R.ple_ngram_vec(table, np.array([0, 1, 2, 3]), kernel=4)
-    assert np.allclose(out[3], table[3] * 4)  # clamped to the last row
+    assert np.allclose(out[3], table[[3, 2, 1, 0]].sum(axis=0))
+    assert np.allclose(out[0], table[0] * 4)
+
+
+def test_ple_streaming_matches_a_single_pass():
+    """Prefill and token-at-a-time decode must agree, or the cache is a lie."""
+    rng = np.random.default_rng(39)
+    table = rng.standard_normal((12, 4)).astype(np.float32)
+    ids = np.array([2, 5, 1, 1, 7, 3])
+    full = R.ple_ngram_vec(table, ids, kernel=4)
+
+    prev = None
+    pieces = []
+    for i in range(len(ids)):
+        out = R.ple_ngram_vec(table, ids[i:i + 1], kernel=4,
+                              prev=None if prev is None else prev)
+        pieces.append(out)
+        prev = table[ids[:i + 1]][-(3):]
+    assert np.allclose(np.concatenate(pieces), full, atol=1e-6)
 
 
 def test_mtp_accept_three_cases():

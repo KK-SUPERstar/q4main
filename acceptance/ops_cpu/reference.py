@@ -151,7 +151,13 @@ def gdn_vec(q, k, v, beta, gate, state=None):
 
 # -- PLE / n-gram embedding -------------------------------------------------
 def ple_ngram(table, ids, kernel=4):
-    """Embedding gather followed by a length-`kernel` box filter over time."""
+    """Embedding gather followed by a causal length-`kernel` box filter.
+
+    The window looks backwards. A forward-looking window is not causal: position
+    i would consume embeddings of tokens that have not been generated yet, and
+    then a prefill could never be reproduced by decoding one token at a time.
+    Positions before the start of the sequence repeat the first embedding.
+    """
     table = _as(table, np.float32)
     ids = np.asarray(ids)
     emb = table[ids]
@@ -160,17 +166,30 @@ def ple_ngram(table, ids, kernel=4):
     for i in range(t):
         acc = np.zeros(emb.shape[1], dtype=np.float32)
         for c in range(kernel):
-            j = min(i + c, t - 1)
+            j = max(i - c, 0)
             acc = acc + emb[j]
         out[i] = acc
     return out
 
 
-def ple_ngram_vec(table, ids, kernel=4):
+def ple_ngram_vec(table, ids, kernel=4, prev=None):
+    """Vectorised causal box filter; `prev` is the retained tail of a decode."""
     table = _as(table, np.float32)
     emb = table[np.asarray(ids)]
     t = emb.shape[0]
-    padded = np.concatenate([emb, np.repeat(emb[-1:], kernel - 1, axis=0)], axis=0)
+    need = kernel - 1
+    if need == 0:
+        hist = emb[:0]
+    elif prev is not None and len(prev):
+        hist = _as(prev, np.float32)[-need:]
+        if len(hist) < need:
+            # Early in a decode there is less history than the window wants;
+            # repeat the oldest row rather than silently shortening the window.
+            hist = np.concatenate([np.repeat(hist[:1], need - len(hist), axis=0), hist])
+    else:
+        hist = np.repeat(emb[:1], need, axis=0)
+    padded = np.concatenate([hist, emb], axis=0)
+    # Window ending at position len(prev)+i is padded[i:i+kernel].
     windows = np.stack([padded[c:c + t] for c in range(kernel)], axis=0)
     return windows.sum(axis=0, dtype=np.float32)
 
