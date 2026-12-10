@@ -26,6 +26,8 @@ REPORT="$REPO/acceptance/reports"
 JOB="${SLURM_JOB_ID:-manual}"
 
 mkdir -p "$REPORT"
+# Pull in Q4DTK / Q4PY / Q4SP and the DTK HIP lib dirs (libgalaxyhip.so.5).
+source "$REPO/tools/activate_q4env.sh" >/dev/null 2>&1 || true
 export PYTHONPATH="$REPO:$SP:$REPO/acceptance"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONFAULTHANDLER=1
