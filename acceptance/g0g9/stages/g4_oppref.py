@@ -142,6 +142,25 @@ class G4OpPerf(Stage):
             res["gdn_decode"] = st
 
         res["device"] = str(torch.cuda.get_device_name(0))
+
+        # A relative check against this run's own gemv numbers, because an
+        # absolute threshold would need a peak-bandwidth figure that varies by
+        # card. A moe kernel two orders of magnitude below gemv on the same
+        # card is a shape problem, not a memory limit, and the report should
+        # say so instead of presenting it as normal.
+        g = [v["effective_gbps"] for k, v in res.items()
+             if k.startswith("gemv_") and isinstance(v, dict)]
+        m = [v["effective_gbps"] for k, v in res.items()
+             if k.startswith("moe_") and isinstance(v, dict)]
+        if g and m and max(m) * 100 < max(g):
+            for k, v in res.items():
+                if k.startswith("moe_") and isinstance(v, dict):
+                    v["anomalously_slow_vs_gemv"] = True
+            res["moe_vs_gemv_note"] = (
+                f"moe {max(m):.2f} GB/s vs gemv {max(g):.2f} GB/s; "
+                f"gap over 100x, so this is a kernel shape problem rather "
+                f"than a bandwidth ceiling")
+
         (ev / "perf.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))
 
         if problems:

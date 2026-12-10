@@ -31,7 +31,8 @@ class G6Worker(Stage):
 
         addr = mproc.pick_addr(29600)
         results, logs = mproc.run_ranks(
-            ctx.py, script, 2, PROBE_TIMEOUT, ev / "ranks", addr)
+            ctx.py, script, 2, PROBE_TIMEOUT, ev / "ranks", addr,
+            extra=["--model", str(ctx.model_dir)])
         (ev / "ranks.json").write_text(json.dumps(
             {"results": results, "logs": logs}, indent=2, ensure_ascii=False))
 
