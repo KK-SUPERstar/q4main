@@ -67,7 +67,7 @@ def run(argv, timeout=300):
 
 
 def compile_ir(src: Path, out: Path):
-    argv = [CLANG, "-x", "hip", f"--offload-arch={ARCH}", "-nogpulib",
+    argv = [CLANG, "-x", "hip", f"--offload-arch={ARCH}", "-O3", "-nogpulib",
             "--cuda-device-only", "-S", "-emit-llvm", "-w"]
     for inc in INCLUDE:
         argv += ["-I", inc]
@@ -77,7 +77,7 @@ def compile_ir(src: Path, out: Path):
 
 def compile_host(src: Path, out: Path):
     """Ordinary host+device compile, for files that are drivers, not kernels."""
-    argv = [CLANG, "-x", "hip", f"--offload-arch={ARCH}", "-w"]
+    argv = [CLANG, "-x", "hip", f"--offload-arch={ARCH}", "-O3", "-w"]
     for inc in INCLUDE:
         argv += ["-I", inc]
     argv += ["-c", src, "-o", out]
@@ -265,6 +265,7 @@ def audit_one(src: Path, work: Path):
         "instructions": dis["instructions"],
         "undecoded": dis["unknown"],
         "mfma": sum(v for k, v in dis["by_mnemonic"].items() if k.startswith("v_mfma")),
+        "mmac": sum(v for k, v in dis["by_mnemonic"].items() if k.startswith("v_mmac")),
         "fma": sum(v for k, v in dis["by_mnemonic"].items() if k.startswith("v_fma")),
         "lds": sum(v for k, v in dis["by_mnemonic"].items() if k.startswith("ds_")),
         "global_loads": sum(v for k, v in dis["by_mnemonic"].items()
@@ -313,6 +314,8 @@ def main():
         "kernels": sum(len(r.get("kernels") or []) for r in recs),
         "instructions": sum((r.get("isa") or {}).get("instructions", 0) for r in recs),
         "mfma": sum((r.get("isa") or {}).get("mfma", 0) for r in recs),
+        "mmac": sum((r.get("isa") or {}).get("mmac", 0) for r in recs),
+        "opt": "-O3",
     }
     print(json.dumps({"summary": summary, "files": recs}, indent=1))
 
@@ -321,13 +324,13 @@ def main():
           f"failed={summary['failed']} host_only={summary['host_only']} "
           f"partial={summary['partial']} device_audited={summary['device_audited']} "
           f"kernels={summary['kernels']} insns={summary['instructions']} "
-          f"mfma={summary['mfma']}", file=sys.stderr)
+          f"mfma={summary['mfma']} mmac={summary['mmac']}", file=sys.stderr)
     for r in recs:
         flag = "FAIL" if r["failures"] else ("HOST" if r.get("host_only")
                                             else ("PART" if r.get("partial") else "OK  "))
         isa = r.get("isa") or {}
         print(f"{flag} {r['source']:38s} k={len(r.get('kernels') or []):2d} "
-              f"ins={isa.get('instructions', 0):6d} mfma={isa.get('mfma', 0):5d} "
+              f"ins={isa.get('instructions', 0):6d} mmac={isa.get('mmac', 0):5d} "
               f"scratch={max((k.get('scratch_bytes') or 0) for k in (r.get('kernels') or [{}]))}B",
               file=sys.stderr)
         for f in r["failures"]:
