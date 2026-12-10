@@ -7,10 +7,10 @@ import sys
 
 import pytest
 
-from ..sim import fake_enginecore
+from ..fakes import fake_enginecore
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKER = os.path.join(os.path.dirname(HERE), "sim", "fake_worker.py")
+WORKER = os.path.join(os.path.dirname(HERE), "fakes", "fake_worker.py")
 
 
 def run(scenario, tmp_path):
@@ -32,8 +32,12 @@ def test_one_fails_names_the_stage(tmp_path):
     assert r["culprit"]["stage"] == "PROFILE_RUN"
     assert "RuntimeError" in (r["culprit"]["error"] or "")
     assert "PROFILE_RUN" in r["verdict"]
-    # The worker that was healthy must not be blamed.
-    assert r["workers"]["worker0"]["exit_kind"] == "exited"
+    # The worker that was healthy must not be blamed. It either finished on its
+    # own or was cancelled by the engine; being cancelled is not a fault, so the
+    # assertion is about attribution, not about how it happened to exit.
+    w0 = r["workers"]["worker0"]
+    assert w0["exit_kind"] == "exited" or "worker0" in r["cancelled"]
+    assert "worker0" not in r["failed_workers"]
 
 
 def test_cancel_all_after_first_failure(tmp_path):
