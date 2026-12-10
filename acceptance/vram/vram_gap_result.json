@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "total_gib": 63.98,
+    "free_gib": 59.67,
+    "preexisting_used_gib": 4.31,
+    "gpu_memory_utilization": 0.95,
+    "max_model_len": 4096,
+    "max_num_seqs": 128,
+    "bytes_per_token_kv": 20480
+  },
+  "budget": {
+    "components": {
+      "weights": 33.074,
+      "kv_cache": 10.0,
+      "gdn_state": 3.838,
+      "activations": 0.388,
+      "graph_pool": 0.0,
+      "engram": 0.9,
+      "other": 0.008
+    },
+    "total_gib": 48.208,
+    "non_kv_gib": 38.208,
+    "kv_cache_gib_at_config": 10.0,
+    "components_sum_check": true
+  },
+  "caliber_A_total_denominator_vllm_real": {
+    "rule": "requested = util * total_memory; startup refuses if free_memory < requested_memory",
+    "requested_gib": 60.781,
+    "free_gib": 59.67,
+    "gate_shortfall_gib": 1.111,
+    "gate_pass": false,
+    "budget_fits_requested": true,
+    "budget_headroom_vs_requested_gib": 12.573,
+    "budget_fits_free": true,
+    "free_headroom_vs_budget_gib": 11.462,
+    "kv_room_requested_gib": 22.573,
+    "kv_room_free_gib": 21.462,
+    "allowed_reserve_gib": 3.199,
+    "reserve_excess_gib": 1.111
+  },
+  "caliber_B_free_denominator_hypothetical": {
+    "rule": "hypothetical only; vLLM does not multiply free memory",
+    "requested_gib": 56.687,
+    "budget_headroom_gib": 8.479,
+    "budget_fits": true
+  },
+  "fit_verdict": {
+    "budget_total_gib": 48.208,
+    "fits_in_measured_free": true,
+    "passes_vllm_admission_gate": false,
+    "admission_shortfall_gib_per_card": 1.111,
+    "max_utilization_to_pass_free_check": 0.93264
+  },
+  "path1_demand_reduction": {
+    "note": "KV scales linearly with max_model_len * max_num_seqs. Reducing demand does not change the pre-startup free sample used by the gate; it only widens post-load headroom.",
+    "kv_per_context_position_mib": 2.5,
+    "kv_per_seq_mib": 80.0,
+    "free_gate_shortfall_by_len": {
+      "target_gib": 1.111,
+      "hold_num_seqs": 128,
+      "delta_max_model_len": 455.1,
+      "new_max_model_len": 3640.9,
+      "bytes_per_context_position": 2621440
+    },
+    "free_gate_shortfall_by_seqs": {
+      "target_gib": 1.111,
+      "hold_max_model_len": 4096,
+      "delta_max_num_seqs": 14.2,
+      "new_max_num_seqs": 113.8,
+      "bytes_per_seq": 83886080
+    }
+  }
+}
