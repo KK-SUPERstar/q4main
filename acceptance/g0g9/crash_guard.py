@@ -155,10 +155,13 @@ class CrashGuard:
 
     def summary(self):
         entered = [e.name for e in self.events if e.phase == "enter"]
+        finished = [e.name for e in self.events if e.phase == "exit"]
         durs = {e.name: e.dur_s for e in self.events
                 if e.phase in ("exit", "fail") and e.dur_s is not None}
+        # A stage that failed is not a completed stage, even though it has a
+        # duration; reporting it as both hides which one actually broke.
         return {
-            "completed_stages": [n for n in entered if n in durs],
+            "completed_stages": [n for n in entered if n in finished],
             "current_stage": self.current,
             "failed_stage": self.failed_stage(),
             "failure": self.failure,
