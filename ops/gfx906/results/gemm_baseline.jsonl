@@ -1,0 +1,11 @@
+{"bench":"dense_gemm_fp16","M":1,"N":2048,"K":2048,"ms":0.1082,"us":108.2,"tflops":0.08,"pctOf26_5":0.3}
+{"bench":"dense_gemm_fp16","M":8,"N":2048,"K":2048,"ms":0.1084,"us":108.4,"tflops":0.62,"pctOf26_5":2.3}
+{"bench":"dense_gemm_fp16","M":16,"N":2048,"K":2048,"ms":0.1087,"us":108.7,"tflops":1.23,"pctOf26_5":4.7}
+{"bench":"dense_gemm_fp16","M":32,"N":2048,"K":2048,"ms":0.1116,"us":111.6,"tflops":2.41,"pctOf26_5":9.1}
+{"bench":"dense_gemm_fp16","M":64,"N":2048,"K":2048,"ms":0.1709,"us":170.9,"tflops":3.14,"pctOf26_5":11.9}
+{"bench":"dense_gemm_fp16","M":128,"N":2048,"K":2048,"ms":0.2122,"us":212.2,"tflops":5.06,"pctOf26_5":19.1}
+{"bench":"dense_gemm_fp16","M":256,"N":2048,"K":2048,"ms":0.3455,"us":345.5,"tflops":6.22,"pctOf26_5":23.5}
+{"bench":"dense_gemm_fp16","M":512,"N":2048,"K":2048,"ms":0.5096,"us":509.6,"tflops":8.43,"pctOf26_5":31.8}
+{"bench":"dense_gemm_fp16","M":1024,"N":2048,"K":2048,"ms":1.0326,"us":1032.6,"tflops":8.32,"pctOf26_5":31.4}
+{"bench":"dense_gemm_fp16","M":2048,"N":2048,"K":2048,"ms":1.8739,"us":1873.9,"tflops":9.17,"pctOf26_5":34.6}
+{"status":"done"}

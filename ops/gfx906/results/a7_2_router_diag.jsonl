@@ -1,0 +1,10 @@
+{"op":"router_part","part":"dot_row_cta_256t","arg":256,"us":11.24,"gbps":93.61,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"router_part","part":"dot_row_cta_128t","arg":128,"us":13.05,"gbps":80.64,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"router_part","part":"dot_grid_1cta","arg":1,"us":992.70,"gbps":1.06,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"router_part","part":"dot_grid_8cta","arg":8,"us":128.68,"gbps":8.18,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"router_part","part":"dot_grid_32cta","arg":32,"us":37.10,"gbps":28.37,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"router_part","part":"dot_grid_64cta","arg":64,"us":22.35,"gbps":47.09,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"router_part","part":"topk8_serial_1thread","arg":1,"us":36.59,"gbps":0.03,"maxAbsErr":0.000e+00,"pressure":0}
+{"op":"router_part","part":"topk8_parallel_256t","arg":256,"us":23.91,"gbps":0.04,"maxAbsErr":0.000e+00,"pressure":0}
+{"op":"router_part","part":"full_2launch_row_cta","arg":0,"us":47.24,"gbps":22.28,"maxAbsErr":3.576e-07,"pressure":0}
+{"status":"done"}

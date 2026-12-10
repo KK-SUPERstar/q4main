@@ -1,0 +1,33 @@
+--- venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py.bak_q4_topk	2026-12-10 19:45:33.000000000 +0800
++++ venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py	2026-12-10 19:45:33.000000000 +0800
+@@ -490,9 +490,9 @@
+         and not current_platform.is_device_capability_family(120)
+     )
+     topk_op = (
+-        torch.ops._C.cooperative_topk
++        _q4_topk_fallback
+         if use_cooperative_topk
+-        else torch.ops._C.persistent_topk
++        else _q4_topk_fallback
+     )
+     topk_op(
+         logits,
+@@ -657,3 +657,18 @@
+     "qsa_select_paged_prefill",
+     "warmup_qsa_mqa_paged_decode",
+ ]
++
++def _q4_topk_fallback(logits, visible, out_idx, workspace, k, width):
++    """q4 gfx936 fallback: vllm._C ships no HIP kernels in the +flagos build,
++    so both cooperative_topk and persistent_topk are unavailable. Plain torch,
++    same argument order as the CUDA ops. Correctness first."""
++    n = logits.shape[-1]
++    k = min(int(k), n)
++    ar = torch.arange(n, device=logits.device)
++    keep = ar[None, :] < visible.to(torch.long).view(-1, 1)
++    x = logits.masked_fill(~keep, float("-inf"))
++    idx = torch.topk(x, k, dim=-1).indices.to(torch.int32)
++    out_idx.fill_(-1)
++    out_idx[:, :k] = idx
++    return None
++

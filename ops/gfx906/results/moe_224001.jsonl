@@ -1,0 +1,15 @@
+{"group":"moe","M":1,"variant":"loop_launch","E":8,"N":2048,"K":2048,"ms":0.1471,"us":147.07,"wGBps":456.31,"tflops":0.46}
+{"group":"moe","M":1,"variant":"fused_rows1","E":8,"N":2048,"K":2048,"ms":0.0960,"us":95.95,"wGBps":699.39,"tflops":0.70}
+{"group":"moe","M":1,"variant":"fused_rows4","E":8,"N":2048,"K":2048,"ms":0.1181,"us":118.10,"wGBps":568.26,"tflops":0.57}
+{"group":"moe","M":2,"variant":"loop_launch","E":8,"N":2048,"K":2048,"ms":0.2874,"us":287.41,"wGBps":466.99,"tflops":0.47}
+{"group":"moe","M":2,"variant":"fused_rows1","E":8,"N":2048,"K":2048,"ms":0.1205,"us":120.46,"wGBps":557.09,"tflops":1.11}
+{"group":"moe","M":2,"variant":"fused_rows4","E":8,"N":2048,"K":2048,"ms":0.1590,"us":159.01,"wGBps":422.03,"tflops":0.84}
+{"group":"moe","M":4,"variant":"loop_launch","E":8,"N":2048,"K":2048,"ms":0.5674,"us":567.43,"wGBps":473.08,"tflops":0.47}
+{"group":"moe","M":4,"variant":"fused_rows1","E":8,"N":2048,"K":2048,"ms":0.2205,"us":220.54,"wGBps":304.30,"tflops":1.22}
+{"group":"moe","M":4,"variant":"fused_rows4","E":8,"N":2048,"K":2048,"ms":0.1507,"us":150.70,"wGBps":445.31,"tflops":1.78}
+{"group":"moe","M":8,"variant":"loop_launch","E":8,"N":2048,"K":2048,"ms":1.1209,"us":1120.91,"wGBps":478.96,"tflops":0.48}
+{"group":"moe","M":8,"variant":"fused_rows1","E":8,"N":2048,"K":2048,"ms":0.4708,"us":470.79,"wGBps":142.54,"tflops":1.14}
+{"group":"moe","M":8,"variant":"fused_rows4","E":8,"N":2048,"K":2048,"ms":0.3245,"us":324.51,"wGBps":206.80,"tflops":1.65}
+{"check":"fused_vs_loop","M":4,"maxAbsErr":0.000e+00,"relErr":0.000e+00,"ref0":0.409775}
+{"res":"moe_fused_m1_r4","regs":23,"lds":32}
+{"status":"done"}

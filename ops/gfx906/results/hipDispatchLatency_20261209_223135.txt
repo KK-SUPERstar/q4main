@@ -1,0 +1,1 @@
+run_official.sh:行23: /public/home/scnlt6gwid/gfx906_ops/samples/hipDispatchLatency/hipDispatchLatency: 没有那个文件或目录

@@ -1,0 +1,17 @@
+{"op":"qsa_indexer_score","T":1,"B":512,"DIM":512,"impl":"v1_warp_per_block","ms":0.0056,"gbps":93.46,"gflops":92.92,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":512,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0086,"gbps":61.29,"gflops":60.94,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":1024,"DIM":512,"impl":"v1_warp_per_block","ms":0.0070,"gbps":149.95,"gflops":149.22,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":1024,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0091,"gbps":116.40,"gflops":115.84,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":4096,"DIM":512,"impl":"v1_warp_per_block","ms":0.0171,"gbps":246.48,"gflops":245.46,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":4096,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0144,"gbps":292.19,"gflops":290.98,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":8192,"DIM":512,"impl":"v1_warp_per_block","ms":0.0297,"gbps":283.57,"gflops":282.43,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":8192,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0222,"gbps":379.35,"gflops":377.83,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":512,"DIM":512,"impl":"v1_warp_per_block","ms":0.0541,"gbps":11.51,"gflops":310.09,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":512,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0305,"gbps":20.44,"gflops":550.91,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":1024,"DIM":512,"impl":"v1_warp_per_block","ms":0.1044,"gbps":11.61,"gflops":321.31,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":1024,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0539,"gbps":22.51,"gflops":622.85,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":4096,"DIM":512,"impl":"v1_warp_per_block","ms":0.4055,"gbps":11.72,"gflops":331.00,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":4096,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.2226,"gbps":21.35,"gflops":603.03,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":8192,"DIM":512,"impl":"v1_warp_per_block","ms":0.8055,"gbps":11.76,"gflops":333.27,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":8192,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.4593,"gbps":20.62,"gflops":584.40,"maxAbsErr":4.768e-07,"pressure":0}
+{"status":"done","arch":"gfx906:sramecc-:xnack-","cu":64}

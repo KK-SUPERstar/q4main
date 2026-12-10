@@ -1,0 +1,5 @@
+{"bench":"single_expert_h2d","mib":1,"ms":0.0957,"us":95.7,"gbps":10.96}
+{"bench":"single_expert_h2d","mib":2,"ms":0.1777,"us":177.7,"gbps":11.80}
+{"bench":"single_expert_h2d","mib":4,"ms":0.3381,"us":338.1,"gbps":12.41}
+{"bench":"single_expert_h2d","mib":8,"ms":0.6612,"us":661.2,"gbps":12.69}
+{"error":"hipMemcpyAsync(dSlot, h[0], sz, hipMemcpyHostToDevice, s0)","line":148,"msg":"invalid argument"}

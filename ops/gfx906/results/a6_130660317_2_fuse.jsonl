@@ -1,0 +1,7 @@
+{"op":"moe_router","E":256,"K":2048,"topk":8,"impl":"fused_1launch","ms":0.4529,"gbps":2.32,"maxAbsErr":7.451e-08,"idMismatch":0}
+{"op":"moe_router","E":256,"K":2048,"topk":8,"impl":"split_2launch","ms":0.2601,"gbps":4.03,"maxAbsErr":7.451e-08,"idMismatch":0}
+{"op":"hc_rmsnorm_silu","D":8192,"impl":"fused_1launch","ms":0.0306,"gbps":2.68,"maxAbsErr":0.000e+00}
+{"op":"hc_rmsnorm_silu","D":8192,"impl":"split_3launch","ms":0.0373,"gbps":2.19,"maxAbsErr":0.000e+00}
+{"op":"graph_chain8","nodes":2,"impl":"per_launch","ms":0.1418}
+{"op":"graph_chain8","nodes":2,"impl":"graph_replay","ms":0.1378,"speedup":1.029}
+{"status":"done","arch":"gfx906:sramecc-:xnack-","cu":64}

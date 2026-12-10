@@ -1,0 +1,30 @@
+--- venv310/lib/python3.10/site-packages/vllm/model_executor/layers/indexer_topk.py.bak_q4_topk	2026-12-10 19:34:01.000000000 +0800
++++ venv310/lib/python3.10/site-packages/vllm/model_executor/layers/indexer_topk.py	2026-12-10 19:34:01.000000000 +0800
+@@ -336,7 +336,7 @@
+             # per-row lengths), not the padded row width: logits is sized to
+             # max_model_len, so passing its width would incorrectly enable the
+             # long-row kernels on short-context batches.
+-            torch.ops._C.persistent_topk(
++            _q4_torch_persistent_topk(
+                 logits,
+                 seq_lens,
+                 topk_indices,
+@@ -403,3 +403,18 @@
+             logits.stride(1),
+             topk_tokens,
+         )
++
++def _q4_torch_persistent_topk(logits, seq_lens, topk_indices, workspace,
++                              topk_tokens, max_seq_len):
++    """q4 gfx936 fallback. The +flagos build ships no vllm._C, so
++    persistent_topk has no HIP kernel. Plain torch, correctness first."""
++    n = logits.shape[-1]
++    k = min(int(topk_tokens), n)
++    ar = torch.arange(n, device=logits.device)
++    keep = ar[None, :] < seq_lens.to(torch.long).view(-1, 1)
++    x = logits.masked_fill(~keep, float("-inf"))
++    idx = torch.topk(x, k, dim=-1).indices.to(torch.int32)
++    topk_indices.fill_(IDX_OOB_FILL_VALUE)
++    topk_indices[:, :k] = idx
++    return None
++

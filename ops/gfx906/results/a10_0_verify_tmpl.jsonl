@@ -1,0 +1,9 @@
+{"op":"mtp_verify_tmpl","K":1,"N":248320,"Kdim":2048,"threads":256,"us":2385.23,"gbps":426.63,"us_per_tok":2385.23,"maxAbsErr":4.776e-04,"pressure":0}
+{"op":"mtp_verify_tmpl","K":1,"N":248320,"Kdim":2048,"threads":128,"us":2917.45,"gbps":348.80,"us_per_tok":2917.45,"maxAbsErr":4.776e-04,"pressure":0}
+{"op":"mtp_verify_tmpl","K":2,"N":248320,"Kdim":2048,"threads":256,"us":4408.51,"gbps":230.94,"us_per_tok":2204.26,"maxAbsErr":1.041e-03,"pressure":0}
+{"op":"mtp_verify_tmpl","K":2,"N":248320,"Kdim":2048,"threads":128,"us":5236.76,"gbps":194.42,"us_per_tok":2618.38,"maxAbsErr":1.041e-03,"pressure":0}
+{"op":"mtp_verify_tmpl","K":4,"N":248320,"Kdim":2048,"threads":256,"us":15041.89,"gbps":67.75,"us_per_tok":3760.47,"maxAbsErr":1.092e-03,"pressure":0}
+{"op":"mtp_verify_tmpl","K":4,"N":248320,"Kdim":2048,"threads":128,"us":17106.23,"gbps":59.58,"us_per_tok":4276.56,"maxAbsErr":1.092e-03,"pressure":0}
+{"op":"mtp_verify_tmpl","K":8,"N":248320,"Kdim":2048,"threads":256,"us":55242.79,"gbps":18.48,"us_per_tok":6905.35,"maxAbsErr":1.092e-03,"pressure":0}
+{"op":"mtp_verify_tmpl","K":8,"N":248320,"Kdim":2048,"threads":128,"us":61958.61,"gbps":16.48,"us_per_tok":7744.83,"maxAbsErr":1.092e-03,"pressure":0}
+{"status":"done"}

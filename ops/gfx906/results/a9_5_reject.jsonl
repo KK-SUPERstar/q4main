@@ -1,0 +1,7 @@
+{"op":"mtp_reject_greedy","K":1,"impl":"fused_ballot","us":4.48,"nacc":1,"expect":1,"pressure":1}
+{"op":"mtp_reject_greedy","K":1,"impl":"split_no_reduce","us":3.99,"nacc":1,"expect":1,"pressure":1}
+{"op":"mtp_reject_greedy","K":4,"impl":"fused_ballot","us":5.17,"nacc":2,"expect":2,"pressure":1}
+{"op":"mtp_reject_greedy","K":4,"impl":"split_no_reduce","us":3.96,"nacc":2,"expect":2,"pressure":1}
+{"op":"mtp_reject_greedy","K":8,"impl":"fused_ballot","us":5.72,"nacc":2,"expect":2,"pressure":1}
+{"op":"mtp_reject_greedy","K":8,"impl":"split_no_reduce","us":3.87,"nacc":2,"expect":2,"pressure":1}
+{"status":"done"}

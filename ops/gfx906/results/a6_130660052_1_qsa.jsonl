@@ -1,0 +1,82 @@
+Callback: Queue 0x2ad5a9c00000 aborting with error : HSA_STATUS_ERROR_EXCEPTION: An HSAIL operation resulted in a hardware exception. code: 0x1016
+>>>>>>>> KERNEL VMFault !!!! <<<<<<
+
+>>>>>>>> PID: 14777, SIGNAL: 0 FaultAddress 0 !!!! <<<<<<
+The DIR /var/log/hymgr/ cant's be created
+DIR /var/log/hymgr can't be accessed, use /tmp/du instead
+The 1st VMFault Analysis was dumped to file /tmp/du//1stVMFaultAnalysis_14777_5231780021457360.txt
+>>>>>>>> PID: 14777, SIGNAL: 0 FaultAddress 0 !!!! <<<<<<
+
+>>>>>>>> FOR DEVICE 0x1036c90 <<<<<<
+
+
+===========================================================================================
+=========> HOSTQUEUE <0x1039b60>: VMFault HSA QUEUE ANALYSIS, PID <14777> <=========
+HOSTQUEUE <0x1039b60>: base_address 0x2ad5a9c00000
+HOSTQUEUE <0x1039b60>: hsa queue id 1, stream id 0
+HOSTQUEUE <0x1039b60>: get hsa queue W/R ptr: write index: 3445, read index: 3443
+
+HOSTQUEUE <0x1039b60>: >>>>>>>> DUMP AQL 0x2ad49275b000 PACKET WITH INDEX 3443 <<<<<<<<<
+HOSTQUEUE <0x1039b60>: >>>>>>>> MATCH KERNEL COMMAND <<<<<<<<<
+HOSTQUEUE <0x1039b60>: header: 0xb02
+HOSTQUEUE <0x1039b60>: setup: 3
+HOSTQUEUE <0x1039b60>: workgroup: x:256, y:1, z:1
+HOSTQUEUE <0x1039b60>: grid: x:256, y:1, z:1
+HOSTQUEUE <0x1039b60>: group_segment_size: 0
+HOSTQUEUE <0x1039b60>: private_segment_size: 0
+HOSTQUEUE <0x1039b60>: completion_signal: 0x0
+HOSTQUEUE <0x1039b60>: kernel_object: 0x2ad4928da180
+HOSTQUEUE <0x1039b60>: device id: 0
+
+HOSTQUEUE <0x1039b60>: >>>>>>>> FIND MATCH KERNEL DETAILS <<<<<<<<<
+HOSTQUEUE <0x1039b60>: kernel name: _Z13qsa_attn_warpPK6__halfS1_S1_PS_iiif
+HOSTQUEUE <0x1039b60>: >>>>>>>> DUMP KERNEL ARGS: size: 48 <<<<<<<<<
+
+00 00 20 a8 d5 2a 00 00 00 10 20 a8 d5 2a 00 00 
+00 10 22 a8 d5 2a 00 00 00 10 24 a8 d5 2a 00 00 
+04 00 00 00 80 00 00 00 00 02 00 00 f3 04 b5 3d 
+
+HOSTQUEUE <0x1039b60>: >>>>>>>> DUMP KERNEL PARAMS INFO <<<<<<<<<
+HOSTQUEUE <0x1039b60>: Arg 0: POINTER, size: 8, value: 0x2ad5a8200000, originPtr: 0x2ad5a8200000, memSize: 1024
+HOSTQUEUE <0x1039b60>: Arg 1: POINTER, size: 8, value: 0x2ad5a8201000, originPtr: 0x2ad5a8201000, memSize: 131072
+HOSTQUEUE <0x1039b60>: Arg 2: POINTER, size: 8, value: 0x2ad5a8221000, originPtr: 0x2ad5a8221000, memSize: 131072
+HOSTQUEUE <0x1039b60>: Arg 3: POINTER, size: 8, value: 0x2ad5a8241000, originPtr: 0x2ad5a8241000, memSize: 1024
+HOSTQUEUE <0x1039b60>: Arg 4: SCALAR, size: 4, value: 4
+HOSTQUEUE <0x1039b60>: Arg 5: SCALAR, size: 4, value: 128
+HOSTQUEUE <0x1039b60>: Arg 6: SCALAR, size: 4, value: 512
+HOSTQUEUE <0x1039b60>: Arg 7: SCALAR, size: 4, value: 1035273459
+
+HOSTQUEUE <0x1039b60>: >>>>>>>> DUMP AQL 0x2ad49275b000 PACKET WITH INDEX 3444 <<<<<<<<<
+HOSTQUEUE <0x1039b60>: >>>>>>>> MATCH BARRIER AND COMMAND <<<<<<<<<
+HOSTQUEUE <0x1039b60>: header: 0x1503
+HOSTQUEUE <0x1039b60>: dep_signal[0]: 0x0
+HOSTQUEUE <0x1039b60>: dep_signal[1]: 0x0
+HOSTQUEUE <0x1039b60>: dep_signal[2]: 0x0
+HOSTQUEUE <0x1039b60>: dep_signal[3]: 0x0
+HOSTQUEUE <0x1039b60>: dep_signal[4]: 0x0
+HOSTQUEUE <0x1039b60>: completion_signal: 0x2ad4927fe900
+
+
+
+>>>>>>>> KERNEL VMFault Analysis END !!!! <<<<<<
+
+=========> HW QUEUE INFO ANALYSIS <==========
+{"op":"qsa_indexer_score","T":1,"B":512,"DIM":512,"impl":"v1_warp_per_block","ms":0.0240,"gbps":21.98,"gflops":21.85,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":512,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0240,"gbps":21.98,"gflops":21.85,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":1024,"DIM":512,"impl":"v1_warp_per_block","ms":0.0240,"gbps":43.98,"gflops":43.77,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":1024,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0239,"gbps":44.01,"gflops":43.80,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":4096,"DIM":512,"impl":"v1_warp_per_block","ms":0.0240,"gbps":175.73,"gflops":175.01,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":4096,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0239,"gbps":176.38,"gflops":175.65,"maxAbsErr":2.384e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":8192,"DIM":512,"impl":"v1_warp_per_block","ms":0.0320,"gbps":262.95,"gflops":261.90,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":1,"B":8192,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0269,"gbps":313.54,"gflops":312.28,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":512,"DIM":512,"impl":"v1_warp_per_block","ms":0.0538,"gbps":11.58,"gflops":311.95,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":512,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0324,"gbps":19.19,"gflops":517.21,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":1024,"DIM":512,"impl":"v1_warp_per_block","ms":0.1038,"gbps":11.68,"gflops":323.23,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":1024,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.0536,"gbps":22.62,"gflops":626.05,"maxAbsErr":3.576e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":4096,"DIM":512,"impl":"v1_warp_per_block","ms":0.4039,"gbps":11.76,"gflops":332.30,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":4096,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.2224,"gbps":21.36,"gflops":603.49,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":8192,"DIM":512,"impl":"v1_warp_per_block","ms":0.8033,"gbps":11.79,"gflops":334.16,"maxAbsErr":4.768e-07,"pressure":0}
+{"op":"qsa_indexer_score","T":32,"B":8192,"DIM":512,"impl":"v2_four_blocks_cta","ms":0.4623,"gbps":20.48,"gflops":580.61,"maxAbsErr":4.768e-07,"pressure":0}
+Error: queue suspend due to error code 0x80000000 
+Can't read for directory: /sys/kernel/debug/kfd/process
+Please check mount/permission

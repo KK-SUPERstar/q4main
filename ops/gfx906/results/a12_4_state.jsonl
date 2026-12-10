@@ -1,0 +1,16 @@
+{"dev":"gfx906:sramecc-:xnack-","wave":64,"cu":64}
+{"scen":"all_reject","rounds":1,"tokens":0,"slot":0,"ms":0.0173,"maxAbsErr":0.000e+00}
+{"scen":"partial_2of4","rounds":1,"tokens":2,"slot":2,"ms":1.2754,"maxAbsErr":1.192e-07}
+{"scen":"all_accept4","rounds":1,"tokens":4,"slot":4,"ms":0.5307,"maxAbsErr":4.768e-07}
+{"scen":"partial_3of8","rounds":1,"tokens":3,"slot":3,"ms":0.4200,"maxAbsErr":2.384e-07}
+{"scen":"all_accept8","rounds":1,"tokens":0,"slot":8,"ms":1.0292,"maxAbsErr":7.153e-07}
+{"scen":"rounds_mixed","rounds":8,"tokens":6,"slot":4,"ms":2.7901,"maxAbsErr":2.384e-06}
+{"impl":"multi_slot","K":1,"ms":0.0747,"per_token_us":74.72,"gbps":56.1}
+{"impl":"in_place","K":1,"ms":0.0768,"per_token_us":76.80}
+{"impl":"multi_slot","K":2,"ms":0.1182,"per_token_us":59.12,"gbps":70.9}
+{"impl":"in_place","K":2,"ms":0.1085,"per_token_us":54.24}
+{"impl":"multi_slot","K":4,"ms":0.2019,"per_token_us":50.48,"gbps":83.1}
+{"impl":"in_place","K":4,"ms":0.1755,"per_token_us":43.88}
+{"impl":"multi_slot","K":8,"ms":0.3936,"per_token_us":49.20,"gbps":85.3}
+{"impl":"in_place","K":8,"ms":0.3166,"per_token_us":39.58}
+{"state":{"per_slot_MiB":2.00,"Kmax_slots":9,"per_layer_MiB":2.00,"layers":30,"total_MiB":540.0}}

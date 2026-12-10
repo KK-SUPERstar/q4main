@@ -1,0 +1,5 @@
+Launch params (1024, 1, 1) are larger than launch bounds (256) for kernel _Z9mlp_fusedPK6__halfS1_S1_PS_iii please add __launch_bounds__ to kernel define or use --gpu-max-threads-per-block recompile program ! 
+{"op":"moe_mlp_m1","E":8,"I":512,"K":2048,"OUT":2048,"impl":"A_split_bpe8","us":1966.09,"gbps":25.62,"maxAbsErr":1.731e-03,"pressure":1}
+{"op":"moe_mlp_m1","E":8,"I":512,"K":2048,"OUT":2048,"impl":"A2_pair_silu_in_cta","us":2020.79,"gbps":24.93,"maxAbsErr":9.739e-04,"pressure":1}
+{"op":"moe_mlp_m1","E":8,"I":512,"K":2048,"OUT":2048,"impl":"B_fused_lds_1cta","us":3149.30,"gbps":15.99,"maxAbsErr":9.739e-04,"pressure":1}
+{"status":"done"}
