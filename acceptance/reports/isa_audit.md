@@ -5,6 +5,7 @@
 - 编参对齐 `tools/build_ops.sh`：`-O3 -std=c++17 -fPIC -shared`（设备 IR 发射取 `-O3 -std=c++17 -fPIC` 子集；`-shared` 为宿主链接位，不作用于设备 IR）。
 - 机器可读清单：`acceptance/reports/hsaco_manifest.json`；生产库解包证据：`acceptance/evidence/hsaco_gfx936/production_libq4moe.json`。
 - 口径：本报告为离线静态编译/反汇编结论（CPU/仿真已验证）；真实吞吐、占用率、数值正确性**待真机验证**。
+- **静态计数口径警示**：本报告及 manifest 中 `inst_total`、`v_mmac`、`v_mfma`、`ds_` 等均为**静态快照参考值**。静态条数受 llc 循环重卷（re-roll）/展开、代码生成路径与优化级别影响，**不同内核/不同构建之间不可比，不能用作矩阵核利用率或性能指标**；利用率只能由真机动态发射量 / FLOP 折算判定。
 
 ## 0. 基线修正说明（相对旧 P3/-O0 审计）
 
@@ -14,7 +15,7 @@
 2. **地址正则大小写**：旧 `ADDR_RE=[0-9a-f]` 只认小写，凡地址注释含 `A–F` 大写的指令行被整行丢弃。同一 `gemm_dumma` 对象实测：小写匹配 511 条，大小写不敏感匹配 1597 条。本次改 `[0-9a-fA-F]`。
 3. **矩阵核关键词**：旧器只统计 `v_mfma`；gfx936 的 DCU 方言是 `v_mmac`，本次主统计 `v_mmac`，并补 `v_pk_fma`/`v_pk_mul`/`v_dot`/`v_mac` 桶。
 
-> 旧 `-O0` 基线（24 源 / 109 内核 / 32845 指令）与中间态 `-O3`（25 源 / 110 内核 / 24875 指令 / mmac=5）均受上述缺陷影响，**不再作为性能依据**。
+> 旧 `-O0` 基线（24 源 / 109 内核 / 32845 指令）与中间态 `-O3`（25 源 / 110 内核 / 24875 指令 / 静态 mmac=5）均受上述缺陷影响；静态 5 还叠加了 llc 重卷因素，**不代表矩阵核利用率，也不再作为性能依据**。
 
 ## 1. 离线套件总览（修正后）
 
@@ -26,14 +27,16 @@
 | 仅宿主驱动（host-only） | 2：`gemm/gemm_bench.hip`、`lib/q4ops_smoke.hip` |
 | 设备内核总数 | 110 |
 | 反汇编解码指令总数 | 72500 |
-| `v_mfma`（标准 ROCm mAI） | 0 |
-| `v_mmac`（DCU 矩阵核） | 32，全部来自 `gemm/gemm_dumma.hip` |
-| `v_pk_fma`（打包 FMA） | 286 |
-| `v_pk_mul`（打包乘） | 304 |
-| FMA 家族（`v_fma`+`v_fmac`） | 474 |
+| `v_mfma`（标准 ROCm mAI） | 0（静态参考值） |
+| `v_mmac`（DCU 矩阵核） | 静态 32（参考值），全部来自 `gemm/gemm_dumma.hip`；IR 层调用点 32 + 1 声明 = 33，矩阵核被使用；静态条数非利用率指标 |
+| `v_pk_fma`（打包 FMA） | 286（静态参考值） |
+| `v_pk_mul`（打包乘） | 304（静态参考值） |
+| FMA 家族（`v_fma`+`v_fmac`） | 474（静态参考值） |
 | `v_dot*` / `v_mac` | 0 / 0 |
-| `ds_*`（LDS 访存） | 2188 |
-| `global_load*` | 938 |
+| `ds_*`（LDS 访存指令） | 2188（静态参考值；归类见 §4.2） |
+| `global_load*` | 938（静态参考值） |
+
+> 套件内 `v_mmac=32` 是离线两段式 llc 保留展开的静态快照；生产/重卷代码生成路径静态条数可能为个位数。两者都不参与利用率判断。矩阵核使用与否以 IR 调用点为准（DUMMA 探针 IR 32 个 mmac 调用点）。
 
 ## 2. 生产库实测（libq4moe.so，解包 `.hip_fatbin`）
 
@@ -112,7 +115,7 @@
 
 | LDS(B) | 源 / 内核 |
 |---:|---|
-| 18944 | gemm_dumma（128×128 分块，A/B 双缓冲） |
+| 18944 | gemm_dumma（128×128 分块，单份 A/B 经 LDS 暂存，非双缓冲） |
 | 14336 | moe_mlp `mlp_fused` |
 | 8192 | verify_tmpl 4 实例 |
 | 4096 | router_diag `topk8_par`、fc_rows `fc2_row` |
@@ -120,16 +123,18 @@
 
 gfx936 每工作组 LDS 上限需在真机/平台手册最终核实；当前最大 18944 B，未见越界迹象。
 
+**`ds_` 计数与 LDS 归类说明**：离线两段式反汇编里 DUMMA 探针的共享内存访问走 `ds_read`/`ds_write`（70 条 `ds_`）；在其他代码生成路径下，共享内存引用也可能被 lowering 成 `flat_load`/`flat_store` 形式，此时 `ds_` 计数读为 0。**`ds_=0` 是地址空间发射形式的代码生成选择，不代表"LDS 未使用"或访存路径退化**，不能据此判定为缺陷；是否真正使用 LDS 应以源码 `__shared__` 声明与 IR `addrspace(3)` 为准。
+
 ## 5. 访存宽度与标量退化（静态）
 
 - 套件 `global_loads=938`；加载以 `flat_load_dword(x2/x4)`、`global_load_dwordx4`、`flat_load_ushort` 混合，半精度仍有单元素 `ushort` 搬运。
 - 算术侧：生产/离线套件的打包乘加集中在 `v_pk_fma_f32`/`v_pk_mul_f32`/`v_pk_add_f32`；`v_dot2/v_dot4`、`v_pk_fma`（f16/bf16 打包）、`v_mac` 全部为 0。
-- 矩阵核仅在 `gemm_dumma` 一条离线 GEMM 探针上启用；生产 `libq4*.so` 未用任何矩阵核。
+- 矩阵核 IR 调用仅出现在 `gemm_dumma` 一条离线 GEMM 探针上；生产 `libq4*.so` 未用任何矩阵核。静态 `v_mmac` 条数不作为利用率判据。
 - 以上为静态特征；是否构成带宽/算力瓶颈需真机 profiling（待真机验证）。
 
 ## 6. 给后续优化的优先线索
 
 1. **`mtp/verify_multi.hip`**：单源 39243 条（占套件 54%），含唯一 256-VGPR 溢出内核，首要寄存器/指令膨胀目标。
-2. **`gemm/gemm_dumma.hip`**：唯一矩阵核探针，VGPR 243 逼近上限、LDS 18944 B；扩展前先核预算。注意它已降级为候选实现，主线矩阵能力优先复用 BoltOPs 已覆盖范围，不重复造轮。
+2. **`gemm/gemm_dumma.hip`**：唯一在 IR 层发出 mmac 调用的探针，离线快照 VGPR 243 / LDS 18944 B；扩展前先核预算。注意它已降级为候选实现，主线矩阵能力优先复用 BoltOPs 已覆盖范围，不重复造轮；静态寄存器/指令数为参考值，真实占用率需真机 profiling。
 3. **gdn_decode 系列**：指令密集、私有段 400 B、LDS 2048 B，向量载聚合与 LDS 分块可优先优化。
 4. **正确性前置**：`libq4*.so` 为 FP16 签名，BF16 模型下不得启用；任何候选库接入前先补 dtype 匹配与 gfx936 验收记录。
