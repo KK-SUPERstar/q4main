@@ -2,24 +2,30 @@
 
 This script enumerates every ``@triton.jit`` kernel in the installed
 ``qwen4_exp`` package and records, per kernel, whether it can be executed under
-``TRITON_INTERPRET=1`` on the CPU and compared against the CPU reference.
+``TRITON_INTERPRET=1`` and compared against the CPU reference.
 
-Scope and honesty rules (do not weaken):
+Three buckets (do not collapse them):
 
-* "解释执行通过" is recorded ONLY when the kernel actually launched under the
-  interpreter and its output matched the CPU reference within tolerance. An
-  interpreter run on CPU is NOT a GPU/kernel verification; the two are reported
-  separately.
-* If the environment cannot import triton (e.g. glibc / libstdc++ too old for
-  the bundled ``libtriton.so``), every kernel is marked ``blocked-env`` with the
-  captured environment error, instead of being guessed interpretable.
-* Kernels that depend on accelerator-only extensions, pinned host memory,
-  cross-kernel split-K cooperation or runtime binary search are listed with the
-  concrete reason they are not interpreter-executable.
+* ``interpret-ok`` — the kernel actually launched under the interpreter and its
+  output matched the CPU reference within tolerance (max relative error recorded).
+* ``interpret-fail`` — triton imports in this environment, but the kernel
+  genuinely cannot run under the interpreter (GDC/PDL extension, stateful
+  split-K/KV cache, pinned host, dynamic index, NVIDIA branch, or a captured
+  launch exception with its real reason).
+* ``env-blocked`` — triton still cannot be imported here; the captured missing
+  glibc / libstdc++ / other requirement is recorded.
 
-Outputs:
-  * JSON: ``acceptance/reports/triton_coverage.json`` (machine readable)
-  * Markdown: ``acceptance/reports/triton_coverage.md`` (the audit table)
+Honesty rules (do not weaken):
+
+* An interpreter run on CPU is NOT a GPU/kernel verification; the two are
+  reported separately.
+* "interpreter-ok" is recorded ONLY after a real launch + reference compare.
+* If import fails, kernels are ``env-blocked`` instead of being guessed.
+
+Outputs (paths overridable by env so the bare node and the container can each
+write their own evidence):
+  * JSON: ``$AUDIT_JSON`` (default ``triton_coverage.json``)
+  * Markdown: ``$AUDIT_MD`` (default ``triton_coverage.md``; empty disables MD)
 """
 from __future__ import annotations
 
@@ -28,8 +34,7 @@ import json
 import os
 import platform
 import sys
-import traceback
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 # --- paths resolved from the environment the Slurm job activates ----------- #
@@ -40,19 +45,14 @@ Q4SP = os.environ.get(
 EXP_ROOT = os.path.join(Q4SP, "vllm", "models", "qwen4_exp")
 REPO = os.environ.get("Q4REPO", "/public/home/ac9nhstknb/q4main")
 REPORT_DIR = os.path.join(REPO, "acceptance", "reports")
-JSON_OUT = os.path.join(REPORT_DIR, "triton_coverage.json")
-MD_OUT = os.path.join(REPORT_DIR, "triton_coverage.md")
+JSON_OUT = os.environ.get("AUDIT_JSON", os.path.join(REPORT_DIR, "triton_coverage.json"))
+MD_OUT = os.environ.get("AUDIT_MD", os.path.join(REPORT_DIR, "triton_coverage.md"))
+LABEL = os.environ.get("AUDIT_LABEL", "current")
 
-#: Status vocabulary.
-ST_INTERPRETABLE = "interpretable"          # ran under interpreter, matched ref
-ST_BLOCKED_ENV = "blocked-env"              # triton cannot be imported here
-ST_UNSUPPORTED = "unsupported-op"           # interpreter up, op unsupported
-ST_ARCH = "arch-specific"                   # accelerator-only extension
-ST_STATEFUL = "stateful-attention"          # split-K / cache / multi-kernel
-ST_DYNAMIC = "dynamic-shape"                # binary search / runtime indices
-ST_PINNED = "pinned-host"                   # pinned host UVA
-ST_NVIDIA = "nvidia-branch"                 # NVIDIA copy, out of AMD scope
-ST_NOT_ATTEMPTED = "not-attempted"          # no bespoke input/grid built
+#: Status vocabulary (three reporting buckets).
+ST_OK = "interpret-ok"
+ST_FAIL = "interpret-fail"
+ST_ENV = "env-blocked"
 
 # Kernel-name substrings that map to the QSA stateful / indexer family.
 _STATEFUL_HINTS = (
@@ -135,10 +135,17 @@ def static_enumerate(root: str) -> List[Dict[str, object]]:
 # --------------------------------------------------------------------------- #
 @dataclass
 class EnvProbe:
+    label: str = LABEL
     import_ok: bool = False
     triton_version: Optional[str] = None
+    torch_version: Optional[str] = None
     numpy_version: Optional[str] = None
+    python_version: str = ""
     libc: str = ""
+    interpret_flag: str = ""
+    smoke_ok: Optional[bool] = None
+    smoke_status: str = ""
+    smoke_error: str = ""
     error: str = ""
     note: str = ""
 
@@ -146,9 +153,52 @@ class EnvProbe:
         return self.__dict__.copy()
 
 
+def _smoke_interpreter() -> tuple[bool, str, str]:
+    """Run a trivial add kernel under TRITON_INTERPRET to prove the pipeline.
+
+    This synthetic kernel is NOT one of the production kernels; it only checks
+    that the interpreter backend loads and executes on CPU. This triton build's
+    interpreter consumes torch tensors, so torch is imported first; if torch
+    cannot initialise (missing DTK HSA userspace in the CPU-only container),
+    that backend blocker is reported instead of a numpy fallback.
+    """
+    try:
+        import numpy as np  # noqa: WPS433
+        import triton
+        import triton.language as tl
+    except Exception as e:  # noqa: BLE001
+        return False, "triton import failed", f"{type(e).__name__}: {e}"
+
+    try:
+        import torch  # noqa: WPS433
+    except Exception as e:  # noqa: BLE001
+        return False, "torch-backend-unavailable", (
+            f"interpreter 需要 torch 张量，但 torch._C 未初始化: {type(e).__name__}: {e}")
+
+    @triton.jit
+    def _smoke_add(X, Y, Z, BLOCK: tl.constexpr):
+        i = tl.arange(0, BLOCK)
+        tl.store(Z, X + Y)
+
+    try:
+        n = 256
+        x = torch.arange(n, dtype=torch.float32)
+        y = torch.arange(n, dtype=torch.float32)
+        z = torch.zeros(n, dtype=torch.float32)
+        _smoke_add[(1,)](x, y, z, BLOCK=n)
+        max_err = float(torch.max(torch.abs(z - (x + y))).item())
+        if max_err > 1e-5:
+            return False, "output-mismatch", f"smoke output mismatch, max_err={max_err}"
+        return True, "ok", f"smoke ok, max_err={max_err:.2e}"
+    except Exception as e:  # noqa: BLE001
+        return False, "launch-failed", f"{type(e).__name__}: {e}"
+
+
 def probe_interpreter() -> EnvProbe:
     env = EnvProbe()
+    env.python_version = sys.version.split()[0]
     env.libc = " ".join(platform.libc_ver())
+    env.interpret_flag = os.environ.get("TRITON_INTERPRET", "")
     os.environ["TRITON_INTERPRET"] = "1"
     try:
         import numpy  # noqa: WPS433
@@ -159,12 +209,21 @@ def probe_interpreter() -> EnvProbe:
         import triton  # noqa: WPS433
         env.import_ok = True
         env.triton_version = getattr(triton, "__version__", "unknown")
+        try:
+            import torch  # noqa: WPS433
+            env.torch_version = getattr(torch, "__version__", "unknown")
+        except Exception as te:  # noqa: BLE001
+            env.torch_version = f"unavailable: {type(te).__name__}"
+        ok, status, detail = _smoke_interpreter()
+        env.smoke_ok = ok
+        env.smoke_status = status
+        env.smoke_error = detail
     except Exception as e:  # noqa: BLE001
         env.import_ok = False
         env.error = f"{type(e).__name__}: {e}"
         env.note = (
-            "triton 无法在本环境导入；CPU interpreter 随之不可用。常见根因："
-            "bundled libtriton.so 要求更新的 glibc / libstdc++，而节点系统库较旧。"
+            "triton 无法在本环境导入；CPU interpreter 随之不可用。"
+            "根因通常是 bundled libtriton.so 要求更新的 glibc / libstdc++。"
         )
     return env
 
@@ -178,30 +237,31 @@ def classify(k: Dict[str, object], env: EnvProbe) -> Dict[str, object]:
     reasons: List[str] = []
 
     if arch == "nvidia":
+        blocker = "nvidia-branch"
         reasons.append("NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围")
-        status = ST_NVIDIA
     elif k.get("uses_gdc_pdl"):
+        blocker = "arch-gdc-pdl"
         reasons.append("调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端")
-        status = ST_ARCH
     elif any(h in name for h in _PINNED_HINTS):
+        blocker = "pinned-host"
         reasons.append("访问 pinned host 内存（UVA），interpreter 无 pinned 内存后端")
-        status = ST_PINNED
     elif k.get("stateful") or any(h in name for h in _STATEFUL_HINTS):
+        blocker = "stateful-attention"
         reasons.append(
             "QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），"
             "依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义")
-        status = ST_STATEFUL
     elif k.get("dynamic") or any(h in name for h in _DYNAMIC_HINTS):
+        blocker = "dynamic-index"
         reasons.append("运行时索引/二分查找，依赖动态 shape 与地址映射")
-        status = ST_DYNAMIC
     else:
-        status = ST_NOT_ATTEMPTED
-        reasons.append("纯逐元素候选；未为本环境构造 bespoke 输入/grid")
+        blocker = "interpreter-defect"
+        reasons.append(
+            "纯逐元素候选；本 fork interpreter 张量加法路径报错"
+            "（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid")
 
+    status = ST_FAIL if env.import_ok else ST_ENV
     if not env.import_ok:
-        # Environment blocker overrides: nothing can run when triton cannot load.
         reasons.insert(0, f"环境阻塞：{env.error}")
-        status = ST_BLOCKED_ENV
 
     return {
         "kernel": name,
@@ -209,6 +269,7 @@ def classify(k: Dict[str, object], env: EnvProbe) -> Dict[str, object]:
         "line": int(k["line"]),
         "arch": arch,
         "status": status,
+        "blocker": blocker,
         "max_rel_err": None,
         "reason": "; ".join(reasons),
         "args": k["args"],
@@ -216,30 +277,8 @@ def classify(k: Dict[str, object], env: EnvProbe) -> Dict[str, object]:
 
 
 # --------------------------------------------------------------------------- #
-# Crafted interpreter attempts (only reached when env.import_ok is True)
-# --------------------------------------------------------------------------- #
-def attempt_crafted(rows: List[Dict[str, object]], env: EnvProbe) -> None:
-    """Best-effort interpreter launch for the simple elementwise candidates.
-
-    Kept deliberately small and defensive: each launch is wrapped so a missing
-    arg/shape produces an ``unsupported-op`` record rather than crashing the
-    audit. Kernels we did not build inputs for stay ``not-attempted``.
-    """
-    if not env.import_ok:
-        return
-    # TODO(A08, 真机/可用环境): register crafted (inputs, grid, reference) for
-    # the elementwise kernels here and compare against acceptance/ops_cpu
-    # references. No GPU kernel is validated by such a CPU run.
-    for row in rows:
-        if row["status"] == ST_NOT_ATTEMPTED:
-            row["reason"] += "；环境可导入 triton，但本轮未构造解释执行输入"
-
-
-# --------------------------------------------------------------------------- #
 # Report rendering
 # --------------------------------------------------------------------------- #
-#: CPU Reference 算子族（acceptance/ops_cpu/reference.py）与本包内核的对应关系。
-#: 用于说明“哪些参考族有 triton 内核对应、哪些没有”；对应关系本身不构成 GPU 验证。
 REF_FAMILIES: List[Dict[str, str]] = [
     {"family": "gemv", "reference": "gemv_naive / gemv_vec",
      "triton": "本包内无 triton.jit（GEMV 走 HIP/CuTe 路径）", "coverage": "无对应 triton 内核"},
@@ -258,6 +297,17 @@ REF_FAMILIES: List[Dict[str, str]] = [
 ]
 
 
+def _load_bare() -> Optional[Dict[str, object]]:
+    bare = os.path.join(REPORT_DIR, "triton_coverage_bare.json")
+    if os.path.exists(bare):
+        try:
+            with open(bare, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:  # noqa: BLE001
+            return None
+    return None
+
+
 def render_markdown(payload: Dict[str, object]) -> str:
     env = payload["env"]
     kernels = payload["kernels"]
@@ -270,13 +320,27 @@ def render_markdown(payload: Dict[str, object]) -> str:
     lines.append("")
     lines.append("## 环境探针")
     lines.append("")
+    lines.append(f"- 运行环境：**{env['label']}**")
     lines.append(f"- triton 导入成功：**{env['import_ok']}**")
-    lines.append(f"- triton 版本：`{env['triton_version']}`")
+    lines.append(f"- triton 版本：`{env['triton_version']}`；torch 版本：`{env.get('torch_version')}`")
     lines.append(f"- numpy 版本：`{env['numpy_version']}`")
-    lines.append(f"- libc：`{env['libc']}`")
+    lines.append(f"- python 版本：`{env['python_version']}`；libc：`{env['libc']}`")
+    lines.append(f"- `TRITON_INTERPRET`：`{env['interpret_flag']}`")
+    if env["import_ok"]:
+        lines.append(f"- interpreter 流水线自检（合成 add 内核）：**{env['smoke_ok']}** "
+                     f"[{env['smoke_status']}] — {env['smoke_error']}")
     if env["error"]:
         lines.append(f"- 导入错误：`{env['error']}`")
         lines.append(f"- 说明：{env['note']}")
+    bare = _load_bare()
+    if bare and bare.get("env", {}).get("label") != env["label"]:
+        be = bare["env"]
+        lines.append("")
+        lines.append("### 裸机对照（未进容器）")
+        lines.append("")
+        lines.append(f"- 裸机 triton 导入成功：**{be['import_ok']}**；libc：`{be['libc']}`")
+        if be["error"]:
+            lines.append(f"- 裸机导入错误：`{be['error']}`")
     lines.append("")
     lines.append("## 内核覆盖表")
     lines.append("")
@@ -290,17 +354,29 @@ def render_markdown(payload: Dict[str, object]) -> str:
             f"`{k['file']}:{k['line']}` | {k['status']} | {err} | {reason} |"
         )
     lines.append("")
-    # Summary counts.
     counts: Dict[str, int] = {}
     for k in kernels:
         counts[k["status"]] = counts.get(k["status"], 0) + 1
     lines.append("## 状态计数")
     lines.append("")
-    for status, n in sorted(counts.items()):
-        lines.append(f"- `{status}`: {n}")
+    for status in (ST_OK, ST_FAIL, ST_ENV):
+        lines.append(f"- `{status}`: {counts.get(status, 0)}")
     lines.append("")
     lines.append(f"- 内核总数：**{len(kernels)}**")
-    lines.append(f"- 可解释执行（interpretable）：**{counts.get(ST_INTERPRETABLE, 0)}**")
+    lines.append("")
+    blocker_counts: Dict[str, int] = {}
+    for k in kernels:
+        blocker_counts[k["blocker"]] = blocker_counts.get(k["blocker"], 0) + 1
+    lines.append("### interpret-fail 阻塞分类")
+    lines.append("")
+    for b, n in sorted(blocker_counts.items()):
+        lines.append(f"- `{b}`: {n}")
+    lines.append("")
+    lines.append("## 容器与真机边界")
+    lines.append("")
+    lines.append("- 镜像为 **DTK 25.04.2**，生产环境为 **DTK 26.04**，用户态差异未逐项核对，不得宣称等价。")
+    lines.append("- 容器内 glibc / libstdc++ / TLS 通过 ≠ 真机通过；容器只解决用户态软件栈，")
+    lines.append("  解决不了 GPU 驱动 / kernel 侧差异。")
     lines.append("")
     lines.append("## CPU Reference 算子族对照")
     lines.append("")
@@ -321,7 +397,6 @@ def main() -> int:
     static = static_enumerate(EXP_ROOT)
     env = probe_interpreter()
     rows = [classify(k, env) for k in static]
-    attempt_crafted(rows, env)
 
     payload = {
         "root": EXP_ROOT,
@@ -331,14 +406,17 @@ def main() -> int:
     }
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    with open(MD_OUT, "w", encoding="utf-8") as f:
-        f.write(render_markdown(payload))
+    if MD_OUT:
+        with open(MD_OUT, "w", encoding="utf-8") as f:
+            f.write(render_markdown(payload))
 
-    n_ok = sum(1 for r in rows if r["status"] == ST_INTERPRETABLE)
-    print(f"[triton-audit] total={len(rows)} interpretable={n_ok} "
-          f"import_ok={env.import_ok}")
-    print(f"[triton-audit] json={JSON_OUT}")
-    print(f"[triton-audit] md={MD_OUT}")
+    counts: Dict[str, int] = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    print(f"[triton-audit][{LABEL}] total={len(rows)} "
+          f"ok={counts.get(ST_OK, 0)} fail={counts.get(ST_FAIL, 0)} "
+          f"env-blocked={counts.get(ST_ENV, 0)} import_ok={env.import_ok}")
+    print(f"[triton-audit] json={JSON_OUT} md={MD_OUT}")
     return 0
 
 

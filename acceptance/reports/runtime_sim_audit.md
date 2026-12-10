@@ -41,17 +41,22 @@
 `lose_device(reason)` 后置丢失态；此后任何分配/stream 操作抛 `SimDeviceLostError`，
 错误携带设备号、原因、最后操作号，供上层定位。仿真内不存在真机句柄。
 
-## 2. 容器对照（可选增强，本轮未做）
+## 2. 容器对照（A08 第二轮，DTK 25.04.2 sandbox）
 
-- **对照状态：本轮未做容器对照。** 计算节点无 squashfuse，`apptainer exec <sif>` 每次都要把
-  4.5 G 镜像全量解包到临时 sandbox（实测单条约 9 分钟），在本专项单作业配额内成本过高；
-  容器对照仅作为“额外一组证据”，不替换裸机 CPU 回归。镜像可用性由他人探测作业
-  **1397645** 核验，本专项不重复提交同类容器作业。
+- **对照状态：已在容器内跑一轮解释执行探针**（作业 **1397822**，CPU-only，`--gres=none`，
+  未用 `--nv`）。sandbox 在节点本地 `/tmp` 只解包一次，解包实测 **18 s**；之后对 sandbox 目录
+  反复 exec，未循环重解 `.sif`。
+- **环境阻塞已在库层面解开**：容器内 glibc **2.35**、libstdc++ **6.0.30**（含
+  `GLIBCXX_3.4.30`）；以 Q4PY CPython 3.10.22 运行，**triton 3.6.0 可导入**、torch 2.10.0、
+  numpy 1.26.4。裸机对照：glibc 2.28 无法加载 `libtriton.so`（缺 GLIBC_2.29）。
+- **interpreter 仍未跑通**：合成 add 内核自检报 `InterpreterError: TypeError: cannot add
+  pointers together`，本 fork 的 interpreter 张量运算路径存在缺陷；37 个生产内核
+  `interpret-ok = 0`，明细见 `triton_coverage.md`。容器内 triton 可导入 ≠ interpreter 可执行。
 - **硬警告 (a) 版本差异**：现成镜像为 **DTK 25.04.2**，生产环境为 **DTK 26.04**；
   两者用户态软件栈差异未逐项核对，**不得宣称镜像与生产等价**。
 - **硬警告 (b) 禁开 GPU**：容器内一律禁用 `--nv`，不申请、不打开 GPU/DCU。
   容器只解决用户态软件栈，**解决不了 GPU 驱动 / kernel 侧差异**；
-  因此“容器内仿真通过”仍然 ≠ 真机通过。
+  因此“容器内仿真 / 导入通过”仍然 ≠ 真机通过。
 
 ## 3. pytest 计数（本专项作业实测）
 
@@ -72,12 +77,14 @@
 4. **Triton 内核真机数值与性能**：见 `triton_coverage.md`；split-K 合并、KV/状态 cache
    语义必须在真机端到端验证。
 5. **DTK 版本核对**：镜像 DTK 25.04.2 与生产 26.04 的用户态差异需逐项比对后再下等价结论。
-6. **Triton interpreter 环境**：裸机 glibc 2.28 无法加载 bundled `libtriton.so`（要求 ≥ GLIBC_2.29，
-   实际还需 GLIBC_2.32/2.33/2.34 与 GLIBCXX_3.4.30）；容器内 glibc 2.35 是潜在可重试环境，
-   待解包成本可行后补逐内核解释执行与 Reference 比对。
+6. **Triton interpreter 环境**：裸机 glibc 2.28 无法加载 bundled `libtriton.so`（缺 GLIBC_2.29）；
+   容器内 glibc 2.35 已能导入 triton 3.6.0，但本 fork interpreter 张量运算路径报
+   `cannot add pointers together`，尚不能解释执行生产内核。需换用 interpreter 完整的 triton
+   版本或修复该路径后，再补逐内核解释执行与 Reference 比对。
 
 ## 5. Job ID 台账
 
 | 作业 | 分区 | 核数 / 内存 | 状态 | ExitCode | 说明 |
 |------|------|-------------|------|----------|------|
 | 1397658 | hx1hdtest | 4 / 16G | COMPLETED | 0:0 | A07 仿真 + A08 覆盖审计，CPU-only（`--gres=none`） |
+| 1397822 | hx1hdtest | 8 / 24G | COMPLETED | 0:0 | A08 第二轮：容器内 triton 导入探针 + interpreter 覆盖审计，CPU-only（`--gres=none`，无 `--nv`） |

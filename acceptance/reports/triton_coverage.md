@@ -6,61 +6,82 @@
 
 ## 环境探针
 
-- triton 导入成功：**False**
-- triton 版本：`None`
+- 运行环境：**container**
+- triton 导入成功：**True**
+- triton 版本：`3.6.0`；torch 版本：`2.10.0`
 - numpy 版本：`1.26.4`
-- libc：`glibc 2.28`
-- 导入错误：`ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)`
-- 说明：triton 无法在本环境导入；CPU interpreter 随之不可用。常见根因：bundled libtriton.so 要求更新的 glibc / libstdc++，而节点系统库较旧。
+- python 版本：`3.10.22`；libc：`glibc 2.35`
+- `TRITON_INTERPRET`：`1`
+- interpreter 流水线自检（合成 add 内核）：**False** [launch-failed] — InterpreterError: TypeError('cannot add pointers together')
+
+### 裸机对照（未进容器）
+
+- 裸机 triton 导入成功：**False**；libc：`glibc 2.28`
+- 裸机导入错误：`ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)`
 
 ## 内核覆盖表
 
 | # | 内核 | 分支 | 源文件:行 | 状态 | 最大相对误差 | 原因 / 备注 |
 |---|------|------|-----------|------|--------------|-------------|
-| 1 | `_grouped_gemma_rmsnorm_kernel` | amd | `amd/ops/hc.py:13` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 2 | `_hc_silu_kernel` | amd | `amd/ops/hc.py:82` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 3 | `_hc_gate_mix_kernel` | amd | `amd/ops/hc.py:126` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 4 | `_hc_combine_kernel` | amd | `amd/ops/hc.py:189` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 5 | `_hc_combine_norm_kernel` | amd | `amd/ops/hc.py:267` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 6 | `_qsa_mqa_paged_kernel` | amd | `amd/ops/qsa.py:20` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 7 | `_expand_qsa_indices_kernel` | amd | `amd/ops/qsa.py:117` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 8 | `_qsa_sparse_paged_gqa_splitk_kernel` | amd | `amd/ops/qsa.py:188` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 9 | `_qsa_merge_splitk_kernel` | amd | `amd/ops/qsa.py:357` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 10 | `_store_qsa_rows_kernel` | amd | `amd/ops/qsa.py:401` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 11 | `_compress_qsa_groups_kernel` | amd | `amd/ops/qsa.py:438` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 12 | `_norm_rope` | amd | `amd/ops/qsa_prepare.py:50` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；未为本环境构造 bespoke 输入/grid |
-| 13 | `_to_dst_dtype` | amd | `amd/ops/qsa_prepare.py:123` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；未为本环境构造 bespoke 输入/grid |
-| 14 | `_store_rotated` | amd | `amd/ops/qsa_prepare.py:133` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；未为本环境构造 bespoke 输入/grid |
-| 15 | `_qsa_prepare_kernel` | amd | `amd/ops/qsa_prepare.py:151` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 16 | `_lookup_ple_embedding_from_pinned_kernel` | common | `common/ngram_embedding.py:378` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 访问 pinned host 内存（UVA），interpreter 无 pinned 内存后端 |
-| 17 | `_ple_ngram_ids_kernel` | common | `common/ops/ple.py:25` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 18 | `_ple_gate_kernel` | common | `common/ops/ple.py:186` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 19 | `_ple_conv_kernel` | common | `common/ops/ple.py:320` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 20 | `_ple_conv_writeback_kernel` | common | `common/ops/ple.py:493` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
-| 21 | `_build_qsa_metadata_kernel` | common | `common/qsa_cache.py:207` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
-| 22 | `_grouped_gemma_rmsnorm_kernel` | nvidia | `nvidia/ops/hc.py:13` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 23 | `_hc_silu_kernel` | nvidia | `nvidia/ops/hc.py:82` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 24 | `_hc_gate_mix_kernel` | nvidia | `nvidia/ops/hc.py:126` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 25 | `_hc_combine_kernel` | nvidia | `nvidia/ops/hc.py:189` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 26 | `_hc_combine_norm_kernel` | nvidia | `nvidia/ops/hc.py:273` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 27 | `_qsa_sparse_paged_gqa_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:32` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 28 | `_qsa_merge_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:237` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 29 | `_store_qsa_rows_kernel` | nvidia | `nvidia/ops/qsa.py:294` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 30 | `_compress_qsa_groups_kernel` | nvidia | `nvidia/ops/qsa.py:331` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 31 | `_qsa_mqa_paged_uniform_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:19` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 32 | `_qsa_mqa_paged_prefill_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:111` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 33 | `_expand_qsa_indices_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:222` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 34 | `_norm_rope` | nvidia | `nvidia/ops/qsa_prepare.py:11` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 35 | `_to_dst_dtype` | nvidia | `nvidia/ops/qsa_prepare.py:84` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 36 | `_store_rotated` | nvidia | `nvidia/ops/qsa_prepare.py:94` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
-| 37 | `_qsa_prepare_kernel` | nvidia | `nvidia/ops/qsa_prepare.py:112` | blocked-env | — | 环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 1 | `_grouped_gemma_rmsnorm_kernel` | amd | `amd/ops/hc.py:13` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 2 | `_hc_silu_kernel` | amd | `amd/ops/hc.py:82` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 3 | `_hc_gate_mix_kernel` | amd | `amd/ops/hc.py:126` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 4 | `_hc_combine_kernel` | amd | `amd/ops/hc.py:189` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 5 | `_hc_combine_norm_kernel` | amd | `amd/ops/hc.py:267` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 6 | `_qsa_mqa_paged_kernel` | amd | `amd/ops/qsa.py:20` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 7 | `_expand_qsa_indices_kernel` | amd | `amd/ops/qsa.py:117` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 8 | `_qsa_sparse_paged_gqa_splitk_kernel` | amd | `amd/ops/qsa.py:188` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 9 | `_qsa_merge_splitk_kernel` | amd | `amd/ops/qsa.py:357` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 10 | `_store_qsa_rows_kernel` | amd | `amd/ops/qsa.py:401` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 11 | `_compress_qsa_groups_kernel` | amd | `amd/ops/qsa.py:438` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 12 | `_norm_rope` | amd | `amd/ops/qsa_prepare.py:50` | interpret-fail | — | 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid |
+| 13 | `_to_dst_dtype` | amd | `amd/ops/qsa_prepare.py:123` | interpret-fail | — | 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid |
+| 14 | `_store_rotated` | amd | `amd/ops/qsa_prepare.py:133` | interpret-fail | — | 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid |
+| 15 | `_qsa_prepare_kernel` | amd | `amd/ops/qsa_prepare.py:151` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 16 | `_lookup_ple_embedding_from_pinned_kernel` | common | `common/ngram_embedding.py:378` | interpret-fail | — | 访问 pinned host 内存（UVA），interpreter 无 pinned 内存后端 |
+| 17 | `_ple_ngram_ids_kernel` | common | `common/ops/ple.py:25` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 18 | `_ple_gate_kernel` | common | `common/ops/ple.py:186` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 19 | `_ple_conv_kernel` | common | `common/ops/ple.py:320` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 20 | `_ple_conv_writeback_kernel` | common | `common/ops/ple.py:493` | interpret-fail | — | QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义 |
+| 21 | `_build_qsa_metadata_kernel` | common | `common/qsa_cache.py:207` | interpret-fail | — | 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端 |
+| 22 | `_grouped_gemma_rmsnorm_kernel` | nvidia | `nvidia/ops/hc.py:13` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 23 | `_hc_silu_kernel` | nvidia | `nvidia/ops/hc.py:82` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 24 | `_hc_gate_mix_kernel` | nvidia | `nvidia/ops/hc.py:126` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 25 | `_hc_combine_kernel` | nvidia | `nvidia/ops/hc.py:189` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 26 | `_hc_combine_norm_kernel` | nvidia | `nvidia/ops/hc.py:273` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 27 | `_qsa_sparse_paged_gqa_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:32` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 28 | `_qsa_merge_splitk_kernel` | nvidia | `nvidia/ops/qsa.py:237` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 29 | `_store_qsa_rows_kernel` | nvidia | `nvidia/ops/qsa.py:294` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 30 | `_compress_qsa_groups_kernel` | nvidia | `nvidia/ops/qsa.py:331` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 31 | `_qsa_mqa_paged_uniform_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:19` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 32 | `_qsa_mqa_paged_prefill_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:111` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 33 | `_expand_qsa_indices_kernel` | nvidia | `nvidia/ops/qsa_indexer.py:222` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 34 | `_norm_rope` | nvidia | `nvidia/ops/qsa_prepare.py:11` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 35 | `_to_dst_dtype` | nvidia | `nvidia/ops/qsa_prepare.py:84` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 36 | `_store_rotated` | nvidia | `nvidia/ops/qsa_prepare.py:94` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
+| 37 | `_qsa_prepare_kernel` | nvidia | `nvidia/ops/qsa_prepare.py:112` | interpret-fail | — | NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围 |
 
 ## 状态计数
 
-- `blocked-env`: 37
+- `interpret-ok`: 0
+- `interpret-fail`: 37
+- `env-blocked`: 0
 
 - 内核总数：**37**
-- 可解释执行（interpretable）：**0**
+
+### interpret-fail 阻塞分类
+
+- `arch-gdc-pdl`: 9
+- `interpreter-defect`: 3
+- `nvidia-branch`: 16
+- `pinned-host`: 1
+- `stateful-attention`: 8
+
+## 容器与真机边界
+
+- 镜像为 **DTK 25.04.2**，生产环境为 **DTK 26.04**，用户态差异未逐项核对，不得宣称等价。
+- 容器内 glibc / libstdc++ / TLS 通过 ≠ 真机通过；容器只解决用户态软件栈，
+  解决不了 GPU 驱动 / kernel 侧差异。
 
 ## CPU Reference 算子族对照
 
