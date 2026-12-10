@@ -671,7 +671,12 @@
    "compiled": true,
    "lowered": true,
    "failures": [],
-   "notes": [],
+   "notes": [
+    "IR 层 mmac 调用点 32（tail call contract @llvm.amdgcn.mmac.f32.16x16x16bf16）+ 1 个 declare = 33 引用；矩阵核在 IR 被实际调用。",
+    "离线两段式 llc 静态 v_mmac=32（16 累加片 x 2 kk 步，各 llc 级别一致，见 job 1397913）；生产/重卷代码生成路径静态可能为个位数，静态条数非利用率指标。",
+    "动态执行：每 wave 每个 kk(K/16) 步 16 次 mmac，每 BK=32 块 32 次/wave，沿 K 共 K 次/wave；一次 16x16x16 mmac=8192 FLOP/wave。",
+    "共享内存经 __shared__ 声明；离线反汇编走 ds_read/ds_write，其他代码路径可能 lowering 为 flat_load/store，ds_=0 是代码生成选择，非 LDS 未使用缺陷。"
+   ],
    "ir_bytes": 70938,
    "obj_bytes": 12264,
    "kernels": [
@@ -714,10 +719,11 @@
      "v_cmp_gt_i32_e64": 63,
      "v_add_co_u32_e64": 48,
      "v_addc_co_u32_e64": 48
-    }
+    },
+    "static_count_note": "静态 mmac=32 为离线 llc 保留展开的快照参考值；生产重卷路径静态条数可能不同，不可作利用率判据"
    },
    "production_path": "offline-only",
-   "production_note": "not in registry; first gfx936 mmac probe kernel",
+   "production_note": "offline-only mmac probe; IR emits 32 mmac call sites; static v_mmac count is a codegen snapshot, not a utilization metric",
    "dtype_signature": "bf16"
   },
   {
@@ -2475,5 +2481,21 @@
    "production_note": "device component behind a registry candidate; not dispatched directly",
    "dtype_signature": "fp16"
   }
- ]
+ ],
+ "static_count_limits": {
+  "applies_to": [
+   "inst_total",
+   "v_mmac",
+   "v_mfma",
+   "v_pk_fma",
+   "v_pk_mul",
+   "fma",
+   "ds_",
+   "global_loads"
+  ],
+  "kind": "static snapshot reference values only",
+  "warning": "静态指令条数受 llc 循环重卷(re-roll)/展开、代码生成路径与优化级别影响；不同内核/不同构建之间不可直接比较，不能用作矩阵核利用率或性能指标。",
+  "note": "同一源码在不同代码生成路径下静态 mmac 可在个位数到数十之间变化；矩阵核是否被使用以 IR intrinsic 调用点为准，利用率只能由真机动态发射量/FLOP 折算判定。",
+  "fields_kept": "mmac/inst_total 等静态字段保留作参考；其局限见 acceptance/reports/matrix_core_finding.md §5.3/§5.5 与 isa_audit.md §4.2。"
+ }
 }
