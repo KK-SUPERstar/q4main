@@ -31,18 +31,17 @@ TASK_MARKERS = (
     "fake_enginecore.py",
 )
 
-# Never signalled, regardless of what a marker or a registry record says.
-PROTECTED_MARKERS = (
-    "run_acceptance.sh",
-    "pytest",
-    "doubao",
-    "agent_mode",
-    "mcp",
-    "sshd",
-    "systemd",
-    "bash -c",
-    "powershell",
-)
+# Executables that must never be signalled by this task.
+PROTECTED_EXE = {
+    "pytest", "run_acceptance.sh", "sshd", "systemd", "init",
+    "bash", "sh", "zsh", "dash", "pwsh", "powershell",
+}
+
+# `python -m <module>` invocations that belong to the harness, not to a worker.
+PROTECTED_MODULES = {"pytest", "doubao", "pip", "uv"}
+
+# Substrings that identify the agent runtime wherever it is installed.
+PROTECTED_PATH_HINTS = ("doubao", "agent_mode", "/mcp/")
 
 
 def _cmdline(pid, proc_root="/proc"):
@@ -71,6 +70,36 @@ def _pgid(pid):
         return None
 
 
+def proc_state(pid, proc_root="/proc"):
+    """The single-letter process state from /proc/<pid>/stat, or None."""
+    try:
+        with open(f"{proc_root}/{pid}/stat", "rb") as f:
+            raw = f.read()
+    except OSError:
+        return None
+    try:
+        # comm may contain spaces and parentheses, so split on the last ')'.
+        return raw.rsplit(b")", 1)[1].split()[0].decode("ascii", "replace")
+    except (IndexError, UnicodeDecodeError):
+        return None
+
+
+def alive(pid, proc_root="/proc"):
+    """Alive means runnable, not merely present in /proc.
+
+    A killed child stays visible as a zombie until its parent reaps it. Judging
+    liveness by os.path.exists() therefore reported every successfully killed
+    process as still alive, which made cleanup look like it had failed.
+    """
+    state = proc_state(pid, proc_root)
+    return state is not None and state != "Z" and state != "X"
+
+
+# Alias so the default argument below can say "the module's own liveness test"
+# without the parameter name shadowing it.
+proc_alive = alive
+
+
 def ancestors(proc_root="/proc"):
     """pids from here up to init. Never a target, always an exclusion."""
     chain, cur = set(), os.getpid()
@@ -86,9 +115,36 @@ def ancestors(proc_root="/proc"):
 
 
 def is_protected(cmd, extra=()):
+    """True for the harness and the runner, judged by argv[0], not by substring.
+
+    Matching anywhere in the string is wrong: a worker's temp state file lives
+    under /tmp/pytest-of-<user>/, so a substring test on "pytest" classified
+    every legitimate child as protected and cleanup silently did nothing.
+    """
+    tokens = cmd.split()
+    if not tokens:
+        return True
+    exe = os.path.basename(tokens[0]).rstrip(":")
+    if exe in PROTECTED_EXE:
+        return True
+    if any(k in tokens[0] for k in PROTECTED_PATH_HINTS):
+        return True
+    if exe.startswith("python"):
+        if "-m" in tokens:
+            i = tokens.index("-m")
+            if i + 1 < len(tokens) and tokens[i + 1].split(".")[0] in PROTECTED_MODULES:
+                return True
+        for t in tokens[:2]:
+            if any(k in t for k in PROTECTED_PATH_HINTS):
+                return True
+    return any(m in cmd for m in extra)
+
+
+def is_protected_hint(cmd):
+    """True when the command line merely mentions a protected name."""
     lowered = cmd.lower()
-    return any(m in lowered for m in PROTECTED_MARKERS) or any(
-        m in lowered for m in extra)
+    return any(m in lowered for m in
+               tuple(PROTECTED_EXE) + tuple(PROTECTED_PATH_HINTS))
 
 
 def find_task_procs(markers=TASK_MARKERS, proc_root="/proc", uid=None,
@@ -115,7 +171,7 @@ def find_task_procs(markers=TASK_MARKERS, proc_root="/proc", uid=None,
     return found
 
 
-def kill_pids(pids, grace=10.0, sleep=time.sleep, alive=lambda p: os.path.exists(f"/proc/{p}")):
+def kill_pids(pids, grace=10.0, sleep=time.sleep, alive=proc_alive):
     """SIGTERM, wait for grace, then SIGKILL. Individual pids only."""
     pids = sorted({int(p) for p in pids})
     report = {"termed": [], "killed": [], "gone": [], "errors": [], "still_alive": []}
@@ -149,7 +205,7 @@ def kill_pids(pids, grace=10.0, sleep=time.sleep, alive=lambda p: os.path.exists
 
 
 def cleanup_owned(registry, grace=10.0, sleep=None, dry=False,
-                  alive=lambda p: os.path.exists(f"/proc/{p}")):
+                  alive=proc_alive):
     """Stop exactly the registered, still-validated processes of this task."""
     import time as _time
     if sleep is None:
@@ -245,12 +301,18 @@ def cleanup_task(registry=None, markers=TASK_MARKERS, dry=False, grace=10.0,
 
 def wait_vram_released(free_reader, required_gib, timeout=60.0,
                        interval=2.0, sleep=time.sleep, clock=time.monotonic):
-    """Poll until every card reports at least required_gib free."""
+    """Poll until every card reports at least required_gib free.
+
+    The clock is read once per iteration. Sampling it twice made the reporter
+    consume an extra tick, which matters when the clock is injected.
+    """
     start = clock()
     last = None
-    while clock() - start < timeout:
+    while True:
+        elapsed = clock() - start
+        if elapsed >= timeout:
+            return False, last, round(elapsed, 1)
         last = free_reader()
         if last and all(f >= required_gib for f in last):
-            return True, last, round(clock() - start, 1)
+            return True, last, round(elapsed, 1)
         sleep(interval)
-    return False, last, round(clock() - start, 1)
