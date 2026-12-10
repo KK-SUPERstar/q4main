@@ -1,0 +1,569 @@
+{
+  "conservative": {
+    "tier": "conservative",
+    "context_len": 2048,
+    "total_ms_per_token": 18.2025,
+    "single_user_tok_s": 54.94,
+    "aggregate_tok_s_tp2": 109.88,
+    "mfu": 0.2,
+    "effective_hbm_gbps": 450.0,
+    "launch_us": 8.0,
+    "rows": [
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "basis": "实测引用",
+        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "bottleneck": false,
+        "detail": {
+          "draft_ms": 1.9,
+          "verify_ms": 4.24,
+          "accept": 2.25,
+          "bytes": 1174405120
+        }
+      },
+      {
+        "module": "MoE 算力定性（小 M 利用率）",
+        "ms": 0.0,
+        "basis": "实测反推",
+        "source": "表反推：M=1 ~1.4 TFLOPS、M=4 ~2.5 TFLOPS，远低于 245 TFLOPS 峰值；decode 带宽/launch 主导；M=4096 反推 ~13 TFLOPS 仍受带宽限制",
+        "bottleneck": false,
+        "detail": {
+          "tflops_m1": 1.4,
+          "tflops_m4": 2.5
+        }
+      },
+      {
+        "module": "QSA 投影权重流（10 层）",
+        "ms": 0.4194,
+        "basis": "解析推算",
+        "source": "形状解析：Wq/Wk/Wv/Wo，单卡 TP2；带宽档位同 MoE",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 188743680
+        }
+      },
+      {
+        "module": "QSA KV 读取（含 top-512 block 稀疏选块）",
+        "ms": 0.0093,
+        "basis": "解析推算",
+        "source": "KV=4194304 B/单 token@L=2048；选块收益（只扫 top-512 blocks）与选块本身路由开销未实测 → N/A",
+        "bottleneck": false,
+        "detail": {
+          "kv_bytes": 4194304,
+          "sparse_select_overhead": "N/A"
+        }
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 1.6777,
+        "basis": "解析推算",
+        "source": "ROOF §3.5 24.0 MiB/层/卡包络；解析 envelope 64 MiB 待真机核对",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 754974720
+        }
+      },
+      {
+        "module": "GDN 递归态读写（固定状态，无 KV cache）",
+        "ms": 0.1431,
+        "basis": "解析推算",
+        "source": "ROOF §3.5：conv 24 KiB + ssm 1.0 MiB FP32/层；状态 dtype FP32（config mamba_ssm_dtype）",
+        "bottleneck": false,
+        "detail": {
+          "state_bytes": 32194560
+        }
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 1.1301,
+        "basis": "解析推算",
+        "source": "ROOF §3.3 485.0 MiB；G4 gemv 代理 990.53/1191.94 GB/s",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 508559360
+        }
+      },
+      {
+        "module": "N-gram host 表侧流（host→device，预取流水）",
+        "ms": 0.05,
+        "basis": "N/A",
+        "source": "表 20B 参数 / BF16 41GB 驻 host（任务 E）；单次 PCIe 往返 20–50µs 为任务口径锚点，传输字节数与 PCIe 代际 N/A；必须流水/预取，串行化见 predictions 边界",
+        "bottleneck": false,
+        "detail": {
+          "roundtrip_us": 50.0,
+          "bytes_per_token": "N/A"
+        }
+      },
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 9.744,
+        "basis": "实测反推",
+        "source": "次数：fusion_opportunities.md §1.7 静态推算 10×31+30×30+8=1218；单次 µs 档位为解析推算；无 rocProfiler 实测",
+        "bottleneck": false,
+        "detail": {
+          "launches": 1218,
+          "launch_us": 8.0
+        }
+      },
+      {
+        "module": "逐元素算子（RMSNorm / SiLU / residual add）",
+        "ms": 0.5,
+        "basis": "N/A",
+        "source": "YAML non_gemm 原始锚点：swiglu 5.0e7 elem/3.482ms、residual_dropout_add 1.7e7/0.477ms、rope 2.1e7/0.838ms、gdn_qk_l2norm 4.2e6/1.047ms；0.245–0.295 ms/算子固定下界来自训练 harness 含每算子同步，不能直接当 decode launch 成本；decode 侧吞吐 N/A",
+        "bottleneck": false,
+        "detail": {
+          "elems_est": 583680,
+          "fixed_overhead_lower_bound_ms": 0.25
+        }
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 1.6,
+        "basis": "N/A",
+        "source": "消息 4096 B/token；G5 rccl.json：1MB 0.1277ms/8.21 GB/s、64MB 93.06、256MB 107.41；4 KiB 级小消息延迟未实测，档位为解析推算",
+        "bottleneck": false,
+        "detail": {
+          "ar_count": 80,
+          "ar_bytes": 4096,
+          "ar_us": 20.0
+        }
+      },
+      {
+        "module": "Gated residual 4-stream（rank-256 门控）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "4 streams × rank-256 门控（任务 E）；无实测开销，0.1 ms 为解析占位，待真机",
+        "bottleneck": false,
+        "detail": {
+          "streams": 4,
+          "lowrank": 256
+        }
+      },
+      {
+        "module": "Sampling（top-p / argmax 248320 词表）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "采样内核无实测；0.1 ms 解析占位；lm_head 算力已单列",
+        "bottleneck": false,
+        "detail": {}
+      },
+      {
+        "module": "MTP 草稿验证（1 层 3 位置，不计入生成速度）",
+        "ms": 4.0,
+        "basis": "N/A",
+        "source": "vLLM B300 FP8 参考：每步验证 4 positions ≈4ms（不可直接搬）；本仓 MTP 实测 N/A；接受率单列",
+        "bottleneck": false,
+        "detail": {
+          "draft_tokens": 3,
+          "excluded_from_speed": true
+        }
+      }
+    ],
+    "top5": [
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 9.744,
+        "share": 0.5353
+      },
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "share": 0.1499
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 1.6777,
+        "share": 0.0922
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 1.6,
+        "share": 0.0879
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 1.1301,
+        "share": 0.0621
+      }
+    ]
+  },
+  "typical": {
+    "tier": "typical",
+    "context_len": 2048,
+    "total_ms_per_token": 12.1768,
+    "single_user_tok_s": 82.12,
+    "aggregate_tok_s_tp2": 164.25,
+    "mfu": 0.35,
+    "effective_hbm_gbps": 750.0,
+    "launch_us": 5.0,
+    "rows": [
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "basis": "实测引用",
+        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "bottleneck": false,
+        "detail": {
+          "draft_ms": 1.9,
+          "verify_ms": 4.24,
+          "accept": 2.25,
+          "bytes": 1174405120
+        }
+      },
+      {
+        "module": "MoE 算力定性（小 M 利用率）",
+        "ms": 0.0,
+        "basis": "实测反推",
+        "source": "表反推：M=1 ~1.4 TFLOPS、M=4 ~2.5 TFLOPS，远低于 245 TFLOPS 峰值；decode 带宽/launch 主导；M=4096 反推 ~13 TFLOPS 仍受带宽限制",
+        "bottleneck": false,
+        "detail": {
+          "tflops_m1": 1.4,
+          "tflops_m4": 2.5
+        }
+      },
+      {
+        "module": "QSA 投影权重流（10 层）",
+        "ms": 0.2517,
+        "basis": "解析推算",
+        "source": "形状解析：Wq/Wk/Wv/Wo，单卡 TP2；带宽档位同 MoE",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 188743680
+        }
+      },
+      {
+        "module": "QSA KV 读取（含 top-512 block 稀疏选块）",
+        "ms": 0.0056,
+        "basis": "解析推算",
+        "source": "KV=4194304 B/单 token@L=2048；选块收益（只扫 top-512 blocks）与选块本身路由开销未实测 → N/A",
+        "bottleneck": false,
+        "detail": {
+          "kv_bytes": 4194304,
+          "sparse_select_overhead": "N/A"
+        }
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 1.0066,
+        "basis": "解析推算",
+        "source": "ROOF §3.5 24.0 MiB/层/卡包络；解析 envelope 64 MiB 待真机核对",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 754974720
+        }
+      },
+      {
+        "module": "GDN 递归态读写（固定状态，无 KV cache）",
+        "ms": 0.0859,
+        "basis": "解析推算",
+        "source": "ROOF §3.5：conv 24 KiB + ssm 1.0 MiB FP32/层；状态 dtype FP32（config mamba_ssm_dtype）",
+        "bottleneck": false,
+        "detail": {
+          "state_bytes": 32194560
+        }
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 0.6781,
+        "basis": "解析推算",
+        "source": "ROOF §3.3 485.0 MiB；G4 gemv 代理 990.53/1191.94 GB/s",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 508559360
+        }
+      },
+      {
+        "module": "N-gram host 表侧流（host→device，预取流水）",
+        "ms": 0.03,
+        "basis": "N/A",
+        "source": "表 20B 参数 / BF16 41GB 驻 host（任务 E）；单次 PCIe 往返 20–50µs 为任务口径锚点，传输字节数与 PCIe 代际 N/A；必须流水/预取，串行化见 predictions 边界",
+        "bottleneck": false,
+        "detail": {
+          "roundtrip_us": 30.0,
+          "bytes_per_token": "N/A"
+        }
+      },
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 6.09,
+        "basis": "实测反推",
+        "source": "次数：fusion_opportunities.md §1.7 静态推算 10×31+30×30+8=1218；单次 µs 档位为解析推算；无 rocProfiler 实测",
+        "bottleneck": false,
+        "detail": {
+          "launches": 1218,
+          "launch_us": 5.0
+        }
+      },
+      {
+        "module": "逐元素算子（RMSNorm / SiLU / residual add）",
+        "ms": 0.3,
+        "basis": "N/A",
+        "source": "YAML non_gemm 原始锚点：swiglu 5.0e7 elem/3.482ms、residual_dropout_add 1.7e7/0.477ms、rope 2.1e7/0.838ms、gdn_qk_l2norm 4.2e6/1.047ms；0.245–0.295 ms/算子固定下界来自训练 harness 含每算子同步，不能直接当 decode launch 成本；decode 侧吞吐 N/A",
+        "bottleneck": false,
+        "detail": {
+          "elems_est": 583680,
+          "fixed_overhead_lower_bound_ms": 0.25
+        }
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 0.8,
+        "basis": "N/A",
+        "source": "消息 4096 B/token；G5 rccl.json：1MB 0.1277ms/8.21 GB/s、64MB 93.06、256MB 107.41；4 KiB 级小消息延迟未实测，档位为解析推算",
+        "bottleneck": false,
+        "detail": {
+          "ar_count": 80,
+          "ar_bytes": 4096,
+          "ar_us": 10.0
+        }
+      },
+      {
+        "module": "Gated residual 4-stream（rank-256 门控）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "4 streams × rank-256 门控（任务 E）；无实测开销，0.1 ms 为解析占位，待真机",
+        "bottleneck": false,
+        "detail": {
+          "streams": 4,
+          "lowrank": 256
+        }
+      },
+      {
+        "module": "Sampling（top-p / argmax 248320 词表）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "采样内核无实测；0.1 ms 解析占位；lm_head 算力已单列",
+        "bottleneck": false,
+        "detail": {}
+      },
+      {
+        "module": "MTP 草稿验证（1 层 3 位置，不计入生成速度）",
+        "ms": 4.0,
+        "basis": "N/A",
+        "source": "vLLM B300 FP8 参考：每步验证 4 positions ≈4ms（不可直接搬）；本仓 MTP 实测 N/A；接受率单列",
+        "bottleneck": false,
+        "detail": {
+          "draft_tokens": 3,
+          "excluded_from_speed": true
+        }
+      }
+    ],
+    "top5": [
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 6.09,
+        "share": 0.5001
+      },
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "share": 0.2241
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 1.0066,
+        "share": 0.0827
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 0.8,
+        "share": 0.0657
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 0.6781,
+        "share": 0.0557
+      }
+    ]
+  },
+  "ideal": {
+    "tier": "ideal",
+    "context_len": 2048,
+    "total_ms_per_token": 8.6513,
+    "single_user_tok_s": 115.59,
+    "aggregate_tok_s_tp2": 231.18,
+    "mfu": 0.5,
+    "effective_hbm_gbps": 1050.0,
+    "launch_us": 3.0,
+    "rows": [
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "basis": "实测引用",
+        "source": "BoltOPs 官方 gfx936 表 E256/N512/K2048/topk8/BF16：M=1 47.5µs、M=4 106µs；草稿步 1.900 ms + 验证步 4.240 ms，÷ 接受 2.25；CUDA Graph 计时，不含 JIT/routing/shuffle",
+        "bottleneck": false,
+        "detail": {
+          "draft_ms": 1.9,
+          "verify_ms": 4.24,
+          "accept": 2.25,
+          "bytes": 1174405120
+        }
+      },
+      {
+        "module": "MoE 算力定性（小 M 利用率）",
+        "ms": 0.0,
+        "basis": "实测反推",
+        "source": "表反推：M=1 ~1.4 TFLOPS、M=4 ~2.5 TFLOPS，远低于 245 TFLOPS 峰值；decode 带宽/launch 主导；M=4096 反推 ~13 TFLOPS 仍受带宽限制",
+        "bottleneck": false,
+        "detail": {
+          "tflops_m1": 1.4,
+          "tflops_m4": 2.5
+        }
+      },
+      {
+        "module": "QSA 投影权重流（10 层）",
+        "ms": 0.1798,
+        "basis": "解析推算",
+        "source": "形状解析：Wq/Wk/Wv/Wo，单卡 TP2；带宽档位同 MoE",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 188743680
+        }
+      },
+      {
+        "module": "QSA KV 读取（含 top-512 block 稀疏选块）",
+        "ms": 0.004,
+        "basis": "解析推算",
+        "source": "KV=4194304 B/单 token@L=2048；选块收益（只扫 top-512 blocks）与选块本身路由开销未实测 → N/A",
+        "bottleneck": false,
+        "detail": {
+          "kv_bytes": 4194304,
+          "sparse_select_overhead": "N/A"
+        }
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 0.719,
+        "basis": "解析推算",
+        "source": "ROOF §3.5 24.0 MiB/层/卡包络；解析 envelope 64 MiB 待真机核对",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 754974720
+        }
+      },
+      {
+        "module": "GDN 递归态读写（固定状态，无 KV cache）",
+        "ms": 0.0613,
+        "basis": "解析推算",
+        "source": "ROOF §3.5：conv 24 KiB + ssm 1.0 MiB FP32/层；状态 dtype FP32（config mamba_ssm_dtype）",
+        "bottleneck": false,
+        "detail": {
+          "state_bytes": 32194560
+        }
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 0.4843,
+        "basis": "解析推算",
+        "source": "ROOF §3.3 485.0 MiB；G4 gemv 代理 990.53/1191.94 GB/s",
+        "bottleneck": false,
+        "detail": {
+          "bytes": 508559360
+        }
+      },
+      {
+        "module": "N-gram host 表侧流（host→device，预取流水）",
+        "ms": 0.02,
+        "basis": "N/A",
+        "source": "表 20B 参数 / BF16 41GB 驻 host（任务 E）；单次 PCIe 往返 20–50µs 为任务口径锚点，传输字节数与 PCIe 代际 N/A；必须流水/预取，串行化见 predictions 边界",
+        "bottleneck": false,
+        "detail": {
+          "roundtrip_us": 20.0,
+          "bytes_per_token": "N/A"
+        }
+      },
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 3.654,
+        "basis": "实测反推",
+        "source": "次数：fusion_opportunities.md §1.7 静态推算 10×31+30×30+8=1218；单次 µs 档位为解析推算；无 rocProfiler 实测",
+        "bottleneck": false,
+        "detail": {
+          "launches": 1218,
+          "launch_us": 3.0
+        }
+      },
+      {
+        "module": "逐元素算子（RMSNorm / SiLU / residual add）",
+        "ms": 0.2,
+        "basis": "N/A",
+        "source": "YAML non_gemm 原始锚点：swiglu 5.0e7 elem/3.482ms、residual_dropout_add 1.7e7/0.477ms、rope 2.1e7/0.838ms、gdn_qk_l2norm 4.2e6/1.047ms；0.245–0.295 ms/算子固定下界来自训练 harness 含每算子同步，不能直接当 decode launch 成本；decode 侧吞吐 N/A",
+        "bottleneck": false,
+        "detail": {
+          "elems_est": 583680,
+          "fixed_overhead_lower_bound_ms": 0.25
+        }
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 0.4,
+        "basis": "N/A",
+        "source": "消息 4096 B/token；G5 rccl.json：1MB 0.1277ms/8.21 GB/s、64MB 93.06、256MB 107.41；4 KiB 级小消息延迟未实测，档位为解析推算",
+        "bottleneck": false,
+        "detail": {
+          "ar_count": 80,
+          "ar_bytes": 4096,
+          "ar_us": 5.0
+        }
+      },
+      {
+        "module": "Gated residual 4-stream（rank-256 门控）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "4 streams × rank-256 门控（任务 E）；无实测开销，0.1 ms 为解析占位，待真机",
+        "bottleneck": false,
+        "detail": {
+          "streams": 4,
+          "lowrank": 256
+        }
+      },
+      {
+        "module": "Sampling（top-p / argmax 248320 词表）",
+        "ms": 0.1,
+        "basis": "N/A",
+        "source": "采样内核无实测；0.1 ms 解析占位；lm_head 算力已单列",
+        "bottleneck": false,
+        "detail": {}
+      },
+      {
+        "module": "MTP 草稿验证（1 层 3 位置，不计入生成速度）",
+        "ms": 4.0,
+        "basis": "N/A",
+        "source": "vLLM B300 FP8 参考：每步验证 4 positions ≈4ms（不可直接搬）；本仓 MTP 实测 N/A；接受率单列",
+        "bottleneck": false,
+        "detail": {
+          "draft_tokens": 3,
+          "excluded_from_speed": true
+        }
+      }
+    ],
+    "top5": [
+      {
+        "module": "Kernel launch（1218 次/step）",
+        "ms": 3.654,
+        "share": 0.4224
+      },
+      {
+        "module": "MoE grouped GEMM（draft M=1 + verify M=4，按接受 2.25 折算）",
+        "ms": 2.7289,
+        "share": 0.3154
+      },
+      {
+        "module": "GDN 权重流（30 层）",
+        "ms": 0.719,
+        "share": 0.0831
+      },
+      {
+        "module": "lm_head 权重流（H→V_p 词表分片）",
+        "ms": 0.4843,
+        "share": 0.056
+      },
+      {
+        "module": "TP2 AllReduce（80 次/step）",
+        "ms": 0.4,
+        "share": 0.0462
+      }
+    ]
+  }
+}

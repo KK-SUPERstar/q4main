@@ -1,0 +1,59 @@
+{
+  "architectures": ["Qwen4MoeForConditionalGeneration"],
+  "model_type": "qwen4_text",
+  "model_family": "Qwen4-35B-A3B",
+  "dtype": "bfloat16",
+
+  "hidden_size": 2048,
+  "num_hidden_layers": 40,
+  "full_attention_interval": 4,
+  "layer_types": [
+    "linear_attention", "linear_attention", "linear_attention", "full_attention"
+  ],
+  "rms_norm_eps": 1e-6,
+
+  "num_attention_heads": 16,
+  "num_key_value_heads": 2,
+  "head_dim": 256,
+  "attn_output_gate": true,
+  "qsa_top_blocks": 512,
+  "qsa_block_tokens": 2048,
+
+  "linear_conv_kernel_dim": 4,
+  "linear_num_key_heads": 16,
+  "linear_key_head_dim": 128,
+  "linear_num_value_heads": 32,
+  "linear_value_head_dim": 128,
+
+  "num_experts": 256,
+  "num_experts_per_tok": 8,
+  "moe_intermediate_size": 512,
+  "shared_expert_intermediate_size": 512,
+  "moe_activation": "silu",
+  "moe_topk_softmax": true,
+
+  "vocab_size": 248320,
+  "tie_word_embeddings": false,
+
+  "mtp_num_hidden_layers": 1,
+  "mtp_draft_tokens": 3,
+
+  "gated_residual_streams": 4,
+  "gated_residual_lowrank": 256,
+
+  "ngram_table_params": 20000000000,
+  "ngram_table_bytes_bf16": 41000000000,
+  "ngram_table_location": "host",
+
+  "tp_size": 2,
+  "world_size": 2,
+
+  "_provenance": {
+    "moe_impl_tiers": "T1 自研DUMMA gemm_dumma.hip (mmac, VGPR243/30% occupancy); T2 Triton HCU 生产默认 (vllm_fl fused_moe, Job 1397930); T3 hipBLAS/BoltOPs (M=1 47.519us 官方锚点)",
+    "architecture": "40 layers = 10 QSA x(3 GDN+1 QSA) pattern; 256 routed experts + 1 shared, top-k 8; 35B total / 3B active (vLLM blog 2026-12-04); repo formal config acceptance/model/formal_config.py BASELINE_TRUTH",
+    "qsa": "16 Q / 2 KV heads, head_dim 256, top-512 blocks (2048 tokens) + partial block",
+    "gdn": "32 V heads / 16 QK heads, fixed recurrent state, no KV cache",
+    "activation_checkpoint_bytes_bf16": 72700000000,
+    "notes": "ModelConfig parser (config/model_config.py) reads flat root keys; text_config unwrap only applies to qwen3_5 / qwen3_5_moe root model_type."
+  }
+}
