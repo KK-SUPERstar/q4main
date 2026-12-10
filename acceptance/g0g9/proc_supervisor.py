@@ -18,6 +18,7 @@ supervisor or anything else on the machine.
 """
 from __future__ import annotations
 
+import json
 import os
 import signal
 import subprocess
@@ -44,6 +45,7 @@ class ExitInfo:
     stdout_path: str | None = None
     stderr_path: str | None = None
     has_traceback: bool = False
+    exited_via_handler: bool = False
     stderr_tail: str = ""
     snapshot_path: str | None = None
     notes: dict = field(default_factory=dict)
@@ -104,6 +106,8 @@ class SupervisedProcess:
         self.stderr_path = None
         self._threads = []
         self.started_at = None
+        self._snapshot_note = None
+        self._timed_out = False
 
     def start(self):
         self.stdout_path = os.path.join(self.workdir, f"{self.log_prefix}.{self.role}.out")
@@ -139,7 +143,7 @@ class SupervisedProcess:
     def wait(self):
         if self.proc is None:
             raise RuntimeError("start() first")
-        timed_out = False
+        timed_out = self._timed_out
         terminated_by = "child"
         deadline = None if not self.timeout else self.started_at + self.timeout
 
@@ -149,6 +153,7 @@ class SupervisedProcess:
                 break
             if deadline is not None and time.monotonic() > deadline:
                 timed_out = True
+                self._timed_out = True
                 terminated_by = "supervisor:timeout"
                 self._group_signal(signal.SIGTERM)
                 grace_end = time.monotonic() + TIMEOUT_GRACE_S
@@ -160,6 +165,9 @@ class SupervisedProcess:
                 break
             time.sleep(POLL_INTERVAL_S)
 
+        if timed_out:
+            terminated_by = "supervisor:timeout"
+
         duration = time.monotonic() - self.started_at
         for t in self._threads:
             t.join(timeout=2.0)
@@ -168,6 +176,30 @@ class SupervisedProcess:
         signal_no = -rc if rc is not None and rc < 0 else None
         stderr_tail = read_tail(self.stderr_path)
         has_tb = "Traceback (most recent call last)" in stderr_tail
+
+        # A child that installed a SIGTERM handler exits with 128+n instead of
+        # dying of the signal, so the return code alone loses the cause. The
+        # snapshot it wrote on the way out still names the signal.
+        exited_via_handler = False
+        snapshot_signal = None
+        if self.snapshot_path:
+            try:
+                with open(self.snapshot_path) as f:
+                    snap = json.load(f)
+                snapshot_signal = snap.get("exit_signal")
+                self._snapshot_note = {
+                    "stage": snap.get("current_stage"),
+                    "failure": snap.get("failure"),
+                    "reason": snap.get("reason"),
+                }
+            except (OSError, ValueError):
+                self._snapshot_note = None
+        else:
+            self._snapshot_note = None
+
+        if signal_no is None and snapshot_signal and not timed_out and rc >= 128:
+            signal_no = int(snapshot_signal)
+            exited_via_handler = True
 
         if timed_out:
             kind = "timeout"
@@ -196,15 +228,33 @@ class SupervisedProcess:
             stdout_path=self.stdout_path,
             stderr_path=self.stderr_path,
             has_traceback=has_tb,
+            exited_via_handler=exited_via_handler,
             stderr_tail=stderr_tail[-2000:],
             snapshot_path=self.snapshot_path,
         )
+        if self._snapshot_note:
+            info.notes["snapshot"] = self._snapshot_note
         if self.registry is not None:
             check = self.registry.check(self.proc.pid)
             info.notes["ownership"] = check.as_dict() if check else None
         return info
 
     # -- teardown ---------------------------------------------------------
+    def ensure_timeout(self):
+        """Stop the child if its deadline has passed. Non-blocking.
+
+        wait() enforces the timeout itself, but a caller that polls for exit
+        would never reach wait() while the child is still alive, so the deadline
+        has to be reachable from outside as well.
+        """
+        if (self.timeout and self.proc is not None
+                and self.proc.poll() is None
+                and time.monotonic() - self.started_at > self.timeout):
+            self._timed_out = True
+            self.terminate_group(grace=TIMEOUT_GRACE_S)
+            return True
+        return False
+
     def terminate_group(self, grace=None):
         """Stop the whole subtree. Returns True when nothing is left alive."""
         if self.proc is None:
