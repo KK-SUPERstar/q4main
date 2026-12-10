@@ -49,8 +49,10 @@ log "pytest start"
     > "$REPORT/b15-$JOB.pytest.log" 2>&1
 rc=$?
 
-# Extract PASS/FAIL/SKIP counts from the pytest summary line.
-SUMMARY=$(grep -E "=+ .*(passed|failed|error).* =+" "$REPORT/b15-$JOB.pytest.log" | tail -1)
+# Extract PASS/FAIL/SKIP counts from the pytest summary line. Match both the
+# banner form ("= 10 passed, 2 failed =") and the plain -q form
+# ("10 passed in 0.27s").
+SUMMARY=$(grep -E "passed|failed|error|skipped" "$REPORT/b15-$JOB.pytest.log" | tail -1)
 PASSED=$(echo "$SUMMARY" | grep -oE "[0-9]+ passed"  | grep -oE "[0-9]+" || echo 0)
 FAILED=$(echo "$SUMMARY" | grep -oE "[0-9]+ failed"  | grep -oE "[0-9]+" || echo 0)
 ERRORS=$(echo "$SUMMARY" | grep -oE "[0-9]+ error"   | grep -oE "[0-9]+" || echo 0)
