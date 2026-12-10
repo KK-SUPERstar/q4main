@@ -130,14 +130,19 @@
 |---|---|---|
 | **T1 自研 DUMMA** | 已发矩阵核 | `gemm_dumma.hip` IR 层 32 个 `llvm.amdgcn.mmac.f32.16x16x16bf16` 调用点 + 1 声明 = 33 处；动态 16 次 mmac/wave/kk；VGPR 243 / SGPR 90 / LDS 18944 B / scratch 0 |
 | **T2 Triton HCU** | **已证能发矩阵核** | Job 1397930：容器内 HCU Triton 3.6.0 + 海光 fork clang-18 离线编译 gfx936 成功，LLIR 层 `v_mmac=5`、amdgcn 层 `v_mmac=4` |
+| **T2b BoltOPs fused_moe（Triton 后端产物）** | 形状决定是否发矩阵核 | `d774f05` / Job 1397924：**A 配置（M16/N64/K128）IR `hcu.mmac` = 8**，K/BLOCK_K=16 步 → 估算 ≈128 mmac/CTA tile；**B 配置（M=1 decode, BLOCK_M1）IR mmac = 0，标量化，走 128 条 `v_fmac`** |
 | **T3 海光官方库** | 有 gfx936 实测 | hipBLAS / BoltOPs；BoltOPs 官方锚点 E256/N512/K2048/topk8、INT8 权重 + BF16 激活 SiLU、**M=1 → 47.519 µs** |
+
+**⚠️ 关键机制发现（由 T2b 得出）**：**M=1 decode 下连 BoltOPs 都不走矩阵核**（IR mmac=0，标量化 `v_fmac`）——这与"小 M 时 Fused MoE 仅 ~1.4 TFLOPS"完全自洽，且给出了机制解释：**decode 阶段瓶颈是标量/向量 FMA 与带宽，而非矩阵核利用率**。因此"用了 mmac"本身在小 M 下不是性能判据。
+
+**与生产库对比**：`libq4moe.so` IR/元数据中 **0 个 mmac、0 个 mfma 调用点 → 确实未走矩阵核**（0 是可靠证据，优于静态条数）；`v_pk_fma=74` 仅为静态条数，**不得据此推断矩阵乘动态占比**。
 
 **生成的三个环境前置条件（必须进真机验收清单）**：
 1. **必须用海光 fork clang-18**（`$Q4DTK/aillvm/bin`），公开版 clang-17 **编不了** Triton HCU 参数；
 2. `LD_LIBRARY_PATH` 必须含 `$DTK/.hyhal/rocm_smi/lib`；
 3. `ROCM_PATH` 目录名必须**恰为 `/opt/dtk`**（bind 需双路径 `"$DTK","$DTK:/opt/dtk"`）。
 
-→ 这三条同时是"此前离线 HSACO 编译 clang 退出 0 却不产 `.amdgcn`"的**首要根因候选**（此前用的是 LLVM17 那套工具链）。
+→ 这三条**已被 HSACO 专项确认为根因**（`d774f05` / Job 1397924）：公开版 `llvm/bin/clang`（LLVM17/AOMP-16）把 triton HCU 后端下发的 **4 个 HCU 专用 `-mllvm` 开关判为 Unknown argument**，**选项解析在代码生成前中止、不写 `.amdgcn`**，triton `open()` 抛 FileNotFoundError 被包装成 HSACOError——这正是"clang 退出 0 却不产汇编"的机制。
 
 ### 4.6 B12 校准基准（BoltOPs 官方 gfx936 实测，2026-09-20）
 
