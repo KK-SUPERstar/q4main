@@ -134,7 +134,21 @@
 - `acceptance/checks_b12/bench_shapes.json`
 - `acceptance/slurm/b12_engram_mtp.sbatch`
 
-## 9. 待办（真机）
+## 9. 作业台账（CPU-only 离线作业）
+
+| 项 | 值 |
+| --- | --- |
+| Job ID | 1397883 |
+| 分区 / 资源 | hx1hdtest，`--cpus-per-task=8 --mem=24G --gres=none`，节点 f11r1n06 |
+| HEAD | a6f4401 |
+| State / ExitCode | COMPLETED / 0:0（sacct，Elapsed 00:00:06） |
+| pytest | **PASS=40 FAIL=0 SKIP=0**（13 Engram + 15 MTP + 12 PLE） |
+| 离线审计 | sources=3 ok=3 failed=0，kernels=5，instructions=1553，v_mmac=0，v_pk_fma=0，v_fma=48，v_mac=2 |
+| rc | pytest=0 measure=0 audit=0 |
+
+> 静态指令统计 ≠ 实测性能；本作业未开设备、未载权重、未触 58222。
+
+## 10. 待办（真机）
 1. 三算子在 DCU 上跑 `bench_shapes.json` 清单：带宽/时序/接受率/状态延续，对照 CPU 参考判据。
 2. Engram 主机 offload 预取流事件定序；16GB 卡上表体驻留可行性。
 3. MTP drafter 层与索引器在 CPU 路径之外的真机正确性（模型侧专项并行）。
