@@ -156,43 +156,63 @@ def records(path, limit=400):
 def deepest_stage(path):
     """Where a worker actually was, and where it broke.
 
-    Nesting matters, so the file order alone is not enough: when `_dummy_run`
-    raises, every enclosing stage records the same exception on the way out,
-    and the last line in the file is the outermost one. Depth is therefore
-    replayed from the enter/exit pairs and the failing stage with the greatest
-    depth wins - that is the one that actually raised.
+    Nesting matters, so file order alone is not enough: when `_dummy_run`
+    raises, every enclosing stage records the same exception on the way out, and
+    the last line is the outermost one. Depth is replayed from the enter/exit
+    pairs and the failing stage with the greatest depth wins.
 
-    `stage` is the deepest function that was entered.
+    Depth is tracked **per pid**. A shared trace file can carry several workers
+    interleaved - concurrent faults interleave by definition - and a single
+    running counter would attribute one worker's nesting to another's.
+
+    `exited` is False when a pid entered stages and never recorded a fail or an
+    exit: that is what SIGKILL, a segfault, or any death that skips the handler
+    looks like afterwards, and it is a finding rather than a missing record.
     """
     recs = records(path)
     if not recs:
         return {"stage": None, "phase": None, "failed": None,
-                "error": None, "dur_s": None, "pid": None}
+                "error": None, "dur_s": None, "pid": None, "exited": False}
 
-    depth = 0
-    deepest_enter = None
-    deepest_enter_depth = 0
-    failed = None
-    failed_depth = -1
+    depth = {}
+    deepest = {}          # pid -> (depth, record)
+    failed = {}           # pid -> (depth, record)
+    exited = set()
+    order = []
     for r in recs:
+        pid = r.get("pid")
+        if pid not in order:
+            order.append(pid)
         phase = r.get("phase")
         if phase == "enter":
-            depth += 1
-            if depth > deepest_enter_depth:
-                deepest_enter_depth = depth
-                deepest_enter = r
+            depth[pid] = depth.get(pid, 0) + 1
+            if depth[pid] > deepest.get(pid, (0, None))[0]:
+                deepest[pid] = (depth[pid], r)
         else:
-            if phase == "fail" and depth > failed_depth:
-                failed_depth = depth
-                failed = r
-            if depth > 0:
-                depth -= 1
+            if phase in ("fail", "exit"):
+                exited.add(pid)
+            if phase == "fail":
+                if depth.get(pid, 0) > failed.get(pid, (-1, None))[0]:
+                    failed[pid] = (depth.get(pid, 0), r)
+            depth[pid] = max(0, depth.get(pid, 0) - 1)
 
+    # The process that broke is the one with a failure; otherwise the deepest
+    # stage anyone reached, preferring the pid that appears last.
+    pid = None
+    if failed:
+        pid = max(failed, key=lambda p: (failed[p][0], order.index(p)))
+    elif deepest:
+        pid = max(deepest, key=lambda p: (deepest[p][0], order.index(p)))
+
+    d = deepest.get(pid, (0, None))[1]
+    f = failed.get(pid, (0, None))[1]
     return {
-        "stage": deepest_enter.get("stage") if deepest_enter else recs[-1].get("stage"),
-        "phase": deepest_enter.get("phase") if deepest_enter else None,
-        "failed": failed.get("stage") if failed else None,
-        "error": failed.get("error") if failed else None,
-        "dur_s": failed.get("dur_s") if failed else recs[-1].get("dur_s"),
-        "pid": (failed or recs[-1]).get("pid"),
+        "stage": d.get("stage") if d else None,
+        "phase": d.get("phase") if d else None,
+        "failed": f.get("stage") if f else None,
+        "error": f.get("error") if f else None,
+        "dur_s": f.get("dur_s") if f else (d.get("dur_s") if d else None),
+        "pid": pid,
+        "exited": pid in exited if pid is not None else False,
     }
+
