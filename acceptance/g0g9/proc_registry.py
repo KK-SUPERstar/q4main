@@ -123,6 +123,24 @@ class Registry:
         self.records[pid] = rec
         return rec
 
+    def refresh_cmd(self, pid: int) -> bool:
+        """Re-read argv for a record whose identity still matches.
+
+        Registration may land in the fork/exec window, where /proc/<pid>/cmdline
+        still reports the parent's argv. The label is cosmetic - ownership is
+        (pid, starttime) - but a stale one misleads the report and, worse, used
+        to make cleanup classify its own worker as protected. Refreshing it once
+        the child has exec'ed fixes the label; it never decides ownership.
+        """
+        rec = self.records.get(pid)
+        if rec is None:
+            return False
+        o = self.check(pid)
+        if not (o and o.owned):
+            return False
+        rec.cmd = _cmdline(pid, self.proc_root)[:300]
+        return True
+
     def register_tree(self, root_pid: int, role: str) -> list:
         """Register root_pid and every descendant found at this instant."""
         out, stack = [], [root_pid]

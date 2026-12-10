@@ -16,6 +16,11 @@ import socket
 import time
 from dataclasses import dataclass, field
 
+try:  # imported as part of the package
+    from . import proc_identity
+except ImportError:  # imported as a bare module
+    from acceptance.g0g9 import proc_identity
+
 ARCH_PREFIX = "gfx936"
 CARDS_REQUIRED = 2
 DEFAULT_PORT = 8001
@@ -33,12 +38,16 @@ class GpuProc:
     vram_mib: int
     cmd: str
     belongs_to_task: bool = False
+    starttime: int = 0
+    marker_match: bool = False
 
     def as_dict(self):
         return {
             "pid": self.pid, "user": self.user,
             "vram_mib": self.vram_mib, "cmd": self.cmd,
             "belongs_to_task": self.belongs_to_task,
+            "starttime": self.starttime,
+            "marker_match": self.marker_match,
         }
 
 
@@ -70,6 +79,7 @@ class Admission:
     required_free_gib: float = 0.0
     shortages: list = field(default_factory=list)
     residues: list = field(default_factory=list)
+    suspects: list = field(default_factory=list)
     procs: list = field(default_factory=list)
     port_free: bool = True
     stable: bool = False
@@ -83,6 +93,7 @@ class Admission:
             "required_free_gib": self.required_free_gib,
             "shortages": self.shortages,
             "residues": [r.as_dict() for r in self.residues],
+            "suspects": [r.as_dict() for r in self.suspects],
             "procs": [p.as_dict() for p in self.procs],
             "port_free": self.port_free,
             "stable": self.stable,
@@ -91,18 +102,18 @@ class Admission:
         }
 
 
-def _read_proc_cmd(pid):
+def _read_proc_cmd(pid, proc_root="/proc"):
     try:
-        with open(f"/proc/{pid}/cmdline", "rb") as f:
+        with open(f"{proc_root}/{pid}/cmdline", "rb") as f:
             raw = f.read().replace(b"\0", b" ").strip()
         return raw.decode("utf-8", "replace")[:400]
     except OSError:
         return ""
 
 
-def _read_proc_user(pid):
+def _read_proc_user(pid, proc_root="/proc"):
     try:
-        with open(f"/proc/{pid}/status") as f:
+        with open(f"{proc_root}/{pid}/status") as f:
             for line in f:
                 if line.startswith("Uid:"):
                     return line.split()[1]
@@ -128,8 +139,20 @@ def _holds_gpu(pid):
 
 
 def scan_gpu_procs(proc_root="/proc", markers=("acceptance/g0g9", "run_acceptance.sh",
-                                               "model_probe.py", "vllm.entrypoints")):
-    """Processes holding a GPU device node. Task ownership is by cmdline marker."""
+                                               "model_probe.py", "vllm.entrypoints"),
+                   registry=None):
+    """Processes holding a GPU device node.
+
+    `belongs_to_task` is a claim of ownership, so it comes from the registry -
+    pid plus the kernel's start time - and from nothing else. `marker_match`
+    keeps the argv hint because a human reading the table wants to know what the
+    thing was running, but a string in argv proves nothing: it is absent for
+    zombies, unreadable for another user's process, and copied verbatim by a
+    child that has not exec'ed yet.
+
+    Without a registry nothing is claimed as owned; callers get `marker_match`
+    and can decide how conservative to be with an unprovable suspicion.
+    """
     out = []
     for entry in os.listdir(proc_root):
         if not entry.isdigit():
@@ -139,10 +162,16 @@ def scan_gpu_procs(proc_root="/proc", markers=("acceptance/g0g9", "run_acceptanc
             continue
         if not _holds_gpu(pid):
             continue
-        cmd = _read_proc_cmd(pid)
-        owns = any(m in cmd for m in markers)
-        out.append(GpuProc(pid=pid, user=_read_proc_user(pid), vram_mib=0,
-                           cmd=cmd, belongs_to_task=owns))
+        cmd = _read_proc_cmd(pid, proc_root)
+        try:
+            ident = proc_identity.read(pid, proc_root)
+        except OSError:
+            ident = None
+        own = registry.check(pid) if registry is not None else None
+        out.append(GpuProc(pid=pid, user=_read_proc_user(pid, proc_root), vram_mib=0,
+                           cmd=cmd, belongs_to_task=bool(own and own.owned),
+                           starttime=ident.starttime if ident else 0,
+                           marker_match=any(m in cmd for m in markers)))
     return out
 
 
@@ -234,8 +263,15 @@ def sample_cards(n=SAMPLES, interval=SAMPLE_INTERVAL, reader=read_cards, sleep=t
 
 def check(util_required_gib=None, port=DEFAULT_PORT, reader=read_cards,
           proc_scanner=scan_gpu_procs, port_checker=port_is_free,
-          n=SAMPLES, interval=SAMPLE_INTERVAL, sleep=time.sleep):
-    """Full admission check. Never lowers the requirement to pass."""
+          n=SAMPLES, interval=SAMPLE_INTERVAL, sleep=time.sleep, registry=None):
+    """Full admission check. Never lowers the requirement to pass.
+
+    A GPU-holding process is a `residue` only when the registry proves it is
+    ours. When argv matches a task marker but ownership cannot be proven, it is
+    a `suspect`: reported separately and still refused, because fail-closed is
+    the only safe answer to "something may be mine and I cannot tell" - but the
+    report never claims ownership it does not have.
+    """
     from . import serve_config
 
     res = Admission(ok=False)
@@ -267,9 +303,13 @@ def check(util_required_gib=None, port=DEFAULT_PORT, reader=read_cards,
                 "used_gib": round(c.used_gib, 2),
             })
 
-    procs = proc_scanner()
+    if proc_scanner is scan_gpu_procs:
+        procs = proc_scanner(registry=registry)
+    else:
+        procs = proc_scanner()
     res.procs = procs
     res.residues = [p for p in procs if p.belongs_to_task]
+    res.suspects = [p for p in procs if p.marker_match and not p.belongs_to_task]
 
     for s in res.shortages:
         res.failures.append(
@@ -279,6 +319,11 @@ def check(util_required_gib=None, port=DEFAULT_PORT, reader=read_cards,
         res.failures.append(
             f"{len(res.residues)} residual task process(es) still hold the GPU: "
             + ", ".join(str(p.pid) for p in res.residues))
+    if res.suspects:
+        res.failures.append(
+            f"{len(res.suspects)} GPU process(es) match the task marker but "
+            f"ownership cannot be proven, refusing to start: "
+            + ", ".join(str(p.pid) for p in res.suspects))
 
     res.port_free = port_checker(port)
     if not res.port_free:

@@ -17,6 +17,11 @@ import os
 import signal
 import time
 
+try:  # imported as part of the package
+    from . import proc_identity
+except ImportError:  # imported as a bare module by a script
+    from acceptance.g0g9 import proc_identity
+
 # Strings that mark a process as part of this task. The acceptance runner is
 # deliberately absent: it spawns the probe, and killing it destroys the report.
 TASK_MARKERS = (
@@ -31,11 +36,20 @@ TASK_MARKERS = (
     "fake_enginecore.py",
 )
 
-# Executables that must never be signalled by this task.
+# Executables that must never be signalled by this task. Used by the
+# marker-fallback path, and by cleanup for system daemons only - see
+# HARD_PROTECTED_EXE for why the rest of this list cannot decide a kill.
 PROTECTED_EXE = {
     "pytest", "run_acceptance.sh", "sshd", "systemd", "init",
     "bash", "sh", "zsh", "dash", "pwsh", "powershell",
 }
+
+# For a process whose identity is already proven by (pid, starttime), argv is a
+# label, not evidence. Refusing on argv alone would leave a worker that happens
+# to be wrapped in `bash -c` running forever, which is exactly the leak this
+# module exists to prevent. Only system daemons - which no sane registry names -
+# are refused on argv; the harness itself is refused because it is an ancestor.
+HARD_PROTECTED_EXE = {"sshd", "systemd", "init"}
 
 # `python -m <module>` invocations that belong to the harness, not to a worker.
 PROTECTED_MODULES = {"pytest", "doubao", "pip", "uv"}
@@ -120,10 +134,15 @@ def is_protected(cmd, extra=()):
     Matching anywhere in the string is wrong: a worker's temp state file lives
     under /tmp/pytest-of-<user>/, so a substring test on "pytest" classified
     every legitimate child as protected and cleanup silently did nothing.
+
+    An empty argv is not protection. Zombies and kernel threads have none, and
+    neither proves the pid belongs to the harness - ownership is decided by
+    (pid, starttime). Reading an empty line as "protected" quietly exempted
+    whatever it pointed at.
     """
     tokens = cmd.split()
     if not tokens:
-        return True
+        return False
     exe = os.path.basename(tokens[0]).rstrip(":")
     if exe in PROTECTED_EXE:
         return True
@@ -206,69 +225,94 @@ def kill_pids(pids, grace=10.0, sleep=time.sleep, alive=proc_alive):
 
 def cleanup_owned(registry, grace=10.0, sleep=None, dry=False,
                   alive=proc_alive):
-    """Stop exactly the registered, still-validated processes of this task."""
+    """Stop exactly the registered, still-validated processes of this task.
+
+    Ownership is (pid, starttime); the command line is only a label. Three
+    outcomes used to be collapsed into "gone" and are now separate, because
+    each needs a different action:
+
+    * `gone`    - /proc has no entry, or the pid belongs to someone else now.
+    * `zombie`  - same process, already dead, waiting for its parent: nothing
+                  to signal, and it is collected here when it is our own child.
+    * `unknown` - the identity could not be read at all. Not evidence that the
+                  process left, so it is reported and left untouched.
+
+    An empty argv is no longer "protected" and no longer "gone". A worker that
+    still has to die cannot be exempted just because its argv is unreadable.
+
+    Every signal re-reads the identity immediately before it is sent, and takes
+    the subtree only when the group leader is still that same record.
+    """
     import time as _time
     if sleep is None:
         sleep = _time.sleep
 
-    plan, refused, gone = [], [], []
-    for own in registry.owned():
-        rec = own.record
-        cmd = _cmdline(rec.pid)
-        if not cmd:
-            # The pid is in the registry but the kernel has no argv for it: it
-            # is gone, or a zombie waiting to be reaped. Reporting that as
-            # "protected" told the caller nothing true about the process.
-            gone.append({"pid": rec.pid, "role": rec.role, "reason": "no-cmdline"})
+    plan, refused, gone, zombies, unknown = [], [], [], [], []
+    protected_pids = ancestors()
+    # Every record is accounted for, not just the ones that still validate:
+    # `registry.owned()` drops a reused pid silently, and "we checked and it is
+    # a stranger now" is a different fact from "there was nothing to check".
+    for rec in list(registry.records.values()):
+        v = proc_identity.verdict(rec.pid, rec.starttime)
+        if v == proc_identity.ZOMBIE:
+            zombies.append({"pid": rec.pid, "role": rec.role,
+                            "reaped": proc_identity.reap(rec.pid)})
             continue
-        if is_protected(cmd):
-            refused.append({"pid": rec.pid, "role": rec.role, "reason": "protected"})
+        if v == proc_identity.UNKNOWN:
+            unknown.append({"pid": rec.pid, "role": rec.role,
+                            "reason": "identity unreadable"})
+            continue
+        if v != proc_identity.SAME:
+            gone.append({"pid": rec.pid, "role": rec.role, "reason": v})
+            continue
+        cmd = _cmdline(rec.pid)
+        if rec.pid in protected_pids:
+            refused.append({"pid": rec.pid, "role": rec.role,
+                            "reason": "protected", "detail": "ancestor of the runner"})
+            continue
+        exe = os.path.basename(cmd.split()[0]).rstrip(":") if cmd.split() else ""
+        if exe in HARD_PROTECTED_EXE:
+            refused.append({"pid": rec.pid, "role": rec.role,
+                            "reason": "protected", "detail": "system daemon"})
             continue
         plan.append({"pid": rec.pid, "pgid": rec.pgid, "role": rec.role,
-                     "cmd": cmd[:200]})
+                     "starttime": rec.starttime,
+                     "cmd": (cmd or "<empty argv>")[:200]})
 
-    result = {"plan": plan, "refused": refused, "gone": gone, "dry": dry,
+    result = {"plan": plan, "refused": refused, "gone": gone,
+              "zombie": zombies, "unknown": unknown, "dry": dry,
               "signalled": [], "errors": [], "still_alive": []}
     if dry:
         return result
 
+    def _stop(item, sig, via_suffix=""):
+        pid, pgid, st = item["pid"], item["pgid"], item["starttime"]
+        sent, how, err = proc_identity.group_signal_same(pid, st, pgid, sig)
+        if not sent:
+            sent, how, err = proc_identity.signal_same(pid, st, sig)
+        if sent:
+            result["signalled"].append({"pid": pid, "via": f"{how}{via_suffix}",
+                                        "sig": int(sig)})
+        elif err:
+            result["errors"].append({"pid": pid, "signal": int(sig), "error": err})
+        return sent
+
     for item in plan:
-        pid, pgid = item["pid"], item["pgid"]
-        try:
-            current_pgid = os.getpgid(pid)
-        except OSError:
-            current_pgid = None
-        if current_pgid is not None and current_pgid == pgid and pgid == pid:
-            # Group leader is still the validated record: take the subtree.
-            try:
-                os.killpg(pgid, signal.SIGTERM)
-                result["signalled"].append({"pid": pid, "via": "pgid"})
-            except OSError as e:
-                result["errors"].append({"pid": pid, "error": str(e)})
-        else:
-            try:
-                os.kill(pid, signal.SIGTERM)
-                result["signalled"].append({"pid": pid, "via": "pid"})
-            except OSError as e:
-                result["errors"].append({"pid": pid, "error": str(e)})
+        _stop(item, signal.SIGTERM)
 
     deadline = time.monotonic() + grace
     while time.monotonic() < deadline:
-        if not any(alive(i["pid"]) for i in plan):
+        if not any(proc_identity.same(i["pid"], i["starttime"]) for i in plan):
             break
         sleep(0.3)
 
     for item in plan:
-        pid = item["pid"]
-        if not alive(pid):
+        if not proc_identity.same(item["pid"], item["starttime"]):
             continue
-        try:
-            os.kill(pid, signal.SIGKILL)
-            result["signalled"].append({"pid": pid, "via": "sigkill"})
-        except OSError as e:
-            result["errors"].append({"pid": pid, "error": str(e)})
+        _stop(item, signal.SIGKILL, via_suffix="-escalated")
 
-    result["still_alive"] = [i["pid"] for i in plan if alive(i["pid"])]
+    result["still_alive"] = [i["pid"] for i in plan
+                             if proc_identity.same(i["pid"], i["starttime"])]
     return result
 
 
