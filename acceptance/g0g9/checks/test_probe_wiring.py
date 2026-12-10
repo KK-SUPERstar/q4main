@@ -106,7 +106,7 @@ def _write_standin(root: Path) -> Path:
     return root
 
 
-def _run_child(trace_dir=None, call_one=False, extra_path=()):
+def _run_child(*, trace_dir=None, call_one=False, extra_path=()):
     env = dict(os.environ)
     parts = [str(HOOKS)] + [str(p) for p in extra_path] + [str(REPO)]
     old = env.get("PYTHONPATH")
@@ -287,3 +287,27 @@ def test_probe_env_puts_hooks_first_and_pins_the_serving_config(tmp_path):
     assert env["VLLM_WORKER_MULTIPROC_METHOD"] == "spawn"
     assert env["QWEN4_MOE_FAST"] == "1"
     assert env["PYTHONFAULTHANDLER"] == "1"
+
+
+def test_child_runner_takes_no_positional_arguments():
+    """Regression guard for a test-entry bug that silently disabled every hook.
+
+    The runner used to be `_run_child(tmp_path, trace_dir=None, ...)` with the
+    first parameter dead. A call `_run_child(trace, call_one=True)` therefore put
+    the trace directory into `tmp_path`, left `trace_dir` at None, and
+    `Q4_TRACE_DIR` was never exported - so the child ran with every patcher
+    inert and reported eight false markers. The failure looked like broken
+    instrumentation and was not: it was the entry point.
+
+    Keyword-only parameters make that call a TypeError instead of a silent
+    no-op, and this test keeps it that way.
+    """
+    import inspect
+    params = inspect.signature(_run_child).parameters
+    positional = [n for n, p in params.items()
+                  if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+    assert positional == [], (
+        "a positional parameter on _run_child can swallow trace_dir again: %r"
+        % positional)
+    with pytest.raises(TypeError):
+        _run_child("traces")  # the exact historical misuse

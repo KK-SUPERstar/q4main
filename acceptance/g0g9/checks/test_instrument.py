@@ -122,3 +122,72 @@ def test_stage_context_records_exit_on_success(tmp_path):
         pass
     assert guard.failed_stage() is None
     assert "PREFLIGHT" in guard.summary()["completed_stages"]
+
+
+def _rec(tmp_path, name, rows):
+    path = tmp_path / name
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return path
+
+
+def test_failing_stage_is_the_frame_that_raised(tmp_path):
+    """Nested propagation: the inner frame is the origin, not the last writer."""
+    path = _rec(tmp_path, "a.jsonl", [
+        {"pid": 1, "phase": "enter", "stage": "PROFILE_RUN"},
+        {"pid": 1, "phase": "enter", "stage": "DUMMY_RUN"},
+        {"pid": 1, "phase": "enter", "stage": "PLE_PREFILL"},
+        {"pid": 1, "phase": "fail", "stage": "PLE_PREFILL", "error": "RuntimeError: gdn"},
+        {"pid": 1, "phase": "fail", "stage": "DUMMY_RUN", "error": "RuntimeError: gdn"},
+        {"pid": 1, "phase": "fail", "stage": "PROFILE_RUN", "error": "RuntimeError: gdn"},
+    ])
+    got = instrument.deepest_stage(str(path))
+    assert got["failed"] == "PLE_PREFILL"
+    assert got["stage"] == "PLE_PREFILL"
+    assert got["exited"] is True
+
+
+def test_worker_killed_without_exit_is_reported_as_unfinished(tmp_path):
+    """SIGKILL / SIGSEGV: stages entered, nothing recorded on the way out.
+
+    A death that skips the handler leaves no fail record. That absence is the
+    evidence, so it must be surfaced rather than read as "no problem".
+    """
+    path = _rec(tmp_path, "b.jsonl", [
+        {"pid": 7, "phase": "enter", "stage": "PROFILE_RUN"},
+        {"pid": 7, "phase": "enter", "stage": "DUMMY_RUN"},
+    ])
+    got = instrument.deepest_stage(str(path))
+    assert got["stage"] == "DUMMY_RUN"
+    assert got["failed"] is None
+    assert got["exited"] is False
+
+
+def test_concurrent_workers_in_one_file_keep_their_own_nesting(tmp_path):
+    """Two workers interleaved: depth must be per pid or attribution is garbage."""
+    path = _rec(tmp_path, "c.jsonl", [
+        {"pid": 11, "phase": "enter", "stage": "PROFILE_RUN"},
+        {"pid": 12, "phase": "enter", "stage": "PROFILE_RUN"},
+        {"pid": 11, "phase": "enter", "stage": "DUMMY_RUN"},
+        {"pid": 12, "phase": "enter", "stage": "DUMMY_RUN"},
+        {"pid": 12, "phase": "enter", "stage": "GDN_PREFILL"},
+        {"pid": 11, "phase": "fail", "stage": "DUMMY_RUN", "error": "RuntimeError: ple"},
+        {"pid": 12, "phase": "fail", "stage": "GDN_PREFILL", "error": "RuntimeError: gdn"},
+    ])
+    got = instrument.deepest_stage(str(path))
+    assert got["failed"] == "GDN_PREFILL"      # deeper of the two failures
+    assert got["pid"] == 12
+
+
+def test_each_worker_file_resolves_on_its_own(tmp_path):
+    a = _rec(tmp_path, "w0.jsonl", [
+        {"pid": 21, "phase": "enter", "stage": "PROFILE_RUN"},
+        {"pid": 21, "phase": "enter", "stage": "PLE_PREFILL"},
+        {"pid": 21, "phase": "fail", "stage": "PLE_PREFILL", "error": "e"},
+        {"pid": 21, "phase": "fail", "stage": "PROFILE_RUN", "error": "e"},
+    ])
+    b = _rec(tmp_path, "w1.jsonl", [
+        {"pid": 22, "phase": "enter", "stage": "PROFILE_RUN"},
+    ])
+    ga, gb = instrument.deepest_stage(str(a)), instrument.deepest_stage(str(b))
+    assert (ga["failed"], ga["pid"], ga["exited"]) == ("PLE_PREFILL", 21, True)
+    assert (gb["failed"], gb["pid"], gb["exited"]) == (None, 22, False)
