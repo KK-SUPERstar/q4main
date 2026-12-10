@@ -1,0 +1,225 @@
+{
+ "source_so": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+ "so_sha256": "5e650aaab310c93d57a4ea11010ed06341518b0f7a557034babf7aa0105bfe51",
+ "production_repo": {
+  "path": "/public/home/ac9nhstknb/qwen4_vllm",
+  "git_sha": "05dcde6"
+ },
+ "unpacked_artifacts": {
+  "fat": "/public/home/ac9nhstknb/moe_fat.bin",
+  "device_bin": "/public/home/ac9nhstknb/moe_dev.bin",
+  "disasm": "/public/home/ac9nhstknb/moe_dev.s"
+ },
+ "signature": "fp16",
+ "kernels": 9,
+ "instructions": 2874,
+ "buckets": {
+  "v_mmac": 0,
+  "v_mfma": 0,
+  "v_pk_fma": 74,
+  "v_pk_mul": 74,
+  "v_pk_add": 140,
+  "v_fmac": 0,
+  "v_fma": 0,
+  "v_dot": 0,
+  "v_mac": 0
+ },
+ "share": {
+  "v_mmac": 0.0,
+  "v_mfma": 0.0,
+  "v_pk_fma": 0.0257,
+  "v_pk_mul": 0.0257,
+  "v_pk_add": 0.0487,
+  "v_fmac": 0.0,
+  "v_fma": 0.0,
+  "v_dot": 0.0,
+  "v_mac": 0.0
+ },
+ "matmul_carrier": "v_pk_fma_f32",
+ "matmul_carrier_count": 74,
+ "matmul_carrier_share": 0.0257,
+ "kernels_detail": [
+  {
+   "name": "_Z7gemv_m1PK6__halfS1_Pfi",
+   "instructions": 154,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 2,
+   "v_pk_mul": 2,
+   "v_pk_add": 0,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[5:6], v[13:14], v[17:18], v[5:6] op_sel_hi:[0,0,0]// 000000003930: D3930005 0416230D",
+    "v_pk_fma_f32 v[7:8], v[15:16], v[19:20], v[7:8] op_sel_hi:[0,0,0]// 000000003944: D3930007 041E270F"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi1ELi4EEvPK6__halfS2_Pfii",
+   "instructions": 185,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 2,
+   "v_pk_mul": 2,
+   "v_pk_add": 0,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[10:11], v[18:19], v[22:23], v[10:11] op_sel_hi:[0,0,0]// 000000003E08: D393000A 042A2D12",
+    "v_pk_fma_f32 v[12:13], v[20:21], v[16:17], v[12:13] op_sel_hi:[0,0,0]// 000000003E1C: D393000C 04322114"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi2ELi4EEvPK6__halfS2_Pfii",
+   "instructions": 255,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 6,
+   "v_pk_mul": 6,
+   "v_pk_add": 10,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[25:26], v[24:25], v[26:27], v[38:39] op_sel_hi:[0,0,0]// 0000000042A8: D3930019 049A3518",
+    "v_pk_fma_f32 v[14:15], v[30:31], v[32:33], v[14:15] op_sel_hi:[0,0,0]// 0000000042B8: D393000E 043A411E",
+    "v_pk_fma_f32 v[20:21], v[20:21], v[40:41], v[28:29] op_sel_hi:[0,0,0]// 0000000042F0: D3930014 04725114"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi4ELi4EEvPK6__halfS2_Pfii",
+   "instructions": 353,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 10,
+   "v_pk_mul": 10,
+   "v_pk_add": 20,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[33:34], v[33:34], v[59:60], v[61:62] op_sel_hi:[0,0,0]// 0000000049BC: D3930021 04F67721",
+    "v_pk_fma_f32 v[61:62], v[39:40], v[41:42], v[61:62] op_sel_hi:[0,0,0]// 0000000049D8: D393003D 04F65327",
+    "v_pk_fma_f32 v[27:28], v[41:42], v[51:52], v[27:28] op_sel_hi:[0,0,0]// 0000000049F8: D393001B 046E6729"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi8ELi4EEvPK6__halfS2_Pfii",
+   "instructions": 521,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 18,
+   "v_pk_mul": 18,
+   "v_pk_add": 40,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[12:13], v[12:13], v[14:15], v[16:17] op_sel_hi:[0,0,0]// 0000000051F0: D393000C 04421D0C",
+    "v_pk_fma_f32 v[14:15], v[13:14], v[15:16], v[17:18] op_sel_hi:[0,0,0]// 00000000522C: D393000E 04461F0D",
+    "v_pk_fma_f32 v[15:16], v[62:63], v[66:67], v[15:16] op_sel_hi:[0,0,0]// 000000005280: D393000F 043E853E"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi1ELi1EEvPK6__halfS2_Pfii",
+   "instructions": 185,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 2,
+   "v_pk_mul": 2,
+   "v_pk_add": 0,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[8:9], v[16:17], v[20:21], v[8:9] op_sel_hi:[0,0,0]// 000000005CF0: D3930008 04222910",
+    "v_pk_fma_f32 v[10:11], v[18:19], v[14:15], v[10:11] op_sel_hi:[0,0,0]// 000000005D04: D393000A 042A1D12"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi2ELi1EEvPK6__halfS2_Pfii",
+   "instructions": 263,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 6,
+   "v_pk_mul": 6,
+   "v_pk_add": 10,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[23:24], v[22:23], v[24:25], v[36:37] op_sel_hi:[0,0,0]// 000000006190: D3930017 04923116",
+    "v_pk_fma_f32 v[12:13], v[28:29], v[30:31], v[12:13] op_sel_hi:[0,0,0]// 0000000061A0: D393000C 04323D1C",
+    "v_pk_fma_f32 v[18:19], v[18:19], v[38:39], v[26:27] op_sel_hi:[0,0,0]// 0000000061D8: D3930012 046A4D12"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi4ELi1EEvPK6__halfS2_Pfii",
+   "instructions": 377,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 10,
+   "v_pk_mul": 10,
+   "v_pk_add": 20,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[31:32], v[31:32], v[57:58], v[59:60] op_sel_hi:[0,0,0]// 000000006868: D393001F 04EE731F",
+    "v_pk_fma_f32 v[59:60], v[37:38], v[39:40], v[59:60] op_sel_hi:[0,0,0]// 000000006884: D393003B 04EE4F25",
+    "v_pk_fma_f32 v[25:26], v[39:40], v[49:50], v[25:26] op_sel_hi:[0,0,0]// 0000000068A4: D3930019 04666327"
+   ]
+  },
+  {
+   "name": "_Z9moe_fusedILi8ELi1EEvPK6__halfS2_Pfii",
+   "instructions": 581,
+   "v_mmac": 0,
+   "v_mfma": 0,
+   "v_pk_fma": 18,
+   "v_pk_mul": 18,
+   "v_pk_add": 40,
+   "v_fmac": 0,
+   "v_fma": 0,
+   "v_dot": 0,
+   "v_mac": 0,
+   "pk_fma_sample": [
+    "v_pk_fma_f32 v[10:11], v[10:11], v[12:13], v[14:15] op_sel_hi:[0,0,0]// 000000007144: D393000A 043A190A",
+    "v_pk_fma_f32 v[12:13], v[11:12], v[13:14], v[15:16] op_sel_hi:[0,0,0]// 000000007180: D393000C 043E1B0B",
+    "v_pk_fma_f32 v[13:14], v[60:61], v[64:65], v[13:14] op_sel_hi:[0,0,0]// 0000000071D4: D393000D 0436813C"
+   ]
+  }
+ ],
+ "top_mnemonics": {
+  "v_mov_b32_e32": 333,
+  "s_waitcnt": 180,
+  "v_cvt_f32_f16_e32": 160,
+  "v_cvt_f32_f16_sdwa": 160,
+  "ds_bpermute_b32": 160,
+  "v_add_f32_e32": 154,
+  "v_pk_add_f32": 140,
+  "v_addc_co_u32_e32": 84,
+  "v_add_co_u32_e32": 79,
+  "v_pk_mul_f32": 74,
+  "v_pk_fma_f32": 74,
+  "s_mul_i32": 59,
+  "v_lshlrev_b32_e32": 59,
+  "s_or_b64": 45,
+  "s_ashr_i32": 44,
+  "s_add_i32": 44,
+  "v_addc_co_u32_e64": 40,
+  "global_load_dwordx4": 40,
+  "s_cbranch_execz": 37,
+  "s_and_saveexec_b64": 36
+ },
+ "note": "Shipped registry-candidate binary; FP16 (__half) signature. Enabling under a BF16 model is a correctness error. Production default MoE path is vLLM vendor_patches fused_moe / FlagGems, not this library."
+}
