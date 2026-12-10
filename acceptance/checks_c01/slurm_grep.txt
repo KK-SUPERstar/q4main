@@ -1,0 +1,3 @@
+=== slurm grep evidence ===
+cmd: grep -rn SLURM\|sbatch\|squeue\|sacct src/ runtime/ ops/
+hits: 0

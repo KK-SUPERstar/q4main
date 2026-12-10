@@ -1,0 +1,720 @@
+== SUMMARY (max hard requirement per group) ==
+baseline: GLIBC 2.28 / GLIBCXX 3.4.25 / CXXABI 1.3.11
+  venv: GLIBC 2.34(OVER), GLIBCXX 3.4.32(OVER), CXXABI 1.3.13(OVER)
+  dtk: GLIBC 2.28(OK), GLIBCXX 3.4.22(OK), CXXABI 1.3.11(OK)
+  q4ops: GLIBC 2.2.5(OK)
+
+== OFFENDERS (requirement > baseline) ==
+
+-- GLIBC > 2.28 (7) --
+2.30	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so
+2.32	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm_fl/_C.cpython-310-x86_64-linux-gnu.so
+2.34	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/cryptography/hazmat/bindings/_rust.abi3.so
+2.34	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libproton.so
+2.34	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so
+2.34	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libGPUInstrumentationTestLib.so
+2.34	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libPrintLoadStoreMemSpaces.so
+
+-- GLIBCXX > 3.4.25 (5) --
+3.4.29	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libproton.so
+3.4.29	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libGPUInstrumentationTestLib.so
+3.4.29	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libPrintLoadStoreMemSpaces.so
+3.4.30	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so
+3.4.32	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm_fl/_C.cpython-310-x86_64-linux-gnu.so
+
+-- CXXABI > 1.3.11 (2) --
+1.3.13	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libproton.so
+1.3.13	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so
+
+== PER-FILE TSV ==
+group	file	GLIBC	GLIBCXX	CXXABI	OVER
+dtk	/public/software/compiler/dtk-26.04/.hyhal/NanoLog/lib/libNanoLog.so	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/NanoLog/lib/libNanoLog.so.1	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/NanoLog/lib/libNanoLog.so.1.0	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/hsa/lib/libhsa-runtime64.so	2.16	3.4.18	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/hsa/lib/libhsa-runtime64.so.1	2.16	3.4.18	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/hydm/lib/libhydmi.so	2.14	3.4.11	1.3	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/hydm/lib/libhydmi.so.1	2.14	3.4.11	1.3	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/hydm/lib/libhydmi.so.1.0	2.14	3.4.11	1.3	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libNanoLog.so	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libNanoLog.so.1	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libNanoLog.so.1.0	2.14	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libhsa-runtime64.so	2.16	3.4.18	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libhsa-runtime64.so.1	2.16	3.4.18	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/lib/libhsa-runtime64.so.1.5.0	2.16	3.4.18	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/rocm_smi/lib/librocm_smi64.so	2.14	3.4.19	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/rocm_smi/lib/librocm_smi64.so.2	2.14	3.4.19	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/.hyhal/rocm_smi/lib/librocm_smi64.so.2.8	2.14	3.4.19	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.asan-x86_64.so	2.23	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.dyndd-x86_64.so	2.17		1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.hwasan-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.hwasan_aliases-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.memprof-x86_64.so	2.23		1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.scudo_standalone-x86_64.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.tsan-x86_64.so	2.23		1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.ubsan_minimal-x86_64.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/clang/18/lib/linux/libclang_rt.ubsan_standalone-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libRemarks.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libRemarks.so.18	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libarcher.so	2.14	3.4.21	1.3.8	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libc++.so.1	2.17			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libc++.so.1.0	2.17			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libc++abi.so	2.18			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libc++abi.so.1	2.18			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libc++abi.so.1.0	2.18			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libclang-cpp.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libclang-cpp.so.18	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libclang.so	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libclang.so.18	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libclang.so.18.0.0	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libgomp.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libiomp5.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomp.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.amdgpu.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.amdgpu.so.18	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.cuda.so	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.cuda.so.18	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.x86_64.so	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.rtl.x86_64.so.18	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.so	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptarget.so.18	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptest.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libomptest.so.18	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libunwind.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libunwind.so.1	2.14			
+dtk	/public/software/compiler/dtk-26.04/aillvm/lib/libunwind.so.1.0	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libcheckpoint.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libcupti.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libcupti.so.12	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libcupti.so.2024.3.2	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libnvperf_host.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libnvperf_target.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/extras/CUPTI/lib64/libpcsamplingutil.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/nvvm/lib64/libnvvm.so	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/nvvm/lib64/libnvvm.so.4	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/nvvm/lib64/libnvvm.so.4.0.0	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libOpenCL.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libOpenCL.so.1	2.17			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublas.so	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublas.so.12	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublas.so.12.6.3.3	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublasLt.so	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublasLt.so.12	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcublasLt.so.12.6.3.3	2.14	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcuda.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcuda.so.1	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcuda.so.560.35.03	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudadevrt.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudart.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudart.so.12	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudart.so.12.6.77	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_infer.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_infer.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_infer.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_train.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_train.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_adv_train.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_infer.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_infer.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_infer.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_train.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_train.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_cnn_train.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_infer.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_infer.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_infer.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_train.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_train.so.8	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcudnn_ops_train.so.8.9.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufft.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufft.so.11	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufft.so.11.3.0.4	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftMp.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftMp.so.11	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftMp.so.11.3.0.4	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftw.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftw.so.11	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufftw.so.11.3.0.4	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufile.so	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufile.so.0	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcufile.so.1.2.1	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcurand.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcurand.so.10	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcurand.so.10.3.7.77	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolver.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolver.so.11	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolver.so.11.7.1.2	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolverMg.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolverMg.so.11	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusolverMg.so.11.7.1.2	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparse.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparse.so.12	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparse.so.12.5.4.2	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparseLt.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparseLt.so.0	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libcusparseLt.so.0.5.0.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnccl.so	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnccl.so.2	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpp_gpu.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpp_gpu.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpp_gpu.so.12.6.3.0	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppc.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppc.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppc.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppial.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppial.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppial.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppicc.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppicc.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppicc.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppidei.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppidei.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppidei.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppif.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppif.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppif.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppig.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppig.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppig.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppim.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppim.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppim.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppist.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppist.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppist.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppisu.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppisu.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppisu.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppitc.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppitc.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnppitc.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpps.so	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpps.so.12	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnpps.so.12.6.3	2.2.5	3.4		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvToolsExt.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvToolsExt.so.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvToolsExt.so.1.0.0	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvblas.so	2.14	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvblas.so.12	2.14	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvblas.so.12.6.3.3	2.14	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcomp.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcomp.so.2	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcomp.so.2.2	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcuvid.so	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcuvid.so.12	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvcuvid.so.12.0.1	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvidia-ml.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvidia-ml.so.1	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvidia-ml.so.520.61.05	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvimgcodec.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvimgcodec.so.0	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvimgcodec.so.0.2.0.0	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvjpeg.so	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvjpeg.so.12	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvjpeg.so.12.3.0.81	2.3	3.4.11		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvrtc-builtins.so	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvrtc.so	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvrtc.so.12	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/libnvrtc.so.12.6.77	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/libnvshmem_host.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/libnvshmem_host.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/libnvshmem_host.so.3.2.5	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_mpi.so	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_mpi.so.3	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_mpi.so.3.0.0	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi.so	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi.so.3	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi.so.3.0.0	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi2.so	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi2.so.3	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_pmi2.so.3.0.0	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_uid.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_uid.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_bootstrap_uid.so.3.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibgda.so	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibgda.so.3	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibgda.so.3.0.0	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibrc.so	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibrc.so.3	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/nvshmem/nvshmem_transport_ibrc.so.3.0.0	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/stubs/libcuda.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/cuda/cuda-12/targets/x86_64-linux/lib/stubs/libnvidia-ml.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/comgr/lib64/libamd_comgr.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/comgr/lib64/libamd_comgr.so.2	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/comgr/lib64/libamd_comgr.so.2.6.0	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/gcvm/lib/libgcvm.so	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/gcvm/lib/libgcvm.so.17git	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.asan-x86_64.so	2.23	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.dyndd-x86_64.so	2.17		1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.hwasan-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.hwasan_aliases-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.memprof-x86_64.so	2.23		1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.scudo_standalone-x86_64.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.tsan-x86_64.so	2.23		1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.ubsan_minimal-x86_64.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/clang/17.0.0/lib/linux/libclang_rt.ubsan_standalone-x86_64.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libLTO.so	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libLTO.so.17git	2.27	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libRemarks.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libRemarks.so.17git	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libacc2omp.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libarcher.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libclang-cpp.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libclang-cpp.so.17git	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libclang.so	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libclang.so.17.0.0git	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libclang.so.17git	2.15	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfacc2omp.so	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfarcher.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libflang.so	2.27			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libflangrti.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfomp.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfomptarget.rtl.amdgpu.so	2.15	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfomptarget.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libfomptarget.so.17git	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libgomp.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libiomp5.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomp.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libompstub.so	2.14	3.4.20	1.3	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptarget.rtl.amdgpu.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptarget.rtl.amdgpu.so.17git	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptarget.so	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptarget.so.17git	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptest.so	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libomptest.so.17git	2.14	3.4.21	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/dcc/lib/libpgmath.so	2.27			
+dtk	/public/software/compiler/dtk-26.04/dcc/syclRT/lib/hipSYCL/librt-backend-hip.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/dcc/syclRT/lib/hipSYCL/librt-backend-omp.so	2.16	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/dcc/syclRT/lib/libacpp-clang.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/dcc/syclRT/lib/libacpp-common.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/dcc/syclRT/lib/libacpp-rt.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libamdhip64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libamdhip64.so.4	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libamdhip64.so.5	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.4	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libhiprtc.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libhiprtc.so.1	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hip/lib/libopenmphip.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hipblas/lib/libhipblas.so	2.2.5	3.4.14	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/hipblaslt/lib/libhipblaslt.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/hipdnn/lib/libhipdnn.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/hipfft/lib/libhipfft.so	2.28	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipfft/lib/libhipfftMp.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libhipprof_utils.so	2.14	3.4.22	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libhsa_tool.so	2.17	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libhsa_tool.so.5	2.17	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libhsa_tool.so.5.2.26113.2065-6699a1f0	2.17	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libleak_check.so	2.17	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libleak_check.so.5	2.17	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libleak_check.so.5.2.26113.2065-6699a1f0	2.17	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/liblz4.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/liblz4.so.1	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/liblz4.so.1.10.0	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libnanomsg.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libnanomsg.so.6	2.17			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libnanomsg.so.6.0.1	2.17			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libperfetto.so	2.17	3.4.22	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libperfetto.so.5	2.17	3.4.22	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libperfetto.so.5.2.26113.2065-6699a1f0	2.17	3.4.22	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libtrace_lib_call.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libtrace_lib_call.so.5	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libtrace_lib_call.so.5.2.26113.2065-6699a1f0	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind-x86_64.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind-x86_64.so.8	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind-x86_64.so.8.2.0	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind.so.8	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/libunwind.so.8.2.0	2.14			
+dtk	/public/software/compiler/dtk-26.04/hipprof_utils/lib/mpitracer.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/hiprand/lib/libhiprand.so	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/hipsolver/lib/libhipsolver.so	2.27	3.4.11	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/hipsparse/lib/libhipsparse.so	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/hsa/lib/libhsa-runtime64.so	2.16	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/hsa/lib/libhsa-runtime64.so.1	2.16	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-dbgapi.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-dbgapi.so.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-dbgapi.so.0.56.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-debug-agent.so	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-debug-agent.so.2	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.56/librocm-debug-agent.so.2.0.3	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-dbgapi.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-dbgapi.so.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-dbgapi.so.0.70.1	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-debug-agent.so	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-debug-agent.so.2	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.70/librocm-debug-agent.so.2.0.3	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.77/librocm-dbgapi.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.77/librocm-dbgapi.so.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.77/librocm-dbgapi.so.0.77.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.77/librocm-debug-agent.so.2	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/amd-dbgapi/0.77/librocm-debug-agent.so.2.0.3	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/duimgcodecExt/libmacjpeg_ext.so.0.2.0.0	2.14	3.4.21	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_mpi.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_mpi.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_mpi.so.3.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi.so.3.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi2.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi2.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_pmi2.so.3.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_uid.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_uid.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_bootstrap_uid.so.3.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibgda.so	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibgda.so.3	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibgda.so.3.0.0	2.14	3.4.21		
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibrc.so	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibrc.so.3	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/dushmem_transport_ibrc.so.3.0.0	2.3	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/libdushmem_host.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/libdushmem_host.so.3	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/dushmem/libdushmem_host.so.3.2.5	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/hipdnn_plugins/engines/libmiopen_legacy_plugin.so	2.14	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libMIOpen-recommend.so	2.14	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libMIOpen.so	2.28	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libMIOpen.so.1	2.28	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libMIOpen.so.1.0	2.28	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libamdhip64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libamdhip64.so.4	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libamdhip64.so.5	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libduimgcodec.so	2.14	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libduimgcodec.so.0	2.14	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libduimgcodec.so.0.2.0.0	2.14	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libgalaxyhip.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libgalaxyhip.so.4	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libgalaxyhip.so.5	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblas.so	2.2.5	3.4.14	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblas.so.0	2.2.5	3.4.14	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblas.so.2	2.2.5	3.4.14	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblas.so.2.3	2.2.5	3.4.14	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblaslt.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblaslt.so.0	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipblaslt.so.0.10	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipcomp.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipdnn.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipdnn_backend.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfft.so	2.28	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfft.so.0	2.28	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfft.so.0.1	2.28	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfftMp.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfftMp.so.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipfftMp.so.0.1	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipnn.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipprof_utils.so	2.14	3.4.22	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhiprand.so	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhiprand.so.1	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhiprand.so.1.1	2.2.5		1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhiprtc.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhiprtc.so.1	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsolver.so	2.27	3.4.11	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsolver.so.0	2.27	3.4.11	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsolver.so.0.1	2.27	3.4.11	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsparse.so	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsparse.so.0	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsparse.so.1	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhipsparse.so.1.1.0	2.2.5	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa-amd-aqlprofile64.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa-amd-aqlprofile64.so.1	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa-amd-aqlprofile64.so.1.1.50701	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa-runtime64.so	2.16	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa-runtime64.so.1	2.16	3.4.19	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa_tool.so	2.17	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libhsa_tool.so.5	2.17	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libleak_check.so	2.17	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libleak_check.so.5	2.17	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/liblz4.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/liblz4.so.1	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/libnanomsg.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/lib/libnanomsg.so.6	2.17			
+dtk	/public/software/compiler/dtk-26.04/lib/libopenmphip.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libperfetto.so	2.17	3.4.22	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/libperfetto.so.5	2.17	3.4.22	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/librccl.so	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/librccl.so.1	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/librccl.so.1.0	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution.so	2.27	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution.so.0	2.27	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution.so.1	2.27	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution.so.1.0	2.27	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution_hip.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution_hip.so.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution_hip.so.1	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocalution_hip.so.1.0.0	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocblas.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocblas.so.0	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocblas.so.4	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocblas.so.4.3	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocfft.so	2.28	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocfft.so.0	2.28	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocfft.so.0.1	2.28	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-core.so	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-core.so.1	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-core.so.1.0.50300	2.2.5			
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-dbgapi.so	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-dbgapi.so.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-dbgapi.so.0.56.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-dbgapi.so.0.70.1	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-dbgapi.so.0.77.0	2.14	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-debug-agent.so	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-debug-agent.so.2	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocm-debug-agent.so.2.0.3	2.27	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocprofiler64.so	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocprofiler64.so.1	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librocprofiler64.so.2	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocprofiler64v2.so	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocrand.so	2.27	3.4.11	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocrand.so.1	2.27	3.4.11	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocrand.so.1.1	2.27	3.4.11	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsolver.so	2.27	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsolver.so.0	2.27	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsolver.so.0.1	2.27	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsparse.so	2.27	3.4.21	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsparse.so.0	2.27	3.4.21	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsparse.so.1	2.27	3.4.21	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/librocsparse.so.1.0	2.27	3.4.21	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libroctracer64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libroctracer64.so.1	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libroctx64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/libroctx64.so.1	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib/librpp.so	2.27	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librpp.so.6	2.27	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/librpp.so.6.0.0	2.27	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/lib/libtrace_lib_call.so	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libtrace_lib_call.so.5	2.17	3.4	1.3	
+dtk	/public/software/compiler/dtk-26.04/lib/libunwind-x86_64.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/libunwind-x86_64.so.8	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/libunwind.so	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/libunwind.so.8	2.14			
+dtk	/public/software/compiler/dtk-26.04/lib/mpitracer.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/lib64/libamd_comgr.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib64/libamd_comgr.so.2	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/lib64/libamd_comgr.so.2.6.0	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/miopen/lib/libMIOpen.so	2.28	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libOpenCL.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libOpenCL.so.1	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libOpenCL.so.1.2	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libamdocl64.so	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libopencl_ser.so	2.2.5	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libopencl_ser.so.1	2.2.5	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/opencl/lib/libopencl_ser.so.1.0.0	2.2.5	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/opencl/opencl/lib/libOpenCL.so	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/opencl/lib/libOpenCL.so.1	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/opencl/lib/libOpenCL.so.1.2	2.17			
+dtk	/public/software/compiler/dtk-26.04/opencl/opencl/lib/libamdocl64.so	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rccl/lib/librccl.so	2.17	3.4.22	1.3.7	
+dtk	/public/software/compiler/dtk-26.04/rocalution/lib/librocalution.so	2.27	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/rocalution/lib/librocalution_hip.so	2.14	3.4.21	1.3	
+dtk	/public/software/compiler/dtk-26.04/rocblas/lib/librocblas.so	2.27	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocfft/lib/librocfft.so	2.28	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/librocprofiler64.so.1	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/librocprofiler64.so.1.0.0	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/librocprofiler64.so.2	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/librocprofiler64.so.2.0.0	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/libatt_plugin.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/libcli_plugin.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/libfile_plugin.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/libhipprof_plugin.so	2.14	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/librocprof-tool.so	2.17	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/lib/rocprofiler/librocprofiler_tool.so	2.14	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/rocprofiler/lib/librocprofiler64.so.1	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/rocprofiler/lib/librocprofiler64.so.1.0.0	2.17	3.4.21	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocprofiler/rocprofiler/tool/libtool.so	2.17	3.4.22	1.3.9	
+dtk	/public/software/compiler/dtk-26.04/rocrand/lib/librocrand.so	2.27	3.4.11	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/rocsolver/lib/librocsolver.so	2.27	3.4.21	1.3.5	
+dtk	/public/software/compiler/dtk-26.04/rocsparse/lib/librocsparse.so	2.27	3.4.21	1.3.3	
+dtk	/public/software/compiler/dtk-26.04/roctracer/lib/libroctracer64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/roctracer/lib/libroctracer64.so.1	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/roctracer/lib/libroctx64.so	2.17	3.4.22	1.3.11	
+dtk	/public/software/compiler/dtk-26.04/roctracer/lib/libroctx64.so.1	2.17	3.4.22	1.3.11	
+q4ops	/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4gdn.so	2.2.5			
+q4ops	/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4gemv.so	2.2.5			
+q4ops	/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_avif.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imaging.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imagingcms.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imagingft.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imagingmath.cpython-310-x86_64-linux-gnu.so	2.27			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imagingmorph.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_imagingtk.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/PIL/_webp.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/_cffi_backend.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/aiohttp/_http_parser.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/aiohttp/_http_writer.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/aiohttp/_websocket/mask.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/aiohttp/_websocket/reader_c.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/blake3/blake3.cpython-310-x86_64-linux-gnu.so	2.16			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/cbor2/_cbor2.cpython-310-x86_64-linux-gnu.so	2.28			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/charset_normalizer/cd.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/charset_normalizer/md.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/cryptography/hazmat/bindings/_rust.abi3.so	2.34			GLIBC
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/fastar/fastar.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/flash_attn/lib/libflash_attention.so	2.14	3.4.21	1.3.5	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/flash_attn_2_cuda.cpython-310-x86_64-linux-gnu.so	2.14	3.4.21	1.3.5	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/frozenlist/_frozenlist.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/google/_upb/_message.abi3.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/greenlet/_greenlet.cpython-310-x86_64-linux-gnu.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/greenlet/tests/_test_extension.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/greenlet/tests/_test_extension_cpp.cpython-310-x86_64-linux-gnu.so	2.2.5	3.4.21	1.3	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/grpc/_cython/cygrpc.cpython-310-x86_64-linux-gnu.so	2.17	3.4.19	1.3.7	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/hf_xet/hf_xet.abi3.so	2.16			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/httptools/parser/parser.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/httptools/parser/url_parser.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/ijson.libs/libyajl-9393e5bd.so.2.1.1	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/ijson/backends/_yajl2.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/jiter/jiter.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so	2.30			GLIBC
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/markupsafe/_speedups.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/msgspec/_core.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/multidict/_multidict.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/multidict/_testcapi.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/core/_multiarray_tests.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/core/_multiarray_umath.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/core/_rational_tests.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/core/_simd.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/core/_umath_tests.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/fft/_pocketfft_internal.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/linalg/_umath_linalg.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_bounded_integers.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_common.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_generator.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_mt19937.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_pcg64.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_philox.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/_sfc64.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/bit_generator.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/numpy/random/mtrand.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/openai_harmony/openai_harmony.abi3.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libaom-b1036c20.so.3.15.3	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libavcodec-f4f7a259.so.63.1.102	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libavformat-de5a9bf4.so.63.1.102	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libavif-7f8173f5.so.16.4.2	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libavutil-b4abd9a2.so.61.1.102	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libcrypto-5d91a9a8.so.1.1	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libdav1d-e132294f.so.7.0.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libdrm-827b956f.so.2.4.0	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libgfortran-91cc3cb1.so.3.0.0	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libopenblasp-r0-37b5f859.3.3.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libpng16-9ec86663.so.16.59.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libquadmath-96973f99.so.0.0.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libssl-28bef1ac.so.1.1	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libswresample-f16429a9.so.7.1.102	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libswscale-26969e42.so.10.1.102	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/opencv_python_headless.libs/libvpx-e2bf207e.so.11.0.1	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/outlines_core/outlines_core.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libXau-154567c4.so.6.0.0	2.4			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libavif-8a7f9d56.so.16.4.2	2.27			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libbrotlicommon-53534446.so.1.2.0	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libbrotlidec-7e5462ba.so.1.2.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libfreetype-9fc94c80.so.6.20.6	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libharfbuzz-172d1f63.so.0.61421.0	2.3			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libjpeg-31e2ca52.so.62.4.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/liblcms2-dade1fbf.so.2.0.19	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/liblzma-2be87c3e.so.5.8.3	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libopenjp2-b07f72ad.so.2.5.4	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libpng16-abb096d5.so.16.58.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libsharpyuv-0066295b.so.0.1.2	2.27			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libtiff-fc87e79d.so.6.2.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libwebp-51b0b3f7.so.7.2.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libwebpdemux-9fe2abcc.so.2.0.17	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libwebpmux-8fb1c9f6.so.3.1.2	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libxcb-ad31f5a3.so.1.1.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pillow.libs/libzstd-44be1190.so.1.5.7	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/propcache/_helpers_c.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/psutil/_psutil_linux.abi3.so	2.7			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pybase64/_pybase64.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pydantic_core/_pydantic_core.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pyzmq.libs/libsodium-6c8f8377.so.26.4.0	2.25			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/pyzmq.libs/libzmq-2f02442c.so.5.2.5	2.17	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/regex/_regex.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/rignore/rignore.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/rpds/rpds.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/safetensors/_safetensors_rust.abi3.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sentencepiece.libs/libgomp-6a29c32d.so.1.0.0	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sentencepiece/_sentencepiece.cpython-310-x86_64-linux-gnu.so	2.27	3.4.22	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/setproctitle/_setproctitle.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sqlalchemy/cyextension/collections.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sqlalchemy/cyextension/immutabledict.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sqlalchemy/cyextension/processors.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sqlalchemy/cyextension/resultproxy.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/sqlalchemy/cyextension/util.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/tiktoken/_tiktoken.cpython-310-x86_64-linux-gnu.so	2.28			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/tokenizers/tokenizers.abi3.so	2.16	3.4	1.3	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libevent_core-2-0b190d66.1.so.7.0.1	2.25			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libevent_pthreads-2-3c7151b0.1.so.7.0.1	2.3.2			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libgflags-8aee0f6c.so.2.1.2	2.14	3.4.20	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libglog-6ed04f2c.so.0.0.0	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libgomp-12261256.so.1.0.0	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libhwloc-977e6c34.so.15.10.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libibverbs-1a5f644b.so.1.14.37.2	2.15			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/liblzma-6edf4792.so.5.2.4	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libmkl_core-efa527c4.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libmkl_gf_lp64-e350bb11.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libmkl_gnu_thread-b9643eeb.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libmpi-3fcb240d.so.40.40.3	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libnl-3-04364822.so.200.26.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libnl-route-3-9b7e574d.so.200.26.0	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libopen-pal-f45776ee.so.80.0.3	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libpmix-c3e24705.so.2.13.2	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch.libs/libxml2-0301bbce.so.2.9.7	2.28			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/_C.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libaoti_custom_ops.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libbackend_with_compiler.so	2.17	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libc10.so	2.14	3.4.22	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libc10_hip.so	2.14	3.4.21	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libcaffe2_nvrtc.so	2.2.5	3.4		
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libjitbackend_test.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmagma.so	2.14	3.4.11	1.3	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmkl_core.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmkl_gf_lp64.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmkl_gnu_thread.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmkl_intel_lp64.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libmkl_vml_def.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libshm.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorch.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so	2.28	3.4.22	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorch_global_deps.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorch_hip.so	2.27	3.4.22	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorch_python.so	2.28	3.4.22	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torch/lib/libtorchbind_test.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libcudart.e8e8b82a.so.12	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libjpeg.4af9affd.so.8	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libnvjpeg.8dd2b5e6.so.12	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libpng16.c2edc9e1.so.16	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libsharpyuv.994c9d2c.so.0	2.27			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libwebp.87a45f40.so.7	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled.libs/libz.03209371.so.1	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled/_C.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/torchvision.cuda-disabled/image.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton.libs/libzstd-99a0d1ea.so.1.4.4	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libproton.so	2.34	3.4.29	1.3.13	GLIBC,GLIBCXX,CXXABI
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so	2.34	3.4.30	1.3.13	GLIBC,GLIBCXX,CXXABI
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libcheckpoint.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so.12	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so.2025.1.1	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libnvperf_host.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libnvperf_target.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/backends/nvidia/lib/cupti/libpcsamplingutil.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libGPUInstrumentationTestLib.so	2.34	3.4.29	1.3.11	GLIBC,GLIBCXX
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/instrumentation/libPrintLoadStoreMemSpaces.so	2.34	3.4.29	1.3.11	GLIBC,GLIBCXX
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/tvm_ffi/core.cpython-310-x86_64-linux-gnu.so	2.14	3.4.18	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/tvm_ffi/lib/libtvm_ffi.so	2.26	3.4.21	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/tvm_ffi/lib/libtvm_ffi_testing.so	2.14	3.4.21	1.3.9	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/uvloop/loop.cpython-310-x86_64-linux-gnu.so	2.17			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm_fl/_C.cpython-310-x86_64-linux-gnu.so	2.32	3.4.32	1.3.9	GLIBC,GLIBCXX
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/watchfiles/_rust_notify.abi3.so	2.16			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/websockets/speedups.cpython-310-x86_64-linux-gnu.so	2.2.5			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/xgrammar/libxgrammar_bindings.so	2.17	3.4.22	1.3.11	
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/yaml/_yaml.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/yarl/_quoting_c.cpython-310-x86_64-linux-gnu.so	2.14			
+venv	/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/zmq/backend/cython/_zmq.cpython-310-x86_64-linux-gnu.so	2.14			

@@ -1,0 +1,13 @@
+{
+ "label": "stress",
+ "xml_dir": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds",
+ "collected": 0,
+ "totals": {
+  "passed": 0,
+  "failed": 0,
+  "error": 0,
+  "skipped": 0
+ },
+ "records": [],
+ "failures": []
+}
