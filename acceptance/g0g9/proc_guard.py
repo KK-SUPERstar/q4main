@@ -211,17 +211,23 @@ def cleanup_owned(registry, grace=10.0, sleep=None, dry=False,
     if sleep is None:
         sleep = _time.sleep
 
-    plan, refused = [], []
+    plan, refused, gone = [], [], []
     for own in registry.owned():
         rec = own.record
         cmd = _cmdline(rec.pid)
+        if not cmd:
+            # The pid is in the registry but the kernel has no argv for it: it
+            # is gone, or a zombie waiting to be reaped. Reporting that as
+            # "protected" told the caller nothing true about the process.
+            gone.append({"pid": rec.pid, "role": rec.role, "reason": "no-cmdline"})
+            continue
         if is_protected(cmd):
             refused.append({"pid": rec.pid, "role": rec.role, "reason": "protected"})
             continue
         plan.append({"pid": rec.pid, "pgid": rec.pgid, "role": rec.role,
                      "cmd": cmd[:200]})
 
-    result = {"plan": plan, "refused": refused, "dry": dry,
+    result = {"plan": plan, "refused": refused, "gone": gone, "dry": dry,
               "signalled": [], "errors": [], "still_alive": []}
     if dry:
         return result
