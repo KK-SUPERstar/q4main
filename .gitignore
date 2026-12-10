@@ -1,0 +1,7 @@
+# binaries and build outputs are kept on disk, not tracked
+release/
+*.so
+*.o
+*.a
+*.o.log
+evidence/
