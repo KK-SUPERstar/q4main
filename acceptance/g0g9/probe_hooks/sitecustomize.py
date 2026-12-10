@@ -1,30 +1,38 @@
-"""Worker-side stage tracing, activated by Q4_TRACE_DIR.
+"""Fallback worker-side stage tracing, activated by Q4_TRACE_DIR.
+
+**Status (A05): fallback only.** The primary injection path is the explicit
+bootstrap (`probe_hooks/bootstrap.py`), which the worker entry is launched
+through and which also re-runs on a multiprocessing spawn re-entry. This module
+stays on as a backstop for spawned processes the explicit bootstrap cannot
+reach directly; it shares the finder/loader in `acceptance.g0g9.instrument`, so
+the two routes never double-wrap a target.
 
 This directory is on PYTHONPATH for the probe and for every process the probe
 spawns, so the interpreter imports this module during startup - before vllm
-exists. It therefore patches nothing directly. It installs an import hook that
-wraps the worker modules when, and only when, they are actually loaded.
+exists. With Q4_TRACE_DIR unset nothing is installed, so inheriting this path
+changes nothing for any other process that happens to see it.
 
-With Q4_TRACE_DIR unset nothing is installed, so inheriting this path changes
-nothing for any other process that happens to see it. That property matters:
-the same PYTHONPATH is used by pytest and by the acceptance runner.
-
-Q4_REPO points at the repository root, which is needed because the hook has to
-import acceptance.g0g9.instrument from inside the spawned interpreter.
+Disable this fallback explicitly with ``Q4_DISABLE_SITECUSTOMIZE=1``; the
+acceptance tests use that to prove the explicit bootstrap produces markers on
+its own.
 """
 from __future__ import annotations
 
-import importlib.abc
 import os
 import sys
 
-_patched = []
-
 
 def _boot():
+    # Explicit opt-out: the sitecustomize route must stay out of the way when
+    # the harness is proving the explicit bootstrap alone.
+    if os.environ.get("Q4_DISABLE_SITECUSTOMIZE", "") not in (
+            "", "0", "false", "False", "FALSE", "off", "OFF"):
+        return
+
     trace_dir = os.environ.get("Q4_TRACE_DIR")
     if not trace_dir:
         return
+
     repo = os.environ.get("Q4_REPO")
     if repo and repo not in sys.path:
         sys.path.insert(0, repo)
@@ -33,44 +41,7 @@ def _boot():
     except Exception:
         return
 
-    sink = instrument.JsonlSink(
-        os.path.join(trace_dir, "stages-%d.jsonl" % os.getpid()))
-
-    class _Loader(importlib.abc.Loader):
-        def __init__(self, inner, fullname):
-            self._inner = inner
-            self._fullname = fullname
-
-        def create_module(self, spec):
-            fn = getattr(self._inner, "create_module", None)
-            return fn(spec) if fn is not None else None
-
-        def exec_module(self, module):
-            self._inner.exec_module(module)
-            try:
-                instrument.install_module(module, sink)
-                _patched.append(self._fullname)
-            except Exception:
-                # Tracing must never stop the worker from starting.
-                pass
-
-    class _Finder(importlib.abc.MetaPathFinder):
-        def find_spec(self, fullname, path=None, target=None):
-            if fullname not in instrument.TARGETS:
-                return None
-            for finder in sys.meta_path:
-                if finder is self:
-                    continue
-                spec = finder.find_spec(fullname, path, target)
-                if spec is not None:
-                    break
-            else:
-                return None
-            if spec.loader is not None:
-                spec.loader = _Loader(spec.loader, fullname)
-            return spec
-
-    sys.meta_path.insert(0, _Finder())
+    instrument.bootstrap_install(source="sitecustomize")
 
 
 _boot()

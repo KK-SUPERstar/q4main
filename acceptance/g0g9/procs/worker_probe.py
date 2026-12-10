@@ -4,16 +4,30 @@ vLLM 0.32 asserts that a VllmConfig is installed in context before the
 parallel-state helpers run, so the config is built through the public
 EngineArgs path rather than hand-constructed. No weights are loaded here; that
 is G8, which keeps a failure here unambiguous.
+
+A05: the explicit worker-entry bootstrap runs here, before torch/vllm are
+imported, so the stage hook is in place when the vllm target modules load.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import sys
 import traceback
 
-import torch
-import torch.distributed as dist
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__)))))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+
+from acceptance.g0g9 import instrument  # noqa: E402
+
+# Explicit entry injection; idempotent and a no-op when Q4_TRACE_DIR is unset.
+instrument.bootstrap_install(source="worker_entry")
+
+import torch  # noqa: E402
+import torch.distributed as dist  # noqa: E402
 
 
 def main() -> None:
