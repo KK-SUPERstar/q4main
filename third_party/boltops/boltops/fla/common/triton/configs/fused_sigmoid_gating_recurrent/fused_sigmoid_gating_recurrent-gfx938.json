@@ -1,0 +1,108 @@
+{
+  "config": {
+    "default": {
+      "BV": 32,
+      "num_warps": 1
+    },
+    "T=4,H=4,HV=16": {
+      "BV": 32,
+      "num_warps": 4
+    },
+    "T=16,H=4,HV=16": {
+      "BV": 16,
+      "num_warps": 1
+    },
+    "T=32,H=4,HV=16": {
+      "BV": 32,
+      "num_warps": 1
+    },
+    "T=64,H=4,HV=16": {
+      "BV": 32,
+      "num_warps": 1
+    },
+    "T=128,H=4,HV=16": {
+      "BV": 32,
+      "num_warps": 1
+    },
+    "T=192,H=4,HV=16": {
+      "BV": 32,
+      "num_warps": 1
+    },
+    "T=4,H=2,HV=8": {
+      "BV": 16,
+      "num_warps": 4
+    },
+    "T=16,H=2,HV=8": {
+      "BV": 32,
+      "num_warps": 4
+    },
+    "T=32,H=2,HV=8": {
+      "BV": 16,
+      "num_warps": 1
+    },
+    "T=64,H=2,HV=8": {
+      "BV": 16,
+      "num_warps": 1
+    },
+    "T=128,H=2,HV=8": {
+      "BV": 16,
+      "num_warps": 1
+    },
+    "T=192,H=2,HV=8": {
+      "BV": 16,
+      "num_warps": 1
+    }
+  },
+  "dot_config": {
+    "dtype=bf16,K=64,V=64,T=1,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=64,V=96,T=4,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=64,V=128,T=8,N=large": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=128,V=64,T=4,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=128,V=96,T=4,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=128,V=128,T=8,N=large": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=128,V=128,T=8,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=128,V=256,T=8,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=256,V=128,T=4,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    },
+    "dtype=bf16,K=256,V=256,T=16,N=small": {
+      "BV": 32,
+      "num_warps": 1,
+      "num_stages": 1
+    }
+  }
+}
