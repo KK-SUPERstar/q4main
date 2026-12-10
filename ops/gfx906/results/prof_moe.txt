@@ -1,0 +1,2 @@
+RPL: on '261209_224412' from '/public/software/compiler/rocm/dtk-26.10/rocprofiler' in '/public/home/scnlt6gwid/gfx906_ops'
+error: file name must have .CSV extension

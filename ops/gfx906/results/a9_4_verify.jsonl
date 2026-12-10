@@ -1,0 +1,10 @@
+Launch params (512, 1, 1) are larger than launch bounds (256) for kernel _Z8verify_kPK6__halfS1_PS_iii please add __launch_bounds__ to kernel define or use --gpu-max-threads-per-block recompile program ! 
+{"op":"mtp_verify_gemv","K":1,"N":248320,"Kdim":2048,"threads":256,"us":2024.27,"gbps":502.71,"us_per_tok":2024.27,"pressure":1}
+{"op":"mtp_verify_gemv","K":1,"N":248320,"Kdim":2048,"threads":512,"us":3655.68,"gbps":278.37,"us_per_tok":3655.68,"pressure":1}
+{"op":"mtp_verify_gemv","K":2,"N":248320,"Kdim":2048,"threads":256,"us":3282.59,"gbps":310.16,"us_per_tok":1641.30,"pressure":1}
+{"op":"mtp_verify_gemv","K":2,"N":248320,"Kdim":2048,"threads":512,"us":5725.92,"gbps":177.81,"us_per_tok":2862.96,"pressure":1}
+{"op":"mtp_verify_gemv","K":4,"N":248320,"Kdim":2048,"threads":256,"us":5700.59,"gbps":178.77,"us_per_tok":1425.15,"pressure":1}
+{"op":"mtp_verify_gemv","K":4,"N":248320,"Kdim":2048,"threads":512,"us":9956.06,"gbps":102.36,"us_per_tok":2489.01,"pressure":1}
+{"op":"mtp_verify_gemv","K":8,"N":248320,"Kdim":2048,"threads":256,"us":10440.81,"gbps":97.80,"us_per_tok":1305.10,"pressure":1}
+{"op":"mtp_verify_gemv","K":8,"N":248320,"Kdim":2048,"threads":512,"us":18136.40,"gbps":56.30,"us_per_tok":2267.05,"pressure":1}
+{"status":"done"}

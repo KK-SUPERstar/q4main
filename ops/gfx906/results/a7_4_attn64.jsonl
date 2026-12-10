@@ -1,0 +1,10 @@
+{"op":"probe","arch":"gfx906:sramecc-:xnack-","warpSize":64,"cu":64}
+{"op":"qsa_sparse_attn","T":1,"HQ":4,"D":128,"TOPK":512,"impl":"v3_wave64","ms":0.7095,"gbps":0.37,"maxAbsErr":6.411e-04,"pressure":1}
+{"op":"qsa_sparse_attn","T":1,"HQ":4,"D":128,"TOPK":512,"impl":"v4_wave64_splitK4","ms":0.1924,"gbps":1.37,"maxAbsErr":6.173e-06,"pressure":1}
+{"op":"qsa_sparse_attn","T":1,"HQ":4,"D":128,"TOPK":2048,"impl":"v3_wave64","ms":2.8242,"gbps":0.37,"maxAbsErr":3.749e-04,"pressure":1}
+{"op":"qsa_sparse_attn","T":1,"HQ":4,"D":128,"TOPK":2048,"impl":"v4_wave64_splitK4","ms":0.7257,"gbps":1.45,"maxAbsErr":2.592e-06,"pressure":1}
+{"op":"qsa_sparse_attn","T":32,"HQ":4,"D":128,"TOPK":512,"impl":"v3_wave64","ms":0.7107,"gbps":0.46,"maxAbsErr":8.223e-04,"pressure":1}
+{"op":"qsa_sparse_attn","T":32,"HQ":4,"D":128,"TOPK":512,"impl":"v4_wave64_splitK4","ms":0.1995,"gbps":1.64,"maxAbsErr":7.534e-06,"pressure":1}
+{"op":"qsa_sparse_attn","T":32,"HQ":4,"D":128,"TOPK":2048,"impl":"v3_wave64","ms":2.8194,"gbps":0.40,"maxAbsErr":4.320e-04,"pressure":1}
+{"op":"qsa_sparse_attn","T":32,"HQ":4,"D":128,"TOPK":2048,"impl":"v4_wave64_splitK4","ms":0.7452,"gbps":1.50,"maxAbsErr":3.790e-06,"pressure":1}
+{"status":"done"}

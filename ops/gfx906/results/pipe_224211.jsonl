@@ -1,0 +1,10 @@
+{"bench":"single_expert_h2d","mib":1,"ms":0.0960,"us":96.0,"gbps":10.92}
+{"bench":"single_expert_h2d","mib":2,"ms":0.1778,"us":177.8,"gbps":11.79}
+{"bench":"single_expert_h2d","mib":4,"ms":0.3389,"us":338.9,"gbps":12.38}
+{"bench":"single_expert_h2d","mib":8,"ms":0.6616,"us":661.6,"gbps":12.68}
+{"bench":"copy_only","experts":8,"mib":64,"ms":5.276,"gbps":12.72}
+{"bench":"compute_only","experts":8,"ms":0.447,"usPerExpert":55.8}
+{"bench":"serial_copy_then_compute","ms":5.421,"usPerExpert":677.7}
+{"bench":"pipelined_2stream","ms":5.338,"usPerExpert":667.2,"overlapGainPct":1.5}
+{"check":"pipeline_vs_serial","copyMs":5.276,"computeMs":0.447,"serialMs":5.421,"sumParts":5.722,"efficiency":1.056}
+{"status":"done"}

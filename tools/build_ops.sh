@@ -19,7 +19,7 @@ set +eu
 . "$DTK/env.sh" >/dev/null 2>&1 || true
 set -e
 
-SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib
+SRC=/public/home/ac9nhstknb/q4main/ops/gfx906/src/lib
 cd "$SRC"
 mkdir -p "$OUT"
 

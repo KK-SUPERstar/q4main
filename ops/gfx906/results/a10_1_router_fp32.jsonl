@@ -1,0 +1,13 @@
+{"op":"router_precision","case":"random","impl":"fp32_fma","us":8.02,"maxAbsErr":1.989e-06,"topk_mismatch":0,"pressure":0}
+{"op":"router_precision","case":"random","impl":"half2_mul","us":8.03,"maxAbsErr":1.947e-03,"topk_mismatch":0,"pressure":0}
+{"op":"router_tiebreak","case":"random","fp32_err":1.989e-06,"half_err":1.947e-03,"fp32_bad":0,"half_bad":0,"ref8":33,"ref9":0}
+{"op":"router_precision","case":"near_equal_logits","impl":"fp32_fma","us":8.00,"maxAbsErr":4.210e-06,"topk_mismatch":0,"pressure":0}
+{"op":"router_precision","case":"near_equal_logits","impl":"half2_mul","us":8.04,"maxAbsErr":2.003e-03,"topk_mismatch":7,"pressure":0}
+{"op":"router_tiebreak","case":"near_equal_logits","fp32_err":4.210e-06,"half_err":2.003e-03,"fp32_bad":0,"half_bad":7,"ref8":217,"ref9":28}
+{"op":"router_precision","case":"top8_boundary","impl":"fp32_fma","us":8.00,"maxAbsErr":1.989e-06,"topk_mismatch":0,"pressure":0}
+{"op":"router_precision","case":"top8_boundary","impl":"half2_mul","us":8.06,"maxAbsErr":1.947e-03,"topk_mismatch":0,"pressure":0}
+{"op":"router_tiebreak","case":"top8_boundary","fp32_err":1.989e-06,"half_err":1.947e-03,"fp32_bad":0,"half_bad":0,"ref8":33,"ref9":0}
+{"op":"router_precision","case":"extreme","impl":"fp32_fma","us":7.97,"maxAbsErr":3.111e-07,"topk_mismatch":0,"pressure":0}
+{"op":"router_precision","case":"extreme","impl":"half2_mul","us":8.10,"maxAbsErr":8.365e-02,"topk_mismatch":0,"pressure":0}
+{"op":"router_tiebreak","case":"extreme","fp32_err":3.111e-07,"half_err":8.365e-02,"fp32_bad":0,"half_bad":0,"ref8":33,"ref9":0}
+{"status":"done"}

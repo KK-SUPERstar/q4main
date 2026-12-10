@@ -1,0 +1,8 @@
+{"dev":"gfx906:sramecc-:xnack-","wave":64,"cu":64}
+{"pass_floor_ms":1.5769,"note":"one full weight pass at 645 GB/s"}
+{"impl":"per_token","K":1,"ms":1.3786,"gbps":737.8,"maxAbsErr":4.186e-03}
+{"impl":"rocblas_gemmEx","K":1,"ms":0.0047,"gbps":214310.7,"maxAbsErr":4.186e-03,"layout":"Cnq"}
+{"impl":"tile_T32","K":1,"TILE":32,"regs":25,"scratch":0,"lds":0,"grid":7760,"smem":4096}
+{"impl":"tile_T32","K":1,"ms":5.6510,"gbps":180.0,"maxAbsErr":6.687e-03,"top1_hit":"1/1"}
+{"impl":"regx_T32_Q1","K":1,"regs":33,"scratch":0,"lds":0,"grid":7760}
+{"impl":"regx_T32_Q1","K":1,"ms":3.3490,"gbps":303.7,"maxAbsErr":6.687e-03,"top1_hit":"1/1"}

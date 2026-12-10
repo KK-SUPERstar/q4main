@@ -1,0 +1,7 @@
+{"dlopen":{"gemv":1,"gdn":1,"moe":1}}
+{"dlsym":{"gemv":1,"gdn":1,"conv":1,"moe":1}}
+{"op":"gemv","N":248320,"K":2048,"rc":0,"impl":0,"ms":1.3326,"gbps":763.3,"maxAbsErr":7.041e-07}
+{"op":"gdn_decode","block":128,"rc":0,"ms":0.0293,"gbps":145.07,"maxAbsErr":1.863e-08}
+{"op":"gdn_decode","block":256,"rc":0,"ms":0.0534,"gbps":79.53,"maxAbsErr":1.490e-08}
+{"op":"moe_fused","E":4,"N":1024,"K":2048,"M":1,"rc":0,"ms":0.0282,"gbps":595.0,"maxAbsErr":2.565e-06}
+{"done":true}

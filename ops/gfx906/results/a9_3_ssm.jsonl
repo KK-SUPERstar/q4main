@@ -1,0 +1,7 @@
+{"op":"mtp_ssm_slot_mem","slots":5,"bytes_per_slot":2097152,"bytes_total":10485760}
+{"op":"mtp_ssm_window","K":1,"impl":"distinct_slots","us":98.67,"gbps":42.51,"us_per_step":98.67,"pressure":1}
+{"op":"mtp_ssm_window","K":1,"impl":"inplace_same_slot","us":98.63,"gbps":42.53,"us_per_step":98.63,"pressure":1}
+{"op":"mtp_ssm_window","K":4,"impl":"distinct_slots","us":472.25,"gbps":35.53,"us_per_step":118.06,"pressure":1}
+{"op":"mtp_ssm_window","K":4,"impl":"inplace_same_slot","us":389.73,"gbps":43.05,"us_per_step":97.43,"pressure":1}
+{"op":"mtp_ssm_rollback","impl":"pointer_move","us":0.00,"note":"slot index assignment, no memcpy"}
+{"status":"done"}

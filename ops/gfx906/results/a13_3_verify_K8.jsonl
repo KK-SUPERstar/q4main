@@ -1,0 +1,14 @@
+{"dev":"gfx906:sramecc-:xnack-","wave":64,"cu":64}
+{"pass_floor_ms":1.5769,"note":"one full weight pass at 645 GB/s"}
+{"impl":"per_token","K":8,"ms":10.9408,"gbps":743.7,"maxAbsErr":4.186e-03}
+{"impl":"rocblas_gemmEx","K":8,"ms":0.0050,"gbps":1640734.6,"maxAbsErr":1.806e+01,"layout":"Cnq"}
+{"impl":"tile_T16","K":8,"TILE":16,"regs":169,"scratch":0,"lds":0,"grid":15520,"smem":32768}
+{"impl":"tile_T16","K":8,"ms":7.0877,"gbps":1148.0,"maxAbsErr":7.678e-03,"top1_hit":"8/8"}
+{"impl":"regx_T16_Q4","K":8,"regs":108,"scratch":0,"lds":0,"grid":15520}
+{"impl":"regx_T16_Q4","K":8,"ms":4.2685,"gbps":1906.3,"maxAbsErr":7.678e-03,"top1_hit":"8/8"}
+{"impl":"tile_T32","K":8,"TILE":32,"regs":169,"scratch":0,"lds":0,"grid":7760,"smem":32768}
+{"impl":"tile_T32","K":8,"ms":6.4589,"gbps":1259.8,"maxAbsErr":7.678e-03,"top1_hit":"8/8"}
+{"impl":"regx_T32_Q4","K":8,"regs":108,"scratch":0,"lds":0,"grid":7760}
+{"impl":"regx_T32_Q4","K":8,"ms":3.5344,"gbps":2302.2,"maxAbsErr":7.678e-03,"top1_hit":"8/8"}
+{"impl":"regx_T32_Q8","K":8,"regs":181,"scratch":0,"lds":0,"grid":7760}
+{"impl":"regx_T32_Q8","K":8,"ms":4.9040,"gbps":1659.2,"maxAbsErr":7.678e-03,"top1_hit":"8/8"}

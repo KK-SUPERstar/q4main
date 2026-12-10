@@ -1,0 +1,57 @@
+..................
+          RocmBandwidthTest Version: 2.6.0
+
+          Launch Command is: /public/software/compiler/rocm/dtk-26.10/.hyhal/bin/rocm-bandwidth-test -a
+
+
+          Device: 0,  Hygon C86 7185 32-core Processor
+          Device: 1,  Hygon C86 7185 32-core Processor
+          Device: 2,  Hygon C86 7185 32-core Processor
+          Device: 3,  Hygon C86 7185 32-core Processor
+          Device: 4,  Device 66a1,  GPU-6cc4194172fd5d73,  26:0.0
+
+          Inter-Device Access
+
+          D/D       0         1         2         3         4         
+
+          0         1         1         1         1         1         
+
+          1         1         1         1         1         1         
+
+          2         1         1         1         1         1         
+
+          3         1         1         1         1         1         
+
+          4         1         1         1         1         1         
+
+
+          Inter-Device Numa Distance
+
+          D/D       0         1         2         3         4         
+
+          0         0         16        16        16        36        
+
+          1         16        0         16        16        20        
+
+          2         16        16        0         16        36        
+
+          3         16        16        16        0         36        
+
+          4         36        20        36        36        0         
+
+
+          Unidirectional copy peak bandwidth GB/s
+
+          D/D       0           1           2           3           4           
+
+          0         N/A         N/A         N/A         N/A         13.015      
+
+          1         N/A         N/A         N/A         N/A         13.013      
+
+          2         N/A         N/A         N/A         N/A         13.013      
+
+          3         N/A         N/A         N/A         N/A         13.013      
+
+          4         13.777      14.144      14.012      13.979      645.003     
+
+

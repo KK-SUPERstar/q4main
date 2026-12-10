@@ -1,0 +1,7 @@
+flag_gems @ file:///root/private_data/qwen4_vllm/wheels/vendor/flag_gems-5.4.0-py3-none-any.whl#sha256=833883a2f005f0f69765cbf00134ac7855ed53d030c5143ea5669bb8717d8fb7
+flagtree @ file:///root/private_data/qwen4_vllm/wheels/vendor/flagtree-0.7.1a1%2Bhcu3.6-cp310-cp310-linux_x86_64.whl#sha256=1238035c925c3d7f5da7de46bb14f0035ef79c5a4349895e8c907a46307b2ba4
+flash_attn @ file:///root/private_data/qwen4_vllm/wheels/vendor/flash_attn-2.8.3%2Bdas185.dtk2604.torch2100.2608132155.g9febea-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=4689db86cb275d9a2445d45152337bc7bfdc40055676253055b8061c49073bbc
+torch @ file:///root/private_data/qwen4_vllm/wheels/vendor/torch-2.10.0%2Bdas.opt1.dtk2604.2608131652.g28498c-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=4b46aaf548cc3dfb11a3a1a40dad11dad65ca1ebd010563cd96ad452ebd7ad4e
+triton @ file:///root/private_data/qwen4_vllm/wheels/vendor/triton-3.6.0%2Bdas185.dtk2604.torch2100.2608131719.gb796b1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=af0834ee2f82e16dbdc589d8813fdf8aa4d507d866eba741a89490e2c654e6ff
+vllm @ file:///root/private_data/qwen4_vllm/wheels/vendor/vllm-0.32.0%2Bflagos-cp310-none-any.whl#sha256=5405efbbb26c57ce76c1a119ac72debe9d28e38ffdeb65c9db1968d28fd96c5d
+vllm-plugin-fl @ file:///root/private_data/qwen4_vllm/wheels/vendor/vllm_plugin_fl-0.5.0.dev0%2Bg4856534.d20261125.dtk26.4-cp310-cp310-linux_x86_64.whl#sha256=3a516036353f39ca9c599d29b3e523f3b70c024edc7f13be8d38675357d0bef9
