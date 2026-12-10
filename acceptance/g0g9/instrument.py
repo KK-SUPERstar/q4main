@@ -12,16 +12,37 @@ actually runs. Instrumenting both is what turns "it died in profile_run" into
 
 Evidence capture must never become the reason a run dies, so a failed write is
 counted, not raised - the same rule crash_guard follows.
+
+Injection model (A05)
+--------------------
+There are two ways the worker-side hook can land in a subprocess:
+
+  * **explicit bootstrap** - the worker entry is launched through
+    `probe_hooks/bootstrap.py`, which calls :func:`bootstrap_install` before
+    the entry imports any vllm target module. The same module-level call also
+    runs again on a multiprocessing *spawn* re-entry, when the child re-imports
+    this module as ``__mp_main__``.
+  * **sitecustomize fallback** - `probe_hooks/sitecustomize.py` runs at
+    interpreter startup and calls :func:`bootstrap_install` as a backstop for
+    spawned processes the explicit bootstrap cannot reach directly. It can be
+    switched off with ``Q4_DISABLE_SITECUSTOMIZE=1`` to prove the explicit
+    path works on its own.
+
+Both routes share the finder/loader defined here, and installation is
+idempotent: a target is wrapped at most once per process.
 """
 from __future__ import annotations
 
+import importlib.abc
 import json
 import os
+import sys
 import time
 import traceback
 from contextlib import contextmanager
 
 MARKER = "__q4_stage__"
+BOOTSTRAP_STAGE = "__BOOTSTRAP__"
 
 # module -> [(class, attribute, stage name)]
 # Names come from vllm 0.32.0 as installed in venv310; the worker-side path is
@@ -43,6 +64,35 @@ TARGETS = {
         ("GPUModelRunner", "capture_model", "CAPTURE_MODEL"),
     ],
 }
+
+# -- process-wide install state (idempotent) -----------------------------
+_sink = None
+_finder = None
+_sources: list[str] = []
+
+
+def sitecustomize_disabled() -> bool:
+    """True when the sitecustomize fallback has been switched off explicitly."""
+    return os.environ.get("Q4_DISABLE_SITECUSTOMIZE", "") not in (
+        "", "0", "false", "False", "FALSE", "off", "OFF")
+
+
+def _repo_root() -> str | None:
+    """Repository root from Q4_REPO, or probed relative to this file."""
+    repo = os.environ.get("Q4_REPO")
+    if repo and os.path.isdir(repo):
+        return repo
+    # instrument.py -> g0g9 -> acceptance -> repo root
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    if os.path.isdir(os.path.join(root, "acceptance")):
+        return root
+    return None
+
+
+def _ensure_repo_on_path(repo: str | None) -> None:
+    if repo and repo not in sys.path:
+        sys.path.insert(0, repo)
 
 
 class JsonlSink:
@@ -119,6 +169,149 @@ def install_module(module, sink):
         if install(cls, attr, stage_name, sink):
             patched.append(f"{cls_name}.{attr}")
     return patched
+
+
+class _TargetLoader(importlib.abc.Loader):
+    """Wrap a target module after the inner loader has executed it."""
+
+    def __init__(self, inner, fullname, sink):
+        self._inner = inner
+        self._fullname = fullname
+        self._sink = sink
+
+    def create_module(self, spec):
+        fn = getattr(self._inner, "create_module", None)
+        return fn(spec) if fn is not None else None
+
+    def exec_module(self, module):
+        self._inner.exec_module(module)
+        try:
+            install_module(module, self._sink)
+        except Exception:
+            # Tracing must never stop the worker from starting.
+            pass
+
+
+class _TargetFinder(importlib.abc.MetaPathFinder):
+    """meta_path hook that wraps the vllm worker modules on first import."""
+
+    def __init__(self, sink):
+        self._sink = sink
+
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname not in TARGETS:
+            return None
+        for finder in sys.meta_path:
+            if finder is self:
+                continue
+            spec = finder.find_spec(fullname, path, target)
+            if spec is not None:
+                break
+        else:
+            return None
+        if spec.loader is not None:
+            spec.loader = _TargetLoader(spec.loader, fullname, self._sink)
+        return spec
+
+
+def install_hook(sink, source: str) -> list[str]:
+    """Install the meta-path finder once; record which source installed it.
+
+    Returns the ordered list of sources that have installed the hook in this
+    process. Repeated calls do not add a second finder or re-wrap targets.
+    """
+    global _finder, _sink
+    if _finder is None:
+        _finder = _TargetFinder(sink)
+        sys.meta_path.insert(0, _finder)
+        _sink = sink
+    if source not in _sources:
+        _sources.append(source)
+    sink.write({
+        "stage": BOOTSTRAP_STAGE, "phase": "install",
+        "source": source, "pid": os.getpid(),
+        "python": sys.executable,
+        "argv0": sys.argv[0] if sys.argv else None,
+        "sources": list(_sources),
+        "at": round(time.time(), 3),
+    })
+    return list(_sources)
+
+
+def bootstrap_install(source: str = "explicit"):
+    """Entry used by the explicit bootstrap, worker entry and spawn re-entry.
+
+    Resolves the repository, puts it on ``sys.path``, builds the per-pid sink
+    and installs the hook **before** the vllm target modules are imported.
+
+    Returns the sink, or ``None`` when tracing is off (no ``Q4_TRACE_DIR``) or
+    the source is the sitecustomize fallback and it has been disabled.
+    """
+    if source == "sitecustomize" and sitecustomize_disabled():
+        return None
+    trace_dir = os.environ.get("Q4_TRACE_DIR")
+    if not trace_dir:
+        return None
+    _ensure_repo_on_path(_repo_root())
+    sink = JsonlSink(os.path.join(trace_dir, "stages-%d.jsonl" % os.getpid()))
+    install_hook(sink, source)
+    return sink
+
+
+def _scan_pth_files() -> list[dict]:
+    """.pth files on sys.path that execute code (``import`` lines)."""
+    out = []
+    seen = set()
+    for entry in sys.path:
+        if not entry or entry in seen:
+            continue
+        seen.add(entry)
+        try:
+            pth_dir = os.path.abspath(entry)
+            for name in os.listdir(pth_dir):
+                if not name.endswith(".pth"):
+                    continue
+                p = os.path.join(pth_dir, name)
+                try:
+                    with open(p) as f:
+                        lines = f.read().splitlines()
+                except OSError:
+                    continue
+                imports = [ln for ln in lines if ln.strip().startswith("import")]
+                if imports:
+                    out.append({"path": p, "import_lines": imports})
+        except OSError:
+            continue
+    return out
+
+
+def audit_dump() -> dict:
+    """Subprocess identity snapshot for the spawn audit report."""
+    main_mod = sys.modules.get("__main__")
+    main_file = getattr(main_mod, "__file__", None)
+    main_name = getattr(main_mod, "__spec__", None)
+    main_name = getattr(main_name, "name", None) if main_name else None
+    try:
+        import sitecustomize  # type: ignore
+        sc_file = getattr(sitecustomize, "__file__", None)
+    except Exception:
+        sc_file = None
+    return {
+        "pid": os.getpid(),
+        "sys_executable": sys.executable,
+        "argv0": sys.argv[0] if sys.argv else None,
+        "argv": list(sys.argv),
+        "PYTHONPATH": os.environ.get("PYTHONPATH"),
+        "sys_path_head": list(sys.path[:3]),
+        "sys_path_all": list(sys.path),
+        "installed_sources": list(_sources),
+        "sitecustomize_disabled": sitecustomize_disabled(),
+        "sitecustomize_file": sc_file,
+        "main_module_name": main_name,
+        "main_module_file": main_file,
+        "pth_with_import": _scan_pth_files(),
+        "cwd": os.getcwd(),
+    }
 
 
 @contextmanager
@@ -215,4 +408,3 @@ def deepest_stage(path):
         "pid": pid,
         "exited": pid in exited if pid is not None else False,
     }
-

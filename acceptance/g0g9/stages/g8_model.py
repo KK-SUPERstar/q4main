@@ -11,6 +11,12 @@ explain its own failure:
     names the exact function inside profile_run that broke
   * the report quotes both the probe phase and the worker stage, so a failure
     reads "PROFILE_RUN / _dummy_run" rather than "engine initialization failed"
+
+A05 injection: the probe is launched through the explicit bootstrap
+(``python -m bootstrap --entry <probe>``), which calls ``instrument.install()``
+inside the child before any vllm target module is imported. sitecustomize stays
+on PYTHONPATH as a fallback only; see ``probe_hooks/bootstrap.py`` and
+``acceptance/reports/spawn_audit.md``.
 """
 from __future__ import annotations
 
@@ -27,12 +33,23 @@ LOAD_TIMEOUT = 2400.0
 HOOKS = os.path.join("acceptance", "g0g9", "probe_hooks")
 
 
+def bootstrap_argv(py: str, entry, extra=()) -> list[str]:
+    """Launch `entry` through the explicit bootstrap.
+
+    Keyword-only `extra` mirrors the historical regression guard: a positional
+    misuse would silently drop the bootstrap flags and re-enable the old
+    no-op-at-entry failure mode.
+    """
+    return [str(py), "-m", "bootstrap", "--entry", str(entry)] + list(extra)
+
+
 def probe_env(ctx: Context, trace_dir) -> dict:
     """Environment for the probe and every worker it spawns.
 
     PYTHONPATH is composed rather than replaced: probe_hooks has to come first
-    for sitecustomize to be picked up, the repo has to be importable from the
-    spawned interpreter, and the existing site-packages entry must survive.
+    so the ``bootstrap`` module and the sitecustomize fallback are both
+    importable, the repo has to be importable from the spawned interpreter, and
+    the existing site-packages entry must survive.
     """
     env = dict(os.environ)
     serve_config.apply_env(env)
@@ -49,6 +66,24 @@ def probe_env(ctx: Context, trace_dir) -> dict:
     env["Q4_TRACE_DIR"] = str(trace_dir)
     env["Q4_REPO"] = str(ctx.repo)
     return env
+
+
+def ensure_trace_dir(trace_dir) -> str:
+    """Create the trace dir and prove it is writable.
+
+    Returns a readable error message when it cannot be used; the stage fails
+    explicitly instead of letting an unwritable trace dir turn into a silent
+    missing-evidence run.
+    """
+    try:
+        os.makedirs(trace_dir, exist_ok=True)
+        probe = os.path.join(str(trace_dir), ".write-probe")
+        with open(probe, "w") as f:
+            f.write("ok")
+        os.remove(probe)
+        return ""
+    except OSError as e:
+        return f"trace dir {trace_dir!r} not writable: {type(e).__name__}: {e}"
 
 
 def attribute(snapshot_path: str, trace_dir: str) -> dict:
@@ -117,15 +152,19 @@ class G8Model(Stage):
         out = ev / "model.json"
         snap = ev / "probe.snapshot.json"
         trace_dir = ev / "traces"
-        trace_dir.mkdir(parents=True, exist_ok=True)
+        trace_err = ensure_trace_dir(trace_dir)
+        if trace_err:
+            return self.fail(t0, trace_err, {}, str(ev))
 
-        cmd = [ctx.py, str(script),
-               "--model", str(ctx.model_dir),
-               "--tp", str(serve_config.TP),
-               "--max-len", str(serve_config.MAX_MODEL_LEN),
-               "--port", str(ctx.port),
-               "--out", str(out),
-               "--snapshot", str(snap)]
+        probe_args = [
+            "--model", str(ctx.model_dir),
+            "--tp", str(serve_config.TP),
+            "--max-len", str(serve_config.MAX_MODEL_LEN),
+            "--port", str(ctx.port),
+            "--out", str(out),
+            "--snapshot", str(snap),
+        ]
+        cmd = bootstrap_argv(ctx.py, script, probe_args)
         (ev / "cmd.txt").write_text(" ".join(cmd))
 
         sp = SupervisedProcess(cmd, role="model", workdir=str(ev),

@@ -177,6 +177,29 @@ def test_hooks_wrap_every_target_and_record_the_deep_failure(tmp_path):
     assert "gdn prefill kernel failed" in d["error"]
 
 
+# Causes that mean "the worker module cannot run on a CPU node" - the documented
+# boundary. A failure matching one of these is skipped; anything else (syntax
+# error, broken dependency, renamed/removed module, circular import) is a real
+# regression and must fail the test instead of being swallowed by a skip.
+_CPU_IMPORT_MARKERS = (
+    "hip gpus",          # "No HIP GPUs are available"
+    "galaxyhip",         # libgalaxyhip.so.5: cannot open shared object file
+    "rccl",              # RCCL/HIP runtime not present
+    "amdhip",            # libamdhip64 not present
+    "glibc_2.30",        # llguidance symbol on older glibc
+    "llguidance",
+)
+
+
+def _classify_import_error(err: str) -> str:
+    """Return the matched CPU-node marker, or "" if the cause is not expected."""
+    low = err.lower()
+    for marker in _CPU_IMPORT_MARKERS:
+        if marker in low:
+            return marker
+    return ""
+
+
 def test_real_vllm_still_cannot_be_imported_here(tmp_path):
     """Documents the boundary instead of pretending it does not exist.
 
@@ -184,13 +207,23 @@ def test_real_vllm_still_cannot_be_imported_here(tmp_path):
     sourced the import dies at "No HIP GPUs are available", without it at
     "libgalaxyhip.so.5: cannot open shared object file", and on older glibc at
     llguidance's GLIBC_2.30 symbol. All three are the same fact - the module
-    cannot be loaded on a CPU node - so the assertion is on that fact and the
-    message is carried into the skip reason rather than matched exactly.
+    cannot be loaded on a CPU node.
+
+    The skip is guarded by category and non-empty checks: an import error that
+    does not match the CPU-node family is treated as a real regression and
+    asserted on, not skipped. The skip reason carries the original message.
     """
     p, payload = _run_child(call_one=True, extra_path=[])
     if payload and "import_error" in payload:
-        pytest.skip("real worker module not importable on a CPU node: %s"
-                    % payload["import_error"])
+        err = str(payload["import_error"])
+        assert err.strip(), "vllm worker import reported an empty error"
+        marker = _classify_import_error(err)
+        if not marker:
+            raise AssertionError(
+                "unexpected vllm worker import failure (not a CPU-node cause, "
+                "refusing to skip): %s" % err)
+        pytest.skip("real worker module not importable on a CPU node "
+                    "[%s]: %s" % (marker, err))
     # If it ever does import (card container), the patch must be live.
     assert payload["Worker.determine_available_memory"] is True
 
@@ -287,6 +320,84 @@ def test_probe_env_puts_hooks_first_and_pins_the_serving_config(tmp_path):
     assert env["VLLM_WORKER_MULTIPROC_METHOD"] == "spawn"
     assert env["QWEN4_MOE_FAST"] == "1"
     assert env["PYTHONFAULTHANDLER"] == "1"
+
+
+def _run_bootstrap_child(tmp_path, *, disable_fallback, standin, call_one=True):
+    """Launch the probe through the explicit bootstrap module.
+
+    The bootstrap calls install() in the child before the vllm target modules
+    import; the sitecustomize fallback can be switched off to prove the explicit
+    path alone is sufficient.
+    """
+    env = dict(os.environ)
+    parts = [str(HOOKS), str(standin), str(REPO)]
+    old = env.get("PYTHONPATH")
+    if old:
+        parts.append(old)
+    env["PYTHONPATH"] = os.pathsep.join(parts)
+    env["Q4_REPO"] = str(REPO)
+    trace = tmp_path / "traces"
+    trace.mkdir(exist_ok=True)
+    env["Q4_TRACE_DIR"] = str(trace)
+    if disable_fallback:
+        env["Q4_DISABLE_SITECUSTOMIZE"] = "1"
+    else:
+        env.pop("Q4_DISABLE_SITECUSTOMIZE", None)
+    if call_one:
+        env["Q4_CALL_ONE"] = "1"
+    child = tmp_path / "child_probe.py"
+    child.write_text(_CHILD)
+    p = subprocess.run([sys.executable, "-m", "bootstrap", "--entry", str(child)],
+                       env=env, capture_output=True, text=True, timeout=300)
+    payload = None
+    for line in reversed(p.stdout.splitlines()):
+        line = line.strip()
+        if line.startswith("{"):
+            try:
+                payload = json.loads(line)
+                break
+            except ValueError:
+                continue
+    return p, payload, trace
+
+
+def test_explicit_bootstrap_markers_without_sitecustomize_wiring(tmp_path):
+    """Explicit path must produce markers with the fallback switched off."""
+    standin = _write_standin(tmp_path / "standin")
+    p, payload, trace = _run_bootstrap_child(
+        tmp_path, disable_fallback=True, standin=standin)
+    assert payload, p.stderr[-1200:]
+    for name in ("Worker.determine_available_memory", "Worker.load_model",
+                 "Worker.init_device", "GPUModelRunner.profile_run",
+                 "GPUModelRunner._dummy_run"):
+        assert payload[name] is True, name
+
+    recs = [json.loads(line) for f in trace.glob("stages-*.jsonl")
+            for line in f.read_text().splitlines() if line.strip()]
+    boots = [r for r in recs if r["stage"] == "__BOOTSTRAP__"]
+    assert boots, "no bootstrap install record"
+    assert all(r["source"] == "bootstrap" for r in boots)
+    assert boots[0]["sources"] == ["bootstrap"]
+    assert not any(r.get("source") == "sitecustomize" for r in recs)
+
+
+def test_both_routes_wrap_once_no_duplicate_records_wiring(tmp_path):
+    """Fallback on top of explicit bootstrap: one wrap, no duplicate phase."""
+    standin = _write_standin(tmp_path / "standin")
+    p, payload, trace = _run_bootstrap_child(
+        tmp_path, disable_fallback=False, standin=standin)
+    assert payload, p.stderr[-1200:]
+    assert all(v is True for v in payload.values() if isinstance(v, bool))
+
+    recs = [json.loads(line) for f in trace.glob("stages-*.jsonl")
+            for line in f.read_text().splitlines() if line.strip()]
+    boots = [r for r in recs if r["stage"] == "__BOOTSTRAP__"]
+    last = boots[-1]
+    assert sorted(last["sources"]) == ["bootstrap", "sitecustomize"]
+
+    enters = [r["stage"] for r in recs if r["phase"] == "enter"]
+    for stage in ("PROFILE_RUN", "PROFILE_RUN_BODY", "DUMMY_RUN"):
+        assert enters.count(stage) == 1, (stage, enters)
 
 
 def test_child_runner_takes_no_positional_arguments():
