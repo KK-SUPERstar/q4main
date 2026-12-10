@@ -97,3 +97,24 @@ def serve_argv(model: str, port: int) -> list:
         "--port", str(port),
         "--host", "127.0.0.1",
     ]
+
+
+def site_packages(home: str) -> str:
+    """First existing site-packages for the q4 interpreter, or "".
+
+    Probed rather than assumed: the same repository is used from a login node
+    and from inside the card container, and the two do not always agree on
+    where the environment lives.
+    """
+    import os
+
+    candidates = [
+        os.path.join(home, "qwen4_vllm", "venv310", "lib",
+                     "python3.10", "site-packages"),
+        os.path.join(home, "q4main", "venv310", "lib",
+                     "python3.10", "site-packages"),
+    ]
+    for c in candidates:
+        if os.path.isdir(c):
+            return c
+    return ""
