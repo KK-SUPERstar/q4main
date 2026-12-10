@@ -506,6 +506,45 @@ def build_default_registry() -> Registry:
         notes="66 GB/s is a layout ceiling: the t-1..t-3 history is read as scalars across 16 KiB. "
               "The real fix is upstream writing in_proj_qkv channel-major, not this kernel."))
 
+    # --- Third-party BoltOPs backend (dispatch wiring only; default OFF) ---
+    # Two registry gates mirror the operator groups in
+    # runtime/q4runtime/boltops_dispatch.py. They are NOT measured in this repo:
+    # status stays EXPERIMENTAL, default OFF, and the boltops module is neither
+    # imported nor active unless BOTH the registry resolves ON and
+    # Q4_MOE_BACKEND=boltops is set explicitly.
+    r.register(OptFeature(
+        fid="b01.boltops_moe", board="B01",
+        name="BoltOPs fused MoE experts (third-party backend)",
+        impl="boltops.fused_experts", hw=("gfx936",),
+        status=EXPERIMENTAL,
+        correctness="N/A: wiring only; no end-to-end numeric correctness run in this repo",
+        speedup="N/A: this task wires dispatch only. BoltOPs MoE numbers are upstream "
+                "third_party/boltops/docs/ops/fused_moe/performance_report.md "
+                "(上游实测, 非本仓真机)",
+        preconditions=("arch=gfx936",),
+        default_policy=POLICY_OFF,
+        fallback="original vllm_fl fused_experts Triton / FlagGems path",
+        acceptance={},
+        notes="Gate: active only when registry resolves ON AND Q4_MOE_BACKEND=boltops. "
+              "EXPERIMENTAL: not HW-verified in this repo; default off; fail closed on unknown env."))
+
+    r.register(OptFeature(
+        fid="b01.boltops_gdn", board="B01",
+        name="BoltOPs GDN recurrent kernels, four ops (third-party backend)",
+        impl="boltops.fla.gdn.{fused_recurrent_gated_delta_rule_packed_decode,"
+             "chunk_fwd_o,recompute_w_u_fwd,gdn_qkvzba_split}",
+        hw=("gfx936",),
+        status=EXPERIMENTAL,
+        correctness="N/A: wiring only; no end-to-end numeric correctness run in this repo",
+        speedup="N/A: wiring only. BoltOPs GDN numbers are upstream "
+                "third_party/boltops/docs/ops/fla/gdn.md (上游实测, 非本仓真机)",
+        preconditions=("arch=gfx936",),
+        default_policy=POLICY_OFF,
+        fallback="original vllm_fl GDN Triton / FlagGems path",
+        acceptance={},
+        notes="Groups the four Qwen4 GDN ops under one registry gate; the same env + "
+              "registry rules apply as b01.boltops_moe."))
+
     return r
 
 

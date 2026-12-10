@@ -1,0 +1,206 @@
+{
+  "operator": "fused_experts",
+  "note": "CPU-only static alignment; no triton/GPU import, no MoE compute.",
+  "sources": {
+    "public_wrapper": "third_party/boltops/boltops/fused_moe/__init__.py::fused_experts",
+    "internal_impl": "third_party/boltops/boltops/fused_moe/triton/fused_moe.py::fused_experts",
+    "dispatch_target": "boltops.fused_experts"
+  },
+  "param_count": {
+    "public": 37,
+    "internal_impl": 37
+  },
+  "order_match": true,
+  "only_in_public": [],
+  "only_in_impl": [],
+  "default_differences": [],
+  "params": [
+    {
+      "name": "hidden_states",
+      "default_public": null,
+      "default_impl": null
+    },
+    {
+      "name": "w1",
+      "default_public": null,
+      "default_impl": null
+    },
+    {
+      "name": "w2",
+      "default_public": null,
+      "default_impl": null
+    },
+    {
+      "name": "topk_weights",
+      "default_public": null,
+      "default_impl": null
+    },
+    {
+      "name": "topk_ids",
+      "default_public": null,
+      "default_impl": null
+    },
+    {
+      "name": "inplace",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "activation",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "b1",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "b2",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "is_gated",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "apply_router_weight_on_input",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_fp8_w8a8",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_int8_w8a8",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_int8_w8a16",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_int4_w4a16",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_int4_w4a8",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "per_channel_quant",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "global_num_experts",
+      "default_public": "-1",
+      "default_impl": "-1"
+    },
+    {
+      "name": "expert_map",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "w1_scale",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "w2_scale",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "w1_zp",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "w2_zp",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "a1_scale",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "a2_scale",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "block_shape",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "output_dtype",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "no_combine",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "routed_scaling_factor",
+      "default_public": "1.0",
+      "default_impl": "1.0"
+    },
+    {
+      "name": "gemm1_alpha",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "gemm1_limit",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "activation_situ_beta",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "activation_situ_linear_beta",
+      "default_public": "None",
+      "default_impl": "None"
+    },
+    {
+      "name": "use_mxfp4_w4a8",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_ue8m0",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "use_mxfp8",
+      "default_public": "False",
+      "default_impl": "False"
+    },
+    {
+      "name": "gemm1_beta",
+      "default_public": "None",
+      "default_impl": "None"
+    }
+  ],
+  "vllm_fl_authority": "No fused_experts production call site exists inside q4main; per task scope this is a boltops self-consistency check (public wrapper vs internal impl vs dispatch target).",
+  "conclusion": "match"
+}
