@@ -27,3 +27,19 @@ Updated 2026-12-10 23:30 CST. Based on freeze-20261210-gfx936-runtime (1f1216f).
 ## Next steps in the mandated order
 Step 1 (partially done): DTK confirmed. CU/VRAM/RCCL pending GPU power-on.
 Step 2 onwards: all require real gfx936 cards.
+
+## 2026-12-10 evening: Runtime Controller (new priority P1/P2)
+
+Started the Runtime 流程控制专项 on the CPU cluster, per the new task list.
+
+Added `runtime/q4runtime/`: state, proc, envcheck, hwcheck, evidence,
+controller. Added `tools/q4ctl.py`.
+
+Commits: 42909b6 (state+proc), d189948 (gitignore), 051c1bb (gates+evidence).
+Tests: 33 passed on a GPU-less node.
+
+Verified on the real node: env gate all green, weights 105.87 GiB complete,
+no GPU visible so hardware gate correctly reports unavailable.
+
+Open, not done: IPC diagnosis (7), GPU health/VRAM (8), SLURM integration (12).
+All three need either a device or a real scheduler round trip.
