@@ -32,7 +32,7 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 | 6 | GDN 递归态读写（固定状态，无 KV） | 0.129 | 解析推算 | ROOF §3.5：conv 24 KiB + ssm 1.0 MiB FP32/层；状态 dtype FP32（config `mamba_ssm_dtype`） | 否 |
 | 7 | lm_head 权重流（H→V_p 词表分片） | 1.017 | 解析推算 | ROOF §3.3 485.0 MiB；单 token 最大一次性权重流；G4 gemv 代理 | 次瓶颈 |
 | 8 | N-gram host 表侧流（host→device） | 0.030 | N/A | 表 20B 参数 / BF16 41 GB 驻 host；单次 PCIe 往返 20–50 µs 为任务口径锚点；传输字节数、PCIe 代际 **N/A**；必须流水/预取 | 否（串行化则升级，见 §3） |
-| 9 | Kernel launch（1218 次/step） | 6.090 | 实测反推 | 次数：fusion_opportunities.md §1.7 静态推算 10×31 + 30×30 + 8 = **1218**；单次 5 µs 为解析档位；无 rocProfiler 实测 | **是（第一大项）** |
+| 9 | Kernel launch（1218 次/step） | 6.090 | **解析假设（未实测）** | 次数：fusion_opportunities.md §1.7 静态推算 10×31 + 30×30 + 8 = **1218**；单次 5 µs 为假设档位。6.090 恰为 1218×5 µs 的结果，属模型输入的算术后果，**不得引用为 launch 实测开销**；rocProfiler 实测待真机 | **是（第一大项）** |
 | 10 | 逐元素（RMSNorm / SiLU / residual add） | 0.300 | N/A | YAML `non_gemm` 原始锚点见下；decode 侧吞吐 **N/A**；0.25 ms/算子固定下界来自训练 harness 含同步，不可直接当 decode launch 成本 | 否 |
 | 11 | TP2 AllReduce（80 次/step） | 0.800 | N/A | 消息 4096 B/token；G5 rccl.json：1MB 0.1277ms/8.21 GB/s、64MB 93.06、256MB 107.41；4 KiB 小消息延迟未实测，档位解析推算 | 次瓶颈（不确定性最大） |
 | 12 | Gated residual 4-stream（rank-256 门控） | 0.100 | N/A | 4 streams × rank-256（任务 E）；无实测，0.1 ms 解析占位 | 否 |
@@ -49,7 +49,7 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 
 > T1 的 VGPR 243 是占用率杀手：静态推算仅 3 wave/SIMD（30%），tighter 预算下可能 1 wave（10%）；搜索矩阵已在 T1×wave16 组合上标注无并发余量。T2 为生产正式路径；T3 表是当前唯一可引用的 decode M=1/4 MoE 实测基准。
 
-**typical 合计（不含 MTP，T3 表口径）：11.354 ms/token → 88.08 tok/s（单用户）；TP2 聚合 176.16 tok/s。** 三档完整数值见 `predictions.md §1` 与 `latency_budget.json`。
+**typical 合计（不含 MTP，T3 表口径）：11.354 ms/token → 88.08 tok/s（单用户）。** 此处只给单用户速度：TP2 两卡执行同一模型、服务同一请求，产出仍是一份 token 流，**不构成 ×2 的聚合吞吐**。三档完整数值见 `predictions.md §1` 与 `latency_budget.json`。
 
 ### 1.2 与 v0 初始锚点（`acceptance/reports/perf_budget_v0.md`）逐项对照
 
@@ -81,7 +81,9 @@ BoltOPs 官方 gfx936 Fused MoE 实测表（E256/N512/K2048/topk8/BF16，CUDA Gr
 
 - 静态推算 **1218 次/step**（10 QSA×31 + 30 GDN×30 + 全局 8，fusion_opportunities.md §1.7，非 profiler 实测）。
 - 敏感性：单次 launch 3 / 5 / 8 / 20 µs → 3.65 / 6.09 / 9.74 / 24.36 ms。
-- **硬结论：要满足 10 ms/step，单次 launch 平均必须 < 10000 / 1218 ≈ 8.21 µs**；且这是在其余模块已压到 ~4 ms 的前提下。裸 launch（无图捕获）在 gfx936 上通常数十 µs 量级，**HIP Graph（图捕获/重放）是必需项，不是优化项**；persistent kernel 与逐层融合是把单次 launch 压到 3–5 µs 的配套手段。
+- **硬结论：要满足 10 ms/step，留给 1218 次启动的预算只有 10 − 5.264 = 4.736 ms，即单次平均 < 10000−5264 / 1218 ≈ 3.889 µs**（其余计算与通信按典型档 5.264 ms 固定）。裸 launch（无图捕获）在 gfx936 上通常数十 µs 量级，**HIP Graph（图捕获/重放）是必需项，不是优化项**；persistent kernel 与逐层融合是把单次 launch 压到该量级的配套手段。
+- **敏感性（只动 launch，其余不变）**：launch 0.8 ms → 10/(0.8+5.264) ≈ **165.0 tok/s**；launch 2.0 ms → 137.7 tok/s；launch 4.736 ms → 100 tok/s。要突破 200，必须同时压其余计算与通信，或靠 MTP 提高每轮有效输出 token。
+
 - MTP drafter 一层未计入 1218；若开启，drafter 一层再增 ≈ 31 次 launch（推算，fusion_opportunities.md §1.7 注）。
 
 ## 5. 逐元素算子锚点（YAML `operators.non_gemm`，训练侧 harness）

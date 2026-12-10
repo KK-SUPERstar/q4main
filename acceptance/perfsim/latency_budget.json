@@ -4,7 +4,6 @@
     "context_len": 2048,
     "total_ms_per_token": 17.3792,
     "single_user_tok_s": 57.54,
-    "aggregate_tok_s_tp2": 115.08,
     "mfu": 0.2,
     "effective_hbm_gbps": 450.0,
     "launch_us": 8.0,
@@ -186,14 +185,18 @@
         "ms": 1.1301,
         "share": 0.065
       }
-    ]
+    ],
+    "aggregate_tok_s_note": "not derived: TP2 runs one model over two cards for one request, so per-request throughput is the single-user figure; multi-user aggregate needs batching/KV/scheduling modelling",
+    "launch_ms_assumed": 9.744,
+    "non_launch_ms": 7.635,
+    "launch_budget_us_at_10ms": 1.942,
+    "hip_graph_0p8ms_tok_s": 118.6
   },
   "typical": {
     "tier": "typical",
     "context_len": 2048,
     "total_ms_per_token": 11.3535,
     "single_user_tok_s": 88.08,
-    "aggregate_tok_s_tp2": 176.16,
     "mfu": 0.35,
     "effective_hbm_gbps": 750.0,
     "launch_us": 5.0,
@@ -375,14 +378,18 @@
         "ms": 0.6781,
         "share": 0.0597
       }
-    ]
+    ],
+    "aggregate_tok_s_note": "not derived: TP2 runs one model over two cards for one request, so per-request throughput is the single-user figure; multi-user aggregate needs batching/KV/scheduling modelling",
+    "launch_ms_assumed": 6.09,
+    "non_launch_ms": 5.264,
+    "launch_budget_us_at_10ms": 3.888,
+    "hip_graph_0p8ms_tok_s": 164.9
   },
   "ideal": {
     "tier": "ideal",
     "context_len": 2048,
     "total_ms_per_token": 7.828,
     "single_user_tok_s": 127.75,
-    "aggregate_tok_s_tp2": 255.49,
     "mfu": 0.5,
     "effective_hbm_gbps": 1050.0,
     "launch_us": 3.0,
@@ -564,6 +571,11 @@
         "ms": 0.4,
         "share": 0.0511
       }
-    ]
+    ],
+    "aggregate_tok_s_note": "not derived: TP2 runs one model over two cards for one request, so per-request throughput is the single-user figure; multi-user aggregate needs batching/KV/scheduling modelling",
+    "launch_ms_assumed": 3.654,
+    "non_launch_ms": 4.174,
+    "launch_budget_us_at_10ms": 4.783,
+    "hip_graph_0p8ms_tok_s": 201.0
   }
 }

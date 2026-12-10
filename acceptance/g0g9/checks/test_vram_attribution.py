@@ -124,6 +124,20 @@ def test_fdinfo_absent_is_none_not_zero(tmp_path=None):
     assert isinstance(cards, set)
 
 
+def test_gate_threshold_matches_the_engine_byte_for_byte():
+    """The gate must not admit a card the engine would refuse."""
+    import math
+    from acceptance.g0g9 import serve_config
+
+    total_gib = 63.98
+    total_bytes = int(round(total_gib * 2 ** 30))
+    engine = math.ceil(total_bytes * serve_config.GPU_MEMORY_UTILIZATION) / 2 ** 30
+    assert abs(serve_config.required_free_gib(total_gib) - engine) < 1e-9
+    # and the number the report quotes agrees with it
+    a = gg.attribute([_card(0, total_gib, 59.67)], [], utilization=0.95)
+    assert abs(a["cards"][0]["requested_gib"] - engine) < 1e-9
+
+
 def main():
     cases = [v for k, v in sorted(globals().items())
              if k.startswith("test_") and callable(v)]

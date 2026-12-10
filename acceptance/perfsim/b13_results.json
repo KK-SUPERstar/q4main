@@ -1,0 +1,209 @@
+{
+  "schema": "b13-results-v1",
+  "generated_at": "2026-12-11 07:21:20",
+  "head": "6490534",
+  "study_name": "b13_decode",
+  "storage": "sqlite:////public/home/ac9nhstknb/q4main/acceptance/perfsim/b13_study.db",
+  "baseline": {
+    "typical_tok_s": 88.08,
+    "typical_ms": 11.354,
+    "note": "B12 typical 档基线（predictions.md）；B13 全部数值为解析模型预测"
+  },
+  "search_space": {
+    "bm_bn_bk": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "wave": [
+      4,
+      8,
+      16
+    ],
+    "lds": [
+      "single",
+      "double"
+    ],
+    "pipeline": [
+      0,
+      1
+    ],
+    "unroll": [
+      0,
+      1
+    ],
+    "mtp_drafts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fusion": [
+      "none",
+      "partial",
+      "full"
+    ],
+    "hip_graph": [
+      false,
+      true
+    ],
+    "comm_overlap": [
+      false,
+      true
+    ],
+    "persistent": [
+      false,
+      true
+    ],
+    "moe_impl": [
+      "T1_dumma",
+      "T2_triton_hcu",
+      "T3_boltops"
+    ]
+  },
+  "n_trials_total": 500,
+  "n_feasible": 199,
+  "n_rejected": 223,
+  "n_duplicate": 78,
+  "reject_reason_summary": {
+    "LDS 327680 B > 预算 49152 B": 8,
+    "激活 0.568 GiB > 上限 0.388 GiB": 42,
+    "激活 0.508 GiB > 上限 0.388 GiB": 55,
+    "激活 0.448 GiB > 上限 0.388 GiB": 61,
+    "LDS 163840 B > 预算 49152 B": 13,
+    "T1 DUMMA VGPR 243 占用 30%，wave16 无并发余量（roofline §4.2）": 20,
+    "LDS 98304 B > 预算 49152 B": 25,
+    "block256 + LDS 双缓冲": 3,
+    "LDS 393216 B > 预算 49152 B": 1,
+    "LDS 196608 B > 预算 49152 B": 4,
+    "LDS 147456 B > 预算 49152 B": 10,
+    "LDS 81920 B > 预算 49152 B": 15,
+    "LDS 131072 B > 预算 49152 B": 1,
+    "LDS 262144 B > 预算 49152 B": 2,
+    "block256×wave16": 8,
+    "LDS 65536 B > 预算 49152 B": 13,
+    "LDS 294912 B > 预算 49152 B": 2,
+    "LDS 73728 B > 预算 49152 B": 6
+  },
+  "best": {
+    "params": {
+      "bm": 64,
+      "bn": 32,
+      "bk": 256,
+      "wave": 16,
+      "lds": "single",
+      "pipeline": 0,
+      "unroll": 1,
+      "mtp_drafts": 0,
+      "fusion": "full",
+      "hip_graph": true,
+      "comm_overlap": true,
+      "persistent": true,
+      "moe_impl": "T3_boltops"
+    },
+    "feasible": true,
+    "reject_reasons": [],
+    "theory_ms": 6.6828,
+    "theory_tok_s": 149.64,
+    "mtp_overhead_ms": 0.0,
+    "activation_gib": 0.388,
+    "moe_counted_gain": true,
+    "moe_note": "T3 BoltOPs 官方实测锚点：INT8 权重 + BF16 激活；纯 BF16 权重未实测，折算见 dtype 审计（推定 ×1.3~1.5，非实测）",
+    "breakdown_ms": {
+      "launch": 4.152,
+      "comm": 0.0,
+      "weight_stream": 1.9008,
+      "moe": 1.9008,
+      "elementwise": 0.3,
+      "other": 0.33
+    },
+    "launch_accounting": {
+      "baseline_launches": 1218,
+      "fusion_eliminated": 180,
+      "remaining_launches": 1038,
+      "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+    },
+    "hardware_check": {
+      "lds_bytes": 49152,
+      "vgpr_est": 60,
+      "threads": 1024,
+      "lds_cap_bytes": 49152,
+      "vgpr_cap": 256,
+      "threads_cap": 1024
+    }
+  },
+  "best_counted": {
+    "params": {
+      "bm": 64,
+      "bn": 32,
+      "bk": 256,
+      "wave": 16,
+      "lds": "single",
+      "pipeline": 0,
+      "unroll": 1,
+      "mtp_drafts": 0,
+      "fusion": "full",
+      "hip_graph": true,
+      "comm_overlap": true,
+      "persistent": true,
+      "moe_impl": "T3_boltops"
+    },
+    "feasible": true,
+    "reject_reasons": [],
+    "theory_ms": 6.6828,
+    "theory_tok_s": 149.64,
+    "mtp_overhead_ms": 0.0,
+    "activation_gib": 0.388,
+    "moe_counted_gain": true,
+    "moe_note": "T3 BoltOPs 官方实测锚点：INT8 权重 + BF16 激活；纯 BF16 权重未实测，折算见 dtype 审计（推定 ×1.3~1.5，非实测）",
+    "breakdown_ms": {
+      "launch": 4.152,
+      "comm": 0.0,
+      "weight_stream": 1.9008,
+      "moe": 1.9008,
+      "elementwise": 0.3,
+      "other": 0.33
+    },
+    "launch_accounting": {
+      "baseline_launches": 1218,
+      "fusion_eliminated": 180,
+      "remaining_launches": 1038,
+      "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+    },
+    "hardware_check": {
+      "lds_bytes": 49152,
+      "vgpr_est": 60,
+      "threads": 1024,
+      "lds_cap_bytes": 49152,
+      "vgpr_cap": 256,
+      "threads_cap": 1024
+    }
+  },
+  "tier_forecast": {
+    "conservative": {
+      "theory_ms": 11.8568,
+      "theory_tok_s": 84.34,
+      "activation_gib": 0.388,
+      "basis": "解析推算（perfsim 成本模型）；非真机实测"
+    },
+    "typical": {
+      "theory_ms": 9.1208,
+      "theory_tok_s": 109.64,
+      "activation_gib": 0.388,
+      "basis": "解析推算（perfsim 成本模型）；非真机实测"
+    },
+    "ideal": {
+      "theory_ms": 6.6828,
+      "theory_tok_s": 149.64,
+      "activation_gib": 0.388,
+      "basis": "解析推算（perfsim 成本模型）；非真机实测"
+    }
+  },
+  "triton_status": "T2 Triton HCU：编译能力已验证（Job 1397930，LLIR mmac=5 / amdgcn mmac=4）；生产 MoE 调用链待接线（B01 接线专项进行中）。T2 候选的 mmac 能力不计入已落地性能收益。",
+  "caveats": [
+    "全部 tok/s / ms 为解析模型预测，非真机实测；待 gfx936 真机 rocProfiler 核对。",
+    "T3 锚点为 INT8 权重 + BF16 激活；纯 BF16 权重 MoE 未实测（见 b13_moe_dtype_audit.md）。",
+    "launch 消除为减法核算；禁止总提升=单项提升连乘（见 b13_launch_accounting.md）。"
+  ]
+}
