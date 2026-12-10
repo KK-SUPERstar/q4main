@@ -1,9 +1,15 @@
 # A10 历史故障回放台账
 
 - 仓库：`/public/home/ac9nhstknb/q4main`，main 分支
-- 回归用例：`acceptance/g0g9/tests/test_a10_fault_replay.py`（文件名前缀 `test_a10_`）
+- 回归用例：`acceptance/g0g9/checks/test_a10_fault_replay.py`（文件名前缀 `test_a10_`）
 - 覆盖范围：4 个历史修复提交，6 条强断言用例（3469890、4e3bbb9 各拆两条）
 - 档位声明：全部为 **CPU / 静态 / 仿真** 覆盖；不申请 GPU/DCU，不加载正式模型权重，不打开设备。伪造的 `/proc` 形状树与 `FakeProc` 只用于钉住身份判定与进程状态语义。
+
+## 目录归属现状（R7）
+
+- 共享 FS 上真正 root 占用、不可写的遗留目录是 `acceptance/g0g9/tests_rootlegacy_0121/` 与 `acceptance/g0g9/sim/`（`root:root 755`）；原先被改名的 root 遗留测试目录即前者。
+- 本监督者新建的 `acceptance/g0g9/tests/` 归属 `ac9nhstknb:ac9nhstknb 775`，实测可正常写入（在其中 `touch` 探针文件成功后删除）。但 `.gitignore:17` 仍把 `acceptance/g0g9/tests/` 标为 root-owned legacy，导致该目录被忽略、文件需 `-f` 才能跟踪。
+- 为与其余 CPU 回归检查一致、落到非忽略的收集目录，本批 6 条用例已从 `tests/` 迁到 `acceptance/g0g9/checks/test_a10_fault_replay.py`（保留 `test_a10_` 前缀）；`tests/` 目录下不再保留本监督者的测试文件。`checks/__init__.py` 中“tests/ 归 root 所有”的注释已过时，建议维护者随 R7 一并更新。
 
 ## 用例清单与结果
 
@@ -16,15 +22,23 @@
 | `4e3bbb9` | `test_replay_4e3bbb9_await_exec_blocks_until_divergence` | 等到命令行分叉才登记；提前退出返回 False | PASS |
 | `4e3bbb9` | `test_replay_4e3bbb9_missing_cmdline_is_gone_not_protected` | 缺 argv 归 gone，不得归 refused/protected | PASS |
 
-实测命令（登录节点，CPU，0.69s，未提交 Slurm 作业）：
+实测命令（登录节点，CPU，0.80s，未提交 Slurm 作业）：
 
 ```
 cd /public/home/ac9nhstknb/q4main
 source tools/activate_q4env.sh >/dev/null 2>&1
 PYTHONPATH=$PWD:$Q4SP:$PWD/acceptance PYTHONDONTWRITEBYTECODE=1 \
   $Q4PY -m pytest -q --no-header -p no:cacheprovider \
-  acceptance/g0g9/tests/test_a10_fault_replay.py
-# ...... 6 passed in 0.69s
+  acceptance/g0g9/checks/test_a10_fault_replay.py
+# ...... 6 passed in 0.80s
+```
+
+混跑（同一 pytest 进程，`checks/` 全量 + `tests/`，无 `--ignore`）：
+
+```
+$Q4PY -m pytest -q --no-header -p no:cacheprovider \
+  acceptance/g0g9/checks acceptance/g0g9/tests
+# 138 passed, 1 skipped in 75.36s  （多轮复跑同口径，见下节）
 ```
 
 ---
@@ -126,6 +140,42 @@ PYTHONPATH=$PWD:$Q4SP:$PWD/acceptance PYTHONDONTWRITEBYTECODE=1 \
 
 ---
 
+## 混跑缺陷根因与处置（A05 反馈）
+
+### 现象
+
+A05 的 `a05_instrument.sbatch` 以 `--ignore=.../tests/test_a10_fault_replay.py` 把本批用例排除，备注为“跨文件顺序导致 2 处 `_FakeProc` 缺 `pid` 失败”。单跑本批 6 条全绿，与其他用例同进程混跑时变红。
+
+### 根因定位（三条假设逐一排除）
+
+1. **替身字段不全（成立，主因）**：早期 WIP 的 `_FakeProc` 只按当条用例直接读到的字段搭建，是个“逐字段补全”的局部替身，而不是 `subprocess.Popen` 的完整替身。两条 supervisor 路径会读 `proc.pid`：
+   - `wait()` 构造 `ExitInfo` 时 `pid=self.proc.pid`（`proc_supervisor.py:264`）；
+   - `_await_exec()` 里 `_read_cmdline(self.proc.pid)`（`proc_supervisor.py:173`）。
+   这两条路径在局部替身上去取 `pid` 即抛 `AttributeError: '_FakeProc' object has no attribute 'pid'`。单跑只命中不读 `pid` 的超时/轮询用例，混跑时两条路径都被走到，于是变红。
+   - 复现（在远程用只保留 `poll/returncode/wait`、不带 `pid` 的旧替身脚本上跑这两条路径）：
+     ```
+     A AttributeError: 'OldPartialProc' object has no attribute 'pid'
+     B AttributeError: 'OldPartialProc' object has no attribute 'pid'
+     ```
+2. **模块级可变状态被前序用例污染（排除）**：本批模块不持有任何可变模块级全局；`Registry` 实例、`SupervisedProcess` 对象都是用例内局部对象。唯一的跨用例补丁是 `proc_supervisor._read_cmdline`，由 pytest 的 `monkeypatch` fixture 打桩，用例结束自动还原，不留下跨用例绑定。
+3. **import 顺序导致 monkeypatch 未生效（排除）**：`_read_cmdline` 在模块命名空间内、调用时解析，fixture 补丁无论收集顺序都生效；`monkeypatch` 拆卸后恢复原绑定，不存在顺序相关的漏桩。
+
+### 处置
+
+- `_FakeProc` 补成完整进程替身：补齐 `pid`/`ppid`/`starttime`/`status`/`cmdline`，以及 `poll`/`wait`/`send_signal`/`terminate`/`kill`/`communicate` 与 `stdout`/`stderr`；未建模的字段经 `__getattr__` 显式抛 `AttributeError`，不再静默返回 `None`。
+- 未删任何测试、未加 skip、未放宽断言；6 条回归断言保持不变。
+- 混跑实测（同一 pytest 进程，`checks/` 全量 + `tests/`，无 `--ignore`）：
+
+| 轮次 | 结果 |
+|------|------|
+| 混合 run 1 | 138 passed, 1 skipped in 62.15s |
+| 混合 run 2 | 138 passed, 1 skipped in 64.45s |
+| 混合 run 3 | 1 failed（见下注）, 137 passed, 1 skipped in 75.67s |
+| 混合 run 4 | 138 passed, 1 skipped in 75.36s |
+| 混合 run 5 | 138 passed, 1 skipped in 75.32s |
+
+> 注：唯一一次失败落在共享套件 `checks/test_proc_supervisor.py::test_sigsegv_is_signalled_and_has_fault_output`，`assert 9 == 11`（segv 子进程在整组并发争用下被超时升级 SIGKILL，`returncode=-9`、`exit_kind=timeout`）。该用例隔离单跑 8/8 通过；本批替身不 spawn 真机子进程、不持线程，与该争用超时无关。属共享套件在 1 核争用下的时序敏感项，不在本监督者边界内，未改动他人测试。
+
 ## 反向验证（红 → 绿）证据
 
 对象：`d4f1182` 用例 `test_replay_d4f1182_only_exit_phases_count_completed`。
@@ -136,14 +186,14 @@ PYTHONPATH=$PWD:$Q4SP:$PWD/acceptance PYTHONDONTWRITEBYTECODE=1 \
 3. **复跑该用例 → 红**：
 
 ```
- FAILED acceptance/g0g9/tests/test_a10_fault_replay.py::test_replay_d4f1182_only_exit_phases_count_completed
+ FAILED acceptance/g0g9/checks/test_a10_fault_replay.py::test_replay_d4f1182_only_exit_phases_count_completed
  tmp_path = ...
      guard.enter("stage-A")
      guard.fail("stage-A", RuntimeError("boom"), started_at=1000.0)
      summary = guard.summary()
 >    assert "stage-A" not in summary["completed_stages"]
 E    AssertionError: assert 'stage-A' not in ['stage-A']
-acceptance/g0g9/tests/test_a10_fault_replay.py:179: AssertionError
+acceptance/g0g9/checks/test_a10_fault_replay.py:179: AssertionError
 1 failed in 0.61s
 ```
 

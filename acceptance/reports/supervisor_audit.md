@@ -60,21 +60,15 @@ $ grep -rln "SLURM\|sbatch\|squeue\|sacct" runtime/q4runtime/*.py
 
 审查范围：`git log -p -5`（83bcbb2 / a69ed10 / d98186e / a228624 / 86d50d5），逐行核对被删/被放宽的 assert、`pytest.raises`、try/except、print 替换。
 
-### 3.1 残留弱化（需整改）
+### 3.1 残留弱化 —— **已整改闭环（复核于 465c27b）**
 
-文件：`acceptance/g0g9/checks/test_probe_wiring.py`，提交 `86d50d5`。
+文件：`acceptance/g0g9/checks/test_probe_wiring.py`，提交 `86d50d5` 曾把断言撤成无条件 skip；
+复核当前 HEAD（`465c27b` 之后）：
 
-- 旧断言（被删除）：
+- `test_probe_wiring.py:219` 先断言 `err.strip()` 非空（`assert err.strip(), "vllm worker import reported an empty error"`）；
+- `:220` 用 `_classify_import_error(err)` 归类，仅当命中预期边界类别（`hip gpus`/`rccl`/`glibc_2.30` 等）才 `pytest.skip`，且 skip reason 携带原始消息；未命中类别的导入错误走到断言失败，不再被吞。
 
-```python
-assert "GLIBC" in payload["import_error"] or "HIP GPUs" in payload["import_error"]
-```
-
-- 现状：`_run_child` 返回的 `payload` 只要带 `import_error` 就无条件 `pytest.skip(...)`，不再校验错误内容非空、也不再校验类别。
-
-判定：**部分合理化 + 残留弱化**。
-- 合理化：导入失败的消息随环境（DTK 是否加载、glibc 版本）变化，按消息子串硬匹配本身不稳；
-- 残留弱化：任何与“模块在 CPU 节点不可导入”无关的导入错误（例如真实回归、语法错误、依赖损坏）也会被同样 skip，测试失去对回归的拦截力。应至少断言 `import_error` 为非空字符串，并把原始消息带进 skip reason，而不是整体放行。
+判定：**R1 闭环**。非空断言 + 类别守卫 + 原始消息入 reason，符合整改要求，真实回归（语法错误、依赖损坏、改名、循环导入）不再被 skip 掩盖。
 
 ### 3.2 合理修正（不记为掩盖缺陷）
 
@@ -180,15 +174,54 @@ $ git status --short --untracked-files=all
 
 ---
 
+## 9. `.gitignore` 与 `git add -f` 强制纳入（复核 `465c27b`）
+
+### 9.1 事实
+
+- `.gitignore:14` 整目录忽略 `acceptance/reports/`；`:17` 整目录忽略 `acceptance/g0g9/tests/`。
+- `git check-ignore -v` 实测：在两个目录下新建未跟踪文件均被规则命中（`.gitignore:14`、`:17`）。文件一旦被跟踪，入库后不再被忽略，但首次 `git add` 会跳过被忽略路径，必须 `git add -f` 才能纳入。
+- 当前已跟踪的报告/汇总：`a10_fault_replay.md`、`spawn_audit.md`、`supervisor_audit.md`、`memory_audit.md`、`profile_run_budget.md`、`runtime_sim_audit.md`、`triton_coverage.md`、`triton_coverage.json`——当初都是 `-f` 强制纳入；`465c27b` 纳入 `spawn_audit.md` 只是其中一例，并非孤例。
+
+### 9.2 判断
+
+- 被跟踪的这些 `.md`/`.json` 是**审计结论与回归证据**，且被代码/报告引用（例如 `rt_sim/runtime_sim.py` 引用 `runtime_sim_audit.md`），应当入库；现有规则把“作者撰写的审计报告”和“易失运行产物”混在同一个整目录忽略里。
+- `acceptance/reports/` 下真正不该入库的是易失运行产物：pytest/junit XML、`*-pytest-*.log`、`*-slurm-*.log`、`junit-*.xml`、临时 dump。
+- 现状等于用整目录忽略兜底，再让每个 Agent 各自 `-f` 绕过：容易漏纳证据，也容易误纳日志，绕过动作不可审计。
+
+### 9.3 对 `465c27b` 个案的判定
+
+`spawn_audit.md` 属于应跟踪的审计报告，`-f` 纳入**结果正确**；但方式是绕过规则，而不是修正规则。根因在 `.gitignore` 分类不当，应统一改规则，而不是让后续每个 Agent 各自 `-f`。
+
+### 9.4 统一建议（建议由仓库维护者落地，不在本监督者本次提交范围内）
+
+把整目录忽略拆成“按产物类型忽略”，作者撰写的审计报告默认可跟踪：
+
+```gitignore
+# 替换 acceptance/reports/ 整目录规则：
+acceptance/reports/**/*.log
+acceptance/reports/**/*.xml
+acceptance/reports/**/*-pytest-*.log
+acceptance/reports/**/*-slurm-*.log
+acceptance/reports/**/junit-*.xml
+# 审计报告 .md / 汇总 .json 不忽略，默认跟踪
+```
+
+- 同样地，`:17` `acceptance/g0g9/tests/` 的注释称“root-owned legacy”，但 root 占用目录已改名 `tests_rootlegacy_0121/`（与 `sim/` 同为 `root:root 755`）；新回归用例统一放在非忽略的 `checks/`。建议 gitignore 改为指向改名后的 legacy 目录，不再忽略 `tests/`。
+- 在规则修正前，新增报告若确需纳入，仍须 `-f`，但应在提交信息/台账里注明“强制纳入被忽略的审计报告”，避免 `-f` 被用来绕过对日志/dump 的忽略。
+
+---
+
 ## 整改清单
 
 | 编号 | 责任方 | 问题 | 整改动作 | 证据位置 |
 |------|--------|------|----------|----------|
-| R1 | A05/runtime 测试作者 | `test_probe_wiring.py` 撤掉 import_error 内容断言后，无关导入错误也会被 skip | 恢复对 `import_error` 非空字符串的断言；skip reason 携带原始消息；不按消息子串硬匹配 | `acceptance/g0g9/checks/test_probe_wiring.py`（86d50d5 改动处） |
+| R1 | A05/runtime 测试作者 | `test_probe_wiring.py` 撤掉 import_error 内容断言后，无关导入错误也会被 skip | **已闭环（复核 465c27b）**：非空断言 + 类别守卫 + 原始消息入 reason；未命中类别的导入错误走到失败而非 skip | `acceptance/g0g9/checks/test_probe_wiring.py:217-225` |
 | R2 | A07+A08（仿真线） | `runtime_sim_audit.md` 被 rt_sim 引用但缺失 | 补齐仿真覆盖结论报告，列明哪些路径仍需真机验收 | `acceptance/g0g9/rt_sim/runtime_sim.py` docstring；`acceptance/reports/` |
 | R3 | 文档负责人 | 文档未列替身/仿真清单；TEST_REPORT vllm 导入未标注 import-only | 在 `docs/ACCEPTANCE.md` 列 fakes/rt_sim 边界；TEST_REPORT 8/9 行注明“import only，非设备执行” | `docs/ACCEPTANCE.md`、`docs/TEST_REPORT.md` |
 | R4 | 各在途 Agent | 工作区 4 modified + 多个 untracked 未提交 | 收尾前提交各自文件，避免把未收口改动留在工作区 | `git status --short`（见第 6 节） |
 | R5 | A05 脚本作者 | `a05_container_probe.sbatch` 未显式声明 `--gres=none` | 补显式 `#SBATCH --gres=none`，与其余脚本一致 | `acceptance/slurm/a05_container_probe.sbatch` |
+| R6 | 仓库维护者 | `acceptance/reports/` 整目录被忽略，审计报告被各 Agent 各自 `git add -f` 纳入 | 按产物类型拆分 `.gitignore`：忽略 `*.log`/`*.xml`/junit/slurm 日志，保留审计 `.md`/汇总 `.json` 默认跟踪；规则未改前 `-f` 需在台账注明 | `.gitignore:14`；`git ls-files acceptance/reports` |
+| R7 | 仓库维护者 | `acceptance/g0g9/tests/` 仍被标为 root-owned legacy；root 目录已改名 `tests_rootlegacy_0121/` | gitignore 指向改名后的 legacy 目录；新回归用例统一入非忽略的 `checks/` | `.gitignore:17`；`acceptance/g0g9/tests_rootlegacy_0121/` |
 
 ## 附录 A：最近 15 条提交（conventional 核对）
 
