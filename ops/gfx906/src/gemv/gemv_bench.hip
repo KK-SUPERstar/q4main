@@ -218,7 +218,7 @@ int main(int argc, char** argv) {
                       &alpha, dx, HIPBLAS_R_16F, 1,
                       dW, HIPBLAS_R_16F, sh.K,
                       &beta, dy, HIPBLAS_R_32F, 1,
-                      HIPBLAS_COMPUTE_32F, HIPBLAS_GEMM_DEFAULT));
+                      HIPBLAS_R_32F, HIPBLAS_GEMM_DEFAULT));
     CK(hipDeviceSynchronize());
 
     std::vector<float> ref(sh.N);
@@ -230,13 +230,13 @@ int main(int argc, char** argv) {
     auto bench_blas = [&](int reps) {
       for (int i = 0; i < 5; i++)
         hipblasGemmEx(hb, HIPBLAS_OP_N, HIPBLAS_OP_N, 1, sh.N, sh.K, &alpha, dx, HIPBLAS_R_16F, 1,
-                      dW, HIPBLAS_R_16F, sh.K, &beta, dy, HIPBLAS_R_32F, 1, HIPBLAS_COMPUTE_32F, HIPBLAS_GEMM_DEFAULT);
+                      dW, HIPBLAS_R_16F, sh.K, &beta, dy, HIPBLAS_R_32F, 1, HIPBLAS_R_32F, HIPBLAS_GEMM_DEFAULT);
       CK(hipDeviceSynchronize());
       for (int r = 0; r < reps; ++r) {
         CK(hipEventRecord(e0));
         for (int i = 0; i < 10; i++)
           hipblasGemmEx(hb, HIPBLAS_OP_N, HIPBLAS_OP_N, 1, sh.N, sh.K, &alpha, dx, HIPBLAS_R_16F, 1,
-                        dW, HIPBLAS_R_16F, sh.K, &beta, dy, HIPBLAS_R_32F, 1, HIPBLAS_COMPUTE_32F, HIPBLAS_GEMM_DEFAULT);
+                        dW, HIPBLAS_R_16F, sh.K, &beta, dy, HIPBLAS_R_32F, 1, HIPBLAS_R_32F, HIPBLAS_GEMM_DEFAULT);
         CK(hipEventRecord(e1)); CK(hipEventSynchronize(e1));
         float ms = 0; CK(hipEventElapsedTime(&ms, e0, e1));
         tBlas.push_back(ms / 10.0);

@@ -44,7 +44,7 @@ int main(int argc, char** argv) {
                         &alpha, dB, HIPBLAS_R_16F, K,
                         dA, HIPBLAS_R_16F, K,
                         &beta, dC, HIPBLAS_R_32F, N,
-                        HIPBLAS_COMPUTE_32F, HIPBLAS_GEMM_DEFAULT));
+                        HIPBLAS_R_32F, HIPBLAS_GEMM_DEFAULT));
     };
     for (int i = 0; i < 10; i++) call();
     CK(hipDeviceSynchronize());
