@@ -26,7 +26,6 @@ REPORT="$REPO/acceptance/reports"
 JOB="${SLURM_JOB_ID:-manual}"
 
 mkdir -p "$REPORT"
-export PYTHONPATH="$REPO:$REPO/runtime:$REPO/third_party:$SP"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONFAULTHANDLER=1
 export OMP_NUM_THREADS=1
@@ -43,6 +42,7 @@ log "job=$JOB host=$(hostname) partition=${SLURM_JOB_PARTITION:-n/a} cpus=${SLUR
 
 # --- 1) static dispatch + vendor tests (no torch / GPU) -------------------
 log "pytest: static dispatch + vendor checks"
+export PYTHONPATH="$REPO:$REPO/runtime:$REPO/third_party/boltops:$SP"
 "$PY" -m pytest -q --no-header -p no:cacheprovider \
     --junitxml="$REPORT/b01-$JOB-junit.xml" \
     "$REPO/acceptance/checks_boltops" > "$REPORT/b01-$JOB-pytest.log" 2>&1
@@ -62,16 +62,21 @@ SANDBOX=/tmp/q4b01-$JOB
 log "one-time sandbox unpack: $SANDBOX"
 apptainer build --sandbox "$SANDBOX" "$IMG"
 
+# Load DTK env on the host side so LD_LIBRARY_PATH carries into the container.
+source "$REPO/tools/activate_q4env.sh" >/dev/null 2>&1
+set +u
+. "$DTK/env.sh" >/dev/null 2>&1
+set -u
+
 export Q4_BOLTOPS_REPORT="$REPORT/boltops-offline-$JOB.json"
-apptainer exec --cleanenv \
-    --bind "$VENV","$DTK","$REPO","/public/home/ac9nhstknb/.q4py" \
-    "$SANDBOX" env -i \
-    PATH="$VENV/bin:$DTK/llvm/bin:/usr/bin:/bin" \
-    HOME="$HOME" \
-    PYTHONPATH="$REPO/third_party:$SP" \
-    TRITON_HIP_CLANG_PATH="$DTK/llvm/bin" \
-    LD_LIBRARY_PATH="$DTK/hip/lib:$DTK/lib64:$SP/torch/lib" \
-    Q4_BOLTOPS_REPORT="$Q4_BOLTOPS_REPORT" \
+apptainer exec \
+    --bind "$VENV","$DTK","$REPO","/public/home/ac9nhstknb/.q4lib","/public/home/ac9nhstknb/.q4py" \
+    "$SANDBOX" \
+    env ROCM_PATH="$DTK" \
+        TRITON_HIP_CLANG_PATH="$DTK/llvm/bin/clang" \
+        TRITON_MUSA_LLD_PATH="$DTK/llvm/bin/lld" \
+        PYTHONPATH="$REPO/third_party/boltops:$SP" \
+        Q4_BOLTOPS_REPORT="$Q4_BOLTOPS_REPORT" \
     "$VENV/bin/python3" "$REPO/acceptance/checks_boltops/boltops_offline_probe.py"
 PROBE_RC=$?
 
