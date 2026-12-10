@@ -1,40 +1,83 @@
 """BoltOPs offline-compile probe for gfx936 (CPU node, inside apptainer).
 
 No GPU/DCU is touched. Triton compiles against an explicit ``GPUTarget``
-(hip, gfx936) which does not require a device. Outputs a JSON report with:
+(hip, gfx936), which does not require a device.
 
-  * env fingerprint (python, glibc, torch, triton);
-  * boltops import status, version and file path;
-  * a minimal BF16 tl.dot kernel compiled to gfx936 -> matrix-core / FMA
-    instruction counts (toolchain + target codegen proof);
-  * a best-effort offline compile of BoltOPs' own ``fused_moe_kernel`` ->
-    compiled bool and instruction counts, or the recorded failure reason.
+Evidence levels
+---------------
+* HSACO/ISA: full compile to code object; ``v_mmac`` / ``v_pk_fma`` counts in
+  disassembly only available if the offline link succeeds.
+* LLVM IR fallback: if the HSACO link fails in the CPU environment, read the
+  Triton cache ``*.llir`` and count the matrix-core builtins
+  ``llvm.hcu.mmac`` / ``llvm.hcu.mfma`` (IR-level matrix-core evidence).
 
 Numerics are NOT verified here: correctness on real hardware belongs to the
 "待 16GB 卡验证" list.
 """
 
+import glob
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-THIRD_PARTY = REPO / "third_party"
-sys.path.insert(0, str(THIRD_PARTY))
+# package root: third_party/boltops/ (parent of the `boltops` package dir)
+PKG_ROOT = REPO / "third_party" / "boltops"
+sys.path.insert(0, str(PKG_ROOT))
 
+CACHE = os.path.expanduser("~/.triton/cache")
 report: dict = {"env": {}, "imports": {}, "minimal_dot": {}, "boltops_kernel": {}}
+
+
+def _exists(p: str) -> bool:
+    try:
+        return bool(p) and Path(p).is_file()
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def fingerprint() -> None:
     report["env"]["python"] = sys.version.split()[0]
+    for key in ("ROCM_PATH", "TRITON_HIP_CLANG_PATH", "TRITON_HIP_LLD_PATH",
+                "TRITON_MUSA_LLD_PATH"):
+        report["env"][key] = os.environ.get(key)
+    report["env"]["clang_file"] = _exists(
+        os.environ.get("TRITON_HIP_CLANG_PATH", ""))
+    lld = os.environ.get("TRITON_MUSA_LLD_PATH") or os.environ.get(
+        "TRITON_HIP_LLD_PATH", "")
+    report["env"]["lld_file"] = _exists(lld)
     try:
-        report["env"]["glibc"] = os.popen("ldd --version").read().splitlines()[0]
+        report["env"]["glibc"] = os.popen(
+            "ldd --version").read().splitlines()[0]
     except Exception as exc:  # noqa: BLE001
         report["env"]["glibc"] = f"ERROR {exc!r}"
 
 
-def count_insns(text: str) -> dict:
+def _llir_files() -> list[Path]:
+    return [Path(p) for p in glob.glob(f"{CACHE}/**/*.llir", recursive=True)]
+
+
+def _newest_llir(after: float) -> Path | None:
+    fresh = [p for p in _llir_files() if p.stat().st_mtime > after]
+    if not fresh:
+        return None
+    fresh.sort(key=lambda p: p.stat().st_mtime)
+    return fresh[-1]
+
+
+def count_ir(path: Path) -> dict:
+    txt = path.read_text(errors="replace")
+    return {
+        "llir": str(path),
+        "hcu_mmac_calls": len(re.findall(r"call[^@]*@llvm\.hcu\.mmac", txt)),
+        "hcu_mfma_calls": len(re.findall(r"call[^@]*@llvm\.hcu\.mfma", txt)),
+        "mmac_builtin_decl": "llvm.hcu.mmac" in txt,
+    }
+
+
+def _insns(text: str) -> dict:
     return {
         "v_mmac": text.count("v_mmac"),
         "mmac": text.count("mmac"),
@@ -66,29 +109,28 @@ def main() -> int:
         _dump(report)
         return 2
 
-    # --- boltops import (vendor copy) -------------------------------------
+    # --- boltops top-level import (no torch at package root) ---------------
     try:
         import boltops  # noqa: E402
-        from boltops.fused_moe import fused_experts  # noqa: F401
-
         report["imports"]["boltops"] = {
             "ok": True,
             "version": getattr(boltops, "__version__", "?"),
             "file": boltops.__file__,
         }
-        try:
-            from boltops.fla import gdn  # noqa: F401
-
-            report["imports"]["boltops"]["gdn_ops"] = list(gdn.__all__)
-        except Exception as exc:  # noqa: BLE001
-            report["imports"]["boltops"]["gdn_ops"] = f"ERROR {exc!r}"
     except Exception as exc:  # noqa: BLE001
         report["imports"]["boltops"] = {"ok": False, "error": repr(exc)}
+
+    # fused_experts pulls torch; record separately.
+    try:
+        from boltops.fused_moe import fused_experts  # noqa: F401
+        report["imports"]["boltops"]["fused_experts_import"] = True
+    except Exception as exc:  # noqa: BLE001
+        report["imports"]["boltops"]["fused_experts_import"] = repr(exc)
 
     target = GPUTarget("hip", "gfx936", 64)
     report["target"] = str(target)
 
-    # --- minimal BF16 dot kernel (toolchain codegen proof) ---------------
+    # --- minimal BF16 dot kernel ------------------------------------------
     @triton.jit
     def _dot_kernel(a_ptr, b_ptr, c_ptr, M, N, K,
                     BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr,
@@ -115,18 +157,23 @@ def main() -> int:
         "BLOCK_M": "constexpr", "BLOCK_N": "constexpr", "BLOCK_K": "constexpr",
     }
     consts = {"BLOCK_M": 32, "BLOCK_N": 64, "BLOCK_K": 32}
+    before = max((p.stat().st_mtime for p in _llir_files()), default=0.0)
     try:
         c = compile(ASTSource(fn=_dot_kernel, signature=sig, constexprs=consts),
                     target=target)
-        text = "\n".join(
-            v for v in c.asm.values() if isinstance(v, str)
-        )
-        report["minimal_dot"] = {"compiled": True, "asm_keys": list(c.asm.keys()),
-                                 **count_insns(text)}
+        text = "\n".join(v for v in c.asm.values() if isinstance(v, str))
+        report["minimal_dot"] = {
+            "compiled": True, "asm_keys": list(c.asm.keys()),
+            **_insns(text),
+        }
     except Exception as exc:  # noqa: BLE001
         report["minimal_dot"] = {"compiled": False, "error": repr(exc)}
 
-    # --- best-effort: BoltOPs own fused_moe_kernel ------------------------
+    llir = _newest_llir(before)
+    if llir is not None:
+        report["minimal_dot"]["ir"] = count_ir(llir)
+
+    # --- best-effort: BoltOPs own fused_moe_kernel -------------------------
     try:
         from boltops.fused_moe.triton.moe_op import fused_moe_kernel  # noqa: E402
 
@@ -166,6 +213,7 @@ def main() -> int:
             "ADD_BIAS": False, "single_k_tile": False,
             "N_TILES_PER_CTA": 1, "use_mxfp8": False,
         }
+        before_k = max((p.stat().st_mtime for p in _llir_files()), default=0.0)
         c = compile(
             ASTSource(fn=fused_moe_kernel, signature=signature,
                       constexprs=constexprs),
@@ -173,9 +221,11 @@ def main() -> int:
         )
         text = "\n".join(v for v in c.asm.values() if isinstance(v, str))
         report["boltops_kernel"] = {
-            "compiled": True, "asm_keys": list(c.asm.keys()),
-            **count_insns(text),
+            "compiled": True, "asm_keys": list(c.asm.keys()), **_insns(text),
         }
+        llir_k = _newest_llir(before_k)
+        if llir_k is not None:
+            report["boltops_kernel"]["ir"] = count_ir(llir_k)
     except Exception as exc:  # noqa: BLE001
         report["boltops_kernel"] = {"compiled": False, "error": repr(exc)}
 
