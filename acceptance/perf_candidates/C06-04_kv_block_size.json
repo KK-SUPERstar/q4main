@@ -1,0 +1,32 @@
+{
+ "id": "C06-04",
+ "title": "KV cache paged block size",
+ "domain": "kv_block_size",
+ "independent_toggle": true,
+ "baseline": 16,
+ "options": [
+  16,
+  32,
+  64
+ ],
+ "change_point": "KV paging block size 16 baseline; candidates 32/64, aligned to vLLM cache config.",
+ "expected_benefit_direction": "Larger blocks may cut paging/metadata overhead and improve KV locality; smaller blocks reduce fragmentation. Direction only, N/A (not measured).",
+ "risks": [
+  "Larger blocks raise internal fragmentation for short sequences and cut effective KV capacity.",
+  "Block size affects pager and prefix-cache hit rate."
+ ],
+ "rollback": {
+  "to": "block_size=16",
+  "conditions": [
+   "Long/short-context TTFT or decode regresses.",
+   "Effective KV capacity drops beyond gate.",
+   "Prefix-cache hit rate drops significantly."
+  ]
+ },
+ "gate_checks": [
+  "D2 no silent context shrink",
+  "KV effective capacity recorded"
+ ],
+ "static_basis": "budget.py: DEFAULT_BLOCK_SIZE=16; memory_audit B16.",
+ "status": "规划候选, 待真机实测"
+}

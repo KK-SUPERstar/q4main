@@ -1,0 +1,30 @@
+{
+ "id": "C06-03",
+ "title": "gpu_memory_utilization (legal in-budget values only)",
+ "domain": "memory_utilization",
+ "independent_toggle": true,
+ "baseline": 0.95,
+ "options": [
+  0.95
+ ],
+ "change_point": "Baseline 0.95; any adjustment only after real-machine KV/state/activation peak recheck, within budget. Lowering utilization to fit is forbidden.",
+ "expected_benefit_direction": "Reserve reasonable VRAM for KV pool/concurrency; no throughput promised.",
+ "risks": [
+  "Raising utilization compresses KV cache and transient headroom.",
+  "Current 12.573 GiB headroom is simulation only, not rechecked on card."
+ ],
+ "rollback": {
+  "to": "0.95 baseline",
+  "conditions": [
+   "Real VRAM peak exceeds gate or OOM precursor.",
+   "Abnormal KV block count/fragmentation.",
+   "Startup only possible after lowering utilization -> treated as defect, not a gate reduction."
+  ]
+ },
+ "gate_checks": [
+  "D1 no auto utilization downgrade",
+  "VRAM peak <= 60.781 GiB gate"
+ ],
+ "static_basis": "memory_audit.md: total 48.208 GiB, gate 60.781 GiB, headroom 12.573 GiB (simulation).",
+ "status": "规划候选, 待真机实测"
+}

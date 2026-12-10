@@ -1,0 +1,35 @@
+{
+ "id": "C06-07",
+ "title": "MTP toggle and draft length",
+ "domain": "mtp",
+ "independent_toggle": true,
+ "baseline": "MTP off / conservative draft",
+ "options": [
+  "mtp_off",
+  "mtp_on_short_draft",
+  "mtp_on_longer_draft"
+ ],
+ "change_point": "Toggle speculative MTP; when on, adjust draft token count.",
+ "expected_benefit_direction": "Higher effective decode tok/s if acceptance rate holds; low acceptance makes verify overhead net negative. N/A (not measured).",
+ "risks": [
+  "Verify multi-candidate blocks are register-heavy (verify_multi up to VGPR 256, spill 72).",
+  "Longer draft amplifies verify compute/VRAM.",
+  "Acceptance rate unknown."
+ ],
+ "rollback": {
+  "to": "MTP off, single-round decode; draft length back to conservative",
+  "conditions": [
+   "Acceptance below gate causes net throughput drop.",
+   "Verify kernel spill/occupancy worsens.",
+   "Numerical/sampling consistency fails.",
+   "VRAM peak over line."
+  ]
+ },
+ "gate_checks": [
+  "acceptance rate gate",
+  "verify occupancy/spill",
+  "sampling consistency"
+ ],
+ "static_basis": "manifest mtp/verify_multi: 20 kernels, max VGPR 256 spill 72; formal_config mtp_num_hidden_layers=1.",
+ "status": "规划候选, 待真机实测"
+}
