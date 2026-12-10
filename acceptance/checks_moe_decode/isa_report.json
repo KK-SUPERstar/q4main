@@ -1,0 +1,73 @@
+{
+ "method": {
+  "pipeline": "clang++ -S -emit-llvm (IR @ -O3) -> llc -mcpu=gfx936 -O3 -filetype=obj -> llvm-objdump/readelf",
+  "arch": "gfx936:sramecc+:xnack-",
+  "note": "Static instruction counts are a codegen snapshot, NOT a utilization, bandwidth or performance metric. mmac count is not a matrix-core utilization indicator.",
+  "device_status": "HIP kernels offline-compiled only; NOT run on a DCU in this phase."
+ },
+ "kernels": [
+  {
+   "kernel": "moe_gemv_decode",
+   "source": "ops/gfx906/src/moe/moe_gemv_decode.hip",
+   "isa": {
+    "instructions": 431,
+    "v_mmac": 0,
+    "v_mfma": 0,
+    "v_fma": 3,
+    "v_fmac": 2,
+    "v_pk_fma": 4,
+    "ds_read": 4,
+    "ds_write": 2,
+    "flat_load": 0,
+    "flat_store": 0,
+    "spill_instructions": 0
+   },
+   "resources": {
+    "vgpr": 78,
+    "sgpr": 75,
+    "lds_bytes": 6144,
+    "scratch_bytes": 0,
+    "agpr": null,
+    "kernel_count": 1
+   },
+   "spill": false,
+   "verdict": {
+    "mmac_zero": true,
+    "no_register_overflow": true
+   }
+  },
+  {
+   "kernel": "moe_grouped_gemm_decode",
+   "source": "ops/gfx906/src/moe/moe_grouped_gemm_decode.hip",
+   "isa": {
+    "instructions": 1772,
+    "v_mmac": 0,
+    "v_mfma": 0,
+    "v_fma": 12,
+    "v_fmac": 8,
+    "v_pk_fma": 16,
+    "ds_read": 16,
+    "ds_write": 8,
+    "flat_load": 0,
+    "flat_store": 0,
+    "spill_instructions": 0
+   },
+   "resources": {
+    "vgpr": 93,
+    "sgpr": 82,
+    "lds_bytes": 6144,
+    "scratch_bytes": 0,
+    "agpr": null,
+    "kernel_count": 4
+   },
+   "spill": false,
+   "verdict": {
+    "mmac_zero": true,
+    "no_register_overflow": true
+   }
+  }
+ ],
+ "gemv_mmac_is_zero": true,
+ "gemv_spill": false,
+ "gemv_vgpr": 78
+}

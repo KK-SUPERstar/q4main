@@ -1,0 +1,26 @@
+{
+  "production_config": {"K_UP":2048,"INTER_I":512,"N_DOWN":2048,"TOPK":8,"note":"production shapes; brute-force uses K=64,I=32,N=64"},
+  "tolerance": {"gate":"algorithmic match model vs bf16-naive, fp32 accumulate","max_abs":1e-3,"rel":1e-3,"quant_fidelity":"informational only vs fp64 naive"},
+  "summary": {"pass":19,"fail":0},
+  "cases": [
+    {"variant":"gemv","M":1,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.363e-01,"quant_rel":3.218e-03,"status":"PASS"},
+    {"variant":"grouped","M":2,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":8.916e-02,"quant_rel":3.587e-03,"status":"PASS"},
+    {"variant":"grouped","M":2,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":5.955e-02,"quant_rel":3.716e-03,"status":"PASS"},
+    {"variant":"grouped","M":2,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":8.895e-02,"quant_rel":3.272e-03,"status":"PASS"},
+    {"variant":"grouped","M":4,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.299e-01,"quant_rel":3.424e-03,"status":"PASS"},
+    {"variant":"grouped","M":4,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":6.754e-02,"quant_rel":3.041e-03,"status":"PASS"},
+    {"variant":"grouped","M":4,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":5.476e-02,"quant_rel":3.298e-03,"status":"PASS"},
+    {"variant":"grouped","M":8,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.087e-01,"quant_rel":3.659e-03,"status":"PASS"},
+    {"variant":"grouped","M":8,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.741e-01,"quant_rel":3.414e-03,"status":"PASS"},
+    {"variant":"grouped","M":8,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.405e-01,"quant_rel":3.036e-03,"status":"PASS"},
+    {"variant":"grouped","M":16,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":6.685e-02,"quant_rel":3.283e-03,"status":"PASS"},
+    {"variant":"grouped","M":16,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.123e-01,"quant_rel":3.378e-03,"status":"PASS"},
+    {"variant":"grouped","M":16,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.010e-01,"quant_rel":3.373e-03,"status":"PASS"},
+    {"variant":"grouped","M":32,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":8.166e-02,"quant_rel":3.291e-03,"status":"PASS"},
+    {"variant":"grouped","M":32,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":1.205e-01,"quant_rel":3.353e-03,"status":"PASS"},
+    {"variant":"grouped","M":32,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":6.946e-02,"quant_rel":3.221e-03,"status":"PASS"},
+    {"variant":"grouped","M":64,"route_set":0,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":8.024e-02,"quant_rel":3.262e-03,"status":"PASS"},
+    {"variant":"grouped","M":64,"route_set":1,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":9.547e-02,"quant_rel":3.328e-03,"status":"PASS"},
+    {"variant":"grouped","M":64,"route_set":2,"alg_max_abs":0.000e+00,"alg_rel":0.000e+00,"quant_max_abs":2.080e-01,"quant_rel":3.255e-03,"status":"PASS"},
+  ]
+}
