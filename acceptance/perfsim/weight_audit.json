@@ -1,0 +1,160 @@
+{
+ "checkpoint_gib": 105.842,
+ "groups": {
+  "embed": {
+   "bytes": 1017118720,
+   "dtypes": {
+    "BF16": 1017118720
+   },
+   "gib": 0.947,
+   "params": 508559360,
+   "share_pct": 0.89
+  },
+  "gdn": {
+   "bytes": 2023107840,
+   "dtypes": {
+    "BF16": 2023107840
+   },
+   "gib": 1.884,
+   "params": 1011553920,
+   "share_pct": 1.78
+  },
+  "hc": {
+   "bytes": 686047232,
+   "dtypes": {
+    "BF16": 686047232
+   },
+   "gib": 0.639,
+   "params": 343023616,
+   "share_pct": 0.6
+  },
+  "lm_head": {
+   "bytes": 1017118720,
+   "dtypes": {
+    "BF16": 1017118720
+   },
+   "gib": 0.947,
+   "params": 508559360,
+   "share_pct": 0.89
+  },
+  "moe_routed": {
+   "bytes": 64424509440,
+   "dtypes": {
+    "BF16": 64424509440
+   },
+   "gib": 60.0,
+   "params": 32212254720,
+   "share_pct": 56.69
+  },
+  "moe_router": {
+   "bytes": 41943040,
+   "dtypes": {
+    "BF16": 41943040
+   },
+   "gib": 0.039,
+   "params": 20971520,
+   "share_pct": 0.04
+  },
+  "moe_shared": {
+   "bytes": 251822080,
+   "dtypes": {
+    "BF16": 251822080
+   },
+   "gib": 0.235,
+   "params": 125911040,
+   "share_pct": 0.22
+  },
+  "mtp": {
+   "bytes": 1717249536,
+   "dtypes": {
+    "BF16": 1717249536
+   },
+   "gib": 1.599,
+   "params": 858624768,
+   "share_pct": 1.51
+  },
+  "ple_small": {
+   "bytes": 42058008,
+   "dtypes": {
+    "BF16": 42057728,
+    "I64": 280
+   },
+   "gib": 0.039,
+   "params": 21028899,
+   "share_pct": 0.04
+  },
+  "ple_table": {
+   "bytes": 40960917504,
+   "dtypes": {
+    "BF16": 40960917504
+   },
+   "gib": 38.148,
+   "params": 20480458752,
+   "share_pct": 36.04
+  },
+  "qsa": {
+   "bytes": 571489280,
+   "dtypes": {
+    "BF16": 571489280
+   },
+   "gib": 0.532,
+   "params": 285744640,
+   "share_pct": 0.5
+  },
+  "vision": {
+   "bytes": 893142496,
+   "dtypes": {
+    "BF16": 893142496
+   },
+   "gib": 0.832,
+   "params": 446571248,
+   "share_pct": 0.79
+  }
+ },
+ "notes": [
+  "resident is what the card must hold; per_token is what a decode step streams",
+  "expert read scales top-k/256; TP2 puts 128 experts on each rank",
+  "dense TP split assumes an even halving; real column/row splits differ per matrix",
+  "PLE rows per token: one row per n-gram head (16 heads x 128 dims)"
+ ],
+ "per_token_read": {
+  "breakdown": {
+   "dense_all_layers": 3616467480,
+   "lm_head": 1017118720,
+   "ple_rows": 4096,
+   "routed_experts": 2013265920
+  },
+  "bytes_per_rank": 3323428108,
+  "bytes_total": 6646856216,
+  "gib_per_rank": 3.0952,
+  "gib_total": 6.1904,
+  "mtp_enabled_gib_per_rank": 3.8948,
+  "mtp_enabled_gib_total": 7.7897,
+  "mtp_layer_bytes": 1717249536,
+  "share_of_checkpoint_pct": 5.85
+ },
+ "resident_tp2": {
+  "layout": "PLEVocabParallelEmbedding -> vocab split across TP",
+  "ple_replicated_gib": 71.995,
+  "ple_vocab_split_gib": 52.921
+ },
+ "routed_experts": {
+  "bytes_per_layer": 1610612736,
+  "experts_per_layer": 256,
+  "layers": 40,
+  "topk": 8
+ },
+ "schema": "weight-audit-v2",
+ "shards": 33,
+ "tensors": 1466,
+ "total_bytes": 113646523896,
+ "total_params": 56823261843,
+ "tp2_comm": {
+  "all_layers_bytes": 327680,
+  "head_gather_bytes": 248320,
+  "per_layer_bytes": 8192,
+  "ple_gather_bytes": 2048,
+  "total_bytes": 578048
+ },
+ "weights_dir": "/public/home/ac9nhstknb/qwen4_vllm/model_qwen4_exp"
+}

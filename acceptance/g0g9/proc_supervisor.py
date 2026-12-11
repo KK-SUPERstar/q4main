@@ -29,6 +29,37 @@ from dataclasses import asdict, dataclass, field
 TIMEOUT_GRACE_S = 5.0
 POLL_INTERVAL_S = 0.05
 TAIL_BYTES = 8000
+# A child that is crashing is not a child that is hung. After SIGTERM we give it
+# TIMEOUT_GRACE_S to leave on its own; if it is still there we look at whether
+# it is making progress before escalating. A core-dumping process burns CPU, a
+# deadlocked one does not - and killing the former replaces the real fault (SEGV,
+# observed as signal 11) with our SIGKILL (signal 9), which is exactly the
+# mis-attribution this supervisor exists to avoid.
+EXIT_GRACE_S = 30.0
+IDLE_SAMPLES = 20  # 20 x POLL_INTERVAL_S with no cpu movement = dead in place
+CORE_DUMP_LIMIT_S = 180.0  # a stuck dump target must not hold the slot forever
+BUSY_CPU_S = 0.02
+CLOCK_TICKS = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
+
+
+def _proc_stat(pid):
+    """(state, cpu_seconds) from /proc/<pid>/stat, or (None, None).
+
+    Read directly rather than trusting Popen.poll: a zombie is "exited" for our
+    purposes but still occupies the pid, and treating it as alive is how an
+    escalation ends up signalling something that is already gone.
+    """
+    try:
+        with open(f"/proc/{pid}/stat", "rb") as f:
+            data = f.read().decode("utf-8", "replace")
+    except OSError:
+        return None, None
+    fields = data[data.rfind(")") + 2:].split()
+    if len(fields) < 13:
+        return None, None
+    state = fields[0]
+    utime, stime = int(fields[11]), int(fields[12])
+    return state, (utime + stime) / CLOCK_TICKS
 
 
 @dataclass
@@ -48,10 +79,21 @@ class ExitInfo:
     exited_via_handler: bool = False
     stderr_tail: str = ""
     snapshot_path: str | None = None
+    # Did we kill it, and on what evidence? A test that expects a child's own
+    # fatal signal must be able to see that our SIGKILL is not what ended it.
+    escalated: bool = False
+    escalation_reason: str = ""
+    state_before_kill: str | None = None
+    cpu_delta_s: float | None = None
     notes: dict = field(default_factory=dict)
 
     def as_dict(self):
         return asdict(self)
+
+    @property
+    def killed_by_supervisor(self) -> bool:
+        """True when the observed signal is ours, not the child's fault."""
+        return self.escalated or self.terminated_by.startswith("supervisor")
 
     @property
     def ok(self) -> bool:
@@ -60,7 +102,24 @@ class ExitInfo:
     @property
     def own_fault(self) -> bool:
         """True when the child died of its own accord, not our cleanup."""
-        return self.terminated_by == "child"
+        return self.terminated_by.startswith("child")
+
+
+def _core_dumping(pid):
+    """True while the kernel is writing this process's core file.
+
+    A process in the middle of a core dump looks idle: user cpu stops, and it
+    sleeps on the dump target. Killing it there would replace the fault we are
+    trying to record (signal 11) with our own signal 9.
+    """
+    try:
+        with open(f"/proc/{pid}/status") as f:
+            for line in f:
+                if line.startswith("CoreDumping:"):
+                    return line.split()[1] == "1"
+    except OSError:
+        return False
+    return False
 
 
 def _read_cmdline(pid):
@@ -185,11 +244,119 @@ class SupervisedProcess:
         except (ProcessLookupError, PermissionError, OSError):
             return False
 
+    def _escalate(self):
+        """Ask the child to leave, then decide whether killing it is warranted.
+
+        The distinction matters for the record: "the child died of its own
+        fault after we asked it to leave" and "we killed it" are different
+        findings, and the second must never be written down as the first.
+        """
+        info = {"escalated": False, "reason": "", "state": None,
+                "cpu_delta": None, "ended_by": None}
+        if not self._group_signal(signal.SIGTERM) and self.proc.poll() is None:
+            # No process group to signal (already reaped, or not a leader):
+            # address the pid so a timeout still terminates something.
+            try:
+                self.proc.send_signal(signal.SIGTERM)
+            except (ProcessLookupError, OSError):
+                pass
+        pid = self.proc.pid
+        _, cpu0 = _proc_stat(pid)
+        grace_end = time.monotonic() + TIMEOUT_GRACE_S
+        while time.monotonic() < grace_end and self.proc.poll() is None:
+            time.sleep(POLL_INTERVAL_S)
+        if self.proc.poll() is not None:
+            rc = self.proc.returncode
+            # A child that traps SIGTERM leaves through its handler and exits
+            # 128+15 instead of dying of the signal.
+            if rc in (-signal.SIGTERM, 128 + signal.SIGTERM):
+                info["reason"] = "exited on SIGTERM"
+                info["ended_by"] = "sigterm"
+            else:
+                # It left during the polite window, but not because of us:
+                # the exit status says which signal actually ended it.
+                info["reason"] = f"died on its own during grace (rc={rc})"
+                info["ended_by"] = "self"
+            return info
+
+        state, cpu1 = _proc_stat(pid)
+        info["state"] = state
+        if cpu0 is not None and cpu1 is not None:
+            info["cpu_delta"] = round(cpu1 - cpu0, 3)
+        if state in ("Z", "X"):
+            info["reason"] = f"already gone (state {state}); not signalling"
+            info["ended_by"] = "self"
+            return info
+
+        # Still alive after the polite window. It may be dying slowly - a core
+        # dump of a large process is minutes of work - so keep waiting while it
+        # makes progress, and only kill when the evidence says nothing is
+        # happening any more.
+        idle_samples = 0
+        last_cpu = cpu1
+        wait_end = time.monotonic() + EXIT_GRACE_S
+        dump_deadline = None
+        dump_started = None
+        while self.proc.poll() is None:
+            now = time.monotonic()
+            if _core_dumping(pid):
+                # It faulted and the kernel is writing its core. The fault is
+                # the evidence we are here for; a hung dump target is not a
+                # reason to overwrite signal 11 with our own SIGKILL.
+                info["core_dump"] = True
+                if dump_started is None:
+                    dump_started = now
+                    dump_deadline = now + CORE_DUMP_LIMIT_S
+                if now > dump_deadline:
+                    break
+                time.sleep(POLL_INTERVAL_S)
+                continue
+            if now > wait_end:
+                break
+            time.sleep(POLL_INTERVAL_S)
+            st, cpu = _proc_stat(pid)
+            if st in ("Z", "X"):
+                break
+            if cpu is None or last_cpu is None:
+                idle_samples = 0
+                continue
+            delta = cpu - last_cpu
+            last_cpu = cpu
+            if delta > BUSY_CPU_S:
+                idle_samples = 0
+            elif st == "D":
+                # Blocked in the kernel is not the same as idle.
+                idle_samples = 0
+            else:
+                idle_samples += 1
+            if idle_samples >= IDLE_SAMPLES:
+                break
+        if dump_started is not None:
+            info["core_dump_s"] = round(time.monotonic() - dump_started, 3)
+        if self.proc.poll() is not None:
+            info["reason"] = f"was exiting (cpu +{info['cpu_delta']}s); waited"
+            info["ended_by"] = "self"
+            return info
+        if state in ("Z", "X"):
+            info["reason"] = f"exited while waiting (state {state})"
+            info["ended_by"] = "self"
+            return info
+        info["escalated"] = True
+        info["ended_by"] = "kill"
+        if info["cpu_delta"] and info["cpu_delta"] > BUSY_CPU_S:
+            info["reason"] = (f"alive past extended grace but still burning "
+                              f"cpu (+{info['cpu_delta']}s)")
+        else:
+            info["reason"] = f"hung (state {state}, cpu +{info['cpu_delta']}s)"
+        self._group_signal(signal.SIGKILL)
+        return info
+
     def wait(self):
         if self.proc is None:
             raise RuntimeError("start() first")
         timed_out = self._timed_out
         terminated_by = "child"
+        escalation = None
         deadline = None if not self.timeout else self.started_at + self.timeout
 
         while True:
@@ -200,18 +367,24 @@ class SupervisedProcess:
                 timed_out = True
                 self._timed_out = True
                 terminated_by = "supervisor:timeout"
-                self._group_signal(signal.SIGTERM)
-                grace_end = time.monotonic() + TIMEOUT_GRACE_S
-                while time.monotonic() < grace_end and self.proc.poll() is None:
-                    time.sleep(POLL_INTERVAL_S)
-                if self.proc.poll() is None:
-                    self._group_signal(signal.SIGKILL)
+                escalation = self._escalate()
                 rc = self.proc.wait()
                 break
             time.sleep(POLL_INTERVAL_S)
 
         if timed_out:
-            terminated_by = "supervisor:timeout"
+            # A timeout that we then killed for is ours; a timeout during which
+            # the child died of its own signal is still the child's fault, and
+            # the record must not blur the two.
+            mode = (escalation or {}).get("ended_by")
+            if mode == "kill":
+                terminated_by = "supervisor:timeout-kill"
+            elif mode == "sigterm":
+                terminated_by = "supervisor:timeout-term"
+            elif mode == "self":
+                terminated_by = "child:after-timeout"
+            else:
+                terminated_by = "supervisor:timeout"
 
         duration = time.monotonic() - self.started_at
         for t in self._threads:
@@ -276,6 +449,10 @@ class SupervisedProcess:
             exited_via_handler=exited_via_handler,
             stderr_tail=stderr_tail[-2000:],
             snapshot_path=self.snapshot_path,
+            escalated=bool(escalation and escalation["escalated"]),
+            escalation_reason=(escalation or {}).get("reason", ""),
+            state_before_kill=(escalation or {}).get("state"),
+            cpu_delta_s=(escalation or {}).get("cpu_delta"),
         )
         if self._snapshot_note:
             info.notes["snapshot"] = self._snapshot_note

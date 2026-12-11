@@ -75,7 +75,9 @@ def test_timeout_is_attributed_to_supervisor(tmp_path):
     info = run(tmp_path, "hang", timeout=1.5)
     assert info.timed_out
     assert info.exit_kind == "timeout"
-    assert info.terminated_by == "supervisor:timeout"
+    # a timeout we had to kill for records how it ended; the prefix is what
+    # "the supervisor ended this" means
+    assert info.terminated_by.startswith("supervisor:timeout")
 
 
 def test_die_during_leaves_snapshot(tmp_path):
