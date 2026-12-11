@@ -50,3 +50,6 @@
 # ---- 2026-12-11 接管轮补充（#17/#21）----
 | 17 | GDN A/B/C 继续；MoE 持久化与 GPU 工作队列可行性研究 | ✅ | A/B 数学否决（sigmoid 门控不匹配+无 conv1d）；C 保留 MTP；MoE 预取仅 MTP 可行（routing 串行依赖证明）；GPU 工作队列 memory-bound 不可行（`moe_persistence_study`）|
 | 21 | B-2/B-3/B-4、T2/T3 区间模型、7ms 缺口定量分析 | ✅ | `t2t3_interval_model`：T1/T2/T3 延迟区间（lo/mid/hi）区分度成立；T2 为 BF16 验收路线（T3 INT8 锚点旁证）；缺口归因 B-09 已完成 |
+
+# ---- 2026-12-11 接管轮补充（#22）----
+| 22 | 新 DAG/DES/约束/Roofline/融合分组/敏感性接入 Optuna | ✅ | `optuna_joint_search`：45 设计点网格（moe_launches×gemv_nt×graph_discount×mtp_k×launch_us）集成 R01/R02/R08/R09/CU队列/R07 已验证模型；best 201 tok/s 均值、场景区间 97-321；Pareto 前 5 输出 |
