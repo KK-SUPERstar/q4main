@@ -1,0 +1,87 @@
+{
+ "schema": "joint-sim-v1",
+ "base": {
+  "launch_ms": 4.152,
+  "weight_ms": 3.1376,
+  "elem_ms": 0.3,
+  "other_ms": 0.33
+ },
+ "family": {
+  "gdn": 780,
+  "qsa": 250,
+  "head": 8
+ },
+ "launch_us_now": 4.0,
+ "graph_host_share": 0.6,
+ "rule": "fusion \u51cf\u6b21\u6570 -> persistent \u5f52\u96f6 -> graph \u53ea\u538b\u5269\u4f59\u5355\u6b21\u6210\u672c\uff1b\u4e09\u8005\u4e0d\u53ef\u76f8\u52a0",
+ "rows": [
+  {
+   "scheme": "S0_\u73b0\u72b6",
+   "launches": 1038,
+   "per_us": 4.0,
+   "launch_ms": 4.152,
+   "total_ms": 7.92,
+   "tok_s": 126.27,
+   "launch_saved_ms": 0.0
+  },
+  {
+   "scheme": "A_\u9010\u5143\u7d20\u878d\u5408",
+   "launches": 798,
+   "per_us": 4.0,
+   "launch_ms": 3.192,
+   "total_ms": 6.96,
+   "tok_s": 143.69,
+   "launch_saved_ms": 0.96
+  },
+  {
+   "scheme": "B_\u72b6\u6001\u66f4\u65b0+\u8f93\u51fa\u878d\u5408",
+   "launches": 618,
+   "per_us": 4.0,
+   "launch_ms": 2.472,
+   "total_ms": 6.24,
+   "tok_s": 160.27,
+   "launch_saved_ms": 1.68
+  },
+  {
+   "scheme": "C_\u5355\u5c42\u591a\u9636\u6bb5\u6301\u4e45\u5316",
+   "launches": 288,
+   "per_us": 4.0,
+   "launch_ms": 1.352,
+   "total_ms": 5.12,
+   "tok_s": 195.33,
+   "launch_saved_ms": 2.8
+  },
+  {
+   "scheme": "B+Graph",
+   "launches": 618,
+   "per_us": 3.04,
+   "launch_ms": 1.879,
+   "total_ms": 5.646,
+   "tok_s": 177.11,
+   "launch_saved_ms": 2.273
+  },
+  {
+   "scheme": "C+Graph",
+   "launches": 288,
+   "per_us": 3.04,
+   "launch_ms": 1.076,
+   "total_ms": 4.843,
+   "tok_s": 206.48,
+   "launch_saved_ms": 3.076
+  },
+  {
+   "scheme": "C+Graph(0.6)",
+   "launches": 288,
+   "per_us": 2.56,
+   "launch_ms": 0.937,
+   "total_ms": 4.705,
+   "tok_s": 212.55,
+   "launch_saved_ms": 3.215
+  }
+ ],
+ "unmeasured": [
+  "graph \u4e3b\u673a\u63d0\u4ea4\u5360\u6bd4",
+  "\u6301\u4e45\u5316\u540c\u6b65/\u8c03\u5ea6\u5f00\u9500",
+  "\u8de8\u5c42\u4f9d\u8d56\u662f\u5426\u5141\u8bb8"
+ ]
+}

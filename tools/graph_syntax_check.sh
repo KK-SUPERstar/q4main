@@ -8,7 +8,7 @@ CXX=$DTK/aillvm/bin/clang-18
 INC="-I$DTK/hip/include -I$DTK/include -Iops/gfx936/include"
 for std in c++17 c++20; do
   echo "== $std =="
-  $CXX -std=$std --offload-arch=gfx936 -fsyntax-only -x hip -nogpuinc -D__HIP_PLATFORM_AMD__ $INC ops/gfx936/include/q4/decode_graph.hpp \
+  $CXX -std=$std --offload-arch=gfx936 -fsyntax-only -x hip -nogpuinc -I/public/software/compiler/dtk-26.04/aillvm/lib/clang/18 -D__HIP_PLATFORM_AMD__ $INC ops/gfx936/include/q4/decode_graph.hpp \
     && echo "SYNTAX_OK $std" || echo "SYNTAX_FAIL $std"
 done
 echo "== api probe (hipGraphInstantiate 签名与 capture mode 枚举) =="
