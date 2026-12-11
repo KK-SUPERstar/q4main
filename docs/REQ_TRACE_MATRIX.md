@@ -13,11 +13,11 @@
 | R04 自动融合分组/张量活跃分析/融合 Kernel | hc 三合一、SwiGLU、GDN conv+scan（手工分组） | q4_hc_gemv.hip、q4_moe_bf16_grouped.hip、q4_gdn_conv_scan.hip | bf1dcab/918e197/d269fb4/17361e2 | 差分 ALL_PASS、资源审计、离线编译 rc=0 | 自动融合求解（CP-SAT）、Sampling 融合 | CPU 已验证（真机待验） |
 | R05 MoE/GDN/GPU 路由及任务队列持久化 | GDN A/B/B16/C 四级 + conv_scan | q4gdn_fused_api.hip、q4_gdn_conv_scan.hip | 3f7ea68/9637289 | 占用表、T 步位一致 | MoE/GPU 工作队列持久化可行性（整改#17） | CPU 已验证 |
 | R06 M=1/小M/大M 独立后端及负载均衡 | moe_grouped_bf16（M1/2/4）+ down_premult + q4_gemv_bf16 | q4_moe_bf16_grouped.hip、q4_gemv_bf16.hip | 8004f51 | 差分 ALL_PASS、乱序不变 0.0 | 生产 Dispatch 接线、真实路由分布（整改#18） | CPU 已验证 |
-| R07 通信计算流水线/分块归约/合法重叠求解 | 串行模型下重叠=0；comm_overlap 参数 | joint_sim.py、bw1000.py | a70aabe | — | 通信分块、双 Rank 调度、CP-SAT 重叠求解（整改#5/17） | 未做 |
-| R08 区间图着色/内存复用/状态池管理 | KV 容量计算（291,294 token）+ 0.92 预算 | acceptance/g0g9/vram_*.py | 2ec4393 段 | 准入 7/17 | 生命周期分析器+复用求解器（整改#19） | 仿真预测 |
-| R09 自适应 MTP/状态回滚/净吞吐优化 | 接受率与收益模型 v1/v2 + 盈亏平衡 | mtp_model.py、mtp_model_v2.py、joint_sim.py | d418936/a70aabe | a*=20.40%（T=4.843ms） | 自适应控制器、KV/GDN/PLE 联合回滚验证（整改#20） | 仿真预测 |
-| R10 p50/p99/显存/吞吐/鲁棒多目标 | 敏感度 + b13 万轮（已饱和） | b13_search.py、b13_study_v2.db | a135ef3 等 | 10000/10000，top5 全同 | 新 DAG/DES 接入 Optuna、鲁棒目标（整改#22/23/24） | 仿真预测 |
-| R11 数学求解/形式化约束/自动化反例库 | 自研列表调度/64 点穷举 + 本轮补齐成熟工具 | acceptance/math/*、vendor/wheels、counterexamples/ | 19192f8 | Z3/CP-SAT/SALib/SciPy/Hypothesis 冒烟全 PASS | 求解器驱动设计（非仅分析）、反例库持续扩充 | CPU 已验证（工具链） |
+| R07 通信计算流水线/分块归约/合法重叠求解 | 通信项量化（AR 2.4ms+a2a 1.2ms）+ CP-SAT S2 重叠调度 + SimPy 双 Rank | budget_v3.py、cp_sat_schedule.py、simpy_tp2.py | a1744ec | S2 分层求解 OPTIMAL：串行 7.04/5.84→重叠 6.44/5.24ms（F_748/g40）；无重叠损失 11~22 tok/s | 分块归约实现、真机双 Rank 验证 | 仿真预测 |
+| R08 区间图着色/内存复用/状态池管理 | CP-SAT 复用求解器（OPTIMAL）+ KV 池核算 | mem_reuse.py/.json、vram_admission.json | a1744ec | 静态 2.06→复用 0.99 MiB；余量 5.92 GiB→单序列 310,117 token | 全张量生命周期分析、真机池核验 | CPU 已验证（求解器） |
+| R09 自适应 MTP/状态回滚/净吞吐优化 | E[N]=Σa^i 修正模型 + a* 表 + 控制器初版 | mtp_model_v3.py、cfgdn_semantics.py | a1744ec | a* k=4: 0.384/0.431/0.461；控制器 241.45 vs 固定 231.64 | KV/GDN/PLE 联合回滚真机验证（整改#20） | 仿真预测（控制器 CPU 已验证） |
+| R10 p50/p99/显存/吞吐/鲁棒多目标 | B13 v3 三基线 + joint Optuna + Sobol 9 参数 | baselines_v3、arch_model_v3、sobol_arch | a1744ec | CP-SAT OPTIMAL 748 与解析互证；主导项 launch_us 0.452 | 新 DAG/DES 接入 Optuna、鲁棒目标（整改#22/23/24） | 仿真预测 |
+| R11 数学求解/形式化约束/自动化反例库 | 生产级实战：Z3 conv_scan 20 证明、CP-SAT OPTIMAL、Sobol、SimPy、Hypothesis 属性 | z3_conv_scan_proof、htest_conv_scan、cp_sat_schedule、sobol_arch、simpy_tp2 | a1744ec | Z3 20/20 PASS；HTest 3 项 PASS；CP-SAT OPTIMAL | 全内核 Shape 验证、求解器驱动设计、反例库扩充 | CPU 已验证（实战） |
 
 ## 总体架构组件
 
@@ -45,5 +45,5 @@
 | 10000 轮搜索 + 饱和检查 | 已完成：10000/10000、top5 一致、搜索饱和 |
 | 数学软件离线 wheel + 依赖哈希 | 完成：vendor/wheels/SHA256SUMS（17 个） |
 | 自动化反例数据库 | 已建：counterexamples/（0001/0002） |
-| 每项优化真机 Benchmark | 定义于 v2 §7（G0-G9），硬件待验证 |
+| 每项优化真机 Benchmark | 定义于 v2 §7（G0-G9），硬件待验证；664.8 GB/s 仅必要条件，非单独判据 |
 | 全局 LEDGER 任务继承 | 完成：MASTER_TASK_LEDGER + RECTIFICATION_LEDGER |
