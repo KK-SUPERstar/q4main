@@ -1,0 +1,34 @@
+{
+ "T1": {
+  "y_rel": 6.597749142566902e-16,
+  "S_rel": 4.440989012495795e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "T8": {
+  "y_rel": 5.619018212338035e-16,
+  "S_rel": 8.226462280895526e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "T32": {
+  "y_rel": 5.491166366989736e-16,
+  "S_rel": 6.597769196648469e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "stability_T256": {
+  "S_fro": 4.993631461074764,
+  "S_max": 0.20020362717140613,
+  "y_finite": true,
+  "S_finite": true
+ },
+ "stability_T1024": {
+  "S_fro": 5.043790885168073,
+  "S_max": 0.33059995166552386,
+  "y_finite": true,
+  "S_finite": true
+ },
+ "bf16_state_T32_rel": 0.000615,
+ "ALL_PASS": true
+}

@@ -1,0 +1,43 @@
+# R08 GDN conv1d+scan 融合内核 — 资源与差分审计 (2026-12-11)
+## 编译
+hipcc gfx936 -O3 rc=0, lib=release/lib_gfx936/libq4gdncs.so
+## 逐 kernel 资源（--save-temps, 6 个实例 = 3 dtype x 2 VPERK）
+VGPR 128 / SGPR 48-52 / LDS(group) 1280 B / private_segment 116-140 B / scratch 访问 0 条
+说明：private_segment 为编译器元数据保留，汇编中 scratch_load/store 计数为 0，无实际溢出访问。
+## v1 对比（已废弃）
+v1: VGPR 256(打满) / private 256-260 B / 128 线程每线程整行 128 float -> 溢出，废弃
+## CPU 差分（fp64 复刻，非 GPU 实测）
+{
+ "T1": {
+  "y_rel": 6.597749142566902e-16,
+  "S_rel": 4.440989012495795e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "T8": {
+  "y_rel": 5.619018212338035e-16,
+  "S_rel": 8.226462280895526e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "T32": {
+  "y_rel": 5.491166366989736e-16,
+  "S_rel": 6.597769196648469e-17,
+  "conv_state_abs": 0.0,
+  "finite": true
+ },
+ "stability_T256": {
+  "S_fro": 4.993631461074764,
+  "S_max": 0.20020362717140613,
+  "y_finite": true,
+  "S_finite": true
+ },
+ "stability_T1024": {
+  "S_fro": 5.043790885168073,
+  "S_max": 0.33059995166552386,
+  "y_finite": true,
+  "S_finite": true
+ },
+ "bf16_state_T32_rel": 0.000615,
+ "ALL_PASS": true
+}
