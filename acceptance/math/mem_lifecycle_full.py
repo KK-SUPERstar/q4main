@@ -45,9 +45,9 @@ def buffers() -> list[dict]:
         # HC 中间
         {"name": "hc_block_input", "bytes": 2048 * 512 * 2, "start": 0.05,
          "end": 0.95, "class": "temp"},
-        # QSA KV（计入 KV 预算，此处单列）
-        {"name": "qsa_kv", "bytes": 0.4 * 2**30, "start": 0, "end": 1,
-         "class": "resident"},
+        # QSA KV：已包含在 KV 预算 5.556 GiB 内（台账 E 节口径），不重复计入
+        # {"name": "qsa_kv", "bytes": 0.4 * 2**30, "start": 0, "end": 1,
+        #  "class": "resident"},
         # launch 临时（旧求解器排除——本轮纳入）
         {"name": "x_view", "bytes": 2048 * 2, "start": 0.0, "end": 0.2,
          "class": "launch_temp"},
@@ -108,21 +108,21 @@ def solve(bufs: list[dict]) -> dict:
         },
         "resident_gib": round(resident / 2**30, 4),
         "graph_pool": "UNKNOWN (excluded from admission per v3 contract)",
+        # 0.92 准入预算口径（原始决策）：vLLM 请求 63.984*0.92=58.865 GiB
         "admission_view": {
             "card_gib": 63.984,
+            "utilization": 0.92,
+            "admission_budget_gib": 58.865,
             "weights_gib": 52.921,
+            "kv_budget_gib": 5.556,   # 已含 QSA KV（台账 E 节）
             "state_gib": round(sum(b["bytes"] for b in bufs
                                    if b["class"] == "resident" and
                                    b["name"] in ("gdn_state", "conv_state"))
                              / 2**30, 4),
-            "kv_budget_gib": 5.556,
-            "temp_headroom_gib": round(
-                63.984 - 52.921 - 5.556 - sum(b["bytes"] for b in bufs
-                    if b["class"] == "resident" and b["name"] in
-                    ("gdn_state", "conv_state")) / 2**30, 4),
-            "sweep_peak_fits": peak < 63.984 * 2**30,
-            "headroom_for_graph_pool_gib": round(
-                63.984 - peak / 2**30, 4),
+            "sweep_peak_gib": round(peak / 2**30, 4),
+            "fits_admission": peak / 2**30 < 58.865,
+            "graph_pool_budget_gib": round(58.865 - peak / 2**30, 4),
+            "note": "Graph pool UNKNOWN 单列预算（不物理容量替代准入）",
         },
     }
 
