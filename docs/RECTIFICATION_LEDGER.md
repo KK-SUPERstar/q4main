@@ -35,3 +35,11 @@
 | 28 | 10000 轮结果、搜索饱和分析、独立真机 Benchmark、17 项准入 | 🔄 | 万轮饱和✅（10000/10000、top5 全同）；Benchmark 定义 v2 §7；准入 7/17 硬件待验 |
 | 29 | 0.92/0.95、固定 ABI、BF16 精度、TP2、API 兼容；禁虚拟登记/静默降级 | ✅ | v2 §6.1-6.5 |
 | 30 | main 提交 v2 + 继续实际研发（不只改文档） | ✅ | 本轮：`19192f8`（模型修正+工具链）、v2 三文档提交、后续 P2 继续 |
+
+# ---- 2026-12-11 接管轮整改更新（commit 证据）----
+| 1 | R01 DAG 建模粒度重审计 | ✅ | `18e3664` 分层 DAG（L1 张量 361 节点/最长链 301=83.4%、L2 专家 top-8 展开、L3 双 Rank 1522 节点+80 AllReduce 边）；串行主导复证 |
+| 2 | R02 逐层逐算子 Roofline | ✅ | `bc4af22` 8 算子类全覆盖（moe_routed/shared、dense、lm_head、GDN state、elem、QSA）；每卡读取闭合 3.302 GB；全 memory-bound |
+| 15 | Decode Dispatcher/静态执行计划/ModelRunner 接线 | ✅ | `a88fd80`+`d58d329`+`11b4b9b` 静态计划（full 6 步/linear 5 步）、custom op 图可捕获接线、自定义内核预算 321 |
+| 18 | BF16 MoE GEMM/Decode GEMV 研究或实现 | ✅ | `5bd0811`（MoE 间接索引内核+CPU 差分+Z3）、`42f2a06`（GEMV NT 内核+lm_head patch）；QSA/PLE/Engram/Sampling 继续排程 |
+| 19 | 张量生命周期分析器/区间图着色/复用求解器 | ✅ | `ae5480e` 14 缓冲类（含 launch 临时）扫描线峰值 58.97 GiB ＜ 63.98；CP-SAT OPTIMAL 65 约束；Graph pool 余量 5.01 GiB |
+| 20 | R09 自适应 MTP 控制器 + 提交/回滚验证 | ✅（CPU 仿真） | `e842a91` EWMA+边际+滞回+骤降回滚；a=0.7→oracle 98.8%、a=0.9→99.4%；真机回滚验证排真机 |
