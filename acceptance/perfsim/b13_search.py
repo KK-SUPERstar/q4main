@@ -75,6 +75,16 @@ FUSION_LAUNCH_ELIMINATED = {
 BK_BW_FACTOR = {32: 1.06, 64: 1.03, 128: 1.00, 256: 0.97}
 WAVE_BW_FACTOR = {4: 1.05, 8: 1.00, 16: 0.95}
 
+# 真实权重流（acceptance/perfsim/weight_audit.json，33 分片实测）：
+#   每卡每步 3.095 GiB = 3.3236e9 B（专家 960 + 稠密 1724.5 + lm_head 485 MiB）
+WEIGHT_BYTES_PER_RANK = 3324_000_000
+# 实测带宽锚点：lm_head gemv N=248320 K=2048 -> 1059.4 GB/s（FREEZE_20261210）
+REF_BW_GBPS = 1059.4
+# MoE 在权重流中的占比：专家 960 MiB / 3169 MiB
+MOE_SHARE_OF_STREAM = 960.0 / 3169.5
+# T2 Triton 相对参考核的效率（中性，1.0 = 无额外增益或损失）
+T2_TRITON_EFFICIENCY = 1.0
+
 # 典型档基线（B12 predictions.md：88.08 tok/s，11.354 ms），仅作对照锚点。
 TYPICAL_BASELINE_TOK_S = 88.08
 TYPICAL_BASELINE_MS = 11.354
@@ -190,26 +200,34 @@ def evaluate(p: dict) -> dict:
     if p["lds"] == "double":
         bw_gain *= 0.98
 
-    # MoE 三档耗时（基准权重流拆分：MoE 2.3488，其余 2.9045 ms）
-    moe_w_ms = 2.3488
-    other_w_ms = sm.BASE_WEIGHT_MS - moe_w_ms
+    # ---- 权重流：按真实读取字节核算，不再按“MoE 2.3488 + 其余”拆 ----
+    # 每卡每步读取量来自 weight_audit.json（33 分片实测形状），不是估的：
+    #   专家 960 MiB + 稠密 1724.5 MiB + lm_head 485 MiB = 3.095 GiB/卡
+    # 参考带宽取实测 lm_head gemv 1059.4 GB/s；块/wave/LDS 等参数通过 bw_gain
+    # 在参考值上做减分（≤1.0），不制造超过实测上限的加速。
+    ref_bytes = WEIGHT_BYTES_PER_RANK
+    t_weight_ref = ref_bytes / (REF_BW_GBPS * 1e9) * 1000.0     # 参考带宽下的毫秒
+    t_weight = t_weight_ref / bw_gain
+    t_moe = t_weight * MOE_SHARE_OF_STREAM
     moe_impl = p["moe_impl"]
     moe_counted_gain = True
     if moe_impl == "T1_dumma":
-        t_moe = moe_w_ms / sm.T1_OCCUPANCY_DISCOUNT * bw_gain
+        # 自研 DUMMA：无真机 µs 锚点，按占用率折扣给 MoE 段加罚（解析推算）
+        t_moe = t_moe / sm.T1_OCCUPANCY_DISCOUNT
+        t_weight = t_weight - t_weight * MOE_SHARE_OF_STREAM + t_moe
         moe_note = "T1 自研 DUMMA；无真机 µs 实测，占用率折扣为解析推算"
     elif moe_impl == "T3_boltops":
-        t_moe = sm.T3_MOE_US_PER_CALL * 40 / 1000.0  # 实测锚点（INT8 权重 + BF16 激活）
-        moe_note = ("T3 BoltOPs 官方实测锚点：INT8 权重 + BF16 激活；"
-                    "纯 BF16 权重未实测，折算见 dtype 审计（推定 ×1.3~1.5，非实测）")
+        # BoltOPs 官方 106µs@M=4 是 INT8 权重锚点，只在 dtype_audit 里作旁证，
+        # 不作为 BF16 主模型的输入（用户口径：INT8 不得当 BF16 实测）。
+        moe_note = ("T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，"
+                    "官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入")
     else:
-        # T2 Triton：生产调用待接线；中性带宽因子，性能收益不计入已落地。
-        t_moe = moe_w_ms * bw_gain
+        t_moe = t_moe / T2_TRITON_EFFICIENCY
+        t_weight = t_weight - t_weight * MOE_SHARE_OF_STREAM + t_moe
         moe_counted_gain = False
         moe_note = ("T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；"
                     "本项性能收益不计入已落地收益")
 
-    t_weight = t_moe + other_w_ms * bw_gain
     t_mtp = 4.0 * (p["mtp_drafts"] / 3.0)  # 单列，不计入生成速度
 
     t_total = t_launch + t_comm + t_weight + sm.BASE_ELEM_MS + sm.BASE_OTHER_MS
@@ -282,14 +300,57 @@ def build_study(storage: str, study_name: str, seed: int) -> optuna.Study:
     )
 
 
+def collect_rows(study) -> list[dict]:
+    """Rebuild the ledger from the persisted study.
+
+    The previous version counted only the rows produced by the current process,
+    so a resume run that added nothing (or only a few trials) rewrote the
+    frontier with that subset - a frontier of a subset is not the frontier.
+    evaluate() is deterministic, so every trial's row can be recomputed from its
+    stored params.
+    """
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for t in study.get_trials(deepcopy=False):
+        if not t.params:
+            continue
+        h = _param_hash(t.params)
+        if h in seen:
+            continue
+        seen.add(h)
+        rows.append(evaluate(dict(t.params)))
+    return rows
+
+
+def pareto_front(rows: list[dict]) -> list[dict]:
+    """Non-dominated set over (latency, activation memory), both minimised."""
+    front: list[dict] = []
+    for row in rows:
+        dominated = False
+        for q in rows:
+            if q is row:
+                continue
+            if (q["theory_ms"] <= row["theory_ms"]
+                    and q["activation_gib"] <= row["activation_gib"]
+                    and (q["theory_ms"] < row["theory_ms"]
+                         or q["activation_gib"] < row["activation_gib"])):
+                dominated = True
+                break
+        if not dominated:
+            front.append(row)
+    front.sort(key=lambda r: r["theory_ms"])
+    return front
+
+
 def run_search(n_trials: int, storage: str, study_name: str, seed: int,
                results_out: str, pareto_out: str) -> dict:
     study = build_study(storage, study_name, seed)
 
     seen_hashes: set[str] = set()
-    # 断点续跑：载入已完成 trial 的参数哈希去重。
+    # 断点续跑：被剪枝的 trial 也带 params，只按 COMPLETE 去重会让重复组合在
+    # 每次续跑时重新抽一遍，白白消耗预算。
     for t in study.get_trials(deepcopy=False):
-        if t.state == optuna.trial.TrialState.COMPLETE and t.params:
+        if t.params:
             seen_hashes.add(_param_hash(t.params))
 
     rejected: list[dict] = []
@@ -322,19 +383,19 @@ def run_search(n_trials: int, storage: str, study_name: str, seed: int,
 
     study.optimize(objective, n_trials=n_trials, catch=(optuna.TrialPruned,))
 
-    # 排序与 Pareto 前沿（延迟 vs 激活显存，非支配）
+    # 全量账本：按 study 里所有 trial 重算，断点续跑结果幂等
+    all_rows = collect_rows(study)
+    feasible_rows = [r for r in all_rows if r["feasible"]]
     feasible_rows.sort(key=lambda r: r["theory_ms"])
-    pareto: list[dict] = []
-    for row in feasible_rows:
-        dominated = any(
-            q["theory_ms"] <= row["theory_ms"]
-            and q["activation_gib"] <= row["activation_gib"]
-            and (q["theory_ms"] < row["theory_ms"] or q["activation_gib"] < row["activation_gib"])
-            for q in feasible_rows if q is not row
+    pareto = pareto_front(feasible_rows)
+    # 次目标退化的判据：所有可行解的激活显存一样时，“非支配”只剩最快的那个，
+    # 多目标搜索在这套参数化下没有意义，必须写明而不是当成结论。
+    degenerate = len({round(r["activation_gib"], 6) for r in feasible_rows}) == 1
+    if feasible_rows and not pareto:
+        raise SystemExit(
+            f"frontier is empty with {len(feasible_rows)} feasible rows - "
+            "objective or constraint direction is wrong; refusing to write a bogus frontier"
         )
-        if not dominated:
-            pareto.append(row)
-    pareto.sort(key=lambda r: r["theory_ms"])
 
     best = feasible_rows[0] if feasible_rows else None
     # 已落地可计入候选：剔除生产待接线的 T2 Triton（moe_counted_gain=False）。
@@ -365,9 +426,10 @@ def run_search(n_trials: int, storage: str, study_name: str, seed: int,
             "moe_impl": ["T1_dumma", "T2_triton_hcu", "T3_boltops"],
         },
         "n_trials_total": len(study.get_trials(deepcopy=False)),
+        "n_unique_params": len(all_rows),
         "n_feasible": len(feasible_rows),
-        "n_rejected": len(rejected),
-        "n_duplicate": n_duplicate,
+        "n_rejected": len([r for r in all_rows if not r["feasible"]]),
+        "n_duplicate": len(study.get_trials(deepcopy=False)) - len(all_rows),
         "reject_reason_summary": reason_summary,
         "best": best,
         "best_counted": best_counted,
@@ -388,6 +450,13 @@ def run_search(n_trials: int, storage: str, study_name: str, seed: int,
         "objectives": ["theory_ms (min)", "activation_gib (min)"],
         "frontier_size": len(pareto),
         "frontier": pareto,
+        "degenerate_second_objective": degenerate,
+        "second_objective_note": (
+            "activation_gib 只随 mtp_drafts 变化且 mtp_drafts=0 同时最快最省，"
+            "因此前沿退化为 1 点；延迟排序才是有信息量的结果"
+            if degenerate else "frontier spans distinct memory points"
+        ),
+        "top10": feasible_rows[:10],
     }
 
     with open(results_out, "w") as f:
@@ -396,8 +465,9 @@ def run_search(n_trials: int, storage: str, study_name: str, seed: int,
         json.dump(pareto_doc, f, ensure_ascii=False, indent=2)
 
     print(f"study={study_name} storage={storage}")
-    print(f"trials={results['n_trials_total']} feasible={len(feasible_rows)} "
-          f"rejected={len(rejected)} duplicate={n_duplicate}")
+    print(f"trials={results['n_trials_total']} unique={results['n_unique_params']} "
+          f"feasible={len(feasible_rows)} rejected={results['n_rejected']} "
+          f"duplicate={results['n_duplicate']} frontier={len(pareto)}")
     if best:
         print(f"best: {best['params']} -> {best['theory_tok_s']} tok/s, "
               f"{best['theory_ms']} ms")

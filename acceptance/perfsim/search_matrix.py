@@ -2,9 +2,10 @@
 
 本地先剪枝；重算可走 Slurm 批量（`--gres=none --cpus-per-task=8`，纯 CPU，不占 DCU）。
 显存判据（本仓历史实测/仿真冻结值，不得突破）：
-  - 每卡权重 33.082 GiB（acceptance/reports/b07_model_results.json:383）
-  - 每卡预算 48.208 GiB（acceptance/reports/profile_run_budget.md:27）
-  - 激活/临时张量峰值上限 0.388 GiB（同上 :23）
+  - 每卡权重 52.921 GiB（weight_audit.json v2：33 分片实测，TP2 + PLE vocab-parallel）
+  - 每卡预算 60.781 GiB（0.95 x 63.984 GiB 卡容量；gpu_gate 同口径）
+  - 激活/临时张量峰值上限 0.388 GiB（profile_run 预算，仅激活，不含权重）
+  旧值 33.082 / 48.208 已废止：33.082 漏掉 PLE n-gram 表（38.148 GiB 全表，TP2 后 19.07）。
 
 输出：search_results.json（候选排序 + 淘汰理由）。
 """
@@ -15,8 +16,8 @@ import json
 import sys
 
 # 冻结显存预算（来源见模块 docstring）
-WEIGHTS_PER_CARD_GIB = 33.082
-BUDGET_PER_CARD_GIB = 48.208
+WEIGHTS_PER_CARD_GIB = 52.921
+BUDGET_PER_CARD_GIB = 60.781
 ACTIVATION_CAP_GIB = 0.388
 
 # 基础激活（无 MTP 草稿），GiB；MTP 每个草稿位置额外占用解析估算。
