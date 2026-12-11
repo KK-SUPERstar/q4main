@@ -151,8 +151,11 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   用户给的 12.6% 对应“旧基线 7.8462 + Tv≈0.05”，两口径差在基线与验证代价，不是算错。
   d=2 平衡点 21.4~25.1%，d=3 为 29.4~34.0%。三位置各 0.7 → 2.533 token（与递减假设 2.330 分列）。
 - **B-09b 三机制联合仿真（完成）** `joint_sim.py`：fusion 减次数 → persistent 归零 →
-  graph 只压剩余单次成本，禁止相加。S0 126.27 / A 143.69 / B 160.27 / C 195.33 /
-  B+Graph 177.11 / C+Graph 206.48 / C+Graph(0.6) 212.55 tok/s。
+  graph 只压剩余单次成本，禁止相加。S0 126.27 / A 143.69 / B 160.27 /
+  B+Graph 177.11 tok/s（**有效行**）。
+  ~~C 195.33 / C+Graph 206.48 / C+Graph(0.6) 212.55~~ **已作废（第九段）**：
+  C 的 T 步循环在普通 decode 下 T≡1，跨步摊销为 0，不得计入单 token 预算。
+  取 `joint_sim.json` 的 `invalid_rows` 为准。
   C 已计入 0.2 ms 持久化同步开销；graph 主机提交占比 0.6 为未实测场景参数。
 - **Graph v2（完成，离线可编）** CacheKey 六元组、StepParams 参数改写、
   dirty 状态机 + ack、含 RCCL 时禁单边回退、pool UNKNOWN 不参与准入。
@@ -166,7 +169,7 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   **关键结论：cp_nodes=341 = 全图**，单 token decode 是纯串行链，无兄弟节点可并行；
   comm_stream 开关不改变 makespan（AllReduce 严格在链上）→ 并行/重叠无收益，只能降单点成本。
 - **R02 场景**：每层发射压到 1 → 4.824 ms / 207.31 tok/s；压到 3 → 170.54；6 → 157.64。
-- **R05/R07 DES（完成）** `des_engine.py`：jitter 0/5%/10% 下 p50 7.744~7.755、p99 7.744~7.873 ms。
+- **R05/R04 DES（完成；原误标 R07）** `des_engine.py`：jitter 0/5%/10% 下 p50 7.744~7.755、p99 7.744~7.873 ms。
 - **R10 敏感性（完成）** `sensitivity.py`：Sobol S1 = fusion 0.634 > bw 0.256 > launch_us 0.131 > overlap 0.000；
   ST = fusion 0.687 > launch_us 0.273 > bw 0.270 > overlap 0.068。融合是唯一一阶主导。
 - **R11 约束（完成）** 网格 64 点全可行；LDS≤64 KiB、VGPR≤256。
@@ -250,7 +253,7 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 - 结论：HSACO 缺口关闭。L3 AOT 证据以旧仓 artifacts 目录为准；q4main C++ 内核
   证据以 hsaco_gfx936 目录为准，两套口径在 KERNEL_MAPPING.md 分列，不再交叉计数。
 
-## O. 2026-12-11 第八段（R07 hc 融合生产接线 + up_gate_mix 内核）
+## O. 2026-12-11 第八段（**R04 追加**：hc 融合生产接线 + up_gate_mix 内核；原误标 R07）
 
 - **新内核** `q4_hc_up_gate_mix`（q4_hc_gemv.hip 扩展，离线编译 rc=0）：
   up GEMM + sigmoid + gate_mix 三合一。L[M,256]×W[256,2048]→σ 加权 xn[M,2048]
@@ -327,3 +330,58 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   v1 加勘误头。自研求解工具降级为基线，不宣称与 Z3/CP-SAT 等价。
 - **继续有效**：R01-R11 总纲、P1/P2/P3、17 项准入（仍 7/17）、G0-G9、
   GPU/DCU=0、主 Agent 单线、main 提交、未经授权不启真机。
+
+## S. 2026-12-11 第十二段（GDN C 级适用域审计 + B13 v3 复用新口径）
+
+### P.1 GDN C 级持久化：架构适用域判定（用户提出，已独立复核）
+
+**结论：C 内核不能削减普通单 token 自回归 decode 的发射次数。**
+
+理由：decode 第 t+1 个 token 的 `q/k/v/beta/g` 要等第 t 个 token 走完 40 层 + LM Head +
+Sampling 才存在；一次 launch 跑 T 步时必须预置 T 组输入 → 单 token decode 下 T≡1 →
+跨步摊销恒为 0。`__syncthreads()` 只同步线程块，不构成 GPU 级或双 Rank 级同步。
+
+三方向必须分开计收益（`acceptance/perfsim/cfgdn_semantics.json`）：
+
+| 方向 | 语义 | 结论 |
+|---|---|---|
+| C1 单 token 层内多阶段 | conv+scan 合入同 kernel，层内 12→11 次 | 1038→1008 次，省 0.12 ms，126.27→128.21 tok/s |
+| C2 已知多 token 循环 | MTP verify / prefill 的 T 个 token | k=3,T=4 时 GDN 1440→360，省 4.32 ms/step（a=0.7 折 2.541 ms/token） |
+| C3 完整模型跨 token 设备端 | 需 device-side sampling + 状态回写 | **可行性研究，本轮不实施** |
+
+单 token 无 MTP 的解析上界（B+convscan，12−1=11 次/层）：6.12 ms = 163.41 tok/s（Graph off）。
+
+### P.2 B13 v3：旧万轮冻结 + 新评分函数真跑
+
+- 冻结：`b13_study_v2.db`（10000 trials，best 7.8462 ms / 127.45 tok/s，top5 全同=饱和）
+  状态标 `FROZEN_OLD_SCORING`，**不再作为新生产代码的性能预测**。
+- 新建 `acceptance/perfsim/arch_model_v3.py`：单 token 与新 MTP 两条路径分别评分；
+  变量含 GDN 变体(A/B32/B16/B+conv/C2)、MoE(none/M1/M4)、Graph(off/v3 40%/v3_opt 60%)、
+  QSA 每层发射数、VGPR/LDS/scratch 硬约束（超限 prune）。
+- 实跑 Optuna 600 trial（TPE, seed 20261211），非注释更新。
+
+单 token 预测（解析，launch 4 µs UNMEASURED）：
+
+| GDN | Graph | MoE | 发射数 | total | tok/s |
+|---|---|---|---|---|---|
+| B+conv | v3 40% | M4 | 428 | 4.795 ms | **208.56** |
+| B32/B16 | v3 40% | M4 | 458 | 4.867 ms | 205.47 |
+| B+conv | v3 40% | none | 588 | 5.179 ms | 193.09 |
+| A | v3 40% | M4 | 638 | 5.299 ms | 188.72 |
+
+Optuna best 230.39 tok/s（B+conv / M1 / graph 60% / qsa 18 次每层）——60% 图覆盖属目标档，UNVERIFIED。
+
+MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms 产 3.8 token = 277.56 tok/s，
+盈亏接受率 a*=40.6%；k=3,a=0.7 → 266.99 tok/s，a*=34.3%。**a 未实测，仅参数化。**
+
+### P.3 对目标的影响（诚实口径）
+
+- 200 tok/s **不再依赖 C3**：单 token 路径在 MoE 正式接线 + Graph ≥40% 覆盖时解析可达 205~208。
+- 但 205~208 的前提是两条**尚未接线**：MoE grouped GEMM 进 `FusedMoE`、Graph v3 进 ModelRunner。
+  两者未接前，可宣称的是 P.2 表中 `graph=off` 对应的解析值与已接线实测值。
+- 203/208 这类数字一律标 `PREDICTED`，不进 G0-G9 实测栏。
+
+### P.4 R07 编号归属修正
+
+- R07 = **RCCL 通信优化**（分块归约、双 Rank 调度、合法重叠）——本轮**未启动**，状态 pending。
+- HC 融合（hc_gemv / hc_up_gate_mix）归 **R04 算子融合**；台账 O 段标题与 169 行已改。

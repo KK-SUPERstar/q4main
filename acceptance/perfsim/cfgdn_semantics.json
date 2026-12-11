@@ -1,0 +1,77 @@
+{
+ "launch_us": 4.0,
+ "launch_us_status": "UNMEASURED",
+ "fixed_ms": 3.7676,
+ "directions": {
+  "C1_single_token_intra_layer": {
+   "T": 1,
+   "launch_before": 1038,
+   "launch_after": 1008,
+   "delta_launch": 30,
+   "delta_ms": 0.12,
+   "tok_s_before": 126.27,
+   "tok_s_after": 128.21,
+   "valid_for_single_token": true,
+   "note": "conv1d+scan 合并为一次发射，与 q4_gdn_conv_scan 实现一致；这是 C1 的全部收益"
+  },
+  "C2_known_multi_token_verify": {
+   "k=1": {
+    "T": 2,
+    "gdn_launch_before": 720,
+    "gdn_launch_after": 360,
+    "saved_launch_per_step": 360,
+    "saved_ms_per_step": 1.44,
+    "saved_ms_per_token_at_a07": 0.847,
+    "requires_state_snapshot_rollback": true
+   },
+   "k=2": {
+    "T": 3,
+    "gdn_launch_before": 1080,
+    "gdn_launch_after": 360,
+    "saved_launch_per_step": 720,
+    "saved_ms_per_step": 2.88,
+    "saved_ms_per_token_at_a07": 1.694,
+    "requires_state_snapshot_rollback": true
+   },
+   "k=3": {
+    "T": 4,
+    "gdn_launch_before": 1440,
+    "gdn_launch_after": 360,
+    "saved_launch_per_step": 1080,
+    "saved_ms_per_step": 4.32,
+    "saved_ms_per_token_at_a07": 2.541,
+    "requires_state_snapshot_rollback": true
+   },
+   "k=4": {
+    "T": 5,
+    "gdn_launch_before": 1800,
+    "gdn_launch_after": 360,
+    "saved_launch_per_step": 1440,
+    "saved_ms_per_step": 5.76,
+    "saved_ms_per_token_at_a07": 3.388,
+    "requires_state_snapshot_rollback": true
+   }
+  },
+  "C3_cross_token_device_loop": {
+   "T": ">1 需设备端 sampling",
+   "blocker": "下一 token 的输入依赖 LM head + sampling 结果；sampling 在主机侧完成则 T 必为 1",
+   "status": "可行性研究，不计收益",
+   "requires": [
+    "设备端 argmax/sampling",
+    "全模型持久化或 device-side graph 再入",
+    "KV/GDN/PLE 状态一致性"
+   ]
+  }
+ },
+ "verdict": {
+  "c_countable_in_single_token_decode": false,
+  "reason": "T=1 时 C 级与单步内核等价，跨步摊销恒为 0；v1 joint_sim 的 C/C+Graph 两行作废",
+  "v1_claimed_tok_s_C_graph": 206.48,
+  "v1_claim_invalid": true,
+  "single_token_ceiling_without_C": {
+   "B_plus_convscan_ms": 6.12,
+   "B_plus_convscan_tok_s": 163.41,
+   "note": "单 token 无 MTP 的实际上界（解析，UNMEASURED launch）"
+  }
+ }
+}
