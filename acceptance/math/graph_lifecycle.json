@@ -1,0 +1,19 @@
+{
+ "errors": [],
+ "lifecycle_ok": true,
+ "states": [
+  "idle\u2192capturing\u2192captured\u2192dirty\u2192replaying"
+ ],
+ "cache_key_fields": [
+  "device_addr",
+  "step_params_hash",
+  "kv_layout",
+  "state_layout",
+  "comm_present",
+  "rank"
+ ],
+ "pool": "UNKNOWN excluded from admission (v3 contract)",
+ "unmeasured": [
+  "real capture/replay on hardware"
+ ]
+}
