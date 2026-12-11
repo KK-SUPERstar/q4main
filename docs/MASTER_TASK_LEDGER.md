@@ -175,3 +175,21 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   穷举+闭式边界、Saltelli-Jansen 自研替代，能力差异写入方案文档，未联网安装。
 - **测试套件（完成）** `acceptance/math/test_math_models.py` 10 项全过。
 - **方案文档** `docs/ARCH_OPT_PLAN.md` v1：预算拆解、各路线收益上限、P1-P3 实施计划、不可信项清单。
+
+## K. 2026-12-11 第四段（GDN A/B 生产内核 + 口径纠正）
+
+- **B-15 GDN A 级（完成，离线编译）** `ops/gfx936/lib/q4gdn_fused_api.hip` `q4_gdn_decode_a`：
+  v3 语义 + 输出门 SiLU 就地融合 + per-head decay/beta 只算一次（原每 CTA 重算 4 次）。
+- **B-16 GDN B 级（完成，离线编译）** `q4_gdn_decode_b<4,32>`：state 与 k 常驻寄存器，
+  状态矩阵只写一次（原两次），写流量减半。VGPR 需按函数逐一定位复核（见待办）。
+- **状态误差（CPU，按内核同一顺序复算）** bf16 状态 eps_s = 1.66e-3，
+  128/512/2048 token 分别为 1.657e-3 / 1.651e-3 / 1.656e-3 → **不随生成长度累积**；
+  A/B 运算顺序与参考实现 eps_s = eps_y = 0。注意：状态改 bf16 会改数值路径，
+  属需授权变更，未采纳，仅记录可行性。
+- **发射台账（闭环）** `launch_census.json`：1218 = 30×30(GDN) + 10×31(QSA) + 8(head)；
+  融合 180 = C1 20 + C4 80 + C5 40 + C6 40；逐层规则 GDN 30→26、QSA 31→25；合计 1038。
+- **Graph v3（完成，离线可编）** `DeviceParamBuffer`：固定设备地址 + 每步 1 次 32 B 异步上传，
+  节点 `SetParams` 归零；`abort_epoch` 供 TP2 双 Rank 协调终止。
+- **口径纠正（重要）** 17 项准入当前 7/17 → **剩余 10 项**；此前口头“剩余 14 项”作废。
+- **Kernel 三口径（新增文档）** `docs/KERNEL_MAPPING.md`：源码 / 14 导出 stub / **26 个 hsaco**；
+  历史 27/27 与现存 26 差 1 项，未归因前不得再声明 27/27。
