@@ -1,0 +1,61 @@
+{
+ "real_args_contract": {
+  "key": "[T,Hv,D] bf16",
+  "value": "[T,Hv,D] bf16",
+  "key_cache": "[num_blocks,bs,Hv,D] bf16",
+  "value_cache": "[num_blocks,bs,Hv,D] bf16",
+  "slot_mapping": "[T] int64",
+  "kv_cache_dtype": "str (bf16)",
+  "k_scale": "scalar",
+  "v_scale": "scalar"
+ },
+ "results": {
+  "param_interception": {
+   "key": [
+    4,
+    4,
+    128
+   ],
+   "value": [
+    4,
+    4,
+    128
+   ],
+   "key_cache": [
+    4,
+    16,
+    4,
+    128
+   ],
+   "value_cache": [
+    4,
+    16,
+    4,
+    128
+   ],
+   "slot_mapping": [
+    4
+   ],
+   "arg_count": 8,
+   "matches_real": true
+  },
+  "cpu_reference": {
+   "ok": true,
+   "cache_sum": 65711086
+  },
+  "simulated_device": {
+   "launched": true,
+   "ok": true,
+   "alloc_bytes": 65536
+  },
+  "fallback": {
+   "triggered": true,
+   "fallback_op": "triton_reshape_and_cache_flash",
+   "args_preserved": true,
+   "error": "could not run '_C_cache_ops::reshape_and_cache_flash' with arguments from the 'C",
+   "fallback_ok": true
+  }
+ },
+ "all_pass": true,
+ "level": "functional; triton gfx936 JIT = real-machine"
+}
