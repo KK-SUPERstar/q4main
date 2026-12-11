@@ -1,0 +1,75 @@
+{
+ "callchain_points": [
+  {
+   "point": "model.forward \u2192 layer loop",
+   "file": "python3.10/site-packages/vllm/models/qwen4_exp/amd/model.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "\u751f\u4ea7\u7ed3\u6784"
+  },
+  {
+   "point": "hc_mix (attn_hc.mix)",
+   "file": "python3.10/site-packages/vllm/models/qwen4_exp/amd/hyperconnection.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "try/except \u2192 Triton \u539f\u8def\u5f84"
+  },
+  {
+   "point": "gdn_conv_scan (linear_attn)",
+   "file": "python3.10/site-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "num_tokens==1 \u5b88\u536b \u2192 causal_conv1d + FLA"
+  },
+  {
+   "point": "qsa_attn (full_attn)",
+   "file": "python3.10/site-packages/vllm/models/qwen4_exp/amd/qsa.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "\u751f\u4ea7\u8def\u5f84\uff08\u65e0\u81ea\u5b9a\u4e49\u5185\u6838\uff09"
+  },
+  {
+   "point": "moe_up_gate + moe_down",
+   "file": "python3.10/site-packages/vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "\u5b88\u536b \u2192 torch.ops.q4 \u2192 ctypes \u2192 moe_kernel.apply"
+  },
+  {
+   "point": "hc_gate_mix (mlp_hc)",
+   "file": "python3.10/site-packages/vllm/models/qwen4_exp/amd/hyperconnection.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "try/except \u2192 Triton \u539f\u8def\u5f84"
+  },
+  {
+   "point": "lm_head_gemv (_apply_head)",
+   "file": "python3.10/site-packages/vllm/model_executor/layers/logits_processor.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "\u5b88\u536b \u2192 torch.ops.q4 \u2192 ctypes \u2192 quant_method.apply"
+  },
+  {
+   "point": "custom op \u6ce8\u518c\u8868",
+   "file": "python3.10/site-packages/vllm/models/qwen4_exp/amd/ops/q4_custom_ops.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "torch.library.custom_op 3 \u7b97\u5b50"
+  },
+  {
+   "point": "dispatcher \u9759\u6001\u8ba1\u5212",
+   "file": "production_overlay/vllm/models/qwen4_exp/amd/ops/q4_decode_dispatcher.py",
+   "exists": true,
+   "marker_ok": true,
+   "fallback": "\u6bcf\u5c42\u6b65\u9aa4\u5e8f\u5217 + \u5b88\u536b + \u56de\u9000"
+  }
+ ],
+ "env_switches": {
+  "Q4_MOE_FUSED": "default(1)",
+  "Q4_GEMV_FUSED": "default(1)",
+  "Q4_GDN_FUSED": "default(1)",
+  "Q4_HC_FUSED": "default(1)"
+ },
+ "all_points_ok": true,
+ "note": "\u9759\u6001 marker \u626b\u63cf\uff1b\u8fd0\u884c\u65f6 dispatch \u9009\u62e9\u7531\u771f\u673a profiler \u9a8c\u8bc1"
+}
