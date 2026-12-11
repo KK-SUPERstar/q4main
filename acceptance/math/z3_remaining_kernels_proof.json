@@ -1,0 +1,16 @@
+{
+ "gemv_nt": {
+  "A_index": "unsat",
+  "W_nt_index": "unsat",
+  "C_index": "unsat",
+  "C_col1_guarded": "unsat",
+  "col0_guard_needed": "sat"
+ },
+ "hc_gemv": {
+  "L_index": "unsat",
+  "W_index": "unsat",
+  "X_index": "unsat",
+  "OUT_index": "unsat"
+ },
+ "ALL_PROVEN": true
+}
