@@ -54,6 +54,17 @@ CALL = '''        # {mark}: gfx936 NT GEMV 快路径（单 token）；不满足�
                 _o = _q4_gv(hidden_states, _w, bias=embedding_bias)
                 if _o is not None:
                     return _o
+                # 图可捕获路径：custom op
+                try:
+                    import torch
+                    if not hasattr(torch.ops, "q4") or not hasattr(
+                            getattr(torch.ops, "q4", None), "gemv_bf16_nt"):
+                        import vllm.models.qwen4_exp.amd.ops.q4_custom_ops as _q4ops
+                        _q4ops.register()
+                    return torch.ops.q4.gemv_bf16_nt(hidden_states, _w,
+                                                    embedding_bias)
+                except Exception:
+                    pass
 '''.format(mark=MARK)
 
 ANCHOR_HELPER = "logger = init_logger(__name__)"

@@ -65,8 +65,9 @@ DISPATCH_TABLE = {
         "lib": "libq4moe_bf16.so",
         "symbol": "q4_moe_grouped_bf16_indirect",
         "guard": "single_token, bf16, topk_ids<pool, K%8==0, silu=0",
-        "fallback": "moe_kernel.apply (unquantized_fused_moe_method)",
-        "status": "wired_20261211",
+        "fallback": "torch.ops.q4.moe_bf16_decode (custom op) -> ctypes; else moe_kernel.apply",
+        "status": "wired_custom_op_20261211",
+        "graph_capturable": True,
     },
     "moe_down": {
         "lib": "libq4moe_bf16.so",
@@ -79,8 +80,9 @@ DISPATCH_TABLE = {
         "lib": "libq4gemv_bf16_nt.so",
         "symbol": "q4_gemv_bf16_nt",
         "guard": "single_token, bf16 head, W[N,K] native layout, M<=16",
-        "fallback": "quant_method.apply (logits_processor._apply_head)",
-        "status": "wired_20261211",
+        "fallback": "torch.ops.q4.gemv_bf16_nt (custom op) -> ctypes; else quant_method.apply",
+        "status": "wired_custom_op_20261211",
+        "graph_capturable": True,
     },
     "qsa_attention": {
         "lib": None,

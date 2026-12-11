@@ -59,6 +59,17 @@ CALL = '''        # {mark}: gfx936 BF16 MoE decode 快路径（单 token）；�
             )
             if _q4_out is not None:
                 return _q4_out
+            # 图可捕获路径：custom op（图捕获一等节点）
+            try:
+                import torch
+                if not hasattr(torch.ops, "q4") or not hasattr(
+                        getattr(torch.ops, "q4", None), "moe_bf16_decode"):
+                    import vllm.models.qwen4_exp.amd.ops.q4_custom_ops as _q4ops
+                    _q4ops.register()
+                return torch.ops.q4.moe_bf16_decode(
+                    x, topk_ids, topk_weights, layer.w13_weight, layer.w2_weight)
+            except Exception:
+                pass  # custom op 不可用时保持 ctypes 直调（已验证路径）
 '''.format(mark=MARK)
 
 ANCHOR_HELPER = "logger = init_logger(__name__)"
