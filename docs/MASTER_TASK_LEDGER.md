@@ -235,3 +235,17 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   与 B16(123)/C(30) 并列进真机三版对照。
 - **状态压缩** FP32→BF16 状态压缩未被批准进生产；bf16 状态误差 1.66e-3 不随长度累积
   的结论保留为独立实验数据（gdn_state_error.json），不进入任何生产路径。
+
+## M2. 第 27 项 HSACO 缺口归因（闭环，无真实缺失）
+
+归因结果：**不存在缺失产物**，此前“26 vs 27”是两个不同集合混比造成的假缺口。
+
+- L3 27/27 指旧仓 `docs/l3/GFX936_KERNEL_COMPILE_MATRIX.md` 的 Triton AOT 矩阵：
+  27 行 COMPILED = 25 个唯一名 + `_ple_conv_kernel` 两行（v1 8856 B / v2 9584 B）。
+  产物在 `docs/l3/artifacts/`：27 个目录 27 个 hsaco，**零个 0 字节**，
+  逐项 sha256 与矩阵记录完全吻合（如 gate_up 4b6487f3038b、ple_conv v2 d0f81e6e5f99）。
+  → 27/27 声明重新成立，验收口径原样保留。
+- 之前数出的“26”来自 q4main `acceptance/evidence/hsaco_gfx936*`（25 个 C++ gfx936
+  手写内核）+ 1 个 triton_cache bf16_dot_kernel——这是另一套产物，从未声称 27/27。
+- 结论：HSACO 缺口关闭。L3 AOT 证据以旧仓 artifacts 目录为准；q4main C++ 内核
+  证据以 hsaco_gfx936 目录为准，两套口径在 KERNEL_MAPPING.md 分列，不再交叉计数。
