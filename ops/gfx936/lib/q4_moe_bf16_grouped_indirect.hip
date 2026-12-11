@@ -1,0 +1,264 @@
+// q4_moe_bf16_grouped_indirect.hip — R06 生产接线增强：expert-id 间接索引 + SwiGLU 单输入 down
+//
+// 背景（生产接线数学建模，2026-12-11 接管轮）：
+//   生产 MoE 权重布局 w13 [E_pool, N1, K]、w2 [E_pool, N2, K2]（E_pool=本地专家数，
+//   TP2 下 ≈128），每 token 路由 topk_ids [E=8]（本地专家 id）。
+//   旧 grouped 内核要求 W/X/Y 按 topk 顺序物理重排（gather），重排要么
+//   1.28 GiB/step 额外权重拷贝流量（不可接受，Roofline 否决），要么专家循环。
+//   本文件用 expert_ids[e] 在内核内做间接索引：权重零拷贝，每 expert 一次 CTA。
+//
+// 数学等价性（与直接 grouped 版逐位同构）：
+//   y[e,m,n] = Σ_k W[expert_ids[e], n, k]·x[e,m,k]     （bf16→fp32，fp32 累加，RNE 存储）
+//   down:    Y[e,m,n] = Σ_k silu(h[e,m,k])·h[e,m,k]·W2[expert_ids[e], n, k]
+//     （生产语义 bf16(G⊙U) 中间舍入；本变体在寄存器内 fp32 消费，与已验收
+//      down_premult 同数值类，差分容差同 2.5e-3）
+//
+// 发射预算（单 token decode M=1，每层 MoE）：
+//   up_gate: 1 次（silu=0 纯 GEMM，h=gate+up 拼接）→ down: 1 次（内部 SwiGLU）
+//   合计 2 次自定义发射（旧路径 4 GEMM + 2 elementwise = 6）。
+#pragma once
+
+#include <hip/hip_runtime.h>
+
+#include <cstdint>
+
+namespace q4bf {
+__device__ __forceinline__ float to_f(uint16_t b) {
+  uint32_t u = static_cast<uint32_t>(b) << 16;
+  return __uint_as_float(u);
+}
+__device__ __forceinline__ uint16_t from_f(float f) {
+  uint32_t u = __float_as_uint(f);
+  if ((u & 0x7F800000u) == 0x7F800000u) {
+    uint32_t hi = ((u >> 16) & 0x7FFFu) | ((u >> 31) << 15);
+    if ((u & 0x7FFFFFu) != 0u && (hi & 0x7Fu) == 0u) hi |= 1u;
+    return static_cast<uint16_t>(hi);
+  }
+  uint32_t r = u + 0x7FFFu + ((u >> 16) & 1u);
+  return static_cast<uint16_t>(r >> 16);
+}
+}  // namespace q4bf
+
+namespace q4moei {
+
+// 间接索引 grouped GEMM：CTA (e, row-block) 经 expert_ids[e] 定位权重。
+// expert_ids: [E] uint32；pool 边界由 host wrapper 校验后传入（越界写 0）。
+template <int M, int ROWS, bool SILU>
+__global__ void moe_grouped_bf16_indirect_k(const uint16_t* __restrict__ W,
+                                            const uint16_t* __restrict__ X,
+                                            uint16_t* __restrict__ Y,
+                                            const uint32_t* __restrict__ expert_ids,
+                                            int N, int K, int pool) {
+  constexpr int TPR = 256 / ROWS;
+  constexpr int WPR = TPR / 32;
+  const int nrb = (N + ROWS - 1) / ROWS;
+  const int e = blockIdx.x / nrb;
+  const int rb = blockIdx.x - e * nrb;
+  const int sub = threadIdx.x & (TPR - 1);
+  const int rr = threadIdx.x / TPR;
+  const int row = rb * ROWS + rr;
+  const int nvec = K >> 3;
+  const uint32_t eid = expert_ids[e];
+
+  float acc[M];
+#pragma unroll
+  for (int m = 0; m < M; ++m) acc[m] = 0.f;
+
+  __shared__ float red[ROWS][WPR][M];
+  if (row < N && eid < (uint32_t)pool) {
+    const uint4* __restrict__ wr =
+        reinterpret_cast<const uint4*>(W) + ((size_t)eid * N + row) * nvec;
+    const uint4* __restrict__ xr =
+        reinterpret_cast<const uint4*>(X) + (size_t)e * M * nvec;
+    for (int i = sub; i < nvec; i += TPR) {
+      const uint4 w = wr[i];
+      const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w);
+#pragma unroll
+      for (int m = 0; m < M; ++m) {
+        const uint4 xv = xr[(size_t)m * nvec + i];
+        const uint16_t* xp = reinterpret_cast<const uint16_t*>(&xv);
+        float a = 0.f;
+#pragma unroll
+        for (int j = 0; j < 8; ++j)
+          a = fmaf(q4bf::to_f(wp[j]), q4bf::to_f(xp[j]), a);
+        acc[m] += a;
+      }
+    }
+  }
+
+#pragma unroll
+  for (int m = 0; m < M; ++m) {
+    float a = acc[m];
+#pragma unroll
+    for (int off = 16; off > 0; off >>= 1) a += __shfl_down(a, off, 32);
+    acc[m] = a;
+  }
+  if ((threadIdx.x & 31) == 0) {
+#pragma unroll
+    for (int m = 0; m < M; ++m) red[rr][sub >> 5][m] = acc[m];
+  }
+  __syncthreads();
+  if (sub == 0 && row < N && eid < (uint32_t)pool) {
+#pragma unroll
+    for (int m = 0; m < M; ++m) {
+      float s = red[rr][0][m];
+#pragma unroll
+      for (int w = 1; w < WPR; ++w) s += red[rr][w][m];
+      if (SILU) s = s / (1.f + __expf(-s));
+      Y[((size_t)e * M + m) * N + row] = q4bf::from_f(s);
+    }
+  }
+}
+
+// down 单输入变体：h 直接消费寄存器内 SwiGLU 乘积 silu(h)·h，无需 G/U 中间张量。
+template <int M, int ROWS>
+__global__ void moe_down_swiglu_h_k(const uint16_t* __restrict__ H,
+                                    const uint16_t* __restrict__ W,
+                                    uint16_t* __restrict__ Y,
+                                    const uint32_t* __restrict__ expert_ids,
+                                    int N, int K, int pool) {
+  constexpr int TPR = 256 / ROWS;
+  constexpr int WPR = TPR / 32;
+  const int nrb = (N + ROWS - 1) / ROWS;
+  const int e = blockIdx.x / nrb;
+  const int rb = blockIdx.x - e * nrb;
+  const int sub = threadIdx.x & (TPR - 1);
+  const int rr = threadIdx.x / TPR;
+  const int row = rb * ROWS + rr;
+  const int nvec = K >> 3;
+  const uint32_t eid = expert_ids[e];
+
+  float acc[M];
+#pragma unroll
+  for (int m = 0; m < M; ++m) acc[m] = 0.f;
+
+  __shared__ float red[ROWS][WPR][M];
+  if (row < N && eid < (uint32_t)pool) {
+    const uint4* __restrict__ wr =
+        reinterpret_cast<const uint4*>(W) + ((size_t)eid * N + row) * nvec;
+    const uint4* __restrict__ hr =
+        reinterpret_cast<const uint4*>(H) + (size_t)e * M * nvec;
+    for (int i = sub; i < nvec; i += TPR) {
+      const uint4 w = wr[i];
+      const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w);
+#pragma unroll
+      for (int m = 0; m < M; ++m) {
+        const uint4 hv = hr[(size_t)m * nvec + i];
+        const uint16_t* hp = reinterpret_cast<const uint16_t*>(&hv);
+        float a = 0.f;
+#pragma unroll
+        for (int j = 0; j < 8; ++j) {
+          const float h = q4bf::to_f(hp[j]);
+          const float gu = h / (1.f + __expf(-h)) * h;  // silu(h)·h
+          a = fmaf(gu, q4bf::to_f(wp[j]), a);
+        }
+        acc[m] += a;
+      }
+    }
+  }
+
+#pragma unroll
+  for (int m = 0; m < M; ++m) {
+    float a = acc[m];
+#pragma unroll
+    for (int off = 16; off > 0; off >>= 1) a += __shfl_down(a, off, 32);
+    acc[m] = a;
+  }
+  if ((threadIdx.x & 31) == 0) {
+#pragma unroll
+    for (int m = 0; m < M; ++m) red[rr][sub >> 5][m] = acc[m];
+  }
+  __syncthreads();
+  if (sub == 0 && row < N && eid < (uint32_t)pool) {
+#pragma unroll
+    for (int m = 0; m < M; ++m) {
+      float s = red[rr][0][m];
+#pragma unroll
+      for (int w = 1; w < WPR; ++w) s += red[rr][w][m];
+      Y[((size_t)e * M + m) * N + row] = q4bf::from_f(s);
+    }
+  }
+}
+
+template <bool SILU>
+int launch_grouped_indirect(const void* W, const void* X, void* Y,
+                            const void* expert_ids, int E, int N, int K, int M,
+                            int rows, int pool, hipStream_t st) {
+  if (E < 1 || N < 1 || K < 1 || (K & 7) || (M < 1 || M > 8) || pool < 1 ||
+      pool > 1u << 31)
+    return -4;
+  const int nrb = (rows == 4) ? (N + 3) / 4 : N;
+  dim3 grid((unsigned)(E * nrb));
+  const uint16_t* w = (const uint16_t*)W;
+  const uint16_t* x = (const uint16_t*)X;
+  uint16_t* y = (uint16_t*)Y;
+  const uint32_t* eid = (const uint32_t*)expert_ids;
+  if (rows == 4) {
+    switch (M) {
+      case 1: moe_grouped_bf16_indirect_k<1, 4, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      case 2: moe_grouped_bf16_indirect_k<2, 4, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      case 4: moe_grouped_bf16_indirect_k<4, 4, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      default: moe_grouped_bf16_indirect_k<8, 4, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+    }
+  } else {
+    switch (M) {
+      case 1: moe_grouped_bf16_indirect_k<1, 1, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      case 2: moe_grouped_bf16_indirect_k<2, 1, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      case 4: moe_grouped_bf16_indirect_k<4, 1, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+      default: moe_grouped_bf16_indirect_k<8, 1, SILU><<<grid, 256, 0, st>>>(w, x, y, eid, N, K, pool); break;
+    }
+  }
+  return (int)hipGetLastError();
+}
+
+int launch_down_swiglu_h(const void* H, const void* W, void* Y,
+                         const void* expert_ids, int E, int N, int K, int M,
+                         int rows, int pool, hipStream_t st) {
+  if (E < 1 || N < 1 || K < 1 || (K & 7) || (M < 1 || M > 8) || pool < 1 ||
+      pool > 1u << 31)
+    return -4;
+  const int nrb = (rows == 4) ? (N + 3) / 4 : N;
+  dim3 grid((unsigned)(E * nrb));
+  const uint16_t* h = (const uint16_t*)H;
+  const uint16_t* w = (const uint16_t*)W;
+  uint16_t* y = (uint16_t*)Y;
+  const uint32_t* eid = (const uint32_t*)expert_ids;
+  if (rows == 4) {
+    switch (M) {
+      case 1: moe_down_swiglu_h_k<1, 4><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      case 2: moe_down_swiglu_h_k<2, 4><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      case 4: moe_down_swiglu_h_k<4, 4><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      default: moe_down_swiglu_h_k<8, 4><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+    }
+  } else {
+    switch (M) {
+      case 1: moe_down_swiglu_h_k<1, 1><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      case 2: moe_down_swiglu_h_k<2, 1><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      case 4: moe_down_swiglu_h_k<4, 1><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+      default: moe_down_swiglu_h_k<8, 1><<<grid, 256, 0, st>>>(h, w, y, eid, N, K, pool); break;
+    }
+  }
+  return (int)hipGetLastError();
+}
+
+}  // namespace q4moei
+
+extern "C" {
+
+// 间接索引版：W/X/Y 为本地专家池分组布局；expert_ids [E] uint32 本地专家 id。
+int q4_moe_grouped_bf16_indirect(const void* W, const void* X, void* Y,
+                                 const void* expert_ids, int E, int N, int K,
+                                 int M, int rows, int pool, hipStream_t st) {
+  return q4moei::launch_grouped_indirect<false>(W, X, Y, expert_ids, E, N, K,
+                                                M, rows, pool, st);
+}
+
+// down 单输入 SwiGLU 变体：h 为 up_gate 输出 [E,M,K]，内部 silu(h)·h 消费。
+int q4_moe_down_swiglu_h(const void* H, const void* W, void* Y,
+                         const void* expert_ids, int E, int N, int K, int M,
+                         int rows, int pool, hipStream_t st) {
+  return q4moei::launch_down_swiglu_h(H, W, Y, expert_ids, E, N, K, M, rows,
+                                      pool, st);
+}
+
+}  // extern "C"
