@@ -45,6 +45,27 @@ def q_ref(W, X, E, M, N, K, silu):
     return {"linf": round(linf, 6), "l2": round(l2, 6)}
 
 
+def ref_premult(G, U, W, E, M, N, K):
+    """SwiGLU 闭合内核语义：G⊙U（bf16 还原 fp32 乘）与 W 点积，fp32 累加，bf16 存储。"""
+    gf = bf16_to_f32(f32_to_bf16_rne(G)).astype(np.float64)
+    uf = bf16_to_f32(f32_to_bf16_rne(U)).astype(np.float64)
+    wf = bf16_to_f32(f32_to_bf16_rne(W)).reshape(E, N, K).astype(np.float64)
+    gu = gf * uf  # fp32 乘，不做 bf16 中间舍入
+    Y = np.einsum("emk,enk->emn", gu, wf).astype(np.float32)
+    return f32_to_bf16_rne(Y).astype(np.uint16)
+
+
+def q_ref_premult(G, U, W, E, M, N, K):
+    """生产语义对照：bf16(G⊙U) 中间张量后进 down GEMM（比内核多一次舍入）。"""
+    gu = bf16_to_f32(f32_to_bf16_rne(G * U))  # 生产：G⊙U 结果为 bf16
+    wf = bf16_to_f32(f32_to_bf16_rne(W)).reshape(E, N, K).astype(np.float64)
+    Y = np.einsum("emk,enk->emn", gu.astype(np.float64), wf).astype(np.float32)
+    Yp = bf16_to_f32(f32_to_bf16_rne(Y).astype(np.uint16)).astype(np.float64)
+    Yf = bf16_to_f32(ref_premult(G, U, W, E, M, N, K)).astype(np.float64)
+    linf = float(np.max(np.abs(Yf - Yp)) / max(np.max(np.abs(Yp)), 1e-30))
+    return {"linf": round(linf, 6), "l2": round(float(np.linalg.norm(Yf - Yp) / max(np.linalg.norm(Yp), 1e-30)), 6)}
+
+
 def order_tol(W, X, E, M, N, K, silu, nsplit=4):
     """累加顺序不变量：顺序累加 vs nsplit 路分段累加（模拟 kernel 内 TPR 分片
     与跨 warp 归约的乱序），同为 bf16 输入 fp32 累加。"""
@@ -72,20 +93,37 @@ def main():
         ("up_gate_silu", 8, 1, 1024, 2048, True),
         ("down_plain", 8, 1, 2048, 512, False),
         ("up_gate_M4", 8, 4, 1024, 2048, True),
+        ("down_premult", 8, 1, 2048, 512, False),
     ]
     for name, E, M, N, K, silu in cases:
         W = (rng.standard_normal((E, N, K)) * 0.02).astype(np.float32)
         X = (rng.standard_normal((E, M, K)) * 0.5).astype(np.float32)
-        Yq = ref_grouped(W, X, E, M, N, K, silu)
-        err = q_ref(W, X, E, M, N, K, silu)
+        if name == "down_premult":
+            # SwiGLU 闭合：X 为 G⊙U（bf16 输入），内核内 fp32 乘。
+            G = (rng.standard_normal((E, M, K)) * 0.5).astype(np.float32)
+            U = (rng.standard_normal((E, M, K)) * 0.5).astype(np.float32)
+            X = G * U  # 生产 bf16(G⊙U) 语义对照也由 ref 里量化处理
+            premult = True
+        else:
+            premult = False
+        if premult:
+            Yq = ref_premult(G, U, W, E, M, N, K)
+            err = q_ref_premult(G, U, W, E, M, N, K)
+        else:
+            Yq = ref_grouped(W, X, E, M, N, K, silu)
+            err = q_ref(W, X, E, M, N, K, silu)
         # 分组不变性：grouped 索引与逐 expert 独立计算必须一致（同布局恒等式）
         per = np.empty_like(Yq)
         for e in range(E):
-            per[e] = ref_grouped(W[e:e + 1], X[e:e + 1], 1, M, N, K, silu)[0]
+            if premult:
+                per[e] = ref_premult(G[e:e + 1], U[e:e + 1], W[e:e + 1], 1, M, N, K)[0]
+            else:
+                per[e] = ref_grouped(W[e:e + 1], X[e:e + 1], 1, M, N, K, silu)[0]
         idx_ok = bool(np.array_equal(Yq, per))
+        oi = order_tol(W, X, E, M, N, K, silu)
         out[name] = {
             "quant_floor": err,          # bf16 dtype 固有误差（vs fp32，判据 ≤1e-2）
-            "order_inv_linf": order_tol(W, X, E, M, N, K, silu),  # 乱序不变量（判据 ≤1e-6）
+            "order_inv_linf": oi,  # 乱序不变量（判据 ≤1e-6）
             "group_invariance": idx_ok,
             "out_shape": list(Yq.shape),
             "out_bf16_bits_sample": [int(x) for x in Yq.flatten()[:4]],
@@ -95,6 +133,8 @@ def main():
     # 乱序不变量 ≤1e-6，分组不变
     ok = all(v["group_invariance"] and v["quant_floor"]["linf"] <= 1e-2
              and v["order_inv_linf"] <= 1e-6 for v in out.values())
+    # down_premult 的 quant_floor 是"内核 fp32 乘 vs 生产 bf16 中间张量"偏差，
+    # 判据同为 ≤1e-2（且方向为更精确）。
     out["ALL_PASS"] = ok
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                            "moe_bf16_diff.json"), "w") as f:

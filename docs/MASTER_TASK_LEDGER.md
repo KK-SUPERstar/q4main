@@ -270,3 +270,16 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   injection 路径逐位一致；lora 9.5e-4~1.6e-3。up_gate_mix 单核 vs 生产 bf16-gate
   偏差 1.5e-3~3.2e-3（test_hc_gemv.py 扩展）。
 - **状态**：真机逐层差分与端到端吞吐仍是硬件待验证；Q4_HC_FUSED=0 可一键回退。
+
+## P. 2026-12-11 第九段（SwiGLU 闭合：down_premult）
+
+- **新入口** `q4_moe_down_premult`（q4_moe_bf16_grouped.hip 扩展，离线编译 rc=0）：
+  Y[e,m,n]=Σ_k(G[e,m,k]·U[e,m,k])·W[e,n,k]，G/U 为 up_gate_silu 输出，
+  乘积 fp32 寄存器内消费（生产语义为 bf16(G⊙U) 中间张量，本内核少一次舍入）。
+  VGPR：M1 33 / M2 60 / M4 73，无 scratch。与 up_gate_silu 配对后
+  **每层 MoE 完整 FFN 仅 2 次发射**（P1 SwiGLU 融合项闭合）。
+- CPU 差分（test_moe_bf16.py 扩展，ALL_PASS）：vs 生产 bf16(G⊙U) 语义偏差
+  linf 4.27e-3 ≤ 1e-2（方向为更精确），分组不变、乱序不变。
+- P1 剩余口径更新：hc_combine+RMSNorm+residual（生产已融合）、SwiGLU（本段闭合）、
+  GDN conv1d+scan（生产 aiter fused 单步内核已有，无 aiter 回退路径仍缺）、
+  GDN 状态更新与输出融合（B 级已交付）。P1 仅剩 GDN conv1d 回退路径一项。
