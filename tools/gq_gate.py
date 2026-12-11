@@ -75,9 +75,12 @@ def run_asset(script: str, bash: bool = False) -> dict:
 def main():
     layer = sys.argv[sys.argv.index("--layer") + 1] if "--layer" in sys.argv else "all"
     results = {}
+    LAYER_MAP = {"math": "GQ04_math", "interface": "GQ08_contract",
+                "state": "GQ10_state", "fault": "GQ14_fault",
+                "e2e": "GQ15_e2e_api"}
     for gq, assets in GQ_ASSETS.items():
-        if layer != "all" and not gq.startswith(layer.replace("-", "_").split("_")[0]):
-            pass  # 简化：按前缀过滤
+        if layer != "all" and gq != LAYER_MAP.get(layer):
+            continue  # 按映射过滤（math→GQ04 等）
         if assets is None:
             results[gq] = {"skipped": "external tool (ruff/shellcheck)"}
             continue
@@ -93,7 +96,7 @@ def main():
         "note": "CPU 阶段执行；DCU 项（GQ12 RCCL/GQ13 capture/GQ15 API 实测）"
                 "在真机清单",
     }
-    print(json.dumps(out, indent=1, ensure_ascii=False)[:3000])
+    print(json.dumps(out, indent=1, ensure_ascii=False))
     here = Path(__file__).parent
     with open(here / "gq_gate_result.json", "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

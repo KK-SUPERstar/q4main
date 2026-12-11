@@ -1,0 +1,27 @@
+{
+ "git_sha": "009eb39d54d6a9fa8c759afa1f37f00a1f4fc874",
+ "results": {
+  "GQ10_state": [
+   {
+    "script": "acceptance/math/kv_backend_compat.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "d8f9a135cf2e6adf"
+   },
+   {
+    "script": "acceptance/math/mini_e2e_numerical.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "5950d0b7e1454746"
+   }
+  ]
+ },
+ "reverse_checks": {
+  "GQ03_integrity": "上传哈希不一致 → 拒绝执行（deployment_drift_audit drift>0 拦截）",
+  "GQ08_contract": "形状违约 → 断言失败（operator_shape_tests check()）",
+  "GQ14_fault": "守卫缺失 → 注入测试失败（fault_injection_tests）"
+ },
+ "all_pass": true,
+ "note": "CPU 阶段执行；DCU 项（GQ12 RCCL/GQ13 capture/GQ15 API 实测）在真机清单"
+}
+GQ_GATE_OK: True
