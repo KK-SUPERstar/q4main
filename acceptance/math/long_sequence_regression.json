@@ -1,0 +1,30 @@
+{
+ "long_sequence": {
+  "T": 8192,
+  "segments_1024": [
+   0.002614,
+   0.002675,
+   0.002637,
+   0.002832,
+   0.002604,
+   0.002816,
+   0.002708,
+   0.002671
+  ],
+  "eps_max": 0.002832,
+  "eps_last": 0.002671,
+  "no_accumulation": true,
+  "note": "FP32 vs BF16-compressed\uff08\u672a\u83b7\u6279\u53e3\u5f84\uff0c\u4ec5\u56de\u5f52\u9a8c\u8bc1\u4e0d\u7d2f\u79ef\u6027\uff09"
+ },
+ "conv_state": {
+  "conv_state_semantics": "last W inputs",
+  "final_state": [
+   9.0,
+   8.0,
+   7.0,
+   6.0
+  ],
+  "ok": true
+ },
+ "LONG_SEQ_OK": true
+}
