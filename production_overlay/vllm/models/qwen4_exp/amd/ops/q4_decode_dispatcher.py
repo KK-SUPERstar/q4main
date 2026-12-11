@@ -144,8 +144,8 @@ def verify_plan() -> dict:
             errs.append(f"guard_missing:{op}")
     return {"errors": errs, "plan_ok": not errs,
             "sim_full_wired_target": lc["full_wired_target"],
-            "custom_kernel_budget": kernel_budget,
-            "qsa_total": qsa_total}
+            "custom_kernel_budget": expected,
+            "qsa_production_total": qsa_total}
 
 
 if __name__ == "__main__":
