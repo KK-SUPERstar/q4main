@@ -1,0 +1,67 @@
+{
+ "note": "解析预测；launch 4us UNMEASURED；口径说明见下",
+ "census_mismatch": "1218(pre) / 1038(post-180) / 1108(台账已接线) / 1008(post已接线) 四口径并存，本表 F 行用家族分解(自洽)，P 行沿用台账 1108；四口径闭合列为 30 项整改待办",
+ "family": {
+  "gdn": 330,
+  "qsa": 250,
+  "moe": 160,
+  "head": 8
+ },
+ "rows": [
+  {
+   "launches": 1108,
+   "per_us": 4.0,
+   "launch_ms": 4.432,
+   "total_ms": 8.1996,
+   "tok_s": 121.96,
+   "graph": "off",
+   "label": "已接线生产基线（现状可宣称）",
+   "wired": [
+    "hc_fused(80)",
+    "gdn_conv_scan(30)"
+   ],
+   "not_wired": [
+    "GDN B 级 dispatch",
+    "MoE grouped dispatch",
+    "SwiGLU premult",
+    "Graph v3 ModelRunner",
+    "Decode GEMV"
+   ],
+   "note": "1108 为静态推导，非 profiler 实测；post-census 口径同状态为 1008"
+  },
+  {
+   "launches": 748,
+   "per_us": 4.0,
+   "launch_ms": 2.992,
+   "total_ms": 6.7596,
+   "tok_s": 147.94,
+   "graph": "off",
+   "label": "全接线 + Graph 关闭",
+   "wired": "全部候选内核接线，Graph 关闭",
+   "note": "家族分解自洽口径；与 1218/1038 口径的差异见 ledger"
+  },
+  {
+   "launches": 748,
+   "per_us": 2.4,
+   "launch_ms": 1.7952,
+   "total_ms": 5.5628,
+   "tok_s": 179.77,
+   "graph": "40pct",
+   "label": "全接线 + Graph 40%",
+   "wired": "全部候选内核接线，Graph 40% / 60% 两档",
+   "note": "40% 为 v3 参数缓冲的保守档；60% 为目标档（UNVERIFIED）"
+  },
+  {
+   "launches": 748,
+   "per_us": 1.6,
+   "launch_ms": 1.1968,
+   "total_ms": 4.9644,
+   "tok_s": 201.43,
+   "graph": "60pct",
+   "label": "全接线 + Graph 60%（目标档，UNVERIFIED）",
+   "wired": "全部候选内核接线，Graph 40% / 60% 两档",
+   "note": "40% 为 v3 参数缓冲的保守档；60% 为目标档（UNVERIFIED）"
+  }
+ ],
+ "status": "PREDICTED_NOT_MEASURED"
+}

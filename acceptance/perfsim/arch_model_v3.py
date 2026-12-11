@@ -50,26 +50,28 @@ def single_token(gdn, moe, graph, qsa_per_layer=25):
 
 
 def mtp_step(gdn_verify, drafts, accept, moe, graph, qsa_per_layer=25):
-    """MTP 步：k 个草稿 + 一次 verify（T=k+1 个已知 token）。
+    """MTP 步：k 个草稿 + 一次 verify（T=k+1 个已知 token，批量前向）。
 
-    verify 的权重读取与单 token 相同（一次权重流），GDN 用 C2 合并 T 步发射，
-    QSA 仍按 T 份（未融合，保守）。
+    【2026-12-11 二次修正】E[N] = Σ_{i=0..k} a^i（几何和，不是 1+a·k）。
+    verify 的 GDN 发射：批量算子 300 + conv 30 + scan（有 C=30 / 无 C=30T）。
+    权威模型见 mtp_model_v3.py；本函数仅供 arch_v3.json 的 mtp 段续算。
     """
     T = drafts + 1
-    gdn_n = GDN_VARIANTS[gdn_verify]["per_layer"] * GDN_LAYERS      # C2：不随 T 线性增长
-    qsa_n = qsa_per_layer * QSA_LAYERS * T
-    moe_n = MOE_IMPL[moe]["launch"] * LAYERS * T
+    gdn_n = 300 + 30 + (30 if gdn_verify == "C2_verify" else 30 * T)
+    qsa_n = qsa_per_layer * QSA_LAYERS        # 批量：不随 T 线性增长
+    moe_n = MOE_IMPL[moe]["launch"] * LAYERS * 1  # 批量
     head_n = HEAD_N
     n = gdn_n + qsa_n + moe_n + head_n
     per_us = LAUNCH_US * (1.0 - GRAPH_SHARE[graph])
     launch_ms = n * per_us / 1000.0
     verify_ms = launch_ms + WEIGHT_MS + FIXED["elem_ms"] * T + FIXED["other_ms"]
     step_ms = verify_ms + MTP_DRAFT_MS * drafts
-    produced = 1.0 + accept * drafts
+    produced = sum(accept ** i for i in range(drafts + 1))   # 几何和（修正）
     return {"T": T, "launches": n, "verify_ms": round(verify_ms, 3),
-            "step_ms": round(step_ms, 3), "produced": round(produced, 2),
+            "step_ms": round(step_ms, 3), "produced": round(produced, 4),
             "tok_s": round(produced * 1000.0 / step_ms, 2),
-            "break_even_accept": round(MTP_DRAFT_MS * drafts / verify_ms, 4)}
+            "break_even_accept": round(MTP_DRAFT_MS * drafts / verify_ms, 4),
+            "superseded_by": "mtp_model_v3.py"}
 
 
 def run_optuna(trials, seed=20261211):

@@ -1,0 +1,59 @@
+{
+ "P_wired_ov0": {
+  "total_s": 17.6,
+  "tok_s": 113.63,
+  "p50_ms": 8.8,
+  "p99_ms": 8.886,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "P_wired_ov1": {
+  "total_s": 16.4,
+  "tok_s": 121.99,
+  "p50_ms": 8.198,
+  "p99_ms": 8.287,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_off_ov0": {
+  "total_s": 14.72,
+  "tok_s": 135.86,
+  "p50_ms": 7.36,
+  "p99_ms": 7.429,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_off_ov1": {
+  "total_s": 13.52,
+  "tok_s": 147.97,
+  "p50_ms": 6.758,
+  "p99_ms": 6.83,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_on40_ov0": {
+  "total_s": 12.32,
+  "tok_s": 162.29,
+  "p50_ms": 6.161,
+  "p99_ms": 6.225,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_on40_ov1": {
+  "total_s": 11.13,
+  "tok_s": 179.77,
+  "p50_ms": 5.562,
+  "p99_ms": 5.623,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_on60_ov0": {
+  "total_s": 11.13,
+  "tok_s": 179.75,
+  "p50_ms": 5.563,
+  "p99_ms": 5.616,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "F_on60_ov1": {
+  "total_s": 9.93,
+  "tok_s": 201.44,
+  "p50_ms": 4.964,
+  "p99_ms": 5.019,
+  "note": "\u4e24 rank \u5404\u81ea\u5904\u7406\u540c\u4e00\u8bf7\u6c42\u7684 1/N\uff0ctok/s \u4e3a\u5355\u8bf7\u6c42\u53e3\u5f84\uff08TP2 \u4e0d\u4e58 2\uff09"
+ },
+ "ar_ms_unmeasured": 0.015
+}
