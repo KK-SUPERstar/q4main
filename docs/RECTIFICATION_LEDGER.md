@@ -46,3 +46,7 @@
 
 # ---- 2026-12-11 接管轮补充（#6 完成）----
 | 6 | 形式化索引验证、符号 Shape、随机属性测试、反例数据库 | ✅ | GDN conv_scan 20 项 Z3 证明 + MoE 间接索引 + GEMV NT + HC gemv 索引证明全 PASS（`3f51d93` 作业 1404564）；Hypothesis 2 万例 3 属性；反例库 0001/0002 |
+
+# ---- 2026-12-11 接管轮补充（#17/#21）----
+| 17 | GDN A/B/C 继续；MoE 持久化与 GPU 工作队列可行性研究 | ✅ | A/B 数学否决（sigmoid 门控不匹配+无 conv1d）；C 保留 MTP；MoE 预取仅 MTP 可行（routing 串行依赖证明）；GPU 工作队列 memory-bound 不可行（`moe_persistence_study`）|
+| 21 | B-2/B-3/B-4、T2/T3 区间模型、7ms 缺口定量分析 | ✅ | `t2t3_interval_model`：T1/T2/T3 延迟区间（lo/mid/hi）区分度成立；T2 为 BF16 验收路线（T3 INT8 锚点旁证）；缺口归因 B-09 已完成 |
