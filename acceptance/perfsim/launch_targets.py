@@ -1,0 +1,72 @@
+"""What launch cost each throughput target actually leaves.
+
+Pure arithmetic on the current model, so the numbers cannot drift away from the
+budget the search uses. Two launch counts are printed because they answer two
+different questions:
+
+  1218  the raw launch count, before any fusion - what a graph-only fix must beat
+  1038  1218 minus the 180 launches that full fusion removes - what the fused
+        path must beat
+
+The fixed part (weights + elementwise + other) is read from the results file so
+this script never disagrees with the search.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+TARGETS = (100, 150, 200, 250)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", default="acceptance/perfsim/b13_results.json")
+    ap.add_argument("--json-out", default="acceptance/perfsim/launch_targets.json")
+    args = ap.parse_args()
+
+    doc = json.loads(Path(args.results).read_text())
+    best = doc["best"]
+    bd = best["breakdown_ms"]
+    fixed = bd["weight_stream"] + bd["elementwise"] + bd["other"]
+    launches_raw = doc["search_space"] and 1218
+    launches_fused = 1218 - 180
+
+    rows = []
+    for t in TARGETS:
+        total = 1000.0 / t
+        budget = total - fixed
+        rows.append({
+            "tok_s": t,
+            "total_ms": round(total, 4),
+            "fixed_ms": round(fixed, 4),
+            "launch_budget_ms": round(budget, 4),
+            "us_per_launch_1218": round(budget * 1000.0 / launches_raw, 3),
+            "us_per_launch_1038_fused": round(budget * 1000.0 / launches_fused, 3),
+            "feasible": budget > 0,
+        })
+
+    out = {
+        "schema": "launch-targets-v1",
+        "source": {"results": args.results, "best_ms": best["theory_ms"],
+                   "fixed_ms": round(fixed, 4)},
+        "launches_raw": launches_raw,
+        "launches_fused": launches_fused,
+        "rows": rows,
+        "note": ("fixed = weight_stream + elementwise + other; launch is the only "
+                 "free variable here. comm is 0 only with overlap on."),
+    }
+    Path(args.json_out).write_text(json.dumps(out, indent=1))
+
+    print(f"fixed (weights+elementwise+other) = {fixed:.4f} ms; "
+          f"launch counts {launches_raw} raw / {launches_fused} fused")
+    print(f"{'tok/s':>6}{'total':>9}{'launch ms':>11}{'us@1218':>9}{'us@1038':>9}")
+    for r in rows:
+        print(f"{r['tok_s']:>6}{r['total_ms']:>9.3f}{r['launch_budget_ms']:>11.3f}"
+              f"{r['us_per_launch_1218']:>9.3f}{r['us_per_launch_1038_fused']:>9.3f}")
+    print(f"written {args.json_out}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,49 @@
+{
+ "schema": "launch-targets-v1",
+ "source": {
+  "results": "acceptance/perfsim/b13_results.json",
+  "best_ms": 7.9196,
+  "fixed_ms": 3.7676
+ },
+ "launches_raw": 1218,
+ "launches_fused": 1038,
+ "rows": [
+  {
+   "tok_s": 100,
+   "total_ms": 10.0,
+   "fixed_ms": 3.7676,
+   "launch_budget_ms": 6.2324,
+   "us_per_launch_1218": 5.117,
+   "us_per_launch_1038_fused": 6.004,
+   "feasible": true
+  },
+  {
+   "tok_s": 150,
+   "total_ms": 6.6667,
+   "fixed_ms": 3.7676,
+   "launch_budget_ms": 2.8991,
+   "us_per_launch_1218": 2.38,
+   "us_per_launch_1038_fused": 2.793,
+   "feasible": true
+  },
+  {
+   "tok_s": 200,
+   "total_ms": 5.0,
+   "fixed_ms": 3.7676,
+   "launch_budget_ms": 1.2324,
+   "us_per_launch_1218": 1.012,
+   "us_per_launch_1038_fused": 1.187,
+   "feasible": true
+  },
+  {
+   "tok_s": 250,
+   "total_ms": 4.0,
+   "fixed_ms": 3.7676,
+   "launch_budget_ms": 0.2324,
+   "us_per_launch_1218": 0.191,
+   "us_per_launch_1038_fused": 0.224,
+   "feasible": true
+  }
+ ],
+ "note": "fixed = weight_stream + elementwise + other; launch is the only free variable here. comm is 0 only with overlap on."
+}

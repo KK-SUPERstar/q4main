@@ -1,7 +1,7 @@
 {
   "schema": "b13-results-v1",
-  "generated_at": "2026-12-11 08:58:40",
-  "head": "3b40275",
+  "generated_at": "2026-12-11 09:05:43",
+  "head": "a135ef3",
   "study_name": "b13_decode",
   "storage": "sqlite:///acceptance/perfsim/b13_study.db",
   "baseline": {
@@ -67,27 +67,7 @@
   "n_feasible": 1098,
   "n_rejected": 1273,
   "n_duplicate": 129,
-  "reject_reason_summary": {
-    "LDS 81920 B > 预算 49152 B": 106,
-    "激活 0.508 GiB > 上限 0.388 GiB": 231,
-    "激活 0.448 GiB > 上限 0.388 GiB": 220,
-    "激活 0.568 GiB > 上限 0.388 GiB": 221,
-    "LDS 147456 B > 预算 49152 B": 72,
-    "T1 DUMMA VGPR 243 占用 30%，wave16 无并发余量（roofline §4.2）": 84,
-    "LDS 73728 B > 预算 49152 B": 49,
-    "LDS 294912 B > 预算 49152 B": 11,
-    "block256×wave16": 65,
-    "LDS 65536 B > 预算 49152 B": 76,
-    "block256 + LDS 双缓冲": 51,
-    "LDS 98304 B > 预算 49152 B": 74,
-    "LDS 163840 B > 预算 49152 B": 38,
-    "LDS 196608 B > 预算 49152 B": 20,
-    "LDS 131072 B > 预算 49152 B": 16,
-    "LDS 262144 B > 预算 49152 B": 16,
-    "LDS 393216 B > 预算 49152 B": 1,
-    "LDS 524288 B > 预算 49152 B": 3,
-    "LDS 327680 B > 预算 49152 B": 4
-  },
+  "reject_reason_summary": {},
   "best": {
     "params": {
       "bm": 32,
@@ -106,8 +86,8 @@
     },
     "feasible": true,
     "reject_reasons": [],
-    "theory_ms": 7.8462,
-    "theory_tok_s": 127.45,
+    "theory_ms": 7.9196,
+    "theory_tok_s": 126.27,
     "mtp_overhead_ms": 0.0,
     "activation_gib": 0.388,
     "moe_counted_gain": true,
@@ -115,8 +95,8 @@
     "breakdown_ms": {
       "launch": 4.152,
       "comm": 0.0,
-      "weight_stream": 3.0642,
-      "moe": 0.9281,
+      "weight_stream": 3.1376,
+      "moe": 0.9503,
       "elementwise": 0.3,
       "other": 0.33
     },
@@ -153,8 +133,8 @@
     },
     "feasible": true,
     "reject_reasons": [],
-    "theory_ms": 7.8462,
-    "theory_tok_s": 127.45,
+    "theory_ms": 7.9196,
+    "theory_tok_s": 126.27,
     "mtp_overhead_ms": 0.0,
     "activation_gib": 0.388,
     "moe_counted_gain": true,
@@ -162,8 +142,8 @@
     "breakdown_ms": {
       "launch": 4.152,
       "comm": 0.0,
-      "weight_stream": 3.0642,
-      "moe": 0.9281,
+      "weight_stream": 3.1376,
+      "moe": 0.9503,
       "elementwise": 0.3,
       "other": 0.33
     },
@@ -184,8 +164,8 @@
   },
   "tier_forecast": {
     "conservative": {
-      "theory_ms": 13.0674,
-      "theory_tok_s": 76.53,
+      "theory_ms": 13.0936,
+      "theory_tok_s": 76.37,
       "activation_gib": 0.388,
       "basis": "解析推算（perfsim 成本模型）；非真机实测"
     },

@@ -74,21 +74,23 @@ def main():
     comm = COMM_PER_LAYER * N_LAYERS
 
     rows = []
-    for util in (0.95, 0.92, 0.90):
+    for util in (0.95, 0.93263, 0.93, 0.92, 0.90):
         requested = math.ceil(TOTAL_BYTES * util)
-        gate_gap = requested - FREE_BYTES          # >0 means admission fails today
-        usable = min(FREE_BYTES, requested)
-        fixed = weights + act + comm
-        left = usable - fixed
+        # The driver's 4.31 GiB is already missing from FREE_BYTES; subtracting it
+        # again would double count it. The budget is what util asks for.
+        gate_margin = FREE_BYTES - requested       # <0 means the gate fails today
+        after_weights = requested - weights
+        fixed = act + comm
+        left = after_weights - fixed
         kv_tokens = max(0, left) // kv_tok
         seqs_fit = max(0, left) // (args.ctx * kv_tok + gdn_seq)
         rows.append({
             "util": util,
             "requested_gib": round(requested / 2**30, 3),
             "free_gib": round(FREE_BYTES / 2**30, 3),
-            "gate_gap_gib": round(gate_gap / 2**30, 3),
-            "gate_passes": gate_gap <= 0,
-            "usable_gib": round(usable / 2**30, 3),
+            "gate_margin_gib": round(gate_margin / 2**30, 3),
+            "gate_passes": gate_margin >= 0,
+            "after_weights_gib": round(after_weights / 2**30, 3),
             "weights_gib": round(weights / 2**30, 3),
             "act_gib": round(act / 2**30, 3),
             "comm_mib": round(comm / 2**20, 2),
@@ -109,6 +111,11 @@ def main():
         },
         "terms": {
             "weights_gib": round(weights / 2**30, 3),
+            "weights_breakdown_gib": {
+                "ple_table_per_rank": 19.074,
+                "mtp_layer_per_rank": round(audit["per_token_read"]["mtp_layer_bytes"] / 2 / 2**30, 3),
+                "note": "52.921 already contains both; do not add them again",
+            },
             "kv_bytes_per_token": kv_tok,
             "gdn_bytes_per_seq": gdn_seq,
             "gdn_conv_per_seq": conv,
@@ -124,11 +131,12 @@ def main():
     print(f"card total {TOTAL_BYTES/2**30:.3f} GiB  idle free {FREE_BYTES/2**30:.3f} GiB")
     print(f"weights/rank {weights/2**30:.3f} GiB   KV {kv_tok} B/token   "
           f"GDN {gdn_seq/2**20:.2f} MiB/seq")
-    print(f"{'util':>6}{'requested':>11}{'gap':>9}{'gate':>6}{'kv GiB':>9}{'tokens':>10}{'seqs@ctx':>10}")
+    print(f"{'util':>8}{'request':>9}{'margin':>9}{'gate':>6}{'afterW':>9}"
+          f"{'kv GiB':>9}{'tokens':>10}{'seqs@ctx':>10}")
     for r in rows:
-        print(f"{r['util']:>6.2f}{r['requested_gib']:>11.3f}{r['gate_gap_gib']:>9.3f}"
-              f"{str(r['gate_passes']):>6}{r['kv_budget_gib']:>9.3f}"
-              f"{r['kv_tokens']:>10d}{r['seqs_at_ctx']:>10d}")
+        print(f"{r['util']:>8.5f}{r['requested_gib']:>9.3f}{r['gate_margin_gib']:>9.3f}"
+              f"{str(r['gate_passes']):>6}{r['after_weights_gib']:>9.3f}"
+              f"{r['kv_budget_gib']:>9.3f}{r['kv_tokens']:>10d}{r['seqs_at_ctx']:>10d}")
     print(f"written {args.out}")
 
 
