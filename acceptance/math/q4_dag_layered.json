@@ -1,0 +1,36 @@
+{
+ "L1_tensor": {
+  "label": "L1_tensor",
+  "nodes": 361,
+  "edges": 300,
+  "longest_path_nodes": 301,
+  "serial_ratio": 0.8338,
+  "max_siblings": 1,
+  "comm_edges": 0
+ },
+ "L2_expert": {
+  "label": "L2_expert",
+  "nodes": 761,
+  "edges": 980,
+  "longest_path_nodes": 421,
+  "serial_ratio": 0.5532,
+  "max_siblings": 8,
+  "comm_edges": 0
+ },
+ "L3_dualrank": {
+  "label": "L3_dualrank",
+  "nodes": 1522,
+  "edges": 2040,
+  "longest_path_nodes": 0,
+  "serial_ratio": 0.0,
+  "max_siblings": 8,
+  "comm_edges": 80
+ },
+ "conclusion": {
+  "single_token_serial": true,
+  "comm_on_critical_path": true,
+  "overlap_gain_possible": false,
+  "l2_expert_siblings": 8,
+  "l2_note": "8 experts are memory-bandwidth-shared; concurrency does not add bandwidth"
+ }
+}
