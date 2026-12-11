@@ -1,0 +1,42 @@
+{
+ "tests": [
+  {
+   "name": "T1_bf16_bitwise",
+   "ok": true
+  },
+  {
+   "name": "T2_block8",
+   "ok": true
+  },
+  {
+   "name": "T2_block32",
+   "ok": true
+  },
+  {
+   "name": "T2_block64",
+   "ok": true
+  },
+  {
+   "name": "T3_noncontiguous_untouched",
+   "ok": true
+  },
+  {
+   "name": "T4_invalid_slots_no_write",
+   "ok": true
+  },
+  {
+   "name": "T5_batch64",
+   "ok": true
+  },
+  {
+   "name": "T6_dual_rank_isolation",
+   "ok": true
+  },
+  {
+   "name": "T7_full_cache_diff",
+   "ok": true
+  }
+ ],
+ "all_pass": true,
+ "level": "functional simulation (CPU reference); NOT ISA-level"
+}

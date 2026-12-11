@@ -1,0 +1,173 @@
+{
+ "results": {
+  "cpu_reference": {
+   "trace": [
+    {
+     "stage": "api_init",
+     "ok": true
+    },
+    {
+     "stage": "scheduler",
+     "ok": true,
+     "detail": "num_requests=1, decode_batch=1"
+    },
+    {
+     "stage": "dispatcher",
+     "ok": true,
+     "detail": "torch.ops.q4.* registered (3 ops)"
+    },
+    {
+     "stage": "gpu_runtime",
+     "ok": true,
+     "detail": "alloc K=65536B V=65536B stream=0"
+    },
+    {
+     "stage": "kv_write_prefill",
+     "ok": true
+    },
+    {
+     "stage": "decode_hc_mix",
+     "ok": true
+    },
+    {
+     "stage": "decode_gdn_conv_scan",
+     "ok": true
+    },
+    {
+     "stage": "decode_moe_up_gate",
+     "ok": true
+    },
+    {
+     "stage": "decode_moe_down",
+     "ok": true
+    },
+    {
+     "stage": "decode_hc_gate_mix",
+     "ok": true
+    },
+    {
+     "stage": "decode_lm_head_gemv",
+     "ok": true
+    },
+    {
+     "stage": "graph",
+     "ok": true
+    },
+    {
+     "stage": "sampling",
+     "ok": true,
+     "detail": "logits -> sampler -> token"
+    },
+    {
+     "stage": "synchronize",
+     "ok": true,
+     "detail": {
+      "sync": true,
+      "stream": 0,
+      "pending_ops": 8
+     }
+    }
+   ],
+   "all_stages_ok": true,
+   "backend": "cpu-reference",
+   "level": "software-stack end-to-end simulation",
+   "honest_note": "SimulatedGPU pass != HCU real execution pass",
+   "device_props": {
+    "device": "cpu-reference",
+    "memory_allocated": 131072,
+    "streams": 1,
+    "events": 0,
+    "graphs": 1
+   }
+  },
+  "simulated_gpu": {
+   "trace": [
+    {
+     "stage": "api_init",
+     "ok": true
+    },
+    {
+     "stage": "scheduler",
+     "ok": true,
+     "detail": "num_requests=1, decode_batch=1"
+    },
+    {
+     "stage": "dispatcher",
+     "ok": true,
+     "detail": "torch.ops.q4.* registered (3 ops)"
+    },
+    {
+     "stage": "gpu_runtime",
+     "ok": true,
+     "detail": "alloc K=65536B V=65536B stream=0"
+    },
+    {
+     "stage": "kv_write_prefill",
+     "ok": true
+    },
+    {
+     "stage": "decode_hc_mix",
+     "ok": true
+    },
+    {
+     "stage": "decode_gdn_conv_scan",
+     "ok": true
+    },
+    {
+     "stage": "decode_moe_up_gate",
+     "ok": true
+    },
+    {
+     "stage": "decode_moe_down",
+     "ok": true
+    },
+    {
+     "stage": "decode_hc_gate_mix",
+     "ok": true
+    },
+    {
+     "stage": "decode_lm_head_gemv",
+     "ok": true
+    },
+    {
+     "stage": "graph",
+     "ok": true
+    },
+    {
+     "stage": "sampling",
+     "ok": true,
+     "detail": "logits -> sampler -> token"
+    },
+    {
+     "stage": "synchronize",
+     "ok": true,
+     "detail": {
+      "sync": true,
+      "stream": 0,
+      "pending_ops": 8
+     }
+    }
+   ],
+   "all_stages_ok": true,
+   "backend": "simulated-gpu",
+   "level": "software-stack end-to-end simulation",
+   "honest_note": "SimulatedGPU pass != HCU real execution pass",
+   "device_props": {
+    "device": "simulated-gpu",
+    "memory_allocated": 131072,
+    "streams": 1,
+    "events": 0,
+    "graphs": 1,
+    "vendor": "simulated",
+    "arch": "generic-gcn",
+    "bf16": true,
+    "lds": true,
+    "vgpr": true,
+    "wavefront": 64,
+    "multi_card": true
+   }
+  }
+ },
+ "both_pass": true,
+ "hygon_backend": "stub (requires real-machine authorization)"
+}
