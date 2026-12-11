@@ -1,0 +1,8 @@
+{
+ "rne_rel_err_max": 0.0038841900994594906,
+ "rne_ok": true,
+ "nan_preserved": true,
+ "inf_preserved": true,
+ "fp32_vs_bf16_err": 0.0002268776297569275,
+ "B05_OK": true
+}

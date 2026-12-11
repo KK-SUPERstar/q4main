@@ -1,0 +1,11 @@
+{
+ "destroy_clean": true,
+ "restart_ok": true,
+ "real_evidence": {
+  "worker_init": "真机：Worker_TP0/TP1 pid 建组（serve 日志 01:53）",
+  "worker_crash_recovery": "P0.3 supervisor 300 判定 0 失败（历史）",
+  "real_machine": "已关机——BLOCKED-HW 待授权"
+ },
+ "C08_CPU_OK": true,
+ "device_lifecycle": "BLOCKED-HW（真机 Worker 生命周期）"
+}

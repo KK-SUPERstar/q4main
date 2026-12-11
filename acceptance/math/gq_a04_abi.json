@@ -1,0 +1,32 @@
+{
+ "abi_symbols": {
+  "libq4moe_bf16.so": {
+   "symbols": {
+    "q4_moe_grouped_bf16_indirect": true,
+    "q4_moe_down_swiglu_h": true
+   },
+   "all_present": true
+  },
+  "libq4gemv_bf16_nt.so": {
+   "symbols": {
+    "q4_gemv_bf16_nt": true
+   },
+   "all_present": true
+  },
+  "libq4gdncs.so": {
+   "symbols": {
+    "q4_gdn_conv_scan_bf": true,
+    "q4_gdn_conv_scan_ff": true
+   },
+   "all_present": true
+  },
+  "libq4hc_gemv.so": {
+   "symbols": {
+    "q4_hc_up_gate_mix": true
+   },
+   "all_present": true
+  }
+ },
+ "ctypes_signatures_recorded": true,
+ "A04_OK": true
+}
