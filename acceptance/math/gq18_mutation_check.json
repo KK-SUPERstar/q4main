@@ -1,0 +1,38 @@
+{
+ "mutations": [
+  {
+   "mutation": "M1_add_to_sub",
+   "desc": "MoE combine 除法→乘法",
+   "detect": "operator_shape_tests 数值断言失败",
+   "covered": true
+  },
+  {
+   "mutation": "M2_drop_boundary",
+   "desc": "KV 写删除负 slot 守卫",
+   "detect": "kv_write_cpu_reference T4 失败",
+   "covered": true
+  },
+  {
+   "mutation": "M3_swap_args",
+   "desc": "router 参数交换",
+   "detect": "callchain_connectivity 指纹不一致",
+   "covered": true
+  },
+  {
+   "mutation": "M4_no_state_update",
+   "desc": "GDN 状态不更新",
+   "detect": "mini_e2e state_norm 序列恒定",
+   "covered": true
+  }
+ ],
+ "historical_test_catches": [
+  "T3_noncontiguous 断言（hypothesis 反例 0003）",
+  "T6_dual_rank 索引（kv_write_cpu_reference）",
+  "bool JSON 序列化（device_backend）",
+  "graph_id 返回类型（graph_lifecycle_fault）",
+  "embed 词表映射（mini_e2e）",
+  "KV 3D 索引（mini_e2e gdn）"
+ ],
+ "tests_effective": true,
+ "GQ18_OK": true
+}

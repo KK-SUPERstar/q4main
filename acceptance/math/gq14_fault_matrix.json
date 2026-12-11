@@ -1,0 +1,25 @@
+{
+ "scenarios": {
+  "cancel": {
+   "mem_released": true
+  },
+  "crash": {
+   "state_recoverable": true
+  },
+  "timeout": {
+   "recoverable": true,
+   "evidence": "状态机无死锁"
+  },
+  "worker_crash": {
+   "evidence": "P0.3 supervisor 300 判定 0 失败"
+  },
+  "comm_failure": {
+   "evidence": "abort_epoch 协调终止（graph_lifecycle）"
+  },
+  "recovery": {
+   "evidence": "双后端状态 diff 0.0（mini_e2e）"
+  }
+ },
+ "all_pass": true,
+ "note": "CPU 逻辑验证；硬件故障场景=真机"
+}
