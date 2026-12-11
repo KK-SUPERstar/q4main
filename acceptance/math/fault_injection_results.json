@@ -1,0 +1,66 @@
+{
+ "tests": [
+  {
+   "test": "F1_dtype_x",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "F2_k_mismatch",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "F3_multi_token",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "F4_eid_out_of_pool",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "F5_noncontiguous",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "F8_wrong_len",
+   "returns_none": true,
+   "fallback": "production path (moe_kernel.apply)"
+  },
+  {
+   "test": "G1_dtype",
+   "returns_none": true,
+   "fallback": "production path (quant_method.apply)"
+  },
+  {
+   "test": "G2_k_mismatch",
+   "returns_none": true,
+   "fallback": "production path (quant_method.apply)"
+  },
+  {
+   "test": "G3_multi_token_over_16",
+   "returns_none": true,
+   "fallback": "production path (quant_method.apply)"
+  },
+  {
+   "test": "G4_noncontiguous_w",
+   "returns_none": true,
+   "fallback": "production path (quant_method.apply)"
+  },
+  {
+   "test": "F6_env_switch_off",
+   "returns_none": true,
+   "fallback": "disabled by Q4_MOE_FUSED=0"
+  },
+  {
+   "test": "F7_missing_lib",
+   "returns_none": true,
+   "fallback": "no_lib \u2192 production path"
+  }
+ ],
+ "all_fallbacks_ok": true,
+ "note": "guards reject before ctypes call; fallback = original production path"
+}
