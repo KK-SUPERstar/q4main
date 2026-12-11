@@ -60,20 +60,29 @@ def main():
         "note": "conv1d+scan 合并为一次发射，与 q4_gdn_conv_scan 实现一致；这是 C1 的全部收益",
     }
 
-    # ---- C2：已知多 token（MTP verify，T = k+1）
+    # ---- C2：已知多 token（MTP verify，T = k+1）----
+    # 2026-12-11 二次修正（用户复算指正）：verify 是批量前向，GEMM/逐元素类
+    # 算子一次 launch 吃整批，只有因果 conv 与递推 scan 逐 token 串行。
+    #   GDN verify 无 C = 300(批量) + 30(conv) + 30T(scan)
+    #   GDN verify 有 C = 300 + 30 + 30（C 内核一次 launch 跑 T 步）
+    # C 真实收益 = 30(T−1) 次发射。旧口径"T×12×30 → 12×30，省 4.32 ms"高估
+    # 9~15 倍；旧"折每 token"一律除以 1.7 也是错的（应除以几何和 E[N]=Σa^i）。
     c2 = {}
     for k in (1, 2, 3, 4):
         T = k + 1
-        # 逐层：T 次独立 launch vs 1 次 C 级 launch
-        before = T * PER_LAYER_B * LAYERS_GDN
-        after = PER_LAYER_B * LAYERS_GDN
-        saved = before - after
+        before = 330 + 30 * T          # 无 C：批量 300 + conv 30 + scan 30T
+        after = 360                     # 有 C：批量 300 + conv 30 + C 30
+        saved = before - after          # = 30(T-1)
+        e07 = sum(0.7 ** i for i in range(k + 1))
         c2[f"k={k}"] = {
             "T": T,
-            "gdn_launch_before": before, "gdn_launch_after": after,
+            "gdn_verify_launch_before": before, "gdn_verify_launch_after": after,
             "saved_launch_per_step": saved,
-            "saved_ms_per_step": round(saved * LAUNCH_US / 1000.0, 3),
-            "saved_ms_per_token_at_a07": round(saved * LAUNCH_US / 1000.0 / 1.7, 3),
+            "saved_ms_per_step_4us": round(saved * LAUNCH_US / 1000.0, 3),
+            "saved_ms_per_step_2p4us": round(saved * 2.4 / 1000.0, 3),
+            "E_N_at_a07": round(e07, 4),
+            "saved_ms_per_token_at_a07": round(saved * 2.4 / 1000.0 / e07, 4),
+            "old_claimed_ms_per_step_4p32_for_k3": "作废（旧口径 4.32 ms 系 T×12×30 错误对比）",
             "requires_state_snapshot_rollback": True,
         }
     out["directions"]["C2_known_multi_token_verify"] = c2
@@ -106,10 +115,12 @@ def main():
     d = out["directions"]["C1_single_token_intra_layer"]
     print(f"  {d['launch_before']} -> {d['launch_after']} 次, 省 {d['delta_ms']} ms/step, "
           f"{d['tok_s_before']} -> {d['tok_s_after']} tok/s")
-    print("=== C2 已知多 token（MTP verify）===")
+    print("=== C2 已知多 token（MTP verify，二次修正口径）===")
     for kk, v in c2.items():
-        print(f"  {kk}: T={v['T']} GDN launch {v['gdn_launch_before']} -> {v['gdn_launch_after']}, "
-              f"省 {v['saved_ms_per_step']} ms/step（{v['saved_ms_per_token_at_a07']} ms/token @a=0.7）")
+        print(f"  {kk}: T={v['T']} GDN verify {v['gdn_verify_launch_before']} -> {v['gdn_verify_launch_after']}, "
+              f"省 {v['saved_launch_per_step']} 次 = {v['saved_ms_per_step_4us']} ms/step(4us) | "
+              f"{v['saved_ms_per_step_2p4us']} ms/step(2.4us), "
+              f"折 {v['saved_ms_per_token_at_a07']} ms/token @E[N]={v['E_N_at_a07']}")
     print("=== 判定 ===")
     print("  C 可计入单 token decode:", out["verdict"]["c_countable_in_single_token_decode"])
     print("  单 token 上界(B+convscan):", out["verdict"]["single_token_ceiling_without_C"])

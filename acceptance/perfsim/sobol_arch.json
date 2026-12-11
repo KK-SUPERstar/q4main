@@ -1,0 +1,206 @@
+{
+ "N": 1024,
+ "rows": 20480,
+ "problem": {
+  "num_vars": 9,
+  "names": [
+   "launch_us",
+   "graph_share",
+   "gdn_variant",
+   "moe_variant",
+   "qsa_per_layer",
+   "weight_ms",
+   "elem_ms",
+   "draft_ms",
+   "accept_a"
+  ],
+  "bounds": [
+   [
+    2.0,
+    6.0
+   ],
+   [
+    0.2,
+    0.7
+   ],
+   [
+    0.0,
+    4.0
+   ],
+   [
+    0.0,
+    2.0
+   ],
+   [
+    20.0,
+    26.0
+   ],
+   [
+    3.0,
+    3.3
+   ],
+   [
+    0.2,
+    0.5
+   ],
+   [
+    0.3,
+    0.915
+   ],
+   [
+    0.4,
+    0.9
+   ]
+  ],
+  "sample_scaled": true
+ },
+ "outputs": {
+  "single_tok_s": {
+   "S1": {
+    "launch_us": 0.4443,
+    "graph_share": 0.3611,
+    "gdn_variant": 0.1522,
+    "moe_variant": 0.009,
+    "qsa_per_layer": 0.0018,
+    "weight_ms": 0.0124,
+    "elem_ms": 0.0113,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "ST": {
+    "launch_us": 0.4521,
+    "graph_share": 0.3674,
+    "gdn_variant": 0.1555,
+    "moe_variant": 0.0093,
+    "qsa_per_layer": 0.0017,
+    "weight_ms": 0.0117,
+    "elem_ms": 0.0115,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "ST_conf": {
+    "launch_us": 0.0348,
+    "graph_share": 0.0323,
+    "gdn_variant": 0.0136,
+    "moe_variant": 0.0008,
+    "qsa_per_layer": 0.0002,
+    "weight_ms": 0.001,
+    "elem_ms": 0.0011,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "dominant": [
+    [
+     "launch_us",
+     0.4520657118494546
+    ],
+    [
+     "graph_share",
+     0.36743298114456757
+    ],
+    [
+     "gdn_variant",
+     0.15546317345848434
+    ]
+   ]
+  },
+  "mtp_k4_tok_s": {
+   "S1": {
+    "launch_us": 0.0336,
+    "graph_share": 0.0284,
+    "gdn_variant": 0.0,
+    "moe_variant": 0.001,
+    "qsa_per_layer": 0.0002,
+    "weight_ms": 0.0008,
+    "elem_ms": 0.0339,
+    "draft_ms": 0.0787,
+    "accept_a": 0.8242
+   },
+   "ST": {
+    "launch_us": 0.0386,
+    "graph_share": 0.0327,
+    "gdn_variant": 0.0,
+    "moe_variant": 0.0011,
+    "qsa_per_layer": 0.0002,
+    "weight_ms": 0.0012,
+    "elem_ms": 0.0292,
+    "draft_ms": 0.0753,
+    "accept_a": 0.8362
+   },
+   "ST_conf": {
+    "launch_us": 0.0044,
+    "graph_share": 0.0041,
+    "gdn_variant": 0.0,
+    "moe_variant": 0.0001,
+    "qsa_per_layer": 0.0,
+    "weight_ms": 0.0001,
+    "elem_ms": 0.0029,
+    "draft_ms": 0.0076,
+    "accept_a": 0.0584
+   },
+   "dominant": [
+    [
+     "accept_a",
+     0.8362048614499907
+    ],
+    [
+     "draft_ms",
+     0.07533361250762724
+    ],
+    [
+     "launch_us",
+     0.038561898588177816
+    ]
+   ]
+  },
+  "req_bw_200_gbps": {
+   "S1": {
+    "launch_us": 0.0006,
+    "graph_share": 0.0002,
+    "gdn_variant": 0.0112,
+    "moe_variant": 0.0001,
+    "qsa_per_layer": -0.0,
+    "weight_ms": 0.0,
+    "elem_ms": -0.0001,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "ST": {
+    "launch_us": 0.0038,
+    "graph_share": 0.004,
+    "gdn_variant": 0.0016,
+    "moe_variant": 0.0005,
+    "qsa_per_layer": 0.0042,
+    "weight_ms": 0.0,
+    "elem_ms": 0.0099,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "ST_conf": {
+    "launch_us": 0.4314,
+    "graph_share": 0.797,
+    "gdn_variant": 0.2921,
+    "moe_variant": 0.0851,
+    "qsa_per_layer": 0.1944,
+    "weight_ms": 0.0,
+    "elem_ms": 3.1856,
+    "draft_ms": 0.0,
+    "accept_a": 0.0
+   },
+   "dominant": [
+    [
+     "elem_ms",
+     0.009857716354156127
+    ],
+    [
+     "qsa_per_layer",
+     0.004156247170840803
+    ],
+    [
+     "graph_share",
+     0.003989111026486612
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "note": "CP-SAT 求解，最优性证明见 status；AR 15us UNMEASURED",
+ "s1_fusion_optimal": {
+  "off": {
+   "status": "OPTIMAL",
+   "optimal_proven": true,
+   "choice": {
+    "Bconv_11": 1,
+    "grouped_4": 1,
+    "census_25": 1
+   },
+   "launches": 748,
+   "per_us": 4.0,
+   "total_ms": 6.7596,
+   "tok_s": 147.94,
+   "launch_ms": 2.992
+  },
+  "40pct": {
+   "status": "OPTIMAL",
+   "optimal_proven": true,
+   "choice": {
+    "Bconv_11": 1,
+    "grouped_4": 1,
+    "census_25": 1
+   },
+   "launches": 748,
+   "per_us": 2.4,
+   "total_ms": 5.5628,
+   "tok_s": 179.77,
+   "launch_ms": 1.7952
+  },
+  "60pct": {
+   "status": "OPTIMAL",
+   "optimal_proven": true,
+   "choice": {
+    "Bconv_11": 1,
+    "grouped_4": 1,
+    "census_25": 1
+   },
+   "launches": 748,
+   "per_us": 1.6,
+   "total_ms": 4.9644,
+   "tok_s": 201.43,
+   "launch_ms": 1.1968
+  }
+ },
+ "s2_dual_rank": {
+  "P_1108": {
+   "status": "OPTIMAL",
+   "makespan_ms": 7.88,
+   "per_layer_ms": 0.1967,
+   "ar_ms": 0.015,
+   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+  },
+  "F_748": {
+   "status": "OPTIMAL",
+   "makespan_ms": 6.44,
+   "per_layer_ms": 0.1607,
+   "ar_ms": 0.015,
+   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+  },
+  "F_748_g40": {
+   "status": "OPTIMAL",
+   "makespan_ms": 5.24,
+   "per_layer_ms": 0.1308,
+   "ar_ms": 0.015,
+   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+  },
+  "F_748_g60": {
+   "status": "OPTIMAL",
+   "makespan_ms": 4.64,
+   "per_layer_ms": 0.1159,
+   "ar_ms": 0.015,
+   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+  }
+ }
+}

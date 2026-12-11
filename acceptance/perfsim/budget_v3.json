@@ -1,0 +1,111 @@
+{
+ "necessary": {
+  "bytes": 3324000000.0,
+  "bw_min_gbps": 664.8,
+  "status": "必要条件，非充分（用户 2026-12-11 指正）"
+ },
+ "user_sample_check": {
+  "h_extra": 1.5,
+  "window_ms": 3.5,
+  "required_gbps": 949.7
+ },
+ "sufficient_rows": [
+  {
+   "label": "P_已接线_无重叠",
+   "launches": 1108,
+   "per_us": 4.0,
+   "overlap": false,
+   "launch_ms": 4.432,
+   "comm_ms": 3.6,
+   "state_ms": 0.0477,
+   "unhideable_ms": 8.76,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 11.222,
+   "max_tok_s_at_hbm1350": 89.11,
+   "required_bw_for_200": null,
+   "gap_to_5ms": 6.222
+  },
+  {
+   "label": "P_已接线_重叠",
+   "launches": 1108,
+   "per_us": 4.0,
+   "overlap": true,
+   "launch_ms": 4.432,
+   "comm_ms": 0.0,
+   "state_ms": 0.0477,
+   "unhideable_ms": 5.16,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 7.622,
+   "max_tok_s_at_hbm1350": 131.2,
+   "required_bw_for_200": null,
+   "gap_to_5ms": 2.622
+  },
+  {
+   "label": "F_748_无重叠",
+   "launches": 748,
+   "per_us": 4.0,
+   "overlap": false,
+   "launch_ms": 2.992,
+   "comm_ms": 3.6,
+   "state_ms": 0.0477,
+   "unhideable_ms": 7.32,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 9.782,
+   "max_tok_s_at_hbm1350": 102.23,
+   "required_bw_for_200": null,
+   "gap_to_5ms": 4.782
+  },
+  {
+   "label": "F_748_重叠",
+   "launches": 748,
+   "per_us": 4.0,
+   "overlap": true,
+   "launch_ms": 2.992,
+   "comm_ms": 0.0,
+   "state_ms": 0.0477,
+   "unhideable_ms": 3.72,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 6.182,
+   "max_tok_s_at_hbm1350": 161.76,
+   "required_bw_for_200": 2596.2,
+   "gap_to_5ms": 1.182
+  },
+  {
+   "label": "F_748_g40_重叠",
+   "launches": 748,
+   "per_us": 2.4,
+   "overlap": true,
+   "launch_ms": 1.795,
+   "comm_ms": 0.0,
+   "state_ms": 0.0477,
+   "unhideable_ms": 2.523,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 4.985,
+   "max_tok_s_at_hbm1350": 200.6,
+   "required_bw_for_200": 1341.9,
+   "gap_to_5ms": -0.015
+  },
+  {
+   "label": "F_748_g60_重叠",
+   "launches": 748,
+   "per_us": 1.6,
+   "overlap": true,
+   "launch_ms": 1.197,
+   "comm_ms": 0.0,
+   "state_ms": 0.0477,
+   "unhideable_ms": 1.924,
+   "weight_min_ms": 2.462,
+   "total_min_ms": 4.387,
+   "max_tok_s_at_hbm1350": 227.96,
+   "required_bw_for_200": 1080.8,
+   "gap_to_5ms": -0.613
+  }
+ ],
+ "conclusion": "在 1.35 TB/s HBM 下，200 tok/s 要求不可隐藏开销 ≤ 2.538 ms；任何行 total_min_ms > 5 均不可达。",
+ "unmeasured": [
+  "AR 15us",
+  "MoE a2a 30us",
+  "sampling 0.05ms",
+  "graph 折扣 2.4/1.6us"
+ ]
+}

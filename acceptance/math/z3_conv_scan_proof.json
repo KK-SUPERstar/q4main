@@ -1,0 +1,115 @@
+{
+ "kernel": "q4_gdn_conv_scan",
+ "dims": {
+  "K": 128,
+  "V": 128,
+  "HV": 32,
+  "HK": 16,
+  "key_dim": 2048,
+  "conv_dim": 8192,
+  "threads": 512
+ },
+ "proofs": [
+  {
+   "name": "P1_s_row_coverage",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P1b_segment_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P1c_row_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P1d_thread_to_seg_injective",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P2a_q_channel_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P2b_k_channel_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P2c_kh_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P2d_q_covers_all_kh",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P3_v_channel_in_bounds",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P3b_cv_max_8191_reachable",
+   "result": "sat",
+   "passed": true
+  },
+  {
+   "name": "P3c_cv_8192_unreachable",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P4a_xor1_same_row",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P4b_xor2_same_row",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P4c_quad_covers_full_row",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P5a_cv_writer_unique_per_row",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P5b_qk_writer_unique_per_kh",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P6a_conv_state_q_ub",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P6b_conv_state_k_ub",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P6c_conv_state_v_ub",
+   "result": "unsat",
+   "passed": true
+  },
+  {
+   "name": "P6d_S_index_in_bounds",
+   "result": "unsat",
+   "passed": true
+  }
+ ],
+ "all_passed": true
+}

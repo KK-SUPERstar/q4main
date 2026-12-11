@@ -1,0 +1,18 @@
+{
+ "note": "CP-SAT \u533a\u95f4\u8c03\u5ea6\u590d\u7528\u6c42\u89e3\uff1b\u5cf0\u503c\u4e0d\u542b launch \u4e34\u65f6\u4e0e Graph \u6355\u83b7\u6c60",
+ "reuse": {
+  "status": "OPTIMAL",
+  "static_peak": 2156544,
+  "reuse_peak": 1038336,
+  "saved": 1118208,
+  "n_buffers": 122
+ },
+ "kv_admission": {
+  "budget": 63206886211.584,
+  "weights": 56823491067.904,
+  "state": 32191283.2,
+  "avail_for_kv": 6351203860.48,
+  "max_tokens_per_seq": 310117.376,
+  "max_seq_at_291294_tokens": 1.065
+ }
+}

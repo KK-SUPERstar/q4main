@@ -1,0 +1,25 @@
+{
+ "n_examples": {
+  "h1": 20000,
+  "h2": 5000,
+  "h3": 2000
+ },
+ "results": [
+  {
+   "test": "h1_mapping",
+   "status": "PASS",
+   "note": null
+  },
+  {
+   "test": "h2_coverage",
+   "status": "PASS",
+   "note": "\u4efb\u610f\u7ebf\u7a0b\u5b50\u96c6\uff1a\u8986\u76d6\u7684 (row, k) \u4e92\u4e0d\u51b2\u7a81\uff08\u540c row \u540c k \u5fc5\u6765\u81ea\u540c\u4e00\u7ebf\u7a0b\uff09\u3002"
+  },
+  {
+   "test": "h3_quad_merge",
+   "status": "PASS",
+   "note": "\u590d\u523b\u5185\u6838 quad \u5f52\u5e76\uff1akv += __shfl_xor(kv,1); kv += __shfl_xor(kv,2)\u3002\n    \u4e24\u6b21 XOR \u540e\u6bcf lane \u5f97\u5230\u6574\u884c\u70b9\u79ef\u3002"
+  }
+ ],
+ "all_passed": true
+}
