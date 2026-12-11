@@ -1,0 +1,31 @@
+{
+ "results": [
+  {
+   "file": "moe_fused.py",
+   "guards_before_effect": 1,
+   "first_effect_line": 60,
+   "ok": true
+  },
+  {
+   "file": "gemv_fused.py",
+   "guards_before_effect": 1,
+   "first_effect_line": 48,
+   "ok": true
+  },
+  {
+   "file": "gdn_fused.py",
+   "guards_before_effect": 3,
+   "first_effect_line": 69,
+   "ok": true
+  },
+  {
+   "file": "hc_fused.py",
+   "guards_before_effect": 1,
+   "first_effect_line": 40,
+   "ok": true
+  }
+ ],
+ "all_atomic": true,
+ "semantics": "守卫 return 位于副作用 kernel 调用之前——回退零副作用（无二次更新）",
+ "FALLBACK_ATOMICITY_OK": true
+}
