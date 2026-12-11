@@ -1,0 +1,15 @@
+{
+ "tokenizer": {
+  "tokenizer": "Qwen2.5-Coder-7B-Instruct/tokenizer.json",
+  "encode": "mini_e2e: tok.encode(text) -> ids（实证）",
+  "decode": "mini_e2e: tok.decode(gen) -> text（实证）",
+  "vocab_clamp": "ids % V（mini 词表映射——真实词表集成=真机）"
+ },
+ "scheduler": {
+  "n_requests": 4,
+  "batched_ops": 4,
+  "cancelled_released": true
+ },
+ "STAGE13_OK": true,
+ "note": "tokenizer 真实实证（mini_e2e）；调度模拟；真机 Scheduler=K8s/API"
+}
