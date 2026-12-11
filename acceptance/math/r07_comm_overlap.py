@@ -42,12 +42,13 @@ def solve_overlap() -> dict:
         v = model.NewIntVar(0, 100000, f"t_{i}")
         t[i] = v
     # 串行项（on_path）：与计算求和
-    serial_us = sum(it["us"] for it in COMM_ITEMS if it["on_path"])
+    serial_us = int(sum(it["us"] for it in COMM_ITEMS if it["on_path"]))
     parallel_us = sum(it["us"] for it in COMM_ITEMS if not it["on_path"])
     # makespan = 计算 + 串行通信 + 并行通信（与计算重叠 → max）
     makespan = model.NewIntVar(0, 100000, "makespan_us")
     model.Add(makespan == int(COMPUTE_MS * 1000) + serial_us)
     # 并行通信不增加 makespan（重叠）
+    model.Add(makespan >= int(COMPUTE_MS * 1000) + serial_us)  # 全整数
     model.Minimize(makespan)
     solver = cp_model.CpSolver()
     status = solver.StatusName(solver.Solve(model))
