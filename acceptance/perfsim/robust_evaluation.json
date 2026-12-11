@@ -1,0 +1,25 @@
+{
+ "design": {
+  "moe_launches": 4,
+  "gemv_nt": 0,
+  "graph_discount": 0.6,
+  "mtp_k": 4,
+  "launch_us": 2
+ },
+ "n_scenarios": 1000,
+ "tok_s_p50": 169.4,
+ "tok_s_p99": 320.1,
+ "tok_s_mean": 179.4,
+ "tok_s_min": 82.7,
+ "tok_s_max": 333.7,
+ "peak_mem_gib": 58.97,
+ "effective_throughput_tok_s": 169.4,
+ "robustness_min_over_mean": 0.461,
+ "four_objectives": {
+  "f1_neg_p50": -169.38837089827533,
+  "f2_neg_p99": -320.14262115236056,
+  "f3_mem_gib": 58.97,
+  "f4_neg_eff": -169.38837089827533
+ },
+ "scenario_note": "bw \u00b110%, launch {2,4,8}us UNMEASURED, accept uniform[0.5,0.9]"
+}

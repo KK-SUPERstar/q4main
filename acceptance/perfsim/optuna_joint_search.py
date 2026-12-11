@@ -56,9 +56,8 @@ def evaluate(x: dict) -> dict:
     compute_ms = t_moe + t_dense + t_head + t_elem + t_gdn
 
     # 发射串行化（dispatcher + CU 队列口径）
-    custom_launches = LAUNCH_BASE - (2 if moe_launches == 4 else 0)
-    if gemv_nt:
-        custom_launches -= 0  # lm_head 已计入
+    # moe_launches=2（融合间接索引，生产）321 次；=4（未融合）多 2 次
+    custom_launches = LAUNCH_BASE + (moe_launches - 2)
     submit_ms = custom_launches * launch_us / 1e3 + TORCH_API_MS
     # 图折扣（UNMEASURED 场景参数）
     submit_ms *= (1 - graph_discount * 0.1)  # 保守折扣：折扣×0.1 比例
