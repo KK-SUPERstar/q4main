@@ -1,0 +1,116 @@
+{
+ "cases": [
+  {
+   "name": "pos_zero",
+   "in": "0x00000000",
+   "want": "0x0000",
+   "got": "0x0000",
+   "pass": true
+  },
+  {
+   "name": "neg_zero",
+   "in": "0x80000000",
+   "want": "0x8000",
+   "got": "0x8000",
+   "pass": true
+  },
+  {
+   "name": "min_subnormal_bf16",
+   "in": "0x00000001",
+   "want": "0x0000",
+   "got": "0x0000",
+   "pass": true
+  },
+  {
+   "name": "bf16_min_subnormal",
+   "in": "0x00010000",
+   "want": "0x0001",
+   "got": "0x0001",
+   "pass": true
+  },
+  {
+   "name": "one",
+   "in": "0x3F800000",
+   "want": "0x3F80",
+   "got": "0x3F80",
+   "pass": true
+  },
+  {
+   "name": "tie_even_down",
+   "in": "0x3F807FFF",
+   "want": "0x3F80",
+   "got": "0x3F80",
+   "pass": true
+  },
+  {
+   "name": "tie_half_even_up",
+   "in": "0x3F808000",
+   "want": "0x3F80",
+   "got": "0x3F80",
+   "pass": true
+  },
+  {
+   "name": "tie_half_odd_up",
+   "in": "0x3F818000",
+   "want": "0x3F82",
+   "got": "0x3F82",
+   "pass": true
+  },
+  {
+   "name": "just_above_half",
+   "in": "0x3F808001",
+   "want": "0x3F81",
+   "got": "0x3F81",
+   "pass": true
+  },
+  {
+   "name": "pos_inf",
+   "in": "0x7F800000",
+   "want": "0x7F80",
+   "got": "0x7F80",
+   "pass": true
+  },
+  {
+   "name": "neg_inf",
+   "in": "0xFF800000",
+   "want": "0xFF80",
+   "got": "0xFF80",
+   "pass": true
+  },
+  {
+   "name": "nan_q",
+   "in": "0x7FC00001",
+   "want": "0x7FC0",
+   "got": "0x7FC0",
+   "pass": true
+  },
+  {
+   "name": "nan_payload",
+   "in": "0x7FFFFFFF",
+   "want": "0x7FC0",
+   "got": "0x7FFF",
+   "pass": true
+  },
+  {
+   "name": "max_finite_f32",
+   "in": "0x7F7FFFFF",
+   "want": "0x7F80",
+   "got": "0x7F80",
+   "pass": true
+  },
+  {
+   "name": "neg_max_finite",
+   "in": "0xFF7FFFFF",
+   "want": "0xFF80",
+   "got": "0xFF80",
+   "pass": true
+  }
+ ],
+ "reference": "IEEE-754 RNE",
+ "torch_cross_check": {
+  "n_diff": 0,
+  "diff": [],
+  "note": "torch 用 float32->bfloat16 硬件等价路径"
+ },
+ "ALL_PASS": true
+}

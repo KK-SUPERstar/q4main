@@ -1,0 +1,10 @@
+# BF16 RNE 边界与 NaN 缺陷修正 (2026-12-11)
+## 捕获的缺陷
+from_f 朴素 RNE: u + 0x7FFF + lsb，对尾数全 1 的 NaN(0x7FFFFFFF) 进位越过尾数进入符号位 -> 0x8000(-0)。
+影响: q4_moe_bf16_grouped.hip:37, q4_hc_gemv.hip:29；此前 hc 注释以「本路径无 NaN」作为未论证假设。
+## 修正
+指数全 1 直通高位，NaN 尾数强制非 0；其余保持 RNE。修复脚本 tools/fix_bf16_rne_nan.py（幂等）。
+## 验证
+15 个边界用例 ALL_PASS（±0/次正规/tie even/tie odd/±Inf/qNaN/payload NaN/max finite/负向），torch 交叉核对差异 0。
+## 重编
+libq4moe_bf16.so / libq4hc_gemv.so / libq4gemv_bf16.so rc=0；test_moe_bf16 ALL_PASS；hc 差分数值不变。
