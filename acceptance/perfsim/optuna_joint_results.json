@@ -1,0 +1,102 @@
+{
+ "n_evaluated": 72,
+ "n_feasible": 72,
+ "best": {
+  "x": {
+   "moe_launches": 4,
+   "gemv_nt": 0,
+   "graph_discount": 0.6,
+   "mtp_k": 4,
+   "launch_us": 2
+  },
+  "tok_s_mean": 200.96161036972913,
+  "tok_s_min": 97.35338187726944,
+  "tok_s_max": 321.4063490648924,
+  "compute_ms": 5.1417,
+  "submit_ms": 0.8281,
+  "mem_gib": 58.97,
+  "mem_ok": true
+ },
+ "pareto_front": [
+  {
+   "x": {
+    "moe_launches": 4,
+    "gemv_nt": 0,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   },
+   "tok_s_mean": 200.96161036972913,
+   "tok_s_min": 97.35338187726944,
+   "tok_s_max": 321.4063490648924,
+   "compute_ms": 5.1417,
+   "submit_ms": 0.8281,
+   "mem_gib": 58.97,
+   "mem_ok": true
+  },
+  {
+   "x": {
+    "moe_launches": 4,
+    "gemv_nt": 1,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   },
+   "tok_s_mean": 200.96161036972913,
+   "tok_s_min": 97.35338187726944,
+   "tok_s_max": 321.4063490648924,
+   "compute_ms": 5.1417,
+   "submit_ms": 0.8281,
+   "mem_gib": 58.97,
+   "mem_ok": true
+  },
+  {
+   "x": {
+    "moe_launches": 2,
+    "gemv_nt": 0,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   },
+   "tok_s_mean": 200.88317513954522,
+   "tok_s_min": 97.31538489415074,
+   "tok_s_max": 321.280904304945,
+   "compute_ms": 5.1417,
+   "submit_ms": 0.8319,
+   "mem_gib": 58.97,
+   "mem_ok": true
+  },
+  {
+   "x": {
+    "moe_launches": 2,
+    "gemv_nt": 1,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   },
+   "tok_s_mean": 200.88317513954522,
+   "tok_s_min": 97.31538489415074,
+   "tok_s_max": 321.280904304945,
+   "compute_ms": 5.1417,
+   "submit_ms": 0.8319,
+   "mem_gib": 58.97,
+   "mem_ok": true
+  },
+  {
+   "x": {
+    "moe_launches": 4,
+    "gemv_nt": 0,
+    "graph_discount": 0.4,
+    "mtp_k": 4,
+    "launch_us": 2
+   },
+   "tok_s_mean": 200.59457758438714,
+   "tok_s_min": 97.17557735606194,
+   "tok_s_max": 320.81933810639714,
+   "compute_ms": 5.1417,
+   "submit_ms": 0.8458,
+   "mem_gib": 58.97,
+   "mem_ok": true
+  }
+ ]
+}

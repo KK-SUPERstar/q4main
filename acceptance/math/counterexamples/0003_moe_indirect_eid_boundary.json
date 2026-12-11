@@ -1,0 +1,9 @@
+{
+ "id": "0003_moe_indirect_eid_boundary",
+ "date": "2026-12-11",
+ "source": "htest_new_kernels.py H1 (job 1404770)",
+ "finding": "Hypothesis H1 generated eid=128 with pool=128: mapping assertion caught out-of-pool expert id. This is NOT a kernel defect — it is the host guard's rejection case (Z3 eid_guard UNSAT proves guard premise). Test strategy now constrains eid to valid domain [0,128).",
+ "root_cause": "test input domain unconstrained; kernel guard correctly rejects (verified by Z3)",
+ "resolution": "H1 strategy constrained to valid domain; guard rejection separately proven",
+ "lesson": "property tests must constrain inputs to the guard's valid domain; guard rejection is a separate proof obligation"
+}
