@@ -1,0 +1,62 @@
+{
+ "evidence_files": [
+  {
+   "evidence": "GQ aggregation",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "GQ gate full",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "math layer",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "e2e layer",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "patch applicability",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "registry",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "mini e2e",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "fullvocab e2e",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "callchain",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "stage 11",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  },
+  {
+   "evidence": "drift audit",
+   "exists": true,
+   "detail": "parsed ok (raw_decode)"
+  }
+ ],
+ "n_total": 11,
+ "n_ok": 11,
+ "ALL_EVIDENCE_PRESENT": true
+}

@@ -1,0 +1,8 @@
+{
+ "warmup_ops": 4,
+ "graph_captured": true,
+ "graph_replayed": true,
+ "state_after_replay": "captured",
+ "STAGE11_OK": true,
+ "note": "CPU 模拟预热+capture；真实 gfx936 capture = BLOCKED-HW"
+}
