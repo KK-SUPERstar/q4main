@@ -1,0 +1,21 @@
+{
+ "custom_kernel_launches_per_step": 321,
+ "custom_kernel_breakdown": {
+  "hc": 160,
+  "gdn": 80,
+  "moe": 80,
+  "lm_head": 1
+ },
+ "custom_op_wrap_calls_per_step": 321,
+ "torch_api_calls_per_step": 243,
+ "total_api_calls_per_step": 885,
+ "fallback_guard_count": {
+  "moe": 6,
+  "gemv": 5,
+  "gdn": 4,
+  "hc": 3
+ },
+ "capture_pool_bytes": "UNMEASURED",
+ "capture_pool_note": "\u771f\u673a capture \u65f6\u5b9e\u6d4b\uff1bUNKNOWN \u4e0d\u53c2\u4e0e\u51c6\u5165\uff08v3 \u5951\u7ea6\uff09",
+ "graph_launch_note": "custom op \u4e3a\u56fe\u6355\u83b7\u4e00\u7b49\u8282\u70b9\uff1bcuda graph \u91cd\u653e\u65f6host \u63d0\u4ea4\u964d\u4e3a 1 \u6b21/step\uff08UNVERIFIED \u6298\u6263 40/60%\uff09"
+}
