@@ -91,19 +91,19 @@ def check_upload(local, spec):
 
 
 def check_patch(patch_tool, target):
-    """隔离副本干跑：锚点存在性、语法、幂等性。"""
+    """隔离副本干跑：应用 patch（验证锚点+语法），再二次应用验证幂等。"""
     errs = []
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR", "/tmp")) as td:
         copy = os.path.join(td, os.path.basename(target))
         shutil.copy2(target, copy)
-        r = subprocess.run([sys.executable, patch_tool, "--check", copy],
+        r = subprocess.run([sys.executable, patch_tool, copy],
                            capture_output=True, text=True, timeout=120)
-        if "helper=True call=True" not in r.stdout:
-            errs.append("patch_check:" + r.stdout.strip()[:200])
+        if r.returncode != 0 or "PATCHED" not in r.stdout:
+            errs.append("patch_apply:" + (r.stdout + r.stderr).strip()[:200])
         # 幂等：二次 patch 应返回 already patched
         r2 = subprocess.run([sys.executable, patch_tool, copy],
                             capture_output=True, text=True, timeout=120)
-        if r2.returncode != 0:
+        if r2.returncode != 0 or "already patched" not in r2.stdout:
             errs.append("patch_idempotent:" + r2.stdout.strip()[:200])
     return errs
 
