@@ -1,0 +1,13 @@
+{
+  "id": "0001",
+  "topic": "bf16_rne_nan_payload_overflow",
+  "discovered": "2026-12-11 整改第13条边界测试",
+  "input": "float bits 0x7FFFFFFF (payload NaN)",
+  "wrong_behavior": "from_f 朴素 (u+0x7FFF+lsb)>>16 进位越过尾数进入符号位，产出 0x8000 = -0，NaN 静默变零",
+  "root_cause": "RNE 进位未对指数全 1 分支保护",
+  "fix_commit": "b938ad8",
+  "fix": "指数全 1 直通高位；NaN 尾数强制非 0",
+  "affected_files": ["ops/gfx936/lib/q4_moe_bf16_grouped.hip", "ops/gfx936/lib/q4_hc_gemv.hip"],
+  "regression_test": "acceptance/math/test_bf16_rne_bounds.py::nan_payload",
+  "status": "fixed"
+}

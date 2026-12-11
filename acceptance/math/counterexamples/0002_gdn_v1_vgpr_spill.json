@@ -1,0 +1,13 @@
+{
+  "id": "0002",
+  "topic": "gdn_conv_scan_v1_register_spill",
+  "discovered": "2026-12-11 R08 资源审计（--save-temps 实测）",
+  "input": "v1 布局：128 线程，每线程常驻整行 128 float (hs[128])",
+  "wrong_behavior": "VGPR 256 打满（amdhsa_next_free_vgpr 256），private_segment 256~260 B，寄存器溢出到 scratch",
+  "root_cause": "状态行 128 float 常驻 + conv 窗口/归一临时量超寄存器预算",
+  "fix_commit": "17361e2",
+  "fix": "512 线程 = 128 行 x 4 k 段，每线程 32 float，quad 内 shfl 合并 kv/o",
+  "affected_files": ["ops/gfx936/lib/q4_gdn_conv_scan.hip"],
+  "regression_test": "asm 审计：amdhsa_next_free_vgpr <= 128 且 scratch_load/store 计数 = 0",
+  "status": "fixed"
+}

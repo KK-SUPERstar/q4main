@@ -1,3 +1,8 @@
+> ⚠️ 勘误（2026-12-11，30 项差异整改）：本 v1 中以下内容已作废/修正，以 docs/ARCH_OPT_PLAN_v2.md 为准：
+> ① MoE 复用率公式 → 无放回 TopK（commit 19192f8）；② 权重预算 13% → 25%（v2 §2.4）；
+> ③ “每层减少80次Launch”口径 → 全模型口径（launch_closure.json）；④ BF16 判据 1e-2 作废（BF16_ACCEPTANCE.md）；
+> ⑤ 341 节点全在关键路径 ≠ 无并行空间（v2 §2.1）；⑥ CPM/Optuna 2.2% 仅为模型一致性（v2 §2.2）。
+
 # Qwen4-35B-A3B / gfx936 BW TP2 架构优化方案（v1，CPU 阶段）
 
 生成时间：2026-12-11　基线 commit：见 `git log`（本文件同一次提交）
