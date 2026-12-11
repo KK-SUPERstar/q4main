@@ -310,3 +310,20 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   瓶颈项。B32(238 VGPR/4 wave) 与 B16(123 VGPR/8 wave) 并列，不认定任一最优。
 - **P1 状态**：hc_combine+RMSNorm（生产已融合）、SwiGLU（已闭合）、GDN conv1d+scan（本段闭环）
   全部闭合；余项转入 P2：MoE 生产 dispatch、Graph v3 正式 ModelRunner 接线、TP2 协调。
+
+## R. 2026-12-11 第十一段（30 项差异整改 v2）
+
+- **模型修正**（19192f8）：MoE 复用率改无放回 TopK rho=nk/(E(1-(1-k/E)^n))，单 token=1；
+  launch 5us/4us/0.8 折扣全部标 UNMEASURED；发射闭合预算 launch_closure.json
+  （1218=4.872ms / 248=0.992 / 128=0.512 / 48=0.192ms）；test_math_models PASS。
+- **数学工具链离线落地**（19192f8）：Z3-4.15.4、OR-Tools-9.11.4210、SimPy-4.1.2、
+  SALib-1.6.0、SciPy-1.15.3、Hypothesis-6.168.5 装入 vendor/pylibs（--target 隔离），
+  17 个 wheel 哈希 vendor/wheels/SHA256SUMS；tools/activate_q4math.sh；
+  冒烟全 PASS（CP-SAT OPTIMAL 9、Z3 sat、Sobol S1/ST、linprog 8/3、Hypothesis 20k）。
+- **判据与反例库**：docs/BF16_ACCEPTANCE.md 统一 2^-8 + 近零绝对误差 + GDN 长序列；
+  acceptance/math/counterexamples/ 启用（0001 NaN→-0、0002 v1 寄存器溢出，均已修）。
+- **v2 方案**：docs/ARCH_OPT_PLAN_v2.md（六处数学修正 + 引擎总图 + P1/P2/P3）；
+  docs/REQ_TRACE_MATRIX.md（R01-R11 与组件逐条映射）；docs/RECTIFICATION_LEDGER.md（30 项状态）。
+  v1 加勘误头。自研求解工具降级为基线，不宣称与 Z3/CP-SAT 等价。
+- **继续有效**：R01-R11 总纲、P1/P2/P3、17 项准入（仍 7/17）、G0-G9、
+  GPU/DCU=0、主 Agent 单线、main 提交、未经授权不启真机。
