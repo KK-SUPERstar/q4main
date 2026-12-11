@@ -1,0 +1,32 @@
+{
+ "cu_model": {
+  "vgpr": 65536,
+  "lds_bytes": 65536,
+  "simd": 4,
+  "vgpr_per_simd": 256,
+  "max_waves_per_cu": 40
+ },
+ "launches_per_step": {
+  "custom_kernels": 321,
+  "torch_api": 243,
+  "total": 564
+ },
+ "cu_exec_ms_total": 5.196,
+ "host_submit_serial_ms": 1.284,
+ "graph_replay_ms": {
+  "no_graph": 1.284,
+  "graph_40pct": 0.7704,
+  "graph_60pct": 0.5136
+ },
+ "cu_busy_ratio": 0.8019,
+ "queue_saturation": {
+  "cu_busy": 0.8018518518518518,
+  "host_submit_bound": 0.19814814814814818,
+  "note": "memory-bound \u2192 CU \u7b49\u5185\u5b58\uff0c\u63d0\u4ea4\u961f\u5217\u4e0d\u9971\u548c\uff1b\u56fe\u6536\u76ca = \u7701 host \u63d0\u4ea4\u4e32\u884c\u5316\uff08\u975e CU \u541e\u5410\uff09"
+ },
+ "graph_gain_upper_ms": 0.7704,
+ "unmeasured": [
+  "launch_us=4.0",
+  "graph discount 40/60%"
+ ]
+}
