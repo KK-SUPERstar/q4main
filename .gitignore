@@ -28,3 +28,8 @@ libs/gcc13/libglog.so.1
 # the migration record must never be excluded by a broad rule
 !docs/evidence/
 !docs/evidence/**
+
+# optuna 运行时库文件与日志，作业在跑时不可纳入版本控制
+acceptance/perfsim/*.db
+acceptance/perfsim/*.db-journal
+acceptance/perfsim/*.db-wal
