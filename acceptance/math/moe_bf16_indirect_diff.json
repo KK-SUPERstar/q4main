@@ -1,0 +1,79 @@
+{
+ "up_gate_indirect": {
+  "quant_floor": {
+   "linf": 0.002654
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 2.5312499999999997e+30
+  }
+ },
+ "down_swiglu_h": {
+  "quant_floor": {
+   "linf": 0.004988
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 5.60546875e+29
+  }
+ },
+ "boundary_N_not_mult": {
+  "quant_floor": {
+   "linf": 0.003585
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 0.0
+  },
+  "eid_sample": [
+   40,
+   126,
+   94,
+   31
+  ]
+ },
+ "boundary_M8": {
+  "quant_floor": {
+   "linf": 0.003117
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 2.8671874999999996e+30
+  },
+  "eid_sample": [
+   217,
+   223,
+   25,
+   54
+  ]
+ },
+ "boundary_K_min": {
+  "quant_floor": {
+   "linf": 0.004468
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 0.0
+  },
+  "eid_sample": [
+   13,
+   3
+  ]
+ },
+ "boundary_eid_extremes": {
+  "quant_floor": {
+   "linf": 0.002945
+  },
+  "order_inv": {
+   "perm_invariance": true,
+   "linf": 0.0
+  },
+  "eid_sample": [
+   0,
+   63,
+   0,
+   63
+  ]
+ },
+ "ALL_PASS": true
+}

@@ -1,6 +1,7 @@
 #!/bin/bash
 # build_ops.sh - reproducible build of q4 operator libraries
 # usage: ./build_ops.sh [gfx906|gfx928|gfx936|multi] [outdir]
+# gfx936 增强：间接索引 MoE（q4_moe_bf16_grouped_indirect.hip 与基础内核同库编译）
 set -e
 
 TARGET="${1:-gfx936}"
@@ -14,7 +15,6 @@ for c in /public/software/compiler/dtk-26.04 \
 done
 if [ -z "$DTK" ]; then echo "FATAL: no DTK found"; exit 1; fi
 
-# DTK env.sh is not set -u safe; relax around it only
 set +eu
 . "$DTK/env.sh" >/dev/null 2>&1 || true
 set -e
@@ -48,13 +48,18 @@ rc=0
 build_one q4gemv_api.hip libq4gemv.so || rc=1
 build_one q4moe_api.hip  libq4moe.so  || rc=1
 build_one q4gdn_api.hip  libq4gdn.so  || rc=1
-
-echo "@@VERIFY"
-for f in "$OUT"/*.so; do
-  [ -f "$f" ] || continue
-  a=$(strings "$f" 2>/dev/null | grep -oE "gfx9[0-9]{2}" | sort -u | tr "\n" " ")
-  printf "  %-20s %8s B  arch=[%s]\n" "$(basename "$f")" "$(stat -c%s "$f")" "$a"
-done
-
-if [ $rc -ne 0 ]; then echo "BUILD_PARTIAL_FAIL"; exit 3; fi
-echo "BUILD_OK dtk=$DTK target=$TARGET out=$OUT"
+if [ "$TARGET" = "gfx936" ]; then
+  # gfx936 专属：基础 + 间接索引增强同库编译（源在 ops/gfx936/lib/）
+  G936=/public/home/ac9nhstknb/q4main/ops/gfx936/lib
+  if hipcc $ARCH -O3 -std=c++17 -fPIC -shared -I"$G936" \
+      -o "$OUT/libq4moe_bf16.so" \
+      "$G936/q4_moe_bf16_grouped.hip" "$G936/q4_moe_bf16_grouped_indirect.hip" \
+      2> "$OUT/.libq4moe_bf16.log"; then
+    echo "[build-gfx936] libq4moe_bf16.so OK"
+  else
+    echo "  BUILD_FAILED libq4moe_bf16"
+    grep -E "error:" "$OUT/.libq4moe_bf16.log" 2>/dev/null | head -8 || true
+    rc=1
+  fi
+fi
+exit $rc
