@@ -1,0 +1,19 @@
+{
+ "prod_anchor": {
+  "exists": true,
+  "args_8": true
+ },
+ "triton_import": {
+  "resolvable": true,
+  "note": "triton_reshape_and_cache_flash.py exists in prod venv"
+ },
+ "patched_syntax": {
+  "ok": true,
+  "method": "Q4PY py_compile (venv310 python broken symlink on CPU cluster)",
+  "already_applied": true
+ },
+ "Q4_HYGON_FALLBACK_count": 1,
+ "triton_refs": 3,
+ "PATCH_APPLICABLE": true,
+ "note": "production flash_attn.py patch applied (shared filesystem - real-machine patch synced); CPU static+import+syntax verified; real triton exec = gfx936"
+}
