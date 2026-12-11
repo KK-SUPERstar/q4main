@@ -62,3 +62,12 @@
 
 - 本专项未编辑 `ops/`、`runtime/`、`src/` 下任何生产源码；未改 InferSim 上游文件；上述行号为远端仓库当前快照静态定位，落地前需对照目标 commit 复核。
 - 仿真等效成本（launch -80、逐元素 -0.1 ms）为解析假设，不等同真机实测；收益数字需在 gfx936 真机用 rocProfiler / hipEvents 复测回填。
+
+## 2026-12-11 R08 + BF16 修正（commit 17361e2 / b938ad8）
+
+| 生产代码变化 | Launch 影响 | 已接线 | 需回写的模型 |
+| --- | --- | --- | --- |
+| GDN decode 合 conv1d+scan 为 1 次发射 | 每层 −1，30 层 −30/step | 是（Q4_GDN_FUSED） | launch_census、q4_dag、DES、Roofline |
+| MoE up_gate_silu + down_premult 配对 | 每层 6→2，−160/step | 否（内核就绪） | 暂不计入，待 dispatch |
+| hc up_gate_mix + down_silu | 每层 4→2，−80/step | 是（Q4_HC_FUSED） | launch_census、q4_dag |
+| from_f NaN 直通 | 无（正确性修复） | 是 | 数值判据文档 |

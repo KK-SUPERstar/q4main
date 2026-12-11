@@ -283,3 +283,30 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 - P1 剩余口径更新：hc_combine+RMSNorm+residual（生产已融合）、SwiGLU（本段闭合）、
   GDN conv1d+scan（生产 aiter fused 单步内核已有，无 aiter 回退路径仍缺）、
   GDN 状态更新与输出融合（B 级已交付）。P1 仅剩 GDN conv1d 回退路径一项。
+
+## Q. 2026-12-11 第十段（R08 GDN conv1d+scan 闭环 / BF16 NaN 修正 / 资源约束表）
+
+- **内核定版** `q4_gdn_conv_scan`（17361e2）。v1（128 线程 × 每线程整行 128 float）实测
+  **VGPR 256 打满 + private 256~260 B**，寄存器溢出，废弃；定版改 512 线程 = 128 个 v 行 × 4 个 k 段，
+  每线程 32 float，kv/o 在 quad 内两次 `__shfl_xor` 合并。实测 **VGPR 128 / SGPR 48~52 /
+  LDS 1280 B / scratch 访问 0 条**（6 实例 = 3 dtype × 2 VPERK）。grid=HV=32 → 1 CTA/CU、8 wave/CU，
+  属带宽受限而非占用受限，不按 occupancy 调参。
+- **dtype 模板**：`bb`（bf16 入 + bf16 conv_state）/`bf`（bf16 + fp32）/`ff`（全 fp32）；
+  生产不再需要 fp32 中转张量。
+- **差分**（CPU fp64 按 packed_decode 语义逐项复刻）：T=1/8/32 的 y_rel ≤6.6e-16、S_rel ≤1.6e-16、
+  conv_state 绝对差 0.0；256/1024 token 状态有界（|S|_F 4.99/5.04）；bf16 状态 32 token 相对 6.15e-4
+  （独立实验，不进生产）。
+- **接线**：`amd/ops/gdn_fused.py`（ctypes 17 参签名 + 三 dtype 符号），guard 覆盖 token 数、
+  连续性、conv_state 布局（SD transpose 视图必回退）、ssm dtype、索引越界、dtype 组合；
+  `Q4_GDN_FUSED=0` 回退。插入点 `qwen_gdn_linear_attn.py::_forward_core_decode_non_spec` 单 token 路径，
+  返回 False 继续原两发射；补丁幂等与回退演练均通过。
+- **发射三口径**（只计已接线代码）：源码可接线 1218；**已接线 = 1218 −80(hc) −30(GDN) = 1108**；
+  仿真预测 1038 仅参考。MoE 6→2 的 −160 因生产 dispatch 未接，**不计入**。
+- **BF16 判据**：新增 15 项边界（ALL_PASS，torch 交叉 0 差异）；捕获真实缺陷——`from_f` 朴素 RNE 使
+  `0x7FFFFFFF → 0x8000(−0)`，已修 `q4_moe_bf16_grouped.hip` / `q4_hc_gemv.hip`（指数全 1 直通、
+  NaN 尾数保非 0），三库重编 rc=0、moe 差分 ALL_PASS、hc 数值不变。判据两级：转换原语逐位 /
+  算子误差 ≤ 生产链误差（放宽到 1e-2 必须给量化地板证明）。
+- **资源约束表** `acceptance/perfsim/res_opt.py/.json`：13 个候选的 CTA/CU、wave/CU、寄存器文件占比、
+  瓶颈项。B32(238 VGPR/4 wave) 与 B16(123 VGPR/8 wave) 并列，不认定任一最优。
+- **P1 状态**：hc_combine+RMSNorm（生产已融合）、SwiGLU（已闭合）、GDN conv1d+scan（本段闭环）
+  全部闭合；余项转入 P2：MoE 生产 dispatch、Graph v3 正式 ModelRunner 接线、TP2 协调。
