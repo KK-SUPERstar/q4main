@@ -1,0 +1,16 @@
+# sandbox fingerprint 2026-12-11T09:09:35+08:00
+sandbox=/public/home/ac9nhstknb/q4sandbox
+image_sha256=d21b3eaabba4883812f99e68e8d448c605fee3c146580e632830f1d33ae76bc2
+sandbox_bytes=17685390001
+entry_count=111638
+-- key files --
+41c4cd10be11160dec736958a59eb0553357ad77008e9ba56250d4fd8698b8ec /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 usr/lib/x86_64-linux-gnu/libstdc++.so.6
+5955dead1a55f545cf9cf34a40b2eb65deb84ea503ac467a266d061073315fa7 /usr/lib/x86_64-linux-gnu/libc.so.6 usr/lib/x86_64-linux-gnu/libc.so.6
+39c9bb846d8491ec41e89b7d34b824e7b6e7ff37d7b9de549305a15c2f7a6cf7 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+cafce39acc3910599421059c1ef145060b1e135733c54d196320055828f5c8ba /opt/dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so.5.2.25376.1548-cee1779e opt/dtk/lib/libamdhip64.so
+b94e9b56bc1f96b18d36a0f1d14308575bb7b5960eda94ae0520f0376e95d12d /usr/bin/python3.10 usr/bin/python3.10
+-- pinned libstdc++ --
+libs/gcc13 6f727fd953fbd5de42548ce807bc84b5de24e756e9297411b92ec5a977249861
+-- compiler --
+clang18 d18b8d0ecc1e529f220eef1c5dc9c8408f017193deffc2aa45a6e0c39269c756
+clang version 18.0.0 (http://42.228.13.241:10068/dcu-aicc/llvm-project.git 575393562ed78319941d2255eeaed319b94d55ae)

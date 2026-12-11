@@ -116,3 +116,22 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 | 12-11 | 3.324 GB / 1059.4 = 3.064 ms | 修正 → 3.1376 ms | bw_gain 含 >1 因子，已钳制 ≤1.0 |
 | 12-11 | 200 tok/s 需 1.26 µs | 修正 → 1.012 µs@1218 / 1.187 µs@1038 | 混用了融合后发射次数 |
 | 12-11 | 显存从 free 扣权重 | 修正 | 4.31 GiB 已在 free 内，二次扣减 |
+
+## H. 2026-12-11 第一段（生产链启动）
+
+- **B-07 MTP 联合建模（完成）** `acceptance/perfsim/mtp_model.py` + `mtp_model.json`。
+  不再用乘数，改成逐位置接受率：E[tokens]=1+a1+a1a2+a1a2a3。草稿成本按
+  MTP 层 0.800 GiB/卡 @1059.4 GB/s = 0.811 ms + 26 次发射/位置。结论：
+  单草稿开销 0.915 ms 只有基础步 7.9196 ms 的 11.5%，**接受率 > 11.5% 即净赚**；
+  a1=0.80 单草稿 → 203.75 tok/s，3 草稿 a1=0.70 → 218.49。接受率仍是输入假设，
+  未实测，不作为性能承诺。
+- **A-05 sandbox 指纹（完成）** `tools/sandbox_fingerprint.sh` + `docs/ABI_SANDBOX_FINGERPRINT.txt`。
+  17,685,390,001 B / 111,638 项；libstdc++ 6.0.30 `41c4cd10…`、libc `5955dead…`、
+  libgcc_s `39c9bb84…`、python3.10 `b94e9b56…`。
+- **A-05b 重大发现（待处置）** sandbox 内 `/opt/dtk` 实际解析到
+  `dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so`
+  （`cafce39a…`），而编译侧用宿主 dtk-26.04 clang-18（`d18b8d0e…`）。
+  全部 sbatch 只 `--bind /public/home/ac9nhstknb`，**没有把 26.04 绑进容器**。
+  即 HSACO 用 26.04 编、运行时走 25.04.2-beta 的 galaxy 运行库，是真实 ABI 风险。
+  两种处置待定：① `--bind <dtk26.04>:/opt/dtk` 覆盖；② 重建 26.04 sandbox。
+  定案前 ABI_FREEZE 只能声称“编译 ABI 已冻结”，运行 ABI 未闭环。
