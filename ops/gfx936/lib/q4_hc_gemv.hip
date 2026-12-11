@@ -26,7 +26,13 @@ __device__ __forceinline__ float to_f(uint16_t b) {
 }
 __device__ __forceinline__ uint16_t from_f(float f) {
   uint32_t u = __float_as_uint(f);
-  uint32_t r = u + 0x7FFFu + ((u >> 16) & 1u);   // RNE 进位（NaN 无需特殊处理，本路径无 NaN）
+  // Inf/NaN 必须单独处理：朴素进位会让尾数全 1 的 NaN 溢出到符号位变成 -0
+  if ((u & 0x7F800000u) == 0x7F800000u) {
+    uint32_t hi = ((u >> 16) & 0x7FFFu) | ((u >> 31) << 15);
+    if ((u & 0x7FFFFFu) != 0u && (hi & 0x7Fu) == 0u) hi |= 1u;  // NaN 尾数保非 0
+    return static_cast<uint16_t>(hi);
+  }
+  uint32_t r = u + 0x7FFFu + ((u >> 16) & 1u);  // RNE
   return static_cast<uint16_t>(r >> 16);
 }
 }  // namespace q4bf
