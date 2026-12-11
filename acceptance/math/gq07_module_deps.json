@@ -1,0 +1,14 @@
+{
+ "n_modules": 63,
+ "n_edges": 5,
+ "cyclic_deps": 0,
+ "critical_symbols": {
+  "moe_bf16_decode": true,
+  "gemv_bf16_nt": true,
+  "gdn_conv_scan_decode": true,
+  "hc_decode_fused": true,
+  "q4_decode_dispatcher": true
+ },
+ "all_symbols_resolved": true,
+ "GQ07_OK": true
+}

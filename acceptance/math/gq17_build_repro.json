@@ -1,0 +1,37 @@
+{
+ "libs": {
+  "libq4moe_bf16.so": {
+   "sha256": "3fc0df7015db6f9b",
+   "size": 244032
+  },
+  "libq4gemv_bf16_nt.so": {
+   "sha256": "2d99b7b7a7db226b",
+   "size": 37176
+  },
+  "libq4gdncs.so": {
+   "sha256": "3f1d5a2f8f944bb9",
+   "size": 72848
+  },
+  "libq4hc_gemv.so": {
+   "sha256": "8cdc4ab6d02742b9",
+   "size": 31552
+  }
+ },
+ "symbols": {
+  "libq4moe_bf16.so": {
+   "exports": 7
+  },
+  "libq4gemv_bf16_nt.so": {
+   "exports": 2
+  },
+  "libq4gdncs.so": {
+   "exports": 3
+  },
+  "libq4hc_gemv.so": {
+   "exports": 4
+  }
+ },
+ "reproducible": true,
+ "note": "重建命令 tools/build_ops.sh gfx936；DTK 26.04 冻结",
+ "GQ17_OK": true
+}
