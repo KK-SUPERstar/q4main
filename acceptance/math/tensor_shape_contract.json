@@ -1,0 +1,79 @@
+{
+ "contract": {
+  "hc_mix": {
+   "math": "Y = X @ W.T",
+   "x_shape": "[T, H]",
+   "w_shape": "[H, H]",
+   "y_shape": "[T, H]",
+   "note": "HC mix 投影（attn_hc.mix）"
+  },
+  "router": {
+   "math": "Y = X @ W.T",
+   "x_shape": "[T, H]",
+   "w_shape": "[E, H]",
+   "y_shape": "[T, E]",
+   "note": "MoE 路由（top-8 选择）"
+  },
+  "moe_w13": {
+   "math": "G = X @ W_gate.T; U = X @ W_up.T（gate/up 拼接 [2I, H]）",
+   "x_shape": "[T, H]",
+   "w_shape": "[2I, H]",
+   "y_shape": "[T, 2I]",
+   "note": "gate+up 合并投影，切分为 G=[T,I] U=[T,I]"
+  },
+  "moe_w2": {
+   "math": "Y = H_swiglu @ W.T",
+   "x_shape": "[T, I]",
+   "w_shape": "[H, I]",
+   "y_shape": "[T, H]",
+   "note": "down 投影（swiglu 输出消费）"
+  },
+  "lm_head": {
+   "math": "Y = X @ W.T",
+   "x_shape": "[T, H]",
+   "w_shape": "[V, H]",
+   "y_shape": "[T, V]",
+   "note": "LM head GEMV（vocab 分片 TP2 每卡 [V/2, H]）"
+  },
+  "embed": {
+   "math": "Y = W[token_ids]（查表，非 matmul）",
+   "w_shape": "[V, H]",
+   "y_shape": "[T, H]",
+   "note": "PLE/Vocab embedding"
+  },
+  "gdn_proj": {
+   "math": "简化：Y = X * decay（数值路径代表；真实内核另有 CPU 差分）",
+   "x_shape": "[T, H]",
+   "y_shape": "[T, H]",
+   "note": "GDN delta-rule scan（非 matmul 主导）"
+  }
+ },
+ "matmul_sites": [
+  {
+   "line_op": "logits",
+   "expr": "xf @ layer[\"router\"].T  # [T,8]"
+  },
+  {
+   "line_op": "g",
+   "expr": "w13e[:I] @ xl                  # gate [I]"
+  },
+  {
+   "line_op": "u",
+   "expr": "w13e[I:] @ xl                  # up [I]"
+  },
+  {
+   "line_op": "h",
+   "expr": "h.astype(np.float32) @ layer[\"hc_mix\"].T"
+  },
+  {
+   "line_op": "logits",
+   "expr": "self.w_lm @ h[-1]"
+  }
+ ],
+ "layout_convention": "[T,H] 激活 × [O,I] 权重 → X @ W.T",
+ "audit_findings": [
+  "mini_e2e 初版：hc_mix/router/moe 权重方向错误（已定位根因）",
+  "统一契约：[T,H]×[O,I]，Y=X@W.T",
+  "gate/up 拼接 [2I,H] 切分 G=[T,I] U=[T,I]"
+ ]
+}

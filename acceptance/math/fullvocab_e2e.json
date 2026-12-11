@@ -1,0 +1,29 @@
+{
+ "vocab_size": 248320,
+ "lm_head_shape": [
+  248320,
+  2048
+ ],
+ "lm_head_memmap": "/public/home/ac9nhstknb/q4tmp/fullvocab_e2e/lm_head.dat",
+ "prefill_tokens": 6,
+ "logits_shape": [
+  1,
+  248320
+ ],
+ "chunk_vs_full_diff": 0.0,
+ "chunk_ok": true,
+ "next_token": 162170,
+ "generated_tokens": [
+  162170,
+  218972,
+  22259
+ ],
+ "decoded_text": "𧥺𵝜図",
+ "softmax": "full-vocab normalized",
+ "peak_rss_kb": 6258164,
+ "elapsed_s": 62.9,
+ "weights": "synthetic full-geometry (real weights = real-machine item)",
+ "tokenizer": "deterministic unicode mapping (tokenizer.json not on CPU cluster; real tokenizer integration = real-machine)",
+ "level": "CPU functional execution path, FULL VOCAB; NOT ISA execution",
+ "e2e_ok": true
+}
