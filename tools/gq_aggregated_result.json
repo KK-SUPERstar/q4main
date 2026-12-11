@@ -1,0 +1,21 @@
+{
+ "git_sha": "009eb39d54d6a9fa8c759afa1f37f00a1f4fc874",
+ "env": {
+  "python": "Q4PY-3.10.22",
+  "dtk": "26.04",
+  "gres": "none"
+ },
+ "results": {
+  "nosuchlayer": {
+   "status": "MISSING_RESULT",
+   "ok": false
+  }
+ },
+ "overall": "FAIL",
+ "rule": "任一强制层失败/超时/缺失 → 整体 FAIL（禁 PASS）",
+ "three_tier": {
+  "L1_CPU": "本聚合器结果（CPU 自动化验收）",
+  "L2_DCU_GENERIC": "BLOCKED-HW（通用 DCU 真机——需授权）",
+  "L3_GFX936": "BLOCKED-HW（gfx936 专项——需授权）"
+ }
+}

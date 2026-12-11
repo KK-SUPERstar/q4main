@@ -1,0 +1,10 @@
+{
+ "selftests": {
+  "fake_pass_rc1_intercepted": true,
+  "missing_result_intercepted": true,
+  "real_layer_present": true,
+  "sha256_binding": true
+ },
+ "all_pass": true,
+ "note": "门禁自身：假通过拦截/缺失拦截/SHA256 绑定均验证"
+}

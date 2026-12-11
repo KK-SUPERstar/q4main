@@ -1,0 +1,21 @@
+{
+ "git_sha": "009eb39d54d6a9fa8c759afa1f37f00a1f4fc874",
+ "results": {
+  "GQ15_e2e_api": [
+   {
+    "script": "acceptance/math/device_backend.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "d2ea7362c76cae32"
+   }
+  ]
+ },
+ "reverse_checks": {
+  "GQ03_integrity": "上传哈希不一致 → 拒绝执行（deployment_drift_audit drift>0 拦截）",
+  "GQ08_contract": "形状违约 → 断言失败（operator_shape_tests check()）",
+  "GQ14_fault": "守卫缺失 → 注入测试失败（fault_injection_tests）"
+ },
+ "all_pass": true,
+ "note": "CPU 阶段执行；DCU 项（GQ12 RCCL/GQ13 capture/GQ15 API 实测）在真机清单"
+}
+GQ_GATE_OK: True
