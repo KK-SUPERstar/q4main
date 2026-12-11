@@ -1,0 +1,28 @@
+{
+ "artifacts_sha256": {
+  "libq4moe_bf16.so": "3fc0df7015db6f9b",
+  "libq4gemv_bf16_nt.so": "2d99b7b7a7db226b",
+  "libq4gdncs.so": "3f1d5a2f8f944bb9",
+  "libq4hc_gemv.so": "8cdc4ab6d02742b9"
+ },
+ "wire_references": {
+  "moe_fused.py": [
+   "libq4moe_bf16.so"
+  ],
+  "gemv_fused.py": [
+   "libq4gemv_bf16_nt.so"
+  ],
+  "gdn_fused.py": [
+   "libq4gdncs.so"
+  ]
+ },
+ "exports": {
+  "libq4moe_bf16.so": 7,
+  "libq4gemv_bf16_nt.so": 2,
+  "libq4gdncs.so": 3,
+  "libq4hc_gemv.so": 4
+ },
+ "all_bound_to_current_artifacts": true,
+ "note": "venv 部署漂移审计（Python 侧）已验证 overlay=venv；本检查绑定 .so 产物与源码产物一致（禁新源码+旧产物混用）",
+ "CHAIN7_OK": true
+}
