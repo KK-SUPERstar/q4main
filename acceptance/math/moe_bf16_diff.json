@@ -1,0 +1,60 @@
+{
+ "up_gate_silu": {
+  "quant_floor": {
+   "linf": 0.00361,
+   "l2": 0.002917
+  },
+  "order_inv_linf": 0.0,
+  "group_invariance": true,
+  "out_shape": [
+   8,
+   1,
+   1024
+  ],
+  "out_bf16_bits_sample": [
+   15993,
+   48506,
+   48683,
+   48430
+  ]
+ },
+ "down_plain": {
+  "quant_floor": {
+   "linf": 0.003617,
+   "l2": 0.002872
+  },
+  "order_inv_linf": 0.0,
+  "group_invariance": true,
+  "out_shape": [
+   8,
+   1,
+   2048
+  ],
+  "out_bf16_bits_sample": [
+   48573,
+   15385,
+   15679,
+   15931
+  ]
+ },
+ "up_gate_M4": {
+  "quant_floor": {
+   "linf": 0.00355,
+   "l2": 0.002953
+  },
+  "order_inv_linf": 0.0,
+  "group_invariance": true,
+  "out_shape": [
+   8,
+   4,
+   1024
+  ],
+  "out_bf16_bits_sample": [
+   15973,
+   16046,
+   48641,
+   16066
+  ]
+ },
+ "ALL_PASS": true
+}
