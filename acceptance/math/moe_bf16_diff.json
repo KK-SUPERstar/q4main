@@ -56,5 +56,24 @@
    16066
   ]
  },
+ "down_premult": {
+  "quant_floor": {
+   "linf": 0.004274,
+   "l2": 0.003713
+  },
+  "order_inv_linf": 0.0,
+  "group_invariance": true,
+  "out_shape": [
+   8,
+   1,
+   2048
+  ],
+  "out_bf16_bits_sample": [
+   15875,
+   15767,
+   48658,
+   15450
+  ]
+ },
  "ALL_PASS": true
 }
