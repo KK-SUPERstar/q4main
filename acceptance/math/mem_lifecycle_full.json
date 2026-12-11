@@ -1,23 +1,26 @@
 {
  "cp_sat_status": "OPTIMAL",
- "n_buffers": 14,
- "n_overlap_constraints": 65,
- "sweep_peak_gib": 58.9694,
+ "n_buffers": 13,
+ "n_overlap_constraints": 53,
+ "sweep_peak_gib": 58.5694,
  "temp_concurrent_peak_gib": 0.0647,
  "temp_breakdown": {
   "temp": 0.0645,
   "launch_temp": 0.0002,
   "comm": 0.0
  },
- "resident_gib": 58.9359,
+ "resident_gib": 58.5359,
  "graph_pool": "UNKNOWN (excluded from admission per v3 contract)",
  "admission_view": {
   "card_gib": 63.984,
+  "utilization": 0.92,
+  "admission_budget_gib": 58.865,
   "weights_gib": 52.921,
-  "state_gib": 0.0589,
   "kv_budget_gib": 5.556,
-  "temp_headroom_gib": 5.4481,
-  "sweep_peak_fits": true,
-  "headroom_for_graph_pool_gib": 5.0146
+  "state_gib": 0.0589,
+  "sweep_peak_gib": 58.5694,
+  "fits_admission": true,
+  "graph_pool_budget_gib": 0.2956,
+  "note": "Graph pool UNKNOWN \u5355\u5217\u9884\u7b97\uff08\u4e0d\u7269\u7406\u5bb9\u91cf\u66ff\u4ee3\u51c6\u5165\uff09"
  }
 }
