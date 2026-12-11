@@ -1,0 +1,21 @@
+{
+ "note": "ANALYTIC/MC，非实测；用于判定 SwiGLU 去中间舍入是否改变生成行为",
+ "layer_ffn": {
+  "n": 2000,
+  "mean": 0.0035617132671177387,
+  "p99": 0.0052366843819618225,
+  "max": 0.007260322570800781
+ },
+ "gain_assumed": 0.9,
+ "layers": 40,
+ "delta_logits_bound": 0.051593,
+ "bf16_logit_lsb": 0.0625,
+ "argmax_margin_bound": 0.03125,
+ "changes_argmax_bound": true,
+ "verdict": "上界高于半个 bf16 logit 步长，存在改变 argmax 的可能，需真机差分 + 接受率对比",
+ "not_done": [
+  "40 层真实权重前向",
+  "最终 logits 实测差分",
+  "生成行为（贪心/采样）对比"
+ ]
+}
