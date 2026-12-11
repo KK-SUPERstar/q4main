@@ -1,0 +1,31 @@
+{
+ "sobol": {
+  "S1": {
+   "launch_us": 0.1307,
+   "bw": 0.2558,
+   "fusion": 0.6339,
+   "overlap": 0.0
+  },
+  "ST": {
+   "launch_us": 0.2725,
+   "bw": 0.2699,
+   "fusion": 0.6872,
+   "overlap": 0.068
+  },
+  "var_ms2": 1.6589587395015966
+ },
+ "constraints": {
+  "grid_points": 64,
+  "feasible": 64,
+  "counterexamples": [],
+  "lds_max": 65536,
+  "vgpr_max": 256,
+  "kv_capacity_tokens": 291294,
+  "kv_conflict": {
+   "claim_291311": 5966049280,
+   "budget": 5965709574.144,
+   "fits": false,
+   "headroom_tokens": -17
+  }
+ }
+}

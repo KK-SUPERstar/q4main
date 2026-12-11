@@ -1,0 +1,4094 @@
+{
+ "nodes": [
+  {
+   "id": "L00.qkv",
+   "kind": "gemv",
+   "layer": 0,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.conv",
+   "kind": "elem",
+   "layer": 0,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.scan",
+   "kind": "gemv",
+   "layer": 0,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.gnorm",
+   "kind": "elem",
+   "layer": 0,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.o",
+   "kind": "gemv",
+   "layer": 0,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.route",
+   "kind": "elem",
+   "layer": 0,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.moe",
+   "kind": "moe",
+   "layer": 0,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.hc",
+   "kind": "elem",
+   "layer": 0,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L00.ar",
+   "kind": "comm",
+   "layer": 0,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L01.qkv",
+   "kind": "gemv",
+   "layer": 1,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.conv",
+   "kind": "elem",
+   "layer": 1,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.scan",
+   "kind": "gemv",
+   "layer": 1,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.gnorm",
+   "kind": "elem",
+   "layer": 1,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.o",
+   "kind": "gemv",
+   "layer": 1,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.route",
+   "kind": "elem",
+   "layer": 1,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.moe",
+   "kind": "moe",
+   "layer": 1,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.hc",
+   "kind": "elem",
+   "layer": 1,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L01.ar",
+   "kind": "comm",
+   "layer": 1,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L02.qkv",
+   "kind": "gemv",
+   "layer": 2,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.conv",
+   "kind": "elem",
+   "layer": 2,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.scan",
+   "kind": "gemv",
+   "layer": 2,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.gnorm",
+   "kind": "elem",
+   "layer": 2,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.o",
+   "kind": "gemv",
+   "layer": 2,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.route",
+   "kind": "elem",
+   "layer": 2,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.moe",
+   "kind": "moe",
+   "layer": 2,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.hc",
+   "kind": "elem",
+   "layer": 2,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L02.ar",
+   "kind": "comm",
+   "layer": 2,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L03.qkv",
+   "kind": "gemv",
+   "layer": 3,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.conv",
+   "kind": "elem",
+   "layer": 3,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.scan",
+   "kind": "gemv",
+   "layer": 3,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.gnorm",
+   "kind": "elem",
+   "layer": 3,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.o",
+   "kind": "gemv",
+   "layer": 3,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.route",
+   "kind": "elem",
+   "layer": 3,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.moe",
+   "kind": "moe",
+   "layer": 3,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.hc",
+   "kind": "elem",
+   "layer": 3,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L03.ar",
+   "kind": "comm",
+   "layer": 3,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L04.qkv",
+   "kind": "gemv",
+   "layer": 4,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.conv",
+   "kind": "elem",
+   "layer": 4,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.scan",
+   "kind": "gemv",
+   "layer": 4,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.gnorm",
+   "kind": "elem",
+   "layer": 4,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.o",
+   "kind": "gemv",
+   "layer": 4,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.route",
+   "kind": "elem",
+   "layer": 4,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.moe",
+   "kind": "moe",
+   "layer": 4,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.hc",
+   "kind": "elem",
+   "layer": 4,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L04.ar",
+   "kind": "comm",
+   "layer": 4,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L05.qkv",
+   "kind": "gemv",
+   "layer": 5,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.conv",
+   "kind": "elem",
+   "layer": 5,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.scan",
+   "kind": "gemv",
+   "layer": 5,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.gnorm",
+   "kind": "elem",
+   "layer": 5,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.o",
+   "kind": "gemv",
+   "layer": 5,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.route",
+   "kind": "elem",
+   "layer": 5,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.moe",
+   "kind": "moe",
+   "layer": 5,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.hc",
+   "kind": "elem",
+   "layer": 5,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L05.ar",
+   "kind": "comm",
+   "layer": 5,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L06.qkv",
+   "kind": "gemv",
+   "layer": 6,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.conv",
+   "kind": "elem",
+   "layer": 6,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.scan",
+   "kind": "gemv",
+   "layer": 6,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.gnorm",
+   "kind": "elem",
+   "layer": 6,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.o",
+   "kind": "gemv",
+   "layer": 6,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.route",
+   "kind": "elem",
+   "layer": 6,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.moe",
+   "kind": "moe",
+   "layer": 6,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.hc",
+   "kind": "elem",
+   "layer": 6,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L06.ar",
+   "kind": "comm",
+   "layer": 6,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L07.qkv",
+   "kind": "gemv",
+   "layer": 7,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.conv",
+   "kind": "elem",
+   "layer": 7,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.scan",
+   "kind": "gemv",
+   "layer": 7,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.gnorm",
+   "kind": "elem",
+   "layer": 7,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.o",
+   "kind": "gemv",
+   "layer": 7,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.route",
+   "kind": "elem",
+   "layer": 7,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.moe",
+   "kind": "moe",
+   "layer": 7,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.hc",
+   "kind": "elem",
+   "layer": 7,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L07.ar",
+   "kind": "comm",
+   "layer": 7,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L08.qkv",
+   "kind": "gemv",
+   "layer": 8,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.conv",
+   "kind": "elem",
+   "layer": 8,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.scan",
+   "kind": "gemv",
+   "layer": 8,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.gnorm",
+   "kind": "elem",
+   "layer": 8,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.o",
+   "kind": "gemv",
+   "layer": 8,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.route",
+   "kind": "elem",
+   "layer": 8,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.moe",
+   "kind": "moe",
+   "layer": 8,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.hc",
+   "kind": "elem",
+   "layer": 8,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L08.ar",
+   "kind": "comm",
+   "layer": 8,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L09.qkv",
+   "kind": "gemv",
+   "layer": 9,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.conv",
+   "kind": "elem",
+   "layer": 9,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.scan",
+   "kind": "gemv",
+   "layer": 9,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.gnorm",
+   "kind": "elem",
+   "layer": 9,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.o",
+   "kind": "gemv",
+   "layer": 9,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.route",
+   "kind": "elem",
+   "layer": 9,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.moe",
+   "kind": "moe",
+   "layer": 9,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.hc",
+   "kind": "elem",
+   "layer": 9,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L09.ar",
+   "kind": "comm",
+   "layer": 9,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L10.qkv",
+   "kind": "gemv",
+   "layer": 10,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.conv",
+   "kind": "elem",
+   "layer": 10,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.scan",
+   "kind": "gemv",
+   "layer": 10,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.gnorm",
+   "kind": "elem",
+   "layer": 10,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.o",
+   "kind": "gemv",
+   "layer": 10,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.route",
+   "kind": "elem",
+   "layer": 10,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.moe",
+   "kind": "moe",
+   "layer": 10,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.hc",
+   "kind": "elem",
+   "layer": 10,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L10.ar",
+   "kind": "comm",
+   "layer": 10,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L11.qkv",
+   "kind": "gemv",
+   "layer": 11,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.conv",
+   "kind": "elem",
+   "layer": 11,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.scan",
+   "kind": "gemv",
+   "layer": 11,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.gnorm",
+   "kind": "elem",
+   "layer": 11,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.o",
+   "kind": "gemv",
+   "layer": 11,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.route",
+   "kind": "elem",
+   "layer": 11,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.moe",
+   "kind": "moe",
+   "layer": 11,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.hc",
+   "kind": "elem",
+   "layer": 11,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L11.ar",
+   "kind": "comm",
+   "layer": 11,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L12.qkv",
+   "kind": "gemv",
+   "layer": 12,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.conv",
+   "kind": "elem",
+   "layer": 12,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.scan",
+   "kind": "gemv",
+   "layer": 12,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.gnorm",
+   "kind": "elem",
+   "layer": 12,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.o",
+   "kind": "gemv",
+   "layer": 12,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.route",
+   "kind": "elem",
+   "layer": 12,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.moe",
+   "kind": "moe",
+   "layer": 12,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.hc",
+   "kind": "elem",
+   "layer": 12,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L12.ar",
+   "kind": "comm",
+   "layer": 12,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L13.qkv",
+   "kind": "gemv",
+   "layer": 13,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.conv",
+   "kind": "elem",
+   "layer": 13,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.scan",
+   "kind": "gemv",
+   "layer": 13,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.gnorm",
+   "kind": "elem",
+   "layer": 13,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.o",
+   "kind": "gemv",
+   "layer": 13,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.route",
+   "kind": "elem",
+   "layer": 13,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.moe",
+   "kind": "moe",
+   "layer": 13,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.hc",
+   "kind": "elem",
+   "layer": 13,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L13.ar",
+   "kind": "comm",
+   "layer": 13,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L14.qkv",
+   "kind": "gemv",
+   "layer": 14,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.conv",
+   "kind": "elem",
+   "layer": 14,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.scan",
+   "kind": "gemv",
+   "layer": 14,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.gnorm",
+   "kind": "elem",
+   "layer": 14,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.o",
+   "kind": "gemv",
+   "layer": 14,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.route",
+   "kind": "elem",
+   "layer": 14,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.moe",
+   "kind": "moe",
+   "layer": 14,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.hc",
+   "kind": "elem",
+   "layer": 14,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L14.ar",
+   "kind": "comm",
+   "layer": 14,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L15.qkv",
+   "kind": "gemv",
+   "layer": 15,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.conv",
+   "kind": "elem",
+   "layer": 15,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.scan",
+   "kind": "gemv",
+   "layer": 15,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.gnorm",
+   "kind": "elem",
+   "layer": 15,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.o",
+   "kind": "gemv",
+   "layer": 15,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.route",
+   "kind": "elem",
+   "layer": 15,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.moe",
+   "kind": "moe",
+   "layer": 15,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.hc",
+   "kind": "elem",
+   "layer": 15,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L15.ar",
+   "kind": "comm",
+   "layer": 15,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L16.qkv",
+   "kind": "gemv",
+   "layer": 16,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.conv",
+   "kind": "elem",
+   "layer": 16,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.scan",
+   "kind": "gemv",
+   "layer": 16,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.gnorm",
+   "kind": "elem",
+   "layer": 16,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.o",
+   "kind": "gemv",
+   "layer": 16,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.route",
+   "kind": "elem",
+   "layer": 16,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.moe",
+   "kind": "moe",
+   "layer": 16,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.hc",
+   "kind": "elem",
+   "layer": 16,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L16.ar",
+   "kind": "comm",
+   "layer": 16,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L17.qkv",
+   "kind": "gemv",
+   "layer": 17,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.conv",
+   "kind": "elem",
+   "layer": 17,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.scan",
+   "kind": "gemv",
+   "layer": 17,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.gnorm",
+   "kind": "elem",
+   "layer": 17,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.o",
+   "kind": "gemv",
+   "layer": 17,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.route",
+   "kind": "elem",
+   "layer": 17,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.moe",
+   "kind": "moe",
+   "layer": 17,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.hc",
+   "kind": "elem",
+   "layer": 17,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L17.ar",
+   "kind": "comm",
+   "layer": 17,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L18.qkv",
+   "kind": "gemv",
+   "layer": 18,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.conv",
+   "kind": "elem",
+   "layer": 18,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.scan",
+   "kind": "gemv",
+   "layer": 18,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.gnorm",
+   "kind": "elem",
+   "layer": 18,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.o",
+   "kind": "gemv",
+   "layer": 18,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.route",
+   "kind": "elem",
+   "layer": 18,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.moe",
+   "kind": "moe",
+   "layer": 18,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.hc",
+   "kind": "elem",
+   "layer": 18,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L18.ar",
+   "kind": "comm",
+   "layer": 18,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L19.qkv",
+   "kind": "gemv",
+   "layer": 19,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.conv",
+   "kind": "elem",
+   "layer": 19,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.scan",
+   "kind": "gemv",
+   "layer": 19,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.gnorm",
+   "kind": "elem",
+   "layer": 19,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.o",
+   "kind": "gemv",
+   "layer": 19,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.route",
+   "kind": "elem",
+   "layer": 19,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.moe",
+   "kind": "moe",
+   "layer": 19,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.hc",
+   "kind": "elem",
+   "layer": 19,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L19.ar",
+   "kind": "comm",
+   "layer": 19,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L20.qkv",
+   "kind": "gemv",
+   "layer": 20,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.conv",
+   "kind": "elem",
+   "layer": 20,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.scan",
+   "kind": "gemv",
+   "layer": 20,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.gnorm",
+   "kind": "elem",
+   "layer": 20,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.o",
+   "kind": "gemv",
+   "layer": 20,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.route",
+   "kind": "elem",
+   "layer": 20,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.moe",
+   "kind": "moe",
+   "layer": 20,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.hc",
+   "kind": "elem",
+   "layer": 20,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L20.ar",
+   "kind": "comm",
+   "layer": 20,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L21.qkv",
+   "kind": "gemv",
+   "layer": 21,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.conv",
+   "kind": "elem",
+   "layer": 21,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.scan",
+   "kind": "gemv",
+   "layer": 21,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.gnorm",
+   "kind": "elem",
+   "layer": 21,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.o",
+   "kind": "gemv",
+   "layer": 21,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.route",
+   "kind": "elem",
+   "layer": 21,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.moe",
+   "kind": "moe",
+   "layer": 21,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.hc",
+   "kind": "elem",
+   "layer": 21,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L21.ar",
+   "kind": "comm",
+   "layer": 21,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L22.qkv",
+   "kind": "gemv",
+   "layer": 22,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.conv",
+   "kind": "elem",
+   "layer": 22,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.scan",
+   "kind": "gemv",
+   "layer": 22,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.gnorm",
+   "kind": "elem",
+   "layer": 22,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.o",
+   "kind": "gemv",
+   "layer": 22,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.route",
+   "kind": "elem",
+   "layer": 22,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.moe",
+   "kind": "moe",
+   "layer": 22,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.hc",
+   "kind": "elem",
+   "layer": 22,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L22.ar",
+   "kind": "comm",
+   "layer": 22,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L23.qkv",
+   "kind": "gemv",
+   "layer": 23,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.conv",
+   "kind": "elem",
+   "layer": 23,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.scan",
+   "kind": "gemv",
+   "layer": 23,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.gnorm",
+   "kind": "elem",
+   "layer": 23,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.o",
+   "kind": "gemv",
+   "layer": 23,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.route",
+   "kind": "elem",
+   "layer": 23,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.moe",
+   "kind": "moe",
+   "layer": 23,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.hc",
+   "kind": "elem",
+   "layer": 23,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L23.ar",
+   "kind": "comm",
+   "layer": 23,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L24.qkv",
+   "kind": "gemv",
+   "layer": 24,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.conv",
+   "kind": "elem",
+   "layer": 24,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.scan",
+   "kind": "gemv",
+   "layer": 24,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.gnorm",
+   "kind": "elem",
+   "layer": 24,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.o",
+   "kind": "gemv",
+   "layer": 24,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.route",
+   "kind": "elem",
+   "layer": 24,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.moe",
+   "kind": "moe",
+   "layer": 24,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.hc",
+   "kind": "elem",
+   "layer": 24,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L24.ar",
+   "kind": "comm",
+   "layer": 24,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L25.qkv",
+   "kind": "gemv",
+   "layer": 25,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.conv",
+   "kind": "elem",
+   "layer": 25,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.scan",
+   "kind": "gemv",
+   "layer": 25,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.gnorm",
+   "kind": "elem",
+   "layer": 25,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.o",
+   "kind": "gemv",
+   "layer": 25,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.route",
+   "kind": "elem",
+   "layer": 25,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.moe",
+   "kind": "moe",
+   "layer": 25,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.hc",
+   "kind": "elem",
+   "layer": 25,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L25.ar",
+   "kind": "comm",
+   "layer": 25,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L26.qkv",
+   "kind": "gemv",
+   "layer": 26,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.conv",
+   "kind": "elem",
+   "layer": 26,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.scan",
+   "kind": "gemv",
+   "layer": 26,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.gnorm",
+   "kind": "elem",
+   "layer": 26,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.o",
+   "kind": "gemv",
+   "layer": 26,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.route",
+   "kind": "elem",
+   "layer": 26,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.moe",
+   "kind": "moe",
+   "layer": 26,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.hc",
+   "kind": "elem",
+   "layer": 26,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L26.ar",
+   "kind": "comm",
+   "layer": 26,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L27.qkv",
+   "kind": "gemv",
+   "layer": 27,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.conv",
+   "kind": "elem",
+   "layer": 27,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.scan",
+   "kind": "gemv",
+   "layer": 27,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.gnorm",
+   "kind": "elem",
+   "layer": 27,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.o",
+   "kind": "gemv",
+   "layer": 27,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.route",
+   "kind": "elem",
+   "layer": 27,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.moe",
+   "kind": "moe",
+   "layer": 27,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.hc",
+   "kind": "elem",
+   "layer": 27,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L27.ar",
+   "kind": "comm",
+   "layer": 27,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L28.qkv",
+   "kind": "gemv",
+   "layer": 28,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.conv",
+   "kind": "elem",
+   "layer": 28,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.scan",
+   "kind": "gemv",
+   "layer": 28,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.gnorm",
+   "kind": "elem",
+   "layer": 28,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.o",
+   "kind": "gemv",
+   "layer": 28,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.route",
+   "kind": "elem",
+   "layer": 28,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.moe",
+   "kind": "moe",
+   "layer": 28,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.hc",
+   "kind": "elem",
+   "layer": 28,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L28.ar",
+   "kind": "comm",
+   "layer": 28,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L29.qkv",
+   "kind": "gemv",
+   "layer": 29,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.conv",
+   "kind": "elem",
+   "layer": 29,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.scan",
+   "kind": "gemv",
+   "layer": 29,
+   "bytes": 7738602.710657364,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.gnorm",
+   "kind": "elem",
+   "layer": 29,
+   "bytes": 1289767.118442894,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.o",
+   "kind": "gemv",
+   "layer": 29,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.route",
+   "kind": "elem",
+   "layer": 29,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.moe",
+   "kind": "moe",
+   "layer": 29,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.hc",
+   "kind": "elem",
+   "layer": 29,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L29.ar",
+   "kind": "comm",
+   "layer": 29,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L30.qkv",
+   "kind": "gemv",
+   "layer": 30,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.attn",
+   "kind": "gemv",
+   "layer": 30,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.o",
+   "kind": "gemv",
+   "layer": 30,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.route",
+   "kind": "elem",
+   "layer": 30,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.moe",
+   "kind": "moe",
+   "layer": 30,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.hc",
+   "kind": "elem",
+   "layer": 30,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L30.ar",
+   "kind": "comm",
+   "layer": 30,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L31.qkv",
+   "kind": "gemv",
+   "layer": 31,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.attn",
+   "kind": "gemv",
+   "layer": 31,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.o",
+   "kind": "gemv",
+   "layer": 31,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.route",
+   "kind": "elem",
+   "layer": 31,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.moe",
+   "kind": "moe",
+   "layer": 31,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.hc",
+   "kind": "elem",
+   "layer": 31,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L31.ar",
+   "kind": "comm",
+   "layer": 31,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L32.qkv",
+   "kind": "gemv",
+   "layer": 32,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.attn",
+   "kind": "gemv",
+   "layer": 32,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.o",
+   "kind": "gemv",
+   "layer": 32,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.route",
+   "kind": "elem",
+   "layer": 32,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.moe",
+   "kind": "moe",
+   "layer": 32,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.hc",
+   "kind": "elem",
+   "layer": 32,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L32.ar",
+   "kind": "comm",
+   "layer": 32,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L33.qkv",
+   "kind": "gemv",
+   "layer": 33,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.attn",
+   "kind": "gemv",
+   "layer": 33,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.o",
+   "kind": "gemv",
+   "layer": 33,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.route",
+   "kind": "elem",
+   "layer": 33,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.moe",
+   "kind": "moe",
+   "layer": 33,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.hc",
+   "kind": "elem",
+   "layer": 33,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L33.ar",
+   "kind": "comm",
+   "layer": 33,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L34.qkv",
+   "kind": "gemv",
+   "layer": 34,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.attn",
+   "kind": "gemv",
+   "layer": 34,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.o",
+   "kind": "gemv",
+   "layer": 34,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.route",
+   "kind": "elem",
+   "layer": 34,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.moe",
+   "kind": "moe",
+   "layer": 34,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.hc",
+   "kind": "elem",
+   "layer": 34,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L34.ar",
+   "kind": "comm",
+   "layer": 34,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L35.qkv",
+   "kind": "gemv",
+   "layer": 35,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.attn",
+   "kind": "gemv",
+   "layer": 35,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.o",
+   "kind": "gemv",
+   "layer": 35,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.route",
+   "kind": "elem",
+   "layer": 35,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.moe",
+   "kind": "moe",
+   "layer": 35,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.hc",
+   "kind": "elem",
+   "layer": 35,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L35.ar",
+   "kind": "comm",
+   "layer": 35,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L36.qkv",
+   "kind": "gemv",
+   "layer": 36,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.attn",
+   "kind": "gemv",
+   "layer": 36,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.o",
+   "kind": "gemv",
+   "layer": 36,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.route",
+   "kind": "elem",
+   "layer": 36,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.moe",
+   "kind": "moe",
+   "layer": 36,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.hc",
+   "kind": "elem",
+   "layer": 36,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L36.ar",
+   "kind": "comm",
+   "layer": 36,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L37.qkv",
+   "kind": "gemv",
+   "layer": 37,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.attn",
+   "kind": "gemv",
+   "layer": 37,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.o",
+   "kind": "gemv",
+   "layer": 37,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.route",
+   "kind": "elem",
+   "layer": 37,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.moe",
+   "kind": "moe",
+   "layer": 37,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.hc",
+   "kind": "elem",
+   "layer": 37,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L37.ar",
+   "kind": "comm",
+   "layer": 37,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L38.qkv",
+   "kind": "gemv",
+   "layer": 38,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.attn",
+   "kind": "gemv",
+   "layer": 38,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.o",
+   "kind": "gemv",
+   "layer": 38,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.route",
+   "kind": "elem",
+   "layer": 38,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.moe",
+   "kind": "moe",
+   "layer": 38,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.hc",
+   "kind": "elem",
+   "layer": 38,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L38.ar",
+   "kind": "comm",
+   "layer": 38,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "L39.qkv",
+   "kind": "gemv",
+   "layer": 39,
+   "bytes": 14187438.302871834,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.attn",
+   "kind": "gemv",
+   "layer": 39,
+   "bytes": 8770416.40541168,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.o",
+   "kind": "gemv",
+   "layer": 39,
+   "bytes": 7093719.151435917,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.route",
+   "kind": "elem",
+   "layer": 39,
+   "bytes": 515906.8473771576,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.moe",
+   "kind": "moe",
+   "layer": 39,
+   "bytes": 25169900.615238998,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.hc",
+   "kind": "elem",
+   "layer": 39,
+   "bytes": 773860.2710657363,
+   "launches": 1,
+   "extra_us": 0.0
+  },
+  {
+   "id": "L39.ar",
+   "kind": "comm",
+   "layer": 39,
+   "bytes": 0.0,
+   "launches": 0,
+   "extra_us": 5.0
+  },
+  {
+   "id": "head.lm",
+   "kind": "gemv",
+   "layer": 99,
+   "bytes": 1017118720,
+   "launches": 8,
+   "extra_us": 0.0
+  }
+ ],
+ "edges": [
+  [
+   "L00.qkv",
+   "L00.conv"
+  ],
+  [
+   "L00.conv",
+   "L00.scan"
+  ],
+  [
+   "L00.scan",
+   "L00.gnorm"
+  ],
+  [
+   "L00.gnorm",
+   "L00.o"
+  ],
+  [
+   "L00.o",
+   "L00.route"
+  ],
+  [
+   "L00.route",
+   "L00.moe"
+  ],
+  [
+   "L00.moe",
+   "L00.hc"
+  ],
+  [
+   "L00.hc",
+   "L00.ar"
+  ],
+  [
+   "L00.ar",
+   "L01.qkv"
+  ],
+  [
+   "L01.qkv",
+   "L01.conv"
+  ],
+  [
+   "L01.conv",
+   "L01.scan"
+  ],
+  [
+   "L01.scan",
+   "L01.gnorm"
+  ],
+  [
+   "L01.gnorm",
+   "L01.o"
+  ],
+  [
+   "L01.o",
+   "L01.route"
+  ],
+  [
+   "L01.route",
+   "L01.moe"
+  ],
+  [
+   "L01.moe",
+   "L01.hc"
+  ],
+  [
+   "L01.hc",
+   "L01.ar"
+  ],
+  [
+   "L01.ar",
+   "L02.qkv"
+  ],
+  [
+   "L02.qkv",
+   "L02.conv"
+  ],
+  [
+   "L02.conv",
+   "L02.scan"
+  ],
+  [
+   "L02.scan",
+   "L02.gnorm"
+  ],
+  [
+   "L02.gnorm",
+   "L02.o"
+  ],
+  [
+   "L02.o",
+   "L02.route"
+  ],
+  [
+   "L02.route",
+   "L02.moe"
+  ],
+  [
+   "L02.moe",
+   "L02.hc"
+  ],
+  [
+   "L02.hc",
+   "L02.ar"
+  ],
+  [
+   "L02.ar",
+   "L03.qkv"
+  ],
+  [
+   "L03.qkv",
+   "L03.conv"
+  ],
+  [
+   "L03.conv",
+   "L03.scan"
+  ],
+  [
+   "L03.scan",
+   "L03.gnorm"
+  ],
+  [
+   "L03.gnorm",
+   "L03.o"
+  ],
+  [
+   "L03.o",
+   "L03.route"
+  ],
+  [
+   "L03.route",
+   "L03.moe"
+  ],
+  [
+   "L03.moe",
+   "L03.hc"
+  ],
+  [
+   "L03.hc",
+   "L03.ar"
+  ],
+  [
+   "L03.ar",
+   "L04.qkv"
+  ],
+  [
+   "L04.qkv",
+   "L04.conv"
+  ],
+  [
+   "L04.conv",
+   "L04.scan"
+  ],
+  [
+   "L04.scan",
+   "L04.gnorm"
+  ],
+  [
+   "L04.gnorm",
+   "L04.o"
+  ],
+  [
+   "L04.o",
+   "L04.route"
+  ],
+  [
+   "L04.route",
+   "L04.moe"
+  ],
+  [
+   "L04.moe",
+   "L04.hc"
+  ],
+  [
+   "L04.hc",
+   "L04.ar"
+  ],
+  [
+   "L04.ar",
+   "L05.qkv"
+  ],
+  [
+   "L05.qkv",
+   "L05.conv"
+  ],
+  [
+   "L05.conv",
+   "L05.scan"
+  ],
+  [
+   "L05.scan",
+   "L05.gnorm"
+  ],
+  [
+   "L05.gnorm",
+   "L05.o"
+  ],
+  [
+   "L05.o",
+   "L05.route"
+  ],
+  [
+   "L05.route",
+   "L05.moe"
+  ],
+  [
+   "L05.moe",
+   "L05.hc"
+  ],
+  [
+   "L05.hc",
+   "L05.ar"
+  ],
+  [
+   "L05.ar",
+   "L06.qkv"
+  ],
+  [
+   "L06.qkv",
+   "L06.conv"
+  ],
+  [
+   "L06.conv",
+   "L06.scan"
+  ],
+  [
+   "L06.scan",
+   "L06.gnorm"
+  ],
+  [
+   "L06.gnorm",
+   "L06.o"
+  ],
+  [
+   "L06.o",
+   "L06.route"
+  ],
+  [
+   "L06.route",
+   "L06.moe"
+  ],
+  [
+   "L06.moe",
+   "L06.hc"
+  ],
+  [
+   "L06.hc",
+   "L06.ar"
+  ],
+  [
+   "L06.ar",
+   "L07.qkv"
+  ],
+  [
+   "L07.qkv",
+   "L07.conv"
+  ],
+  [
+   "L07.conv",
+   "L07.scan"
+  ],
+  [
+   "L07.scan",
+   "L07.gnorm"
+  ],
+  [
+   "L07.gnorm",
+   "L07.o"
+  ],
+  [
+   "L07.o",
+   "L07.route"
+  ],
+  [
+   "L07.route",
+   "L07.moe"
+  ],
+  [
+   "L07.moe",
+   "L07.hc"
+  ],
+  [
+   "L07.hc",
+   "L07.ar"
+  ],
+  [
+   "L07.ar",
+   "L08.qkv"
+  ],
+  [
+   "L08.qkv",
+   "L08.conv"
+  ],
+  [
+   "L08.conv",
+   "L08.scan"
+  ],
+  [
+   "L08.scan",
+   "L08.gnorm"
+  ],
+  [
+   "L08.gnorm",
+   "L08.o"
+  ],
+  [
+   "L08.o",
+   "L08.route"
+  ],
+  [
+   "L08.route",
+   "L08.moe"
+  ],
+  [
+   "L08.moe",
+   "L08.hc"
+  ],
+  [
+   "L08.hc",
+   "L08.ar"
+  ],
+  [
+   "L08.ar",
+   "L09.qkv"
+  ],
+  [
+   "L09.qkv",
+   "L09.conv"
+  ],
+  [
+   "L09.conv",
+   "L09.scan"
+  ],
+  [
+   "L09.scan",
+   "L09.gnorm"
+  ],
+  [
+   "L09.gnorm",
+   "L09.o"
+  ],
+  [
+   "L09.o",
+   "L09.route"
+  ],
+  [
+   "L09.route",
+   "L09.moe"
+  ],
+  [
+   "L09.moe",
+   "L09.hc"
+  ],
+  [
+   "L09.hc",
+   "L09.ar"
+  ],
+  [
+   "L09.ar",
+   "L10.qkv"
+  ],
+  [
+   "L10.qkv",
+   "L10.conv"
+  ],
+  [
+   "L10.conv",
+   "L10.scan"
+  ],
+  [
+   "L10.scan",
+   "L10.gnorm"
+  ],
+  [
+   "L10.gnorm",
+   "L10.o"
+  ],
+  [
+   "L10.o",
+   "L10.route"
+  ],
+  [
+   "L10.route",
+   "L10.moe"
+  ],
+  [
+   "L10.moe",
+   "L10.hc"
+  ],
+  [
+   "L10.hc",
+   "L10.ar"
+  ],
+  [
+   "L10.ar",
+   "L11.qkv"
+  ],
+  [
+   "L11.qkv",
+   "L11.conv"
+  ],
+  [
+   "L11.conv",
+   "L11.scan"
+  ],
+  [
+   "L11.scan",
+   "L11.gnorm"
+  ],
+  [
+   "L11.gnorm",
+   "L11.o"
+  ],
+  [
+   "L11.o",
+   "L11.route"
+  ],
+  [
+   "L11.route",
+   "L11.moe"
+  ],
+  [
+   "L11.moe",
+   "L11.hc"
+  ],
+  [
+   "L11.hc",
+   "L11.ar"
+  ],
+  [
+   "L11.ar",
+   "L12.qkv"
+  ],
+  [
+   "L12.qkv",
+   "L12.conv"
+  ],
+  [
+   "L12.conv",
+   "L12.scan"
+  ],
+  [
+   "L12.scan",
+   "L12.gnorm"
+  ],
+  [
+   "L12.gnorm",
+   "L12.o"
+  ],
+  [
+   "L12.o",
+   "L12.route"
+  ],
+  [
+   "L12.route",
+   "L12.moe"
+  ],
+  [
+   "L12.moe",
+   "L12.hc"
+  ],
+  [
+   "L12.hc",
+   "L12.ar"
+  ],
+  [
+   "L12.ar",
+   "L13.qkv"
+  ],
+  [
+   "L13.qkv",
+   "L13.conv"
+  ],
+  [
+   "L13.conv",
+   "L13.scan"
+  ],
+  [
+   "L13.scan",
+   "L13.gnorm"
+  ],
+  [
+   "L13.gnorm",
+   "L13.o"
+  ],
+  [
+   "L13.o",
+   "L13.route"
+  ],
+  [
+   "L13.route",
+   "L13.moe"
+  ],
+  [
+   "L13.moe",
+   "L13.hc"
+  ],
+  [
+   "L13.hc",
+   "L13.ar"
+  ],
+  [
+   "L13.ar",
+   "L14.qkv"
+  ],
+  [
+   "L14.qkv",
+   "L14.conv"
+  ],
+  [
+   "L14.conv",
+   "L14.scan"
+  ],
+  [
+   "L14.scan",
+   "L14.gnorm"
+  ],
+  [
+   "L14.gnorm",
+   "L14.o"
+  ],
+  [
+   "L14.o",
+   "L14.route"
+  ],
+  [
+   "L14.route",
+   "L14.moe"
+  ],
+  [
+   "L14.moe",
+   "L14.hc"
+  ],
+  [
+   "L14.hc",
+   "L14.ar"
+  ],
+  [
+   "L14.ar",
+   "L15.qkv"
+  ],
+  [
+   "L15.qkv",
+   "L15.conv"
+  ],
+  [
+   "L15.conv",
+   "L15.scan"
+  ],
+  [
+   "L15.scan",
+   "L15.gnorm"
+  ],
+  [
+   "L15.gnorm",
+   "L15.o"
+  ],
+  [
+   "L15.o",
+   "L15.route"
+  ],
+  [
+   "L15.route",
+   "L15.moe"
+  ],
+  [
+   "L15.moe",
+   "L15.hc"
+  ],
+  [
+   "L15.hc",
+   "L15.ar"
+  ],
+  [
+   "L15.ar",
+   "L16.qkv"
+  ],
+  [
+   "L16.qkv",
+   "L16.conv"
+  ],
+  [
+   "L16.conv",
+   "L16.scan"
+  ],
+  [
+   "L16.scan",
+   "L16.gnorm"
+  ],
+  [
+   "L16.gnorm",
+   "L16.o"
+  ],
+  [
+   "L16.o",
+   "L16.route"
+  ],
+  [
+   "L16.route",
+   "L16.moe"
+  ],
+  [
+   "L16.moe",
+   "L16.hc"
+  ],
+  [
+   "L16.hc",
+   "L16.ar"
+  ],
+  [
+   "L16.ar",
+   "L17.qkv"
+  ],
+  [
+   "L17.qkv",
+   "L17.conv"
+  ],
+  [
+   "L17.conv",
+   "L17.scan"
+  ],
+  [
+   "L17.scan",
+   "L17.gnorm"
+  ],
+  [
+   "L17.gnorm",
+   "L17.o"
+  ],
+  [
+   "L17.o",
+   "L17.route"
+  ],
+  [
+   "L17.route",
+   "L17.moe"
+  ],
+  [
+   "L17.moe",
+   "L17.hc"
+  ],
+  [
+   "L17.hc",
+   "L17.ar"
+  ],
+  [
+   "L17.ar",
+   "L18.qkv"
+  ],
+  [
+   "L18.qkv",
+   "L18.conv"
+  ],
+  [
+   "L18.conv",
+   "L18.scan"
+  ],
+  [
+   "L18.scan",
+   "L18.gnorm"
+  ],
+  [
+   "L18.gnorm",
+   "L18.o"
+  ],
+  [
+   "L18.o",
+   "L18.route"
+  ],
+  [
+   "L18.route",
+   "L18.moe"
+  ],
+  [
+   "L18.moe",
+   "L18.hc"
+  ],
+  [
+   "L18.hc",
+   "L18.ar"
+  ],
+  [
+   "L18.ar",
+   "L19.qkv"
+  ],
+  [
+   "L19.qkv",
+   "L19.conv"
+  ],
+  [
+   "L19.conv",
+   "L19.scan"
+  ],
+  [
+   "L19.scan",
+   "L19.gnorm"
+  ],
+  [
+   "L19.gnorm",
+   "L19.o"
+  ],
+  [
+   "L19.o",
+   "L19.route"
+  ],
+  [
+   "L19.route",
+   "L19.moe"
+  ],
+  [
+   "L19.moe",
+   "L19.hc"
+  ],
+  [
+   "L19.hc",
+   "L19.ar"
+  ],
+  [
+   "L19.ar",
+   "L20.qkv"
+  ],
+  [
+   "L20.qkv",
+   "L20.conv"
+  ],
+  [
+   "L20.conv",
+   "L20.scan"
+  ],
+  [
+   "L20.scan",
+   "L20.gnorm"
+  ],
+  [
+   "L20.gnorm",
+   "L20.o"
+  ],
+  [
+   "L20.o",
+   "L20.route"
+  ],
+  [
+   "L20.route",
+   "L20.moe"
+  ],
+  [
+   "L20.moe",
+   "L20.hc"
+  ],
+  [
+   "L20.hc",
+   "L20.ar"
+  ],
+  [
+   "L20.ar",
+   "L21.qkv"
+  ],
+  [
+   "L21.qkv",
+   "L21.conv"
+  ],
+  [
+   "L21.conv",
+   "L21.scan"
+  ],
+  [
+   "L21.scan",
+   "L21.gnorm"
+  ],
+  [
+   "L21.gnorm",
+   "L21.o"
+  ],
+  [
+   "L21.o",
+   "L21.route"
+  ],
+  [
+   "L21.route",
+   "L21.moe"
+  ],
+  [
+   "L21.moe",
+   "L21.hc"
+  ],
+  [
+   "L21.hc",
+   "L21.ar"
+  ],
+  [
+   "L21.ar",
+   "L22.qkv"
+  ],
+  [
+   "L22.qkv",
+   "L22.conv"
+  ],
+  [
+   "L22.conv",
+   "L22.scan"
+  ],
+  [
+   "L22.scan",
+   "L22.gnorm"
+  ],
+  [
+   "L22.gnorm",
+   "L22.o"
+  ],
+  [
+   "L22.o",
+   "L22.route"
+  ],
+  [
+   "L22.route",
+   "L22.moe"
+  ],
+  [
+   "L22.moe",
+   "L22.hc"
+  ],
+  [
+   "L22.hc",
+   "L22.ar"
+  ],
+  [
+   "L22.ar",
+   "L23.qkv"
+  ],
+  [
+   "L23.qkv",
+   "L23.conv"
+  ],
+  [
+   "L23.conv",
+   "L23.scan"
+  ],
+  [
+   "L23.scan",
+   "L23.gnorm"
+  ],
+  [
+   "L23.gnorm",
+   "L23.o"
+  ],
+  [
+   "L23.o",
+   "L23.route"
+  ],
+  [
+   "L23.route",
+   "L23.moe"
+  ],
+  [
+   "L23.moe",
+   "L23.hc"
+  ],
+  [
+   "L23.hc",
+   "L23.ar"
+  ],
+  [
+   "L23.ar",
+   "L24.qkv"
+  ],
+  [
+   "L24.qkv",
+   "L24.conv"
+  ],
+  [
+   "L24.conv",
+   "L24.scan"
+  ],
+  [
+   "L24.scan",
+   "L24.gnorm"
+  ],
+  [
+   "L24.gnorm",
+   "L24.o"
+  ],
+  [
+   "L24.o",
+   "L24.route"
+  ],
+  [
+   "L24.route",
+   "L24.moe"
+  ],
+  [
+   "L24.moe",
+   "L24.hc"
+  ],
+  [
+   "L24.hc",
+   "L24.ar"
+  ],
+  [
+   "L24.ar",
+   "L25.qkv"
+  ],
+  [
+   "L25.qkv",
+   "L25.conv"
+  ],
+  [
+   "L25.conv",
+   "L25.scan"
+  ],
+  [
+   "L25.scan",
+   "L25.gnorm"
+  ],
+  [
+   "L25.gnorm",
+   "L25.o"
+  ],
+  [
+   "L25.o",
+   "L25.route"
+  ],
+  [
+   "L25.route",
+   "L25.moe"
+  ],
+  [
+   "L25.moe",
+   "L25.hc"
+  ],
+  [
+   "L25.hc",
+   "L25.ar"
+  ],
+  [
+   "L25.ar",
+   "L26.qkv"
+  ],
+  [
+   "L26.qkv",
+   "L26.conv"
+  ],
+  [
+   "L26.conv",
+   "L26.scan"
+  ],
+  [
+   "L26.scan",
+   "L26.gnorm"
+  ],
+  [
+   "L26.gnorm",
+   "L26.o"
+  ],
+  [
+   "L26.o",
+   "L26.route"
+  ],
+  [
+   "L26.route",
+   "L26.moe"
+  ],
+  [
+   "L26.moe",
+   "L26.hc"
+  ],
+  [
+   "L26.hc",
+   "L26.ar"
+  ],
+  [
+   "L26.ar",
+   "L27.qkv"
+  ],
+  [
+   "L27.qkv",
+   "L27.conv"
+  ],
+  [
+   "L27.conv",
+   "L27.scan"
+  ],
+  [
+   "L27.scan",
+   "L27.gnorm"
+  ],
+  [
+   "L27.gnorm",
+   "L27.o"
+  ],
+  [
+   "L27.o",
+   "L27.route"
+  ],
+  [
+   "L27.route",
+   "L27.moe"
+  ],
+  [
+   "L27.moe",
+   "L27.hc"
+  ],
+  [
+   "L27.hc",
+   "L27.ar"
+  ],
+  [
+   "L27.ar",
+   "L28.qkv"
+  ],
+  [
+   "L28.qkv",
+   "L28.conv"
+  ],
+  [
+   "L28.conv",
+   "L28.scan"
+  ],
+  [
+   "L28.scan",
+   "L28.gnorm"
+  ],
+  [
+   "L28.gnorm",
+   "L28.o"
+  ],
+  [
+   "L28.o",
+   "L28.route"
+  ],
+  [
+   "L28.route",
+   "L28.moe"
+  ],
+  [
+   "L28.moe",
+   "L28.hc"
+  ],
+  [
+   "L28.hc",
+   "L28.ar"
+  ],
+  [
+   "L28.ar",
+   "L29.qkv"
+  ],
+  [
+   "L29.qkv",
+   "L29.conv"
+  ],
+  [
+   "L29.conv",
+   "L29.scan"
+  ],
+  [
+   "L29.scan",
+   "L29.gnorm"
+  ],
+  [
+   "L29.gnorm",
+   "L29.o"
+  ],
+  [
+   "L29.o",
+   "L29.route"
+  ],
+  [
+   "L29.route",
+   "L29.moe"
+  ],
+  [
+   "L29.moe",
+   "L29.hc"
+  ],
+  [
+   "L29.hc",
+   "L29.ar"
+  ],
+  [
+   "L29.ar",
+   "L30.qkv"
+  ],
+  [
+   "L30.qkv",
+   "L30.attn"
+  ],
+  [
+   "L30.attn",
+   "L30.o"
+  ],
+  [
+   "L30.o",
+   "L30.route"
+  ],
+  [
+   "L30.route",
+   "L30.moe"
+  ],
+  [
+   "L30.moe",
+   "L30.hc"
+  ],
+  [
+   "L30.hc",
+   "L30.ar"
+  ],
+  [
+   "L30.ar",
+   "L31.qkv"
+  ],
+  [
+   "L31.qkv",
+   "L31.attn"
+  ],
+  [
+   "L31.attn",
+   "L31.o"
+  ],
+  [
+   "L31.o",
+   "L31.route"
+  ],
+  [
+   "L31.route",
+   "L31.moe"
+  ],
+  [
+   "L31.moe",
+   "L31.hc"
+  ],
+  [
+   "L31.hc",
+   "L31.ar"
+  ],
+  [
+   "L31.ar",
+   "L32.qkv"
+  ],
+  [
+   "L32.qkv",
+   "L32.attn"
+  ],
+  [
+   "L32.attn",
+   "L32.o"
+  ],
+  [
+   "L32.o",
+   "L32.route"
+  ],
+  [
+   "L32.route",
+   "L32.moe"
+  ],
+  [
+   "L32.moe",
+   "L32.hc"
+  ],
+  [
+   "L32.hc",
+   "L32.ar"
+  ],
+  [
+   "L32.ar",
+   "L33.qkv"
+  ],
+  [
+   "L33.qkv",
+   "L33.attn"
+  ],
+  [
+   "L33.attn",
+   "L33.o"
+  ],
+  [
+   "L33.o",
+   "L33.route"
+  ],
+  [
+   "L33.route",
+   "L33.moe"
+  ],
+  [
+   "L33.moe",
+   "L33.hc"
+  ],
+  [
+   "L33.hc",
+   "L33.ar"
+  ],
+  [
+   "L33.ar",
+   "L34.qkv"
+  ],
+  [
+   "L34.qkv",
+   "L34.attn"
+  ],
+  [
+   "L34.attn",
+   "L34.o"
+  ],
+  [
+   "L34.o",
+   "L34.route"
+  ],
+  [
+   "L34.route",
+   "L34.moe"
+  ],
+  [
+   "L34.moe",
+   "L34.hc"
+  ],
+  [
+   "L34.hc",
+   "L34.ar"
+  ],
+  [
+   "L34.ar",
+   "L35.qkv"
+  ],
+  [
+   "L35.qkv",
+   "L35.attn"
+  ],
+  [
+   "L35.attn",
+   "L35.o"
+  ],
+  [
+   "L35.o",
+   "L35.route"
+  ],
+  [
+   "L35.route",
+   "L35.moe"
+  ],
+  [
+   "L35.moe",
+   "L35.hc"
+  ],
+  [
+   "L35.hc",
+   "L35.ar"
+  ],
+  [
+   "L35.ar",
+   "L36.qkv"
+  ],
+  [
+   "L36.qkv",
+   "L36.attn"
+  ],
+  [
+   "L36.attn",
+   "L36.o"
+  ],
+  [
+   "L36.o",
+   "L36.route"
+  ],
+  [
+   "L36.route",
+   "L36.moe"
+  ],
+  [
+   "L36.moe",
+   "L36.hc"
+  ],
+  [
+   "L36.hc",
+   "L36.ar"
+  ],
+  [
+   "L36.ar",
+   "L37.qkv"
+  ],
+  [
+   "L37.qkv",
+   "L37.attn"
+  ],
+  [
+   "L37.attn",
+   "L37.o"
+  ],
+  [
+   "L37.o",
+   "L37.route"
+  ],
+  [
+   "L37.route",
+   "L37.moe"
+  ],
+  [
+   "L37.moe",
+   "L37.hc"
+  ],
+  [
+   "L37.hc",
+   "L37.ar"
+  ],
+  [
+   "L37.ar",
+   "L38.qkv"
+  ],
+  [
+   "L38.qkv",
+   "L38.attn"
+  ],
+  [
+   "L38.attn",
+   "L38.o"
+  ],
+  [
+   "L38.o",
+   "L38.route"
+  ],
+  [
+   "L38.route",
+   "L38.moe"
+  ],
+  [
+   "L38.moe",
+   "L38.hc"
+  ],
+  [
+   "L38.hc",
+   "L38.ar"
+  ],
+  [
+   "L38.ar",
+   "L39.qkv"
+  ],
+  [
+   "L39.qkv",
+   "L39.attn"
+  ],
+  [
+   "L39.attn",
+   "L39.o"
+  ],
+  [
+   "L39.o",
+   "L39.route"
+  ],
+  [
+   "L39.route",
+   "L39.moe"
+  ],
+  [
+   "L39.moe",
+   "L39.hc"
+  ],
+  [
+   "L39.hc",
+   "L39.ar"
+  ],
+  [
+   "L39.ar",
+   "head.lm"
+  ]
+ ]
+}
