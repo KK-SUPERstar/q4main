@@ -1,0 +1,74 @@
+{
+ "anchors": {
+  "moe_routed": 825.0,
+  "moe_shared": 825.0,
+  "dense_gemm": 1000.0,
+  "lm_head_gemv": 1059.4,
+  "hc_gemv": 1059.4,
+  "gdn_state": 181.49,
+  "elem_norm": 1220.0,
+  "qsa_attn": 900.0
+ },
+ "per_card_read_bytes": 3302397056.0,
+ "per_card_read_gib": 3.0756,
+ "expected_per_card_gib": 3.324,
+ "rows": [
+  {
+   "op": "moe_routed",
+   "flops": 2013265920.0,
+   "bytes": 1006632960.0,
+   "ai": 2.0,
+   "bw_gbs": 825.0,
+   "time_ms": 1.2201611636363636,
+   "class": "memory_bound"
+  },
+  {
+   "op": "moe_shared",
+   "flops": 251822080.0,
+   "bytes": 125911040.0,
+   "ai": 2.0,
+   "bw_gbs": 825.0,
+   "time_ms": 0.1526194424242424,
+   "class": "memory_bound"
+  },
+  {
+   "op": "dense_gemm",
+   "flops": 3322587392.0,
+   "bytes": 1661293696.0,
+   "ai": 2.0,
+   "bw_gbs": 1000.0,
+   "time_ms": 1.661293696,
+   "class": "memory_bound"
+  },
+  {
+   "op": "lm_head_gemv",
+   "flops": 1017118720.0,
+   "bytes": 508559360.0,
+   "ai": 2.0,
+   "bw_gbs": 1059.4,
+   "time_ms": 0.48004470454974507,
+   "class": "memory_bound"
+  },
+  {
+   "op": "gdn_state",
+   "flops": 0,
+   "bytes": 125829120,
+   "ai": 0.0,
+   "bw_gbs": 181.49,
+   "time_ms": 0.6933115874152845,
+   "class": "state_traffic"
+  },
+  {
+   "op": "elem_norm",
+   "flops": 3240000000.0,
+   "bytes": 810000000.0,
+   "ai": 4.0,
+   "bw_gbs": 1220.0,
+   "time_ms": 0.6639344262295082,
+   "class": "memory_bound"
+  }
+ ],
+ "total_time_ms_upper": 4.8714,
+ "classification": "all memory-bound (AI 0-4 << gfx936 peak AI)",
+ "note": "gfx936 \u5cf0\u503c\u7b97\u529b/\u5e26\u5bbd\u65e0\u516c\u5f00\u89c4\u683c\uff08N/A\uff09\uff1b\u5206\u7c7b\u6309 AI<<\u5cf0\u503cAI \u7684\u7ed3\u6784\u5224\u65ad\u3002"
+}
