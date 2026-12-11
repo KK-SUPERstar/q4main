@@ -1,17 +1,48 @@
 {
- "git_sha": "009eb39d54d6a9fa8c759afa1f37f00a1f4fc874",
+ "git_sha": "9c5590c2ba2a06b4d7fd163cdf6442d18e650357",
  "env": {
   "python": "Q4PY-3.10.22",
   "dtk": "26.04",
   "gres": "none"
  },
  "results": {
-  "nosuchlayer": {
-   "status": "MISSING_RESULT",
-   "ok": false
+  "math": {
+   "status": "PASS",
+   "all_pass": true,
+   "layer_rc": 0,
+   "result_sha256": "ee8b7646a4b99b15",
+   "stderr_sha256": "e3b0c44298fc1c14"
+  },
+  "interface": {
+   "status": "PASS",
+   "all_pass": true,
+   "layer_rc": 0,
+   "result_sha256": "59c48c7c479057d1",
+   "stderr_sha256": "e3b0c44298fc1c14"
+  },
+  "state": {
+   "status": "PASS",
+   "all_pass": true,
+   "layer_rc": 0,
+   "result_sha256": "ddf01f70259d6517",
+   "stderr_sha256": "e3b0c44298fc1c14"
+  },
+  "fault": {
+   "status": "PASS",
+   "all_pass": true,
+   "layer_rc": 0,
+   "result_sha256": "c77f166d83bf8611",
+   "stderr_sha256": "e3b0c44298fc1c14"
+  },
+  "e2e": {
+   "status": "PASS",
+   "all_pass": true,
+   "layer_rc": 0,
+   "result_sha256": "2d55374e39c486ef",
+   "stderr_sha256": "e3b0c44298fc1c14"
   }
  },
- "overall": "FAIL",
+ "overall": "PASS",
  "rule": "任一强制层失败/超时/缺失 → 整体 FAIL（禁 PASS）",
  "three_tier": {
   "L1_CPU": "本聚合器结果（CPU 自动化验收）",
