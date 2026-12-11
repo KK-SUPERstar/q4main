@@ -1,0 +1,176 @@
+{
+ "git_sha": "936d0579631c1ea6605db0598085157fe6ca3228",
+ "results": {
+  "GQ01_static": {
+   "skipped": "external tool (ruff/shellcheck)"
+  },
+  "GQ02_shell": {
+   "skipped": "external tool (ruff/shellcheck)"
+  },
+  "GQ03_integrity": [
+   {
+    "script": "acceptance/math/deployment_drift_audit.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "d6e04eea7d85738b"
+   }
+  ],
+  "GQ04_math": [
+   {
+    "script": "acceptance/math/test_math_models.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "4c69e381a0460997"
+   },
+   {
+    "script": "acceptance/math/z3_moe_indirect_proof.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "4a02421f34b27b88"
+   },
+   {
+    "script": "acceptance/math/htest_new_kernels.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "979e93ebeed26f25"
+   }
+  ],
+  "GQ05_build": [
+   {
+    "script": "tools/build_ops.sh",
+    "ok": true,
+    "rc": 0,
+    "sha": "cc45a57f6bc98b45"
+   }
+  ],
+  "GQ06_wiring": [
+   {
+    "script": "acceptance/math/full_model_callchain_check.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "933c75e083967f60"
+   }
+  ],
+  "GQ07_deps": [
+   {
+    "script": "acceptance/math/gq07_module_deps.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "084b325697bf8208"
+   }
+  ],
+  "GQ08_contract": [
+   {
+    "script": "acceptance/math/operator_shape_tests.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "5f45b1658d4bd901"
+   }
+  ],
+  "GQ09_callchain": [
+   {
+    "script": "acceptance/math/callchain_connectivity.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "b07561c7e03cab15"
+   }
+  ],
+  "GQ10_state": [
+   {
+    "script": "acceptance/math/kv_backend_compat.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "d8f9a135cf2e6adf"
+   },
+   {
+    "script": "acceptance/math/mini_e2e_numerical.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "5950d0b7e1454746"
+   }
+  ],
+  "GQ11_memory": [
+   {
+    "script": "acceptance/math/mem_lifecycle_full.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "bdbfcc0e16692d2d"
+   }
+  ],
+  "GQ12_dualrank": [
+   {
+    "script": "acceptance/math/graph_lifecycle_fault.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "df9191f4d48b5c06"
+   }
+  ],
+  "GQ13_graph": [
+   {
+    "script": "acceptance/math/graph_lifecycle.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "8cdc62da548494c8"
+   }
+  ],
+  "GQ14_fault": [
+   {
+    "script": "acceptance/math/fault_injection_tests.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "5bfd0422d384a216"
+   },
+   {
+    "script": "acceptance/math/gq14_fault_matrix.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "002c2efda62fac14"
+   }
+  ],
+  "GQ15_e2e_api": [
+   {
+    "script": "acceptance/math/device_backend.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "d2ea7362c76cae32"
+   }
+  ],
+  "GQ16_models": [
+   {
+    "script": "acceptance/math/q4_dag_layered.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "1b61fbc743332e52"
+   },
+   {
+    "script": "acceptance/math/roofline_per_operator.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "4f0b657a66839259"
+   }
+  ],
+  "GQ17_buildrepro": [
+   {
+    "script": "acceptance/math/gq17_build_repro.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "bd569587377765f2"
+   }
+  ],
+  "GQ18_global": [
+   {
+    "script": "acceptance/math/gq18_mutation_check.py",
+    "ok": true,
+    "rc": 0,
+    "sha": "9bb88556c9da8c17"
+   }
+  ]
+ },
+ "reverse_checks": {
+  "GQ03_integrity": "上传哈希不一致 → 拒绝执行（deployment_drift_audit drift>0 拦截）",
+  "GQ08_contract": "形状违约 → 断言失败（operator_shape_tests check()）",
+  "GQ14_fault": "守卫缺失 → 注入测试失败（fault_injection_tests）"
+ },
+ "all_pass": true,
+ "note": "CPU 阶段执行；DCU 项（GQ12 RCCL/GQ13 capture/GQ15 API 实测）在真机清单"
+}
