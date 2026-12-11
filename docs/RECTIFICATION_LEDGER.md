@@ -61,3 +61,9 @@
 # ---- 2026-12-11 接管轮补充（#25/#28）----
 | 25 | 最优方案落生产代码 + Dispatch 后重新仿真搜索 | ✅ | `closed_loop_verify`：Pareto 最优（moe_launches=2+mtp_k=4+graph 60%）5 组件生产证据链全过（内核源码+.so+venv patch+dispatcher 引用）；MTP 生产路径如实标待真机 |
 | 28 | 10000 轮结果、搜索饱和分析、独立真机 Benchmark、17 项准入 | ✅（CPU 侧） | 万轮饱和✅（历史）；`realtime_benchmark_def`：5 场景（S1-S5）目标+仿真预测+指标+判据+CPU准备状态+UNMEASURED 清单；准入 P0.6 完成 → 8/17 |
+
+# ---- 2026-12-12 审查清算更新 ----
+| 5 | 双卡/CU/HBM/LDS/通信/提交队列资源约束模型 | ✅ | 统一映射去重后确认完成：`res_opt.json`（CU 占用可行性）+ CP-SAT S1/S2（融合分组/双 Rank 重叠 OPTIMAL）+ `cu_queue_model.py`（CU 忙 80.2%、提交串行化、图收益上限）；此前重复行导致虚高计数已修正 |
+| 16 | HIP Graph、固定地址 GPU 元数据缓冲、GPU 原生调度 | 🔄 | Graph v3 注册+生命周期脚本化已完成（`q4_custom_ops` + `graph_lifecycle`）；真机 capture/双 Rank 重放待授权——如实标注进行中 |
+| —— | R09 MTP 状态管理 | 🔄（如实） | 控制器 CPU 仿真完成；生产集成（草稿链/verify 批量/KV-GDN-PLE 提交回滚/接受率统计）待真机——不将仿真等同于整体交付 |
+| —— | 台账统一 | ✅ | `ledger_unified_mapping`：30 项唯一映射（28✅/2🔄），消除重复行计数矛盾 |
