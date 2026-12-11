@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import os
+from pathlib import Path
 import sys
 import time
 from dataclasses import dataclass, field
@@ -343,8 +344,15 @@ def pareto_front(rows: list[dict]) -> list[dict]:
 
 
 def run_search(n_trials: int, storage: str, study_name: str, seed: int,
-               results_out: str, pareto_out: str) -> dict:
+               results_out: str, pareto_out: str, warm_start: str | None = None) -> dict:
     study = build_study(storage, study_name, seed)
+    if warm_start and len(study.get_trials(deepcopy=False)) == 0:
+        # 目标函数换过一次（权重段改字节流），旧 study 里的 value 是旧口径，
+        # 拿它继续喂 TPE 会带偏。新 study 只继承参数点，不继承旧打分。
+        warm = json.loads(Path(warm_start).read_text())
+        for params in warm:
+            study.enqueue_trial(params)
+        print(f"warm start: {len(warm)} param sets enqueued")
 
     seen_hashes: set[str] = set()
     # 断点续跑：被剪枝的 trial 也带 params，只按 COMPLETE 去重会让重复组合在
@@ -520,13 +528,15 @@ def main():
     ap.add_argument("--results-out",
                     default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                          "b13_results.json"))
+    ap.add_argument("--warm-start", default=None,
+                    help="json list of param dicts enqueued into an empty study")
     ap.add_argument("--pareto-out",
                     default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                          "b13_pareto.json"))
     args = ap.parse_args()
 
     run_search(args.n_trials, args.storage, args.study, args.seed,
-               args.results_out, args.pareto_out)
+               args.results_out, args.pareto_out, args.warm_start)
 
 
 if __name__ == "__main__":
