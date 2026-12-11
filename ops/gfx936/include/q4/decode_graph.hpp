@@ -210,3 +210,73 @@ private:
 };
 
 }  // namespace q4::graph
+
+// ===================== v3：设备端参数缓冲区 =====================
+// v2 每步对前 N 个 kernel 节点调 hipGraphExecKernelNodeSetParams。节点数一旦
+// 上千，这就是把 Graph 省下的提交开销又花回去。v3 让所有 kernel 启动时从
+// **同一个固定地址**读参数，每步只做一次 32 B 的异步 H2D 拷贝（1 次 API），
+// 节点参数永不修改（setparams_calls 恒为 0）。
+//
+// TP2：abort 用一个 device 可见的 epoch 标志，任一 Rank 失败即置位；
+// 另一个 Rank 在每步重放前检查，避免单边继续跑导致集合通信永久错位。
+namespace q4::graph {
+
+struct alignas(32) DeviceStepParams {
+    int32_t token_pos;
+    int32_t kv_start;
+    int32_t seqlen;
+    int32_t mtp_len;
+    uint64_t routing_ptr;
+    uint64_t kv_base_ptr;
+    uint64_t state_ptr;
+    uint64_t abort_epoch;     // 0 = 正常；非 0 = 全组终止
+};
+
+class DeviceParamBuffer {
+public:
+    bool init(int device = 0) {
+        if (d_) return true;
+        if (hipSetDevice(device) != hipSuccess) return false;
+        if (hipMalloc(&d_, sizeof(DeviceStepParams)) != hipSuccess) { d_ = nullptr; return false; }
+        if (hipMemset(d_, 0, sizeof(DeviceStepParams)) != hipSuccess) return false;
+        return true;
+    }
+    ~DeviceParamBuffer() { if (d_) { (void)hipFree(d_); } }
+    DeviceParamBuffer() = default;
+    DeviceParamBuffer(const DeviceParamBuffer&) = delete;
+    DeviceParamBuffer& operator=(const DeviceParamBuffer&) = delete;
+
+    void stage(const StepParams& p, uint64_t kv_base = 0, uint64_t state = 0) {
+        h_ = DeviceStepParams{};
+        h_.token_pos = p.token_pos;
+        h_.kv_start = p.kv_start;
+        h_.seqlen = static_cast<int32_t>(p.seqlen);
+        h_.routing_ptr = reinterpret_cast<uint64_t>(p.routing_ptr);
+        h_.kv_base_ptr = kv_base;
+        h_.state_ptr = state;
+    }
+    // 每步唯一的一次 CPU→GPU 元数据传递
+    bool upload(hipStream_t stream) {
+        if (!d_) return false;
+        if (hipMemcpyAsync(d_, &h_, sizeof(h_), hipMemcpyHostToDevice, stream) != hipSuccess) return false;
+        uploads_++;
+        return true;
+    }
+    DeviceStepParams* device() { return d_; }
+    uint64_t uploads() const { return uploads_; }
+
+private:
+    DeviceStepParams* d_ = nullptr;
+    DeviceStepParams h_{};
+    uint64_t uploads_ = 0;
+};
+
+// 每步重放：先查对端是否已终止，再上传参数，再 launch；不做任何 SetParams。
+inline bool replay_v3(hipGraphExec_t exec, DeviceParamBuffer& bp, hipStream_t stream,
+                      bool* peer_aborted) {
+    if (peer_aborted && *peer_aborted) return false;
+    if (!bp.upload(stream)) return false;
+    return hipGraphLaunch(exec, stream) == hipSuccess;
+}
+
+}  // namespace q4::graph
