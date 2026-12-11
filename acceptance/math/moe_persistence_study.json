@@ -1,0 +1,32 @@
+{
+ "prefetch": {
+  "serial_decode": {
+   "path": "hidden_t -> router -> topk_ids_t -> expert_weights_t",
+   "prefetch_possible": false,
+   "proof": "routing output depends on current token hidden state; no lookahead without speculation"
+  },
+  "mtp": {
+   "path": "draft_c -> router(c) -> topk_ids_c -> prefetch experts",
+   "prefetch_possible": true,
+   "gain_condition": "draft acceptance (a_hat) > prefetch_cost / expert_read_time",
+   "note": "\u4e0e R09 MTP \u63a7\u5236\u5668\u8054\u52a8\uff08k>0 \u65f6\u542f\u7528\uff09"
+  }
+ },
+ "gpu_queue": {
+  "ai_flops_per_byte": 1.0,
+  "bound": "memory (not compute)",
+  "queue_gain": "launch latency hiding only",
+  "verdict": "NOT VIABLE for throughput (bandwidth-bound); queue adds sync overhead without bandwidth gain",
+  "evidence": [
+   "R01: single-token serial chain",
+   "R02: all operators memory-bound",
+   "R05: persistent T=1 no gain"
+  ]
+ },
+ "conclusion": {
+  "moe_prefetch": "VIABLE only with MTP speculation (linked to R09 controller)",
+  "gpu_work_queue": "NOT VIABLE (memory-bound; no throughput gain; evidence archived)",
+  "evidence_chain": "R01/R02/R05/R07/this study"
+ },
+ "R17_OK": true
+}

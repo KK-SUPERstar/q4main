@@ -1,0 +1,69 @@
+{
+ "moe_bytes_per_card": 1006632960,
+ "routes": {
+  "T1_dumma_fp16": {
+   "bw_gbs": {
+    "lo": 400.0,
+    "mid": 600.0,
+    "hi": 800.0
+   },
+   "time_ms": {
+    "lo": 2.5166,
+    "mid": 1.6777,
+    "hi": 1.2583
+   },
+   "launches": 4,
+   "launch_overhead_ms": 0.016,
+   "total_ms": {
+    "lo": 2.5326,
+    "mid": 1.6937,
+    "hi": 1.2743
+   },
+   "note": "FP16 \u65e7\u5185\u6838\uff08gfx906 \u79fb\u690d\uff0c\u4fdd\u5b88\u533a\u95f4\uff09"
+  },
+  "T2_bf16_grouped": {
+   "bw_gbs": {
+    "lo": 700.0,
+    "mid": 825.0,
+    "hi": 950.0
+   },
+   "time_ms": {
+    "lo": 1.438,
+    "mid": 1.2202,
+    "hi": 1.0596
+   },
+   "launches": 2,
+   "launch_overhead_ms": 0.008,
+   "total_ms": {
+    "lo": 1.446,
+    "mid": 1.2282,
+    "hi": 1.0676
+   },
+   "note": "BF16 \u95f4\u63a5\u7d22\u5f15\uff08\u672c\u8f6e\uff0c825 \u5b9e\u6d4b\u951a\u70b9\uff09"
+  },
+  "T3_boltops": {
+   "bw_gbs": {
+    "lo": 900.0,
+    "mid": 1000.0,
+    "hi": 1100.0
+   },
+   "time_ms": {
+    "lo": 1.1185,
+    "mid": 1.0066,
+    "hi": 0.9151
+   },
+   "launches": 1,
+   "launch_overhead_ms": 0.004,
+   "total_ms": {
+    "lo": 1.1225,
+    "mid": 1.0106,
+    "hi": 0.9191
+   },
+   "note": "INT8 \u6743\u91cd+BF16 \u6fc0\u6d3b\u951a\u70b9 106\u00b5s@M=4\uff08\u65c1\u8bc1\uff0c\u4e0d\u4f5c BF16 \u9a8c\u6536\uff09"
+  }
+ },
+ "discriminability": {
+  "T2_vs_T3_mid_delta_pct": -17.7,
+  "verdict": "T2 < T3 in mid estimate; T3 is INT8-anchored (not directly comparable) \u2014 T2 selected for BF16 acceptance"
+ }
+}
