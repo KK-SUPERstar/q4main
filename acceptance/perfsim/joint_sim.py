@@ -13,7 +13,7 @@ from pathlib import Path
 
 BASE = {"launch_ms": 4.152, "weight_ms": 3.1376, "elem_ms": 0.300, "other_ms": 0.330}
 FAMILY = {"gdn": 780, "qsa": 250, "head": 8}
-LAUNCH_US = 4.0     # 现值：5us * 0.8
+LAUNCH_US = 4.0     # UNMEASURED：解析假设（=5us 假设 × 0.8；5us 本身亦无实测证据）
 GRAPH_SHARE = 0.6   # 单次发射里属于“主机提交”的比例（未实测，作为场景参数）
 
 # 方案：每层剩下多少次发射

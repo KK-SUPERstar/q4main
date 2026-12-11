@@ -73,9 +73,14 @@ def test_mtp_expected_tokens_formula(k, alpha):
 
 
 def test_moe_reuse_ratio_bounds():
-    """rho = sum|S_i| / |union S_i|，必须 ∈[1, k]，且随 n 单调不增。"""
+    """rho = n*k / (E*(1-(1-k/E)**n))：n 个 token 各选 k 个【不同】专家（TopK 无放回）。
+
+    旧公式 (1-1/E)^(nk) 允许同一 token 重复选择同一专家，n=1 时给出 1.015，
+    与 TopK 机制矛盾（2026-12 差异整改第 9 条）。单 token 必须恰好 =1。
+    """
     E, k = 256, 8
-    rho = lambda n: n * k / (E * (1 - (1 - 1 / E) ** (n * k))) if n else 1.0
+    rho = lambda n: n * k / (E * (1 - (1 - k / E) ** n)) if n else 1.0
+    assert abs(rho(1) - 1.0) < 1e-12          # 单 token：nk/Ek = 1
     vals = [rho(n) for n in (1, 4, 16, 64)]
     assert all(1.0 <= v <= k + 1e-9 for v in vals)
     # 复用率随 token 数单调不减：参与联合计算的 token 越多，权重读得越值
