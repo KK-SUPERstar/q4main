@@ -215,10 +215,13 @@ def evaluate(p: dict) -> dict:
     moe_impl = p["moe_impl"]
     moe_counted_gain = True
     if moe_impl == "T1_dumma":
-        # 自研 DUMMA：无真机 µs 锚点，按占用率折扣给 MoE 段加罚（解析推算）
+        # R06（2026-12-11）：T1 已有真实 BF16 grouped GEMM 实现
+        # （q4_moe_bf16_grouped.hip，CPU 差分闭合 quant_floor 3.6e-3，
+        #  VGPR 23~35、无 scratch、离线编译 rc=0）；真机带宽/占用率未测，
+        #  OCCUPANCY_DISCOUNT 维持解析值，待硬件实测后回填。
         t_moe = t_moe / sm.T1_OCCUPANCY_DISCOUNT
         t_weight = t_weight - t_weight * MOE_SHARE_OF_STREAM + t_moe
-        moe_note = "T1 自研 DUMMA；无真机 µs 实测，占用率折扣为解析推算"
+        moe_note = "T1 自研 BF16 grouped GEMM 已落地（R06）；真机 µs 未测，占用率折扣为解析推算"
     elif moe_impl == "T3_boltops":
         # BoltOPs 官方 106µs@M=4 是 INT8 权重锚点，只在 dtype_audit 里作旁证，
         # 不作为 BF16 主模型的输入（用户口径：INT8 不得当 BF16 实测）。
