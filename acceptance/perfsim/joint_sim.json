@@ -17,6 +17,7 @@
  "rows": [
   {
    "scheme": "S0_\u73b0\u72b6",
+   "valid": true,
    "launches": 1038,
    "per_us": 4.0,
    "launch_ms": 4.152,
@@ -26,6 +27,7 @@
   },
   {
    "scheme": "A_\u9010\u5143\u7d20\u878d\u5408",
+   "valid": true,
    "launches": 798,
    "per_us": 4.0,
    "launch_ms": 3.192,
@@ -35,6 +37,7 @@
   },
   {
    "scheme": "B_\u72b6\u6001\u66f4\u65b0+\u8f93\u51fa\u878d\u5408",
+   "valid": true,
    "launches": 618,
    "per_us": 4.0,
    "launch_ms": 2.472,
@@ -44,6 +47,7 @@
   },
   {
    "scheme": "C_\u5355\u5c42\u591a\u9636\u6bb5\u6301\u4e45\u5316",
+   "valid": false,
    "launches": 288,
    "per_us": 4.0,
    "launch_ms": 1.352,
@@ -53,6 +57,7 @@
   },
   {
    "scheme": "B+Graph",
+   "valid": true,
    "launches": 618,
    "per_us": 3.04,
    "launch_ms": 1.879,
@@ -62,6 +67,7 @@
   },
   {
    "scheme": "C+Graph",
+   "valid": false,
    "launches": 288,
    "per_us": 3.04,
    "launch_ms": 1.076,
@@ -71,6 +77,7 @@
   },
   {
    "scheme": "C+Graph(0.6)",
+   "valid": false,
    "launches": 288,
    "per_us": 2.56,
    "launch_ms": 0.937,
@@ -78,6 +85,11 @@
    "tok_s": 212.55,
    "launch_saved_ms": 3.215
   }
+ ],
+ "invalid_rows": [
+  "C_\u5355\u5c42\u591a\u9636\u6bb5\u6301\u4e45\u5316",
+  "C+Graph",
+  "C+Graph(0.6)"
  ],
  "unmeasured": [
   "graph \u4e3b\u673a\u63d0\u4ea4\u5360\u6bd4",

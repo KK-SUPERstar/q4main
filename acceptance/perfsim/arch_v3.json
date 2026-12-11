@@ -1,0 +1,248 @@
+{
+ "note": "解析预测；launch 4us UNMEASURED；单 token 不含 GDN C 级跨步收益",
+ "frozen_previous": {
+  "model": "b13_study_v2.db",
+  "trials": 10000,
+  "best_tok_s": 127.45,
+  "status": "已冻结，不再作为新生产代码的性能预测"
+ },
+ "single_token_top": [
+  {
+   "gdn": "B+conv",
+   "graph": "v3",
+   "moe": "fused_M4",
+   "launches": 428,
+   "per_us": 2.4,
+   "launch_ms": 1.0272,
+   "total_ms": 4.7948,
+   "tok_s": 208.56
+  },
+  {
+   "gdn": "B32",
+   "graph": "v3",
+   "moe": "fused_M4",
+   "launches": 458,
+   "per_us": 2.4,
+   "launch_ms": 1.0992,
+   "total_ms": 4.8668,
+   "tok_s": 205.47
+  },
+  {
+   "gdn": "B16",
+   "graph": "v3",
+   "moe": "fused_M4",
+   "launches": 458,
+   "per_us": 2.4,
+   "launch_ms": 1.0992,
+   "total_ms": 4.8668,
+   "tok_s": 205.47
+  },
+  {
+   "gdn": "B+conv",
+   "graph": "v3",
+   "moe": "none",
+   "launches": 588,
+   "per_us": 2.4,
+   "launch_ms": 1.4112,
+   "total_ms": 5.1788,
+   "tok_s": 193.09
+  },
+  {
+   "gdn": "B32",
+   "graph": "v3",
+   "moe": "none",
+   "launches": 618,
+   "per_us": 2.4,
+   "launch_ms": 1.4832,
+   "total_ms": 5.2508,
+   "tok_s": 190.45
+  },
+  {
+   "gdn": "B16",
+   "graph": "v3",
+   "moe": "none",
+   "launches": 618,
+   "per_us": 2.4,
+   "launch_ms": 1.4832,
+   "total_ms": 5.2508,
+   "tok_s": 190.45
+  },
+  {
+   "gdn": "A",
+   "graph": "v3",
+   "moe": "fused_M4",
+   "launches": 638,
+   "per_us": 2.4,
+   "launch_ms": 1.5312,
+   "total_ms": 5.2988,
+   "tok_s": 188.72
+  },
+  {
+   "gdn": "B+conv",
+   "graph": "off",
+   "moe": "fused_M4",
+   "launches": 428,
+   "per_us": 4.0,
+   "launch_ms": 1.712,
+   "total_ms": 5.4796,
+   "tok_s": 182.5
+  }
+ ],
+ "single_token_best": {
+  "gdn": "B+conv",
+  "graph": "v3",
+  "moe": "fused_M4",
+  "launches": 428,
+  "per_us": 2.4,
+  "launch_ms": 1.0272,
+  "total_ms": 4.7948,
+  "tok_s": 208.56
+ },
+ "mtp": [
+  {
+   "drafts": 1,
+   "accept": 0.5,
+   "T": 2,
+   "launches": 998,
+   "verify_ms": 6.463,
+   "step_ms": 7.451,
+   "produced": 1.5,
+   "tok_s": 201.32,
+   "break_even_accept": 0.1529
+  },
+  {
+   "drafts": 1,
+   "accept": 0.7,
+   "T": 2,
+   "launches": 998,
+   "verify_ms": 6.463,
+   "step_ms": 7.451,
+   "produced": 1.7,
+   "tok_s": 228.16,
+   "break_even_accept": 0.1529
+  },
+  {
+   "drafts": 2,
+   "accept": 0.5,
+   "T": 3,
+   "launches": 1328,
+   "verify_ms": 7.555,
+   "step_ms": 9.531,
+   "produced": 2.0,
+   "tok_s": 209.85,
+   "break_even_accept": 0.2616
+  },
+  {
+   "drafts": 2,
+   "accept": 0.7,
+   "T": 3,
+   "launches": 1328,
+   "verify_ms": 7.555,
+   "step_ms": 9.531,
+   "produced": 2.4,
+   "tok_s": 251.82,
+   "break_even_accept": 0.2616
+  },
+  {
+   "drafts": 3,
+   "accept": 0.5,
+   "T": 4,
+   "launches": 1658,
+   "verify_ms": 8.647,
+   "step_ms": 11.611,
+   "produced": 2.5,
+   "tok_s": 215.32,
+   "break_even_accept": 0.3428
+  },
+  {
+   "drafts": 3,
+   "accept": 0.7,
+   "T": 4,
+   "launches": 1658,
+   "verify_ms": 8.647,
+   "step_ms": 11.611,
+   "produced": 3.1,
+   "tok_s": 266.99,
+   "break_even_accept": 0.3428
+  },
+  {
+   "drafts": 4,
+   "accept": 0.5,
+   "T": 5,
+   "launches": 1988,
+   "verify_ms": 9.739,
+   "step_ms": 13.691,
+   "produced": 3.0,
+   "tok_s": 219.13,
+   "break_even_accept": 0.4058
+  },
+  {
+   "drafts": 4,
+   "accept": 0.7,
+   "T": 5,
+   "launches": 1988,
+   "verify_ms": 9.739,
+   "step_ms": 13.691,
+   "produced": 3.8,
+   "tok_s": 277.56,
+   "break_even_accept": 0.4058
+  }
+ ],
+ "optuna": {
+  "n_trials": 600,
+  "best_value": 230.39,
+  "best_params": {
+   "gdn": "B+conv",
+   "moe": "fused_M1",
+   "graph": "v3_opt",
+   "qsa_per_layer": 18
+  },
+  "top5": [
+   {
+    "value": 186.58,
+    "params": {
+     "gdn": "C2_verify",
+     "moe": "fused_M4",
+     "graph": "off",
+     "qsa_per_layer": 22
+    }
+   },
+   {
+    "value": 210.67,
+    "params": {
+     "gdn": "B+conv",
+     "moe": "fused_M1",
+     "graph": "v3",
+     "qsa_per_layer": 23
+    }
+   },
+   {
+    "value": 181.17,
+    "params": {
+     "gdn": "B16",
+     "moe": "fused_M4",
+     "graph": "off",
+     "qsa_per_layer": 23
+    }
+   },
+   {
+    "value": 216.13,
+    "params": {
+     "gdn": "B+conv",
+     "moe": "fused_M4",
+     "graph": "v3",
+     "qsa_per_layer": 18
+    }
+   },
+   {
+    "value": 227.87,
+    "params": {
+     "gdn": "B+conv",
+     "moe": "fused_M4",
+     "graph": "v3_opt",
+     "qsa_per_layer": 21
+    }
+   }
+  ]
+ }
+}

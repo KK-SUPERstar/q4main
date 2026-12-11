@@ -33,3 +33,6 @@ libs/gcc13/libglog.so.1
 acceptance/perfsim/*.db
 acceptance/perfsim/*.db-journal
 acceptance/perfsim/*.db-wal
+
+# 第九段：离线数学工具链运行时（wheel 入库，安装产物不入库）
+vendor/pylibs/
