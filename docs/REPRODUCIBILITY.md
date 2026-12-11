@@ -67,3 +67,24 @@ hipcc --offload-arch=gfx936 -O3 -std=c++17 -fPIC -shared \
 ## 六、真机验收（需授权）
 
 `docs/REAL_MACHINE_RUNBOOK.md` 四阶段：环境核验 → 数值正确性 → 性能 Benchmark（S1-S5）→ 准入项。
+
+## 七、审查清算脚本（2026-12-12 补入）
+
+| 清算项 | 命令 | 结果 |
+|---|---|---|
+| R08 显存重核算 | `$Q4PY acceptance/math/mem_lifecycle_full.py` | 58.57＜58.865 fits=true |
+| BF16 长序列判据 | `$Q4PY acceptance/math/long_sequence_regression.py` | 生产口径过 1e-3 |
+| 台账统一映射 | `$Q4PY acceptance/math/ledger_unified_mapping.py` | 30 项唯一 28✅/2🔄 |
+| 组件研究澄清 | `$Q4PY acceptance/math/gap_component_research.py` | B-2/B-3/B-4+专项结论 |
+| 覆盖矩阵 | `$Q4PY acceptance/math/coverage_matrix_check.py` | R01 8/8、R02 9/9 |
+| 闭环证据链 | `$Q4PY acceptance/math/closed_loop_verify.py` | 5 组件全证据 |
+
+## 八、真机验收（需授权）
+
+```bash
+# 按 docs/REAL_MACHINE_RUNBOOK.md 四阶段执行
+# Phase 0: git_sha + 容器 + DTK 绑定 + .so 冒烟
+# Phase 1: 逐层差分 ≤2.5e-3 + Logits ≤2⁻⁸ + MTP 回滚
+# Phase 2: S1-S5 Benchmark（实测对照仿真 121.96/179.77/201.43/202.55）
+# Phase 3: A03/P0.2b/P0.4/P0.5/B01 准入项
+```
