@@ -157,3 +157,21 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 - **Graph v2（完成，离线可编）** CacheKey 六元组、StepParams 参数改写、
   dirty 状态机 + ack、含 RCCL 时禁单边回退、pool UNKNOWN 不参与准入。
   c++17/c++20 `SYNTAX_OK`。真机仍需验证：参数改写是否覆盖全部 kernel、RCCL 捕获兼容、池实测大小。
+
+## J. 2026-12-11 第三段（R01/R02/R10/R11 数学建模落地）
+
+- **R01 计算图（完成）** `acceptance/math/q4_dag.py`：341 节点 / 340 边，
+  字节 3.324e9（与台账闭合，断言保证）、发射 1038（普查闭合）。
+  CPM makespan **7.744 ms = 129.14 tok/s**，与 Optuna 7.9196/126.27 差 2.2%，两模型互证。
+  **关键结论：cp_nodes=341 = 全图**，单 token decode 是纯串行链，无兄弟节点可并行；
+  comm_stream 开关不改变 makespan（AllReduce 严格在链上）→ 并行/重叠无收益，只能降单点成本。
+- **R02 场景**：每层发射压到 1 → 4.824 ms / 207.31 tok/s；压到 3 → 170.54；6 → 157.64。
+- **R05/R07 DES（完成）** `des_engine.py`：jitter 0/5%/10% 下 p50 7.744~7.755、p99 7.744~7.873 ms。
+- **R10 敏感性（完成）** `sensitivity.py`：Sobol S1 = fusion 0.634 > bw 0.256 > launch_us 0.131 > overlap 0.000；
+  ST = fusion 0.687 > launch_us 0.273 > bw 0.270 > overlap 0.068。融合是唯一一阶主导。
+- **R11 约束（完成）** 网格 64 点全可行；LDS≤64 KiB、VGPR≤256。
+  **口径修正：291,311 KV token 在 5.556 GiB 下复算为 291,294（差 17 token / 348 KB）**，对外改口径。
+- **工具缺口（事实）** 离线环境无 simpy/ortools/z3/SALib/scipy；已用 heapq DES、列表调度、
+  穷举+闭式边界、Saltelli-Jansen 自研替代，能力差异写入方案文档，未联网安装。
+- **测试套件（完成）** `acceptance/math/test_math_models.py` 10 项全过。
+- **方案文档** `docs/ARCH_OPT_PLAN.md` v1：预算拆解、各路线收益上限、P1-P3 实施计划、不可信项清单。
