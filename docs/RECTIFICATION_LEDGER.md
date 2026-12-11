@@ -43,3 +43,6 @@
 | 18 | BF16 MoE GEMM/Decode GEMV 研究或实现 | ✅ | `5bd0811`（MoE 间接索引内核+CPU 差分+Z3）、`42f2a06`（GEMV NT 内核+lm_head patch）；QSA/PLE/Engram/Sampling 继续排程 |
 | 19 | 张量生命周期分析器/区间图着色/复用求解器 | ✅ | `ae5480e` 14 缓冲类（含 launch 临时）扫描线峰值 58.97 GiB ＜ 63.98；CP-SAT OPTIMAL 65 约束；Graph pool 余量 5.01 GiB |
 | 20 | R09 自适应 MTP 控制器 + 提交/回滚验证 | ✅（CPU 仿真） | `e842a91` EWMA+边际+滞回+骤降回滚；a=0.7→oracle 98.8%、a=0.9→99.4%；真机回滚验证排真机 |
+
+# ---- 2026-12-11 接管轮补充（#6 完成）----
+| 6 | 形式化索引验证、符号 Shape、随机属性测试、反例数据库 | ✅ | GDN conv_scan 20 项 Z3 证明 + MoE 间接索引 + GEMV NT + HC gemv 索引证明全 PASS（`3f51d93` 作业 1404564）；Hypothesis 2 万例 3 属性；反例库 0001/0002 |
