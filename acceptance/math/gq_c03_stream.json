@@ -1,0 +1,14 @@
+{
+ "streams": [
+  0,
+  1
+ ],
+ "ops_stream1": 1,
+ "ops_stream2": 1,
+ "event_recorded": true,
+ "sync_pending": [
+  1,
+  1
+ ],
+ "C03_OK": true
+}

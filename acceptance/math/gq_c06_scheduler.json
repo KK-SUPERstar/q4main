@@ -1,0 +1,7 @@
+{
+ "n_requests": 3,
+ "cancelled": 1,
+ "mem_after_cancel": 131072,
+ "pending_ops": 3,
+ "C06_OK": true
+}
