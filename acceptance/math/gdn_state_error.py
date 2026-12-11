@@ -84,6 +84,32 @@ def run(T=2048, seed=0, quant=None):
     return errs, S0
 
 
+def step_multi(S, qs, ks, vs, betas, gs, T, quant=None):
+    """C 级 T 步循环的 CPU 复刻：逐 t 调 step()（与 kernel 步边界同步语义一致）。"""
+    for t in range(T):
+        S, _ = step(S, qs[t], ks[t], vs[t], betas[t], gs[t], quant)
+    return S
+
+
+def c_level_equiv(T=16, seed=3):
+    """C 级多步 vs 逐次单步：必须位一致（同一运算顺序）。"""
+    rng = np.random.default_rng(seed)
+    Hc = 2
+    S_a = (rng.standard_normal((Hc, D, D)) * 0.02).astype(np.float32)
+    S_b = S_a.copy()
+    qs, ks, vs, bs, gs = [], [], [], [], []
+    for t in range(T):
+        qs.append(rng.standard_normal((Hc, D)).astype(np.float32))
+        ks.append(rng.standard_normal((Hc, D)).astype(np.float32) / np.sqrt(D))
+        vs.append(rng.standard_normal((Hc, D)).astype(np.float32))
+        bs.append((1 / (1 + np.exp(-rng.standard_normal(Hc)))).astype(np.float32))
+        gs.append((-np.abs(rng.standard_normal(Hc)) * 0.05).astype(np.float32))
+    S_a = step_multi(S_a, qs, ks, vs, bs, gs, T)
+    for t in range(T):
+        S_b, _ = step(S_b, qs[t], ks[t], vs[t], bs[t], gs[t])
+    return float(np.linalg.norm(S_a - S_b) / np.linalg.norm(S_a))
+
+
 def main():
     out = {"schema": "gdn-state-error-v1", "D": D, "heads": H}
     e32, _ = run(2048, quant=None)
@@ -105,6 +131,7 @@ def main():
         "eps_s": float(np.linalg.norm(Sa - Sb) / np.linalg.norm(Sa)),
         "eps_y": float(np.linalg.norm(ya - yb) / (np.linalg.norm(ya) + 1e-30)),
     }
+    out["c_level_multi_step_equiv_eps_s"] = c_level_equiv()
     Path("acceptance/perfsim/gdn_state_error.json").write_text(json.dumps(out, indent=1))
     for k_, v_ in out.items():
         if k_ in ("schema", "D", "heads"):

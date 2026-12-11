@@ -1,0 +1,1988 @@
+{
+  "schema": "b13-pareto-v1",
+  "objectives": [
+    "theory_ms (min)",
+    "activation_gib (min)"
+  ],
+  "frontier_size": 32,
+  "frontier": [
+    {
+      "params": {
+        "bm": 32,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 4096,
+        "vgpr_est": 42,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 8192,
+        "vgpr_est": 50,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 4096,
+        "vgpr_est": 42,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 32768,
+        "vgpr_est": 98,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 16384,
+        "vgpr_est": 66,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 20480,
+        "vgpr_est": 74,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 12288,
+        "vgpr_est": 58,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 20480,
+        "vgpr_est": 74,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 12288,
+        "vgpr_est": 58,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 12288,
+        "vgpr_est": 58,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 8192,
+        "vgpr_est": 50,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 24576,
+        "vgpr_est": 82,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 20480,
+        "vgpr_est": 74,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 24576,
+        "vgpr_est": 82,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 16384,
+        "vgpr_est": 66,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 20480,
+        "vgpr_est": 74,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 24576,
+        "vgpr_est": 82,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 12288,
+        "vgpr_est": 58,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 32768,
+        "vgpr_est": 98,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 24576,
+        "vgpr_est": 82,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    }
+  ],
+  "degenerate_second_objective": true,
+  "second_objective_note": "activation_gib 只随 mtp_drafts 变化且 mtp_drafts=0 同时最快最省，因此前沿退化为 1 点；延迟排序才是有信息量的结果",
+  "top10": [
+    {
+      "params": {
+        "bm": 32,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 4096,
+        "vgpr_est": 42,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 8192,
+        "vgpr_est": 50,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 256,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 256,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 18432,
+        "vgpr_est": 70,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 128,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 10240,
+        "vgpr_est": 54,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 64,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 32,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T2_triton_hcu"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": false,
+      "moe_note": "T2 Triton HCU：编译能力已验证（1397930），生产调用待接线（B01）；本项性能收益不计入已落地收益",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 4096,
+        "vgpr_est": 42,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    },
+    {
+      "params": {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "wave": 4,
+        "lds": "single",
+        "pipeline": 0,
+        "unroll": 0,
+        "mtp_drafts": 0,
+        "fusion": "full",
+        "hip_graph": true,
+        "comm_overlap": true,
+        "persistent": true,
+        "moe_impl": "T3_boltops"
+      },
+      "feasible": true,
+      "reject_reasons": [],
+      "theory_ms": 7.8462,
+      "theory_tok_s": 127.45,
+      "mtp_overhead_ms": 0.0,
+      "activation_gib": 0.388,
+      "moe_counted_gain": true,
+      "moe_note": "T3 BoltOPs 生产 dispatch 已接线（6490534）；性能按 BF16 字节流核算，官方 106µs@M=4 为 INT8 锚点，仅作旁证不计入",
+      "breakdown_ms": {
+        "launch": 4.152,
+        "comm": 0.0,
+        "weight_stream": 3.0642,
+        "moe": 0.9281,
+        "elementwise": 0.3,
+        "other": 0.33
+      },
+      "launch_accounting": {
+        "baseline_launches": 1218,
+        "fusion_eliminated": 180,
+        "remaining_launches": 1038,
+        "note": "减法核算；HIP Graph/persistent 不减 kernel 次数，仅降单次 launch 开销"
+      },
+      "hardware_check": {
+        "lds_bytes": 6144,
+        "vgpr_est": 46,
+        "threads": 1024,
+        "lds_cap_bytes": 49152,
+        "vgpr_cap": 256,
+        "threads_cap": 1024
+      }
+    }
+  ]
+}

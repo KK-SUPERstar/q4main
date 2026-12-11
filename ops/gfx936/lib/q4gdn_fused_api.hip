@@ -130,6 +130,75 @@ __global__ void gdn_decode_b(const float* __restrict__ S, const float* __restric
   }
 }
 
+// ---------------------------------------------------------------------------
+// C 级：单层多阶段常驻内核（persistent v1）
+// 一次 launch 处理同一 GDN 层的 T 个 decode 步。每 head 一个 CTA 常驻，
+// 步间 __syncthreads() 完成依赖，无全局 barrier、无再发射。
+// 每步语义与 gdn_decode_v3 完全一致（先 decay 再 kv 再 delta 更新），
+// 输出门 SiLU 就地融合（与 A 级相同）。
+// 数学：第 t 步 S_t 只依赖 S_{t-1} 与本步 (q,k,v,beta,g)，故 T 步串行循环合法；
+// 步间顺序与“T 次独立 launch”逐位一致（同一运算顺序，无重排）。
+// ---------------------------------------------------------------------------
+template <int SPLIT>
+__global__ void gdn_decode_c(const float* __restrict__ S, const float* __restrict__ q,
+                             const float* __restrict__ k, const float* __restrict__ v,
+                             const float* __restrict__ beta, const float* __restrict__ g,
+                             const float* __restrict__ gate, float* __restrict__ o,
+                             int Hv, int Hk, int D, int T,
+                             size_t ldq, size_t ldk, size_t ldv, size_t ldb, size_t ldg,
+                             size_t ldgate, size_t ldo) {
+  const int h  = blockIdx.x / SPLIT;
+  const int jp = blockIdx.x % SPLIT;
+  const int hk = (Hk == Hv) ? h : (h * Hk / Hv);
+  extern __shared__ float ls3[];
+  float* lk = ls3; float* lq = ls3 + D;
+  __shared__ float red[8][32];
+  const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+  const int NW = blockDim.x >> 5;
+  if (NW > 8) { if (tid == 0) red[0][0] = -1.f; return; }
+  float* Sh = const_cast<float*>(S) + (size_t)h * D * D;
+  for (int t = 0; t < T; ++t) {
+    // 标量 per-step（beta/g 是每步可变的；decay 由 g 重算，与 v3 一致）
+    if (tid == 0) { ls3[2 * D] = expf(g[(size_t)t * ldg + h]); ls3[2 * D + 1] = beta[(size_t)t * ldb + h]; }
+    for (int i = tid; i < D; i += blockDim.x) {
+      lk[i] = k[(size_t)t * ldk + (size_t)hk * D + i];
+      lq[i] = q[(size_t)t * ldq + (size_t)hk * D + i];
+    }
+    __syncthreads();
+    const float decay = ls3[2 * D];
+    const float bt = ls3[2 * D + 1];
+    for (int jb = jp; jb < D / 32; jb += SPLIT) {
+      const int j = jb * 32 + lane;
+      float kv = 0.f;
+      for (int i = warp; i < D; i += NW) {
+        float s = Sh[(size_t)i * D + j] * decay;
+        Sh[(size_t)i * D + j] = s;
+        kv += s * lk[i];
+      }
+      red[warp][lane] = kv;
+      __syncthreads();
+      float tot = 0.f;
+      for (int w = 0; w < NW; ++w) tot += red[w][lane];
+      __syncthreads();
+      const float dd = (v[(size_t)t * ldv + (size_t)h * D + j] - tot) * bt;
+      float out = 0.f;
+      for (int i = warp; i < D; i += NW) {
+        float s = Sh[(size_t)i * D + j] + lk[i] * dd;
+        Sh[(size_t)i * D + j] = s;
+        out += s * lq[i];
+      }
+      red[warp][lane] = out;
+      __syncthreads();
+      float otot = 0.f;
+      for (int w = 0; w < NW; ++w) otot += red[w][lane];
+      o[(size_t)t * ldo + (size_t)h * D + j] =
+          gate ? otot * q4gdn::silu(gate[(size_t)t * ldgate + (size_t)h * D + j]) : otot;
+      __syncthreads();
+    }
+    __syncthreads();   // 步边界：S 全部写回后，下一 t 才可见
+  }
+}
+
 }  // namespace q4gdn
 
 extern "C" {
@@ -154,6 +223,20 @@ int q4_gdn_decode_b(const void* S, const void* q, const void* k, const void* v,
   q4gdn::gdn_decode_b<4, 32><<<Hv, 128, sizeof(float) * (2 * D + 2), st>>>(
       (const float*)S, (const float*)q, (const float*)k, (const float*)v,
       (const float*)beta, (const float*)g, (float*)o, Hv, Hk, D);
+  return (int)hipGetLastError();
+}
+
+// C 级入口：SPLIT=4，一次 launch 跑 T 步。gate 可为 nullptr（退回纯 v3 语义）。
+int q4_gdn_decode_c(const void* S, const void* q, const void* k, const void* v,
+                    const void* beta, const void* g, const void* gate, void* o,
+                    int Hv, int Hk, int D, int T,
+                    size_t ldq, size_t ldk, size_t ldv, size_t ldb, size_t ldg,
+                    size_t ldgate, size_t ldo, hipStream_t st) {
+  if (D != 128 || T < 1) return -3;
+  q4gdn::gdn_decode_c<4><<<Hv * 4, 128, sizeof(float) * (2 * D + 2), st>>>(
+      (const float*)S, (const float*)q, (const float*)k, (const float*)v,
+      (const float*)beta, (const float*)g, (const float*)gate, (float*)o,
+      Hv, Hk, D, T, ldq, ldk, ldv, ldb, ldg, ldgate, ldo);
   return (int)hipGetLastError();
 }
 

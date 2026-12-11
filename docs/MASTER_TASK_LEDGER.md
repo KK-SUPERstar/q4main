@@ -216,3 +216,22 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   | hc_gemv 两 epilogue | 15 | 0 | 128 |
 - **口径**：R05 的 A/B 完成的是 decode 侧（输出门 SiLU 融合、状态单写）；
   conv1d+scan 融合仍未开工（C 级一并做）。
+
+## M. 2026-12-11 第六段（C 级持久化 v1 + 口径修正 + scratch 审计）
+
+- **B-18 GDN C 级持久化 v1（新，离线编译 rc=0）** `q4_gdn_decode_c`：
+  一次 launch 跑同一层 T 个 decode 步，每 head 一 CTA 常驻，步间 __syncthreads 完成依赖，
+  无全局 barrier。每步语义与 v3 完全一致 + A 级输出门 SiLU 融合。
+  CPU 复刻证明：**T 步循环 vs T 次独立单步 eps_s = 0.0（位一致，同一运算顺序）**。
+  占用实测：VGPR **30**（A=23 / B=238 / B16=123），LDS 1024 B，**无 scratch**
+  （asm 私有栈访问计数 0）→ occupancy 只受 CTA 槽位限制，是四个候选里最轻的。
+  发射收益：GDN 家族 780 次 → 每层 1 次 × 30 层 = 30 次（理论下界，未含输入前置
+  GEMM 与标量搬移；那些仍在 C 内核外，由 Graph v3 覆盖）。
+- **口径修正（作废留痕）** ARCH_OPT_PLAN 第五节 P1 原写“每层减少 80 次 Launch”为笔误：
+  每层发射总数 26~31，减 80 不可能。正确口径：全步 1038 中 C4 80（2 边界 ×40 层）+
+  C5 40 + C6 40，目标全步 ≤850。原错误表述在 docs/ARCH_OPT_PLAN.md 已改正。
+- **B 级 scratch/occupancy 审计补完** B<4,32> 238 VGPR <256 且 asm 私有栈访问 0 →
+  无 scratch；但 238/256=93% 使每 CU 仅 ~2 CTA，B 级定位为“单写状态的高占用候选”，
+  与 B16(123)/C(30) 并列进真机三版对照。
+- **状态压缩** FP32→BF16 状态压缩未被批准进生产；bf16 状态误差 1.66e-3 不随长度累积
+  的结论保留为独立实验数据（gdn_state_error.json），不进入任何生产路径。
