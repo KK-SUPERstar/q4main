@@ -1,0 +1,56 @@
+{
+ "scenarios": [
+  {
+   "a_true": 0.3,
+   "fixed_k": 0,
+   "adapt_k_mean": 0.0,
+   "adapt_k_final": 0,
+   "fixed_tok_s": 126.3,
+   "adapt_tok_s": 126.3,
+   "baseline_tok_s": 126.3,
+   "net_gain_vs_baseline_pct": 0.0,
+   "adapt_beats_fixed": true
+  },
+  {
+   "a_true": 0.5,
+   "fixed_k": 0,
+   "adapt_k_mean": 0.0,
+   "adapt_k_final": 0,
+   "fixed_tok_s": 126.3,
+   "adapt_tok_s": 126.3,
+   "baseline_tok_s": 126.3,
+   "net_gain_vs_baseline_pct": 0.0,
+   "adapt_beats_fixed": true
+  },
+  {
+   "a_true": 0.7,
+   "fixed_k": 4,
+   "adapt_k_mean": 3.7,
+   "adapt_k_final": 0,
+   "fixed_tok_s": 153.1,
+   "adapt_tok_s": 151.7,
+   "baseline_tok_s": 126.3,
+   "net_gain_vs_baseline_pct": 20.1,
+   "adapt_beats_fixed": false
+  },
+  {
+   "a_true": 0.9,
+   "fixed_k": 4,
+   "adapt_k_mean": 3.94,
+   "adapt_k_final": 4,
+   "fixed_tok_s": 267.3,
+   "adapt_tok_s": 265.8,
+   "baseline_tok_s": 126.3,
+   "net_gain_vs_baseline_pct": 110.5,
+   "adapt_beats_fixed": false
+  }
+ ],
+ "controller_params": {
+  "alpha": 0.3,
+  "margin": 0.03,
+  "hysteresis": 0.02,
+  "switch_steps": 3,
+  "drop_threshold": 0.15
+ },
+ "R09_OK": true
+}
