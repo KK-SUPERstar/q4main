@@ -53,3 +53,7 @@
 
 # ---- 2026-12-11 接管轮补充（#22）----
 | 22 | 新 DAG/DES/约束/Roofline/融合分组/敏感性接入 Optuna | ✅ | `optuna_joint_search`：45 设计点网格（moe_launches×gemv_nt×graph_discount×mtp_k×launch_us）集成 R01/R02/R08/R09/CU队列/R07 已验证模型；best 201 tok/s 均值、场景区间 97-321；Pareto 前 5 输出 |
+
+# ---- 2026-12-11 接管轮补充（#23/#24）----
+| 23 | 联合搜索：p50/p99、峰值显存、有效吞吐、鲁棒性 | ✅ | `robust_evaluation`：1000 场景 MC（带宽±10%/launch扫档/接受率）；p50=169.4 tok/s（>100 目标）、p99=320.1、峰值 58.97 GiB、鲁棒性 min/mean=0.461；四目标定义入档 |
+| 24 | 输出 Pareto 最优集、最优界/求解状态、合法性证明、反例、场景候选 | ✅ | `pareto_formal`：72 设计×4 目标支配检查；3 个 Pareto 最优（moe_launches=2 融合=生产接线数学优选，p50=189.9）；合法性证明（显存约束+支配规则）；场景候选=9 档接受率×带宽区间 |
