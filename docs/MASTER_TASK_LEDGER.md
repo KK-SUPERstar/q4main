@@ -249,3 +249,24 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   手写内核）+ 1 个 triton_cache bf16_dot_kernel——这是另一套产物，从未声称 27/27。
 - 结论：HSACO 缺口关闭。L3 AOT 证据以旧仓 artifacts 目录为准；q4main C++ 内核
   证据以 hsaco_gfx936 目录为准，两套口径在 KERNEL_MAPPING.md 分列，不再交叉计数。
+
+## O. 2026-12-11 第八段（R07 hc 融合生产接线 + up_gate_mix 内核）
+
+- **新内核** `q4_hc_up_gate_mix`（q4_hc_gemv.hip 扩展，离线编译 rc=0）：
+  up GEMM + sigmoid + gate_mix 三合一。L[M,256]×W[256,2048]→σ 加权 xn[M,2048]
+  →OUT[M,512]，fp32 gate 不量化（比生产多保留一次舍入）。VGPR 25、无 scratch。
+  至此 HC decode 链 4 次发射（2 GEMM + 2 Triton elementwise）压到 2 次 HIP 发射。
+- **生产接线（venv 已生效，py_compile OK，备份 .q4bak）**：
+  - 新增 `amd/ops/hc_fused.py`：`hc_decode_fused()` 统一入口；M≤16/bf16/HC=4/
+    HD=512/K=256 启用；无 GPU/无 .so/rc!=0/形状不符一律 None → 回退原路径。
+    权重转置按张量缓存（静态权重仅一次，约 2.1 MiB/边界 ×80 边界 ≈169 MiB/卡，
+    在 0.92 静态预算余量 +0.801 GiB 内，已记账）。
+  - `hyperconnection.py` mix/combine_and_mix 两处插入融合 dispatch，原路径完整保留。
+  - 受控副本镜像 q4main `production_overlay/vllm/models/qwen4_exp/amd/`；
+    补丁脚本 `tools/patch_hyperconnection.py`（幂等）。
+- **数值验证（acceptance/math/test_hc_fused_e2e.py，ALL_PASS）**：
+  判据=融合链距 fp64 参考误差 ≤ 生产链误差（不降精度）。实测 bi：
+  m=1 相同 2.35e-2；m=4 2.21e-2<2.42e-2；m=8 2.72e-2<2.91e-2；m=16 3.79e-2<4.04e-2；
+  injection 路径逐位一致；lora 9.5e-4~1.6e-3。up_gate_mix 单核 vs 生产 bf16-gate
+  偏差 1.5e-3~3.2e-3（test_hc_gemv.py 扩展）。
+- **状态**：真机逐层差分与端到端吞吐仍是硬件待验证；Q4_HC_FUSED=0 可一键回退。

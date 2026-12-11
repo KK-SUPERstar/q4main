@@ -85,6 +85,72 @@ int launch(const void* A, const void* W, void* C, int M, int K, int N,
 
 }  // namespace q4hc
 
+// ---------------------------------------------------------------------------
+// up GEMM + sigmoid + gate_mix 三合一（对应生产 _hc_gate_mix 的整个前置链）
+//   生产链：gate = Linear(lora)          [bf16 输出]
+//           block_input[n,j] = (1/HC)·Σ_s σ(gate[n, s·HC_DIM+j])·xn[n, s·HC_DIM+j]
+//   本内核：g = Σ_k L[m,k]·W[k, s·HC_DIM+j]（fp32 累加，不做 bf16 gate 量化，
+//           比生产多保留一次舍入精度），σ 用 1/(1+exp(-x))，与 tl.sigmoid 同式。
+//   布局：L [M,K]、W [K, HC*HC_DIM]、X [M, HC*HC_DIM]、OUT [M, HC_DIM]。
+//   256 线程/行，线程 t 负责 j=t 与 j=t+HC_DIM/2；L 行先搬 LDS（256 项）。
+//   仅支持 HC=4、HC_DIM=512、K=256 的生产形状（模板实例化即约束）。
+namespace q4hcgm {
+
+template <int HC, int HC_DIM>
+__global__ void hc_up_gate_mix_kernel(const uint16_t* __restrict__ L,
+                                      const uint16_t* __restrict__ W,
+                                      const uint16_t* __restrict__ X,
+                                      uint16_t* __restrict__ OUT, int M, int K) {
+  constexpr int COLS = HC * HC_DIM;
+  const int m = blockIdx.y;
+  const int t = threadIdx.x;  // 0..HC_DIM/2-1
+  __shared__ float ls[256];
+  if (t < K) ls[t] = q4bf::to_f(L[(size_t)m * K + t]);
+  __syncthreads();
+
+  float acc[HC][2];
+#pragma unroll
+  for (int s = 0; s < HC; ++s) {
+    acc[s][0] = 0.f;
+    acc[s][1] = 0.f;
+  }
+  for (int k = 0; k < K; ++k) {
+    const float l = ls[k];
+    const uint16_t* wrow = W + (size_t)k * COLS;
+#pragma unroll
+    for (int s = 0; s < HC; ++s) {
+      const uint16_t* wp = wrow + s * HC_DIM;
+      acc[s][0] = fmaf(l, q4bf::to_f(wp[t]), acc[s][0]);
+      acc[s][1] = fmaf(l, q4bf::to_f(wp[t + HC_DIM / 2]), acc[s][1]);
+    }
+  }
+
+  const uint16_t* xrow = X + (size_t)m * COLS;
+  float o0 = 0.f, o1 = 0.f;
+#pragma unroll
+  for (int s = 0; s < HC; ++s) {
+    const uint16_t* xp = xrow + s * HC_DIM;
+    o0 += (1.f / (1.f + __expf(-acc[s][0]))) * q4bf::to_f(xp[t]);
+    o1 += (1.f / (1.f + __expf(-acc[s][1]))) * q4bf::to_f(xp[t + HC_DIM / 2]);
+  }
+  const float inv = 1.f / (float)HC;
+  uint16_t* orow = OUT + (size_t)m * HC_DIM;
+  orow[t] = q4bf::from_f(o0 * inv);
+  orow[t + HC_DIM / 2] = q4bf::from_f(o1 * inv);
+}
+
+int launch_up_gate_mix(const void* L, const void* W, const void* X, void* OUT,
+                       int M, int K, int hc, int hc_dim, hipStream_t st) {
+  if (hc != 4 || hc_dim != 512 || K != 256 || M < 1 || M > 16) return -4;
+  dim3 grid(1, (unsigned)M);
+  hc_up_gate_mix_kernel<4, 512><<<grid, 256, 0, st>>>(
+      (const uint16_t*)L, (const uint16_t*)W, (const uint16_t*)X,
+      (uint16_t*)OUT, M, K);
+  return (int)hipGetLastError();
+}
+
+}  // namespace q4hcgm
+
 extern "C" {
 
 // down+inject：N=260 含 pad 时请传 pad 后的 N（256+4+pad），pad 列原样通过。
@@ -96,6 +162,13 @@ int q4_hc_gemv_down_silu(const void* A, const void* W, void* C, int M, int K, in
 int q4_hc_gemv_up_sigmoid(const void* A, const void* W, void* C, int M, int K, int N,
                           hipStream_t st) {
   return q4hc::launch<q4hc::Epilogue::kSigmoid>(A, W, C, M, K, N, st);
+}
+
+// up+sigmoid+gate_mix 三合一：L [M,256] × W [256,2048] → σ 加权 xn [M,2048]
+// → OUT [M,512]。仅生产形状 HC=4/HD=512/K=256，M≤16。
+int q4_hc_up_gate_mix(const void* L, const void* W, const void* X, void* OUT,
+                      int M, int K, int hc, int hc_dim, hipStream_t st) {
+  return q4hcgm::launch_up_gate_mix(L, W, X, OUT, M, K, hc, hc_dim, st);
 }
 
 }  // extern "C"
