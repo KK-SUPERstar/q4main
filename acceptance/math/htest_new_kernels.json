@@ -1,0 +1,9 @@
+{
+ "tests": [
+  "H1_moe_mapping: PASS",
+  "H2_swiglu_math: PASS",
+  "H3_gemv_nt_mapping: PASS",
+  "H4_bf16_roundtrip: PASS"
+ ],
+ "all_pass": true
+}
