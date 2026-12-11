@@ -1,0 +1,29 @@
+/public/software/apps/apptainer/1.3.4/bin/apptainer
+git_sha=a734d3e
+===== 1. host DTK 26.04 参照 =====
+lrwxrwxrwx 1 root root       17 Mar 18  2026 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so -> libgalaxyhip.so.5
+lrwxrwxrwx 1 root root       19 Mar 25  2026 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.4 -> ./libgalaxyhip.so.5
+lrwxrwxrwx 1 root root       39 Mar 18  2026 /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5 -> libgalaxyhip.so.5.2.26113.2065-6699a1f0
+76d89ddeab0868ef302a8eb4ccd16236c060a89d9bdc3238cdd1dd92df8b9561  /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+76d89ddeab0868ef302a8eb4ccd16236c060a89d9bdc3238cdd1dd92df8b9561  /public/software/compiler/dtk-26.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+===== 2. 容器默认（未绑定）解析 =====
+/opt/dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so.5.2.25376.1548-cee1779e
+cafce39acc3910599421059c1ef145060b1e135733c54d196320055828f5c8ba  /opt/dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so.5.2.25376.1548-cee1779e
+===== 3. 绑定 26.04 覆盖 /opt/dtk =====
+maps:
+38
+/opt/dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+76d89ddeab0868ef302a8eb4ccd16236c060a89d9bdc3238cdd1dd92df8b9561  /opt/dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so.5.2.26113.2065-6699a1f0
+ldd-python:
+===== 4. 运行时实际加载（maps + 导入 vllm） =====
+ModuleNotFoundError: No module named 'torch'
+===== 5. 27 kernel 离线编译 + 接线 =====
+build_ops rc=0
+@@VERIFY
+  libq4gdn.so             48384 B  arch=[gfx936 ]
+  libq4gemv.so            28640 B  arch=[gfx936 ]
+  libq4moe.so             56288 B  arch=[gfx936 ]
+BUILD_OK dtk=/public/software/compiler/dtk-26.04 target=gfx936 out=/public/home/ac9nhstknb/q4main/release/lib_gfx936
+0
+===== VERDICT =====
+VERDICT: A12_BIND_DONE build_rc=0

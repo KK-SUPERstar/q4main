@@ -135,3 +135,25 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   即 HSACO 用 26.04 编、运行时走 25.04.2-beta 的 galaxy 运行库，是真实 ABI 风险。
   两种处置待定：① `--bind <dtk26.04>:/opt/dtk` 覆盖；② 重建 26.04 sandbox。
   定案前 ABI_FREEZE 只能声称“编译 ABI 已冻结”，运行 ABI 未闭环。
+
+## I. 2026-12-11 第二段（ABI 绑定实测 + Graph v2 + MTP v2 + 联合仿真）
+
+- **A-05c DTK 26.04 绑定验证（作业 1398530，COMPLETED）**
+  容器默认：`/opt/dtk` -> `libgalaxyhip.so.5.2.25376.1548-cee1779e`，sha `cafce39a…`（25.04.2-beta）。
+  加 `--bind $DTK26:/opt/dtk` 后同一路径读出 `5.2.26113.2065-6699a1f0`，sha `76d89dde…`
+  = 宿主 26.04 同一个二进制。即绑定生效，运行库已是 26.04。
+  注意：realpath 字符串仍显示 25.04 目录名（旧 symlink 前缀），判据一律用 sha256，不看路径名。
+  本次 build_ops rc=0，产物 `release/lib_gfx936/{libq4gdn,libq4gemv,libq4moe}.so`，
+  导出 `__device_stub__` 14 个（gdn 7 / gemv 4 / moe 3）。**这不是 27/27**，
+  27 项矩阵口径要用同一脚本重跑后才可声明。
+- **B-07b MTP v2（完成）** 计入 T_verify / 状态提交 / 回滚重采样后，
+  d=1 盈亏平衡 a1 = 11.9%(Tv=0) / 12.5%(Tv=0.05) / 13.2%(Tv=0.10) / 14.4%(Tv=0.20)；
+  用户给的 12.6% 对应“旧基线 7.8462 + Tv≈0.05”，两口径差在基线与验证代价，不是算错。
+  d=2 平衡点 21.4~25.1%，d=3 为 29.4~34.0%。三位置各 0.7 → 2.533 token（与递减假设 2.330 分列）。
+- **B-09b 三机制联合仿真（完成）** `joint_sim.py`：fusion 减次数 → persistent 归零 →
+  graph 只压剩余单次成本，禁止相加。S0 126.27 / A 143.69 / B 160.27 / C 195.33 /
+  B+Graph 177.11 / C+Graph 206.48 / C+Graph(0.6) 212.55 tok/s。
+  C 已计入 0.2 ms 持久化同步开销；graph 主机提交占比 0.6 为未实测场景参数。
+- **Graph v2（完成，离线可编）** CacheKey 六元组、StepParams 参数改写、
+  dirty 状态机 + ack、含 RCCL 时禁单边回退、pool UNKNOWN 不参与准入。
+  c++17/c++20 `SYNTAX_OK`。真机仍需验证：参数改写是否覆盖全部 kernel、RCCL 捕获兼容、池实测大小。
