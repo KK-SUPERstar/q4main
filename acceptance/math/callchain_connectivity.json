@@ -1,0 +1,53 @@
+{
+ "inputs_seed": 2026,
+ "results": {
+  "cpu_reference": {
+   "stages": [
+    "scheduler_embedding",
+    "dispatcher_alloc",
+    "kv_write_prefill",
+    "decode_hc_mix",
+    "decode_moe",
+    "decode_gdn",
+    "decode_lm_head",
+    "graph",
+    "sampling"
+   ],
+   "all_ok": true
+  },
+  "simulated_gpu": {
+   "stages": [
+    "scheduler_embedding",
+    "dispatcher_alloc",
+    "kv_write_prefill",
+    "decode_hc_mix",
+    "decode_moe",
+    "decode_gdn",
+    "decode_lm_head",
+    "graph",
+    "sampling"
+   ],
+   "all_ok": true
+  }
+ },
+ "fingerprint_cpu": {
+  "kv_sum": 391491540,
+  "hc_norm": 204.141357421875,
+  "moe_sum": -72023688.59179688,
+  "token": 153
+ },
+ "fingerprint_sim": {
+  "kv_sum": 0,
+  "hc_norm": 204.141357421875,
+  "moe_sum": -72023688.59179688,
+  "token": 153
+ },
+ "same_fingerprint": true,
+ "same_stages": true,
+ "connectivity_ok": true,
+ "unimplemented_detection": {
+  "hygon_backend": "stub raises on launch (GPU/DCU=0)",
+  "real_weights": "synthetic (real checkpoint = real-machine)",
+  "tokenizer": "deterministic mapping (real tokenizer = real-machine)"
+ }
+}
