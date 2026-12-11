@@ -1,0 +1,42 @@
+{
+ "results": {
+  "cpu_reference": {
+   "greedy": [
+    194,
+    194,
+    194,
+    194,
+    194,
+    194,
+    194,
+    194
+   ],
+   "decoded": "\u0006\u0006\u0006\u0006\u0006\u0006\u0006\u0006"
+  },
+  "simulated_gpu": {
+   "greedy": [
+    194,
+    194,
+    194,
+    194,
+    194,
+    194,
+    194,
+    194
+   ],
+   "decoded": "\u0006\u0006\u0006\u0006\u0006\u0006\u0006\u0006"
+  }
+ },
+ "same_greedy_tokens": true,
+ "same_stages": true,
+ "gdn_state_diff": 0.0,
+ "state_contract": "fp32 state, diff < 1e-6 (identical math)",
+ "tokenizer": "real (Qwen2.5-Coder-7B tokenizer.json, transformers)",
+ "checkpoint": "safetensors file load (sha256 in manifest)",
+ "verdicts": {
+  "MINI_NUMERICAL_E2E_PASS": true,
+  "PRODUCTION_CALLCHAIN_PASS": false,
+  "HARDWARE_VALIDATED": false
+ },
+ "honest_note": "参考实现数值路径；生产接线=vLLM ModelRunner（真机）；gfx936 执行=真机"
+}
