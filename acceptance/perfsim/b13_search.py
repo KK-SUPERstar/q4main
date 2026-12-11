@@ -208,7 +208,9 @@ def evaluate(p: dict) -> dict:
     # 在参考值上做减分（≤1.0），不制造超过实测上限的加速。
     ref_bytes = WEIGHT_BYTES_PER_RANK
     t_weight_ref = ref_bytes / (REF_BW_GBPS * 1e9) * 1000.0     # 参考带宽下的毫秒
-    t_weight = t_weight_ref / bw_gain
+    # 实测锚点已经是“达到过的速率”，参数调优只能在它之下做减分；
+    # 若允许 gain>1，模型会算出比 lm_head GEMV 实测更快的权重流（3.064 vs 3.138 ms）。
+    t_weight = t_weight_ref / min(1.0, bw_gain)
     t_moe = t_weight * MOE_SHARE_OF_STREAM
     moe_impl = p["moe_impl"]
     moe_counted_gain = True
