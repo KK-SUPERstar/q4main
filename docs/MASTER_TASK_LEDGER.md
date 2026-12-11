@@ -507,7 +507,7 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 7. **P3 接入 B13 v3**：joint 目标 = max(单 token, MTP·E[N]=Σa^i)；Optuna 新轮
    （`arch_v3_joint.json`），输入 baselines_v3/mtp_model_v3 口径。
 8. **30 项整改统计**：v2 逐行 13✅/10🔄/7📅 → 本轮 #14（Sobol）、#19（复用求解器）完成，
-   现 **15✅/8🔄/7📅**（RECTIFICATION_LEDGER 与 v2 §一 已同步）。
+   现 **15✅/9🔄/6📅**（RECTIFICATION_LEDGER 与 v2 §一 逐行核对一致；交接指令中 15/8/7 与仓库不符，以仓库为准）。
 9. **17 项准入分类**：`docs/ADMISSION_17.md` 逐条区分 CPU 可完成 / 必须真机；
    剩余 10 项中 P0.6 为纯 CPU 任务，P0.1/P0.2/C03 的 CPU 部分已完成，不得笼统归硬件依赖。
 10. **三文档同步**：v2 方案、REQ_TRACE_MATRIX（R07/R08/R09/R10/R11 行更新）、

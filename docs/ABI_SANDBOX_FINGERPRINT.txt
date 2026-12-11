@@ -1,4 +1,4 @@
-# sandbox fingerprint 2026-12-11T09:09:35+08:00
+# sandbox fingerprint 2026-12-11T17:17:39+08:00
 sandbox=/public/home/ac9nhstknb/q4sandbox
 image_sha256=d21b3eaabba4883812f99e68e8d448c605fee3c146580e632830f1d33ae76bc2
 sandbox_bytes=17685390001
