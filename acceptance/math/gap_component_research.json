@@ -1,0 +1,44 @@
+{
+ "B-2_gdn_qsa_gr_shapes": {
+  "gdn": {
+   "status": "DONE (v2 rewrite)",
+   "evidence": "q4_gdn_conv_scan.hip v2: 512 threads, VGPR 128, LDS 1280B, scratch 0; CPU verified (test_gdn_conv_scan)"
+  },
+  "qsa": {
+   "status": "RESEARCHED - production path retained",
+   "evidence": "no custom kernel (torch/aiter fused, 25 launches/layer); memory-bound no gain space (R02)"
+  },
+  "gr": {
+   "status": "N/A - GR class = GDN delta-rule scan",
+   "evidence": "no separate shape task"
+  }
+ },
+ "B-3_stock_fused_experts": {
+  "status": "COVERED - fallback path correctness",
+  "evidence": "ref_indirect in test_moe_bf16_indirect_cpu.py = stock semantics; 12 guard injection tests cover fallback to moe_kernel.apply"
+ },
+ "B-4_run34_integration": {
+  "status": "CPU PARTIAL - weights+shapes verified",
+  "evidence": "weight_audit: 33 shards / 1466 tensors closed; real-machine integration pending authorization"
+ },
+ "QSA_fusion": {
+  "status": "RESEARCHED - production fused path",
+  "evidence": "framework-side fusion; custom kernel no bandwidth gain (R02 QSA 900 GB/s\u533a\u95f4)"
+ },
+ "PLE_lookup": {
+  "status": "RESEARCHED - TP2 sharding optimal",
+  "evidence": "38.148 GiB table, hash random access; TP2 sharding done; further opt needs real-machine profiler"
+ },
+ "Engram": {
+  "status": "RESEARCHED - same chain as PLE",
+  "evidence": "n-gram execution in ple_layer.py production; no separate kernel space"
+ },
+ "GPU_sampling": {
+  "status": "RESEARCHED - framework path sufficient",
+  "evidence": "post-logits sampling; single-token cost << GEMV; vLLM sampler native"
+ },
+ "MTP_state_management": {
+  "status": "CONTROLLER CPU-VERIFIED; PRODUCTION INTEGRATION PENDING",
+  "evidence": "EWMA controller simulation; draft chain / verify batch / KV-GDN-PLE commit-rollback / acceptance statistics need real machine"
+ }
+}
