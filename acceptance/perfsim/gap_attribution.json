@@ -1,0 +1,71 @@
+{
+ "schema": "gap-attribution-v1",
+ "source": {
+  "results": "acceptance/perfsim/b13_results.json",
+  "launch_ms": 4.152,
+  "launches_after_fusion": 1038,
+  "us_per_launch": 4.0
+ },
+ "census": {
+  "raw_total": 1218,
+  "fusion_total": 180,
+  "after_fusion": 1038
+ },
+ "families": [
+  {
+   "family": "gdn",
+   "layers": 30,
+   "raw_launches": 900,
+   "fusion_removes": 120,
+   "after_fusion": 780,
+   "launch_ms_at_current": 3.12,
+   "share_of_launch_pct": 75.1
+  },
+  {
+   "family": "qsa",
+   "layers": 10,
+   "raw_launches": 310,
+   "fusion_removes": 60,
+   "after_fusion": 250,
+   "launch_ms_at_current": 1.0,
+   "share_of_launch_pct": 24.1
+  },
+  {
+   "family": "head",
+   "layers": 0,
+   "raw_launches": 8,
+   "fusion_removes": 0,
+   "after_fusion": 8,
+   "launch_ms_at_current": 0.032,
+   "share_of_launch_pct": 0.8
+  }
+ ],
+ "fixed_ms": 3.7676,
+ "scenarios": [
+  {
+   "scenario": "current_4.0us",
+   "us_per_launch": 4.0,
+   "total_ms": 7.92,
+   "tok_s": 126.27
+  },
+  {
+   "scenario": "tuned_2.0us",
+   "us_per_launch": 2.0,
+   "total_ms": 5.844,
+   "tok_s": 171.13
+  },
+  {
+   "scenario": "graph_0.8ms_total",
+   "us_per_launch": 0.771,
+   "total_ms": 4.568,
+   "tok_s": 218.93
+  },
+  {
+   "scenario": "target_200tok",
+   "us_per_launch": 1.187,
+   "total_ms": 5.0,
+   "tok_s": 200.0
+  }
+ ],
+ "finding": "GDN \u5bb6\u65cf\u5360\u878d\u5408\u540e\u53d1\u5c04\u6b21\u6570\u7684 75%\uff0c\u662f HIP Graph \u4e4b\u540e\u552f\u4e00\u503c\u5f97\u505a persistent \u5316\u7684\u5bf9\u8c61\uff1bQSA \u4e0e head \u5df2\u4e0d\u662f\u4e3b\u8981\u9879\u3002"
+}
