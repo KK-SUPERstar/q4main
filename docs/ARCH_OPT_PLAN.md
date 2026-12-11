@@ -49,7 +49,10 @@
 ### R04 算子融合（第一优先，S1 最高）
 
 - 目标：每层发射从 26/25 压到 ≤6，模型 → 157.64 tok/s；压到 1 → 207.31 tok/s。
-- 抓手顺序：① `hc_combine + RMSNorm + residual`（纯 elementwise，零风险）② `SwiGLU`（shared expert）③ `GDN conv1d + scan`（状态更新融合）④ `QSA paged attention + o_proj`（需处理 KV 索引，风险中）。
+- 抓手顺序：① `hc_combine + RMSNorm + residual`（已核实生产 `_hc_combine_norm_kernel` 已融合，不再重复开发）② `SwiGLU`（shared expert）③ `GDN conv1d + scan`（生产 decode 已有 aiter fused 单步内核；本专项补无 aiter 回退路径）④ `QSA paged attention + o_proj`（需处理 KV 索引，风险中）。
+- **发射削减口径（修正）**：P1 原写"每层 −80"是笔误——每层发射总数仅 26~31，不可能减 80。
+  正确口径：全步 1038 次中 C4 80（=2 边界 ×40 层，down/up epilogue 融合）+ C5 40 + C6 40，
+  目标是把全步 1038 压到 850 以下（对应每层 26→21 左右），不是"每层 −80"。
 - 数学验证：SymPy 证 `y = W_d(SiLU(W_g x) ⊙ W_u x)` 的分块等价；数值侧用 BF16 逐元素差分，容差按 `2^-8` 相对误差。
 - 交付：`ops/gfx936/src/fused_*.{hpp,cpp}` + 单测 + HSACO 离线产物。
 
