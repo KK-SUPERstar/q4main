@@ -1,0 +1,53 @@
+{
+ "persistent_domain": {
+  "gdn_a_single_token": {
+   "launches_per_token": 2,
+   "T": 1,
+   "per_launch_us": 8.0,
+   "persistent_us": 200.8,
+   "gain_us_per_T": -192.8,
+   "applicable": false
+  },
+  "gdn_b_single_token": {
+   "launches_per_token": 2,
+   "T": 1,
+   "per_launch_us": 8.0,
+   "persistent_us": 200.8,
+   "gain_us_per_T": -192.8,
+   "applicable": false
+  },
+  "gdn_c_mtp_T4": {
+   "launches_per_token": 2,
+   "T": 4,
+   "per_launch_us": 8.0,
+   "persistent_us": 200.8,
+   "gain_us_per_T": -771.2,
+   "applicable": false
+  },
+  "moe_single_token": {
+   "launches_per_token": 2,
+   "T": 1,
+   "per_launch_us": 8.0,
+   "persistent_us": 200.8,
+   "gain_us_per_T": -192.8,
+   "applicable": false
+  },
+  "lm_head_single_token": {
+   "launches_per_token": 1,
+   "T": 1,
+   "per_launch_us": 4.0,
+   "persistent_us": 200.8,
+   "gain_us_per_T": -196.8,
+   "applicable": false
+  }
+ },
+ "decisions": {
+  "gdn_a": "REJECTED for production dispatch: output gate is sigmoid (RMSNormGated in _output_projection), A kernel implements v3 silu gate; gate=nullptr variant lacks conv1d -> strictly worse than wired conv+scan",
+  "gdn_b": "REJECTED for production dispatch: no conv1d; T=1 persistent gain <= 0 (sync 200us vs launch 8us)",
+  "gdn_c": "RETAINED as MTP candidate: single launch covers T steps; applicability requires MTP spec-decode path (\u5f85\u771f\u673a)",
+  "moe_indirect": "WIRED: indirect index kernel (zero-copy), 2 launches/step",
+  "lm_head_nt": "WIRED: NT layout kernel, 1 launch/step"
+ },
+ "note": "launch_us=4.0 UNMEASURED placeholder; sync=200us audit placeholder",
+ "R05_OK": true
+}
