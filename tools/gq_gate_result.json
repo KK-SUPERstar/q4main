@@ -1,18 +1,12 @@
 {
- "git_sha": "009eb39d54d6a9fa8c759afa1f37f00a1f4fc874",
+ "git_sha": "d7f20199ca7878cf103c1e2dca3bee5f09115628",
  "results": {
-  "GQ10_state": [
+  "GQ15_e2e_api": [
    {
-    "script": "acceptance/math/kv_backend_compat.py",
+    "script": "acceptance/math/device_backend.py",
     "ok": true,
     "rc": 0,
-    "sha": "d8f9a135cf2e6adf"
-   },
-   {
-    "script": "acceptance/math/mini_e2e_numerical.py",
-    "ok": true,
-    "rc": 0,
-    "sha": "5950d0b7e1454746"
+    "sha": "d2ea7362c76cae32"
    }
   ]
  },
