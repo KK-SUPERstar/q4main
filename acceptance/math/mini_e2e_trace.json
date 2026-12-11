@@ -1,0 +1,792 @@
+[
+ {
+  "stage": "tokenizer_encode",
+  "n_ids": 9,
+  "ids_head": [
+   785,
+   3974,
+   13876,
+   38835,
+   34208,
+   916
+  ]
+ },
+ {
+  "stage": "checkpoint_load",
+  "sha256": "28d7a7c12665f940",
+  "n_tensors": 53
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 3.042614685182116e-05,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   7,
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   4
+  ],
+  "out_norm": 4.098497569571665e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.001619331546679216
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.0760261652223189,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427988180765968e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "prefill_done",
+  "logits_shape": [
+   1,
+   1024
+  ]
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 6.085226880273469e-05,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   1,
+   7,
+   0,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "out_norm": 2.044044697745993e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.00161933215225519
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602474109525127,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8426868870450282e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_1",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 6.5828908544295e-05,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_2",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 7.888422633579092e-05,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_3",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 9.680302955413036e-05,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_4",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.0001173787089635405,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_5",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00013944004283166555,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_6",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00016238263217086462,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_7",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.000185880451889129,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "decode_8",
+  "token_id": 194,
+  "logits_argmax": 194,
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00020974697865580399,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   1,
+   0,
+   6,
+   7,
+   3,
+   2
+  ],
+  "out_norm": 1.7164580761616957e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193310037158455
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602504529741448,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427158454100974e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "seeded_1",
+  "token_id": 640
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00021088339556449322,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   0,
+   6,
+   3,
+   2,
+   4,
+   5,
+   1,
+   7
+  ],
+  "out_norm": 1.1545175780594617e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193316889026564
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602481001635628,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427024321366856e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "seeded_2",
+  "token_id": 918
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00021634834202451786,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   4,
+   5,
+   7,
+   3,
+   1,
+   0,
+   6,
+   2
+  ],
+  "out_norm": 2.269390147753083e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193299210656895
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602506820815144,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.8427355288163704e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771088
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "seeded_3",
+  "token_id": 794
+ },
+ {
+  "stage": "gdn_L0",
+  "state_norm": 0.00021782877804145252,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L0",
+  "top8": [
+   2,
+   1,
+   3,
+   0,
+   4,
+   6,
+   7,
+   5
+  ],
+  "out_norm": 1.7721048827119275e-08
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193315555826143
+ },
+ {
+  "stage": "qsa_L1",
+  "att": 0.07602475785905263,
+  "kv_written": true
+ },
+ {
+  "stage": "moe_L1",
+  "top8": [
+   6,
+   5,
+   3,
+   0,
+   2,
+   4,
+   1,
+   7
+  ],
+  "out_norm": 2.842713945213118e-15
+ },
+ {
+  "stage": "ple",
+  "out_norm": 0.0016193317093771086
+ },
+ {
+  "stage": "lm_head",
+  "logits_shape": [
+   1,
+   1024
+  ],
+  "logits_norm": 0.0010145190742171099
+ },
+ {
+  "stage": "seeded_4",
+  "token_id": 230
+ }
+]

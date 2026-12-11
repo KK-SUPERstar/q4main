@@ -1,0 +1,231 @@
+{
+ "config": {
+  "H": 256,
+  "I": 64,
+  "E": 8,
+  "V": 1024,
+  "LAYERS": 2,
+  "GDN_HEADS": 4,
+  "seed": 42,
+  "note": "mini geometry; production = 2048/512/8/248320/40/32"
+ },
+ "file": "mini.safetensors",
+ "sha256": "28d7a7c12665f940503933883137429534dc477c95213526398d6a3d224c5304",
+ "n_tensors": 53,
+ "tensor_shapes": {
+  "embed.weight": [
+   1024,
+   256
+  ],
+  "lm_head.weight": [
+   1024,
+   256
+  ],
+  "ple_table.weight": [
+   1024,
+   256
+  ],
+  "layers.0.gdn.conv1d.weight": [
+   256,
+   256,
+   4
+  ],
+  "layers.0.gdn.in_proj.weight": [
+   768,
+   256
+  ],
+  "layers.0.gdn.A_log": [
+   4
+  ],
+  "layers.0.qsa.q_proj.weight": [
+   256,
+   256
+  ],
+  "layers.0.qsa.k_proj.weight": [
+   256,
+   256
+  ],
+  "layers.0.qsa.v_proj.weight": [
+   256,
+   256
+  ],
+  "layers.0.router.weight": [
+   8,
+   256
+  ],
+  "layers.0.moe.experts.0.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.0.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.1.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.1.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.2.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.2.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.3.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.3.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.4.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.4.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.5.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.5.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.6.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.6.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.moe.experts.7.w13.weight": [
+   128,
+   256
+  ],
+  "layers.0.moe.experts.7.w2.weight": [
+   256,
+   64
+  ],
+  "layers.0.hc.attn_mix.weight": [
+   256,
+   256
+  ],
+  "layers.0.hc.mlp_mix.weight": [
+   256,
+   256
+  ],
+  "layers.1.gdn.conv1d.weight": [
+   256,
+   256,
+   4
+  ],
+  "layers.1.gdn.in_proj.weight": [
+   768,
+   256
+  ],
+  "layers.1.gdn.A_log": [
+   4
+  ],
+  "layers.1.qsa.q_proj.weight": [
+   256,
+   256
+  ],
+  "layers.1.qsa.k_proj.weight": [
+   256,
+   256
+  ],
+  "layers.1.qsa.v_proj.weight": [
+   256,
+   256
+  ],
+  "layers.1.router.weight": [
+   8,
+   256
+  ],
+  "layers.1.moe.experts.0.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.0.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.1.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.1.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.2.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.2.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.3.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.3.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.4.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.4.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.5.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.5.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.6.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.6.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.moe.experts.7.w13.weight": [
+   128,
+   256
+  ],
+  "layers.1.moe.experts.7.w2.weight": [
+   256,
+   64
+  ],
+  "layers.1.hc.attn_mix.weight": [
+   256,
+   256
+  ],
+  "layers.1.hc.mlp_mix.weight": [
+   256,
+   256
+  ]
+ },
+ "total_params": 3149832,
+ "format": "safetensors"
+}
