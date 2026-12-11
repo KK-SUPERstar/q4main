@@ -1,0 +1,66 @@
+{
+ "name": "Qwen4-35B-A3B gfx936 BF16 TP2 single-user decode",
+ "scenarios": [
+  {
+   "id": "S1",
+   "desc": "wired baseline (hc+conv_scan)",
+   "target_tok_s": 100,
+   "sim_prediction": 121.96
+  },
+  {
+   "id": "S2",
+   "desc": "full wired + graph 40%",
+   "target_tok_s": 147,
+   "sim_prediction": 179.77
+  },
+  {
+   "id": "S3",
+   "desc": "full wired + graph 60%",
+   "target_tok_s": 179,
+   "sim_prediction": 201.43
+  },
+  {
+   "id": "S4",
+   "desc": "MTP k=4 a=0.7",
+   "target_tok_s": 180,
+   "sim_prediction": 202.55
+  },
+  {
+   "id": "S5",
+   "desc": "robustness jitter +-10%",
+   "target_tok_s": 100,
+   "sim_prediction": 169.4
+  }
+ ],
+ "metrics": [
+  "single_user_tok_s (TP2 NOT doubled)",
+  "p50_ms_per_token",
+  "p99_ms_per_token",
+  "ttft_ms",
+  "peak_mem_gib",
+  "capture_pool_bytes",
+  "layer_diff_rel_err",
+  "logits_rel_err"
+ ],
+ "acceptance": {
+  "S1_min_tok_s": 100,
+  "S3_min_tok_s": 179,
+  "layer_diff_tol": 0.0025,
+  "logits_tol": 0.00390625,
+  "kv_tokens_at_092": 291294,
+  "gpu_memory_utilization": 0.92
+ },
+ "cpu_preparation": {
+  "S1_S2_S3": "kernels compiled + CPU diff + Z3 + Hypothesis all pass",
+  "S4": "MTP controller CPU-sim verified; real acceptance pending",
+  "S5": "robust evaluation 1000 scenarios (p50=169.4 sim)"
+ },
+ "real_machine_required": "ALL scenarios (hardware tok/s = PREDICTED, UNMEASURED)",
+ "unmeasured": [
+  "launch_us",
+  "graph discount",
+  "capture pool bytes",
+  "MTP acceptance rate",
+  "hardware tok/s"
+ ]
+}
