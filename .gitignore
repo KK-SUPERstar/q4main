@@ -24,3 +24,7 @@ acceptance/g0g9/sim/
 __pycache__/
 slurm-*.out
 libs/gcc13/libglog.so.1
+
+# the migration record must never be excluded by a broad rule
+!docs/evidence/
+!docs/evidence/**
