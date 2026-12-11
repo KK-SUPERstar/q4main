@@ -1,0 +1,61 @@
+{
+ "n_designs": 72,
+ "n_pareto": 3,
+ "pareto_front": [
+  {
+   "f1": -189.88769693965926,
+   "f2": -323.6569054335464,
+   "f3": 58.97,
+   "f4": -189.88769693965926,
+   "p50": 189.9,
+   "p99": 323.7,
+   "legal": true,
+   "design": {
+    "moe_launches": 2,
+    "gemv_nt": 0,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 8
+   }
+  },
+  {
+   "f1": -180.9540449502356,
+   "f2": -323.795027218718,
+   "f3": 58.97,
+   "f4": -180.9540449502356,
+   "p50": 181.0,
+   "p99": 323.8,
+   "legal": true,
+   "design": {
+    "moe_launches": 2,
+    "gemv_nt": 0,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   }
+  },
+  {
+   "f1": -180.1347019960481,
+   "f2": -329.92768388603866,
+   "f3": 58.97,
+   "f4": -180.1347019960481,
+   "p50": 180.1,
+   "p99": 329.9,
+   "legal": true,
+   "design": {
+    "moe_launches": 4,
+    "gemv_nt": 1,
+    "graph_discount": 0.6,
+    "mtp_k": 4,
+    "launch_us": 2
+   }
+  }
+ ],
+ "all_designs_legal": true,
+ "legitimacy_proof": {
+  "dominance_rule": "a dominates b iff all objectives no-worse and at least one strictly better (f3 lower=better)",
+  "mem_constraint": "58.97 GiB < 63.984 GiB card",
+  "note": "p50/p99 from 300-scenario MC per design"
+ },
+ "P24_OK": true
+}
