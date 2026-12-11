@@ -1,0 +1,23 @@
+{
+ "cp_sat_status": "OPTIMAL",
+ "n_buffers": 14,
+ "n_overlap_constraints": 65,
+ "sweep_peak_gib": 58.9694,
+ "temp_concurrent_peak_gib": 0.0647,
+ "temp_breakdown": {
+  "temp": 0.0645,
+  "launch_temp": 0.0002,
+  "comm": 0.0
+ },
+ "resident_gib": 58.9359,
+ "graph_pool": "UNKNOWN (excluded from admission per v3 contract)",
+ "admission_view": {
+  "card_gib": 63.984,
+  "weights_gib": 52.921,
+  "state_gib": 0.0589,
+  "kv_budget_gib": 5.556,
+  "temp_headroom_gib": 5.4481,
+  "sweep_peak_fits": true,
+  "headroom_for_graph_pool_gib": 5.0146
+ }
+}
