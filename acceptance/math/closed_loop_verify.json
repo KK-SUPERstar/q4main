@@ -1,0 +1,62 @@
+{
+ "optimal_design": {
+  "moe_launches": 2,
+  "gemv_nt": true,
+  "graph_discount": 0.6,
+  "mtp_k": 4
+ },
+ "components": [
+  {
+   "component": "moe_indirect (moe_launches=2)",
+   "checks": {
+    "kernel_src": true,
+    "lib_built": true,
+    "venv_patched": true,
+    "dispatcher_ref": true
+   },
+   "all_evidence": true
+  },
+  {
+   "component": "gemv_nt (lm_head)",
+   "checks": {
+    "kernel_src": true,
+    "lib_built": true,
+    "venv_patched": true,
+    "dispatcher_ref": true
+   },
+   "all_evidence": true
+  },
+  {
+   "component": "graph_capturable",
+   "checks": {
+    "kernel_src": true,
+    "lib_built": "n/a",
+    "venv_patched": true,
+    "dispatcher_ref": true
+   },
+   "all_evidence": true
+  },
+  {
+   "component": "gdn_conv_scan",
+   "checks": {
+    "kernel_src": true,
+    "lib_built": true,
+    "venv_patched": true,
+    "dispatcher_ref": true
+   },
+   "all_evidence": true
+  },
+  {
+   "component": "hc_gemv",
+   "checks": {
+    "kernel_src": true,
+    "lib_built": true,
+    "venv_patched": true,
+    "dispatcher_ref": true
+   },
+   "all_evidence": true
+  }
+ ],
+ "mtp_production_note": "mtp_k=4: R09 controller CPU-verified; production MTP path (KV/GDN/PLE rollback) requires real machine",
+ "closed_loop_ok": true
+}
