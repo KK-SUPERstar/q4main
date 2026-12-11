@@ -68,5 +68,43 @@ def main():
     print(f"written {args.json_out}")
 
 
+
+
+def closure():
+    """6/3/1 每层方案的发射闭合预算（2026-12 整改第 12 条）。
+
+    口径：全模型每 step（TP2 每 rank），40 层 + head 8 次。
+    单次 4.0µs 为 UNMEASURED 解析假设（见 joint_sim.LAUNCH_US）。
+    """
+    us = 4.0
+    rows = []
+    for per_layer, label in ((26, "现状（GDN 26/QSA 25 层内发射未拆细）"),
+                             (6, "融合目标 6/层"), (3, "3/层"), (1, "1/层 persistent")):
+        total = 40 * per_layer + 8
+        rows.append({
+            "per_layer": per_layer, "label": label,
+            "total_launches": total,
+            "launch_ms": round(total * us / 1000.0, 3),
+            "launch_us_assumed": us,
+            "measured": False,
+        })
+    rows[0]["total_launches"] = 1218   # 现网原始口径（未按 26/25 拆细）
+    rows[0]["launch_ms"] = round(1218 * us / 1000.0, 3)
+    import json
+    from pathlib import Path
+    p = Path("acceptance/perfsim/launch_closure.json")
+    p.write_text(json.dumps({
+        "note": "UNMEASURED launch cost, analytic closure only",
+        "rows": rows,
+        "delta_from_1218_ms": {
+            str(r["per_layer"]) + "/层": round((1218 - r["total_launches"]) * us / 1000.0, 3)
+            for r in rows
+        },
+    }, indent=1, ensure_ascii=False))
+    for r in rows:
+        print(f"{r['per_layer']:>2}/层 {r['label']:28s} 总{r['total_launches']:5d} 次 "
+              f"= {r['launch_ms']:.3f} ms")
+
 if __name__ == "__main__":
+    closure()
     main()

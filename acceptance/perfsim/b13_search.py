@@ -181,7 +181,7 @@ def evaluate(p: dict) -> dict:
     # 单次 launch 开销：HIP Graph 关闭时裸 launch +2µs；persistent 压重复启动。
     launch_us = sm.LAUNCH_US_BASE + (0.0 if p["hip_graph"] else 2.0)
     if p["persistent"]:
-        launch_us *= 0.8
+        launch_us *= 0.8   # UNMEASURED：折扣系数为解析假设
 
     t_launch = launches_eff * launch_us / 1000.0
 

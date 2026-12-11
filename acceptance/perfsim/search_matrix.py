@@ -26,7 +26,7 @@ PER_DRAFT_ACTIVATION_GIB = 0.06   # 解析推算：1 位置隐态+残差中间�
 
 # 档位基准（与 qwen4_graph 一致，typical 档）
 BASE_LAUNCHES = 1218
-LAUNCH_US_BASE = 5.0
+LAUNCH_US_BASE = 5.0   # UNMEASURED：解析假设（无真机测量证据），禁止当实测引用
 AR_US = 10.0
 AR_COUNT = 80
 BASE_WEIGHT_MS = 2.3488      # typical MoE+GDN+QSA+lm_head 权重流合计

@@ -1,0 +1,43 @@
+{
+ "note": "UNMEASURED launch cost, analytic closure only",
+ "rows": [
+  {
+   "per_layer": 26,
+   "label": "现状（GDN 26/QSA 25 层内发射未拆细）",
+   "total_launches": 1218,
+   "launch_ms": 4.872,
+   "launch_us_assumed": 4.0,
+   "measured": false
+  },
+  {
+   "per_layer": 6,
+   "label": "融合目标 6/层",
+   "total_launches": 248,
+   "launch_ms": 0.992,
+   "launch_us_assumed": 4.0,
+   "measured": false
+  },
+  {
+   "per_layer": 3,
+   "label": "3/层",
+   "total_launches": 128,
+   "launch_ms": 0.512,
+   "launch_us_assumed": 4.0,
+   "measured": false
+  },
+  {
+   "per_layer": 1,
+   "label": "1/层 persistent",
+   "total_launches": 48,
+   "launch_ms": 0.192,
+   "launch_us_assumed": 4.0,
+   "measured": false
+  }
+ ],
+ "delta_from_1218_ms": {
+  "26/层": 0.0,
+  "6/层": 3.88,
+  "3/层": 4.36,
+  "1/层": 4.68
+ }
+}

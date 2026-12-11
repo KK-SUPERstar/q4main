@@ -1,0 +1,2 @@
+vendor/pylibs/
+vendor/wheels/*.whl
