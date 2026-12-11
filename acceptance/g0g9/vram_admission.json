@@ -1,0 +1,66 @@
+{
+ "schema": "vram-admission-v1",
+ "device": {
+  "total_gib": 63.984,
+  "free_idle_gib": 59.667,
+  "driver_reserve_gib": 4.307,
+  "note": "reserve is real: no owner pid, not reclaimable; it is NOT registered as external_weight_memory"
+ },
+ "terms": {
+  "weights_gib": 52.921,
+  "kv_bytes_per_token": 20480,
+  "gdn_bytes_per_seq": 32194560,
+  "gdn_conv_per_seq": 24576,
+  "gdn_recurrent_per_seq": 1048576,
+  "act_gib": 0.388,
+  "mtp_per_draft_gib": 0.06,
+  "comm_bytes_total": 327680
+ },
+ "rows": [
+  {
+   "util": 0.95,
+   "requested_gib": 60.785,
+   "free_gib": 59.667,
+   "gate_gap_gib": 1.118,
+   "gate_passes": false,
+   "usable_gib": 59.667,
+   "weights_gib": 52.921,
+   "act_gib": 0.388,
+   "comm_mib": 0.31,
+   "kv_budget_gib": 6.358,
+   "kv_tokens": 333325,
+   "seqs_at_ctx": 92,
+   "ctx": 2048
+  },
+  {
+   "util": 0.92,
+   "requested_gib": 58.866,
+   "free_gib": 59.667,
+   "gate_gap_gib": -0.801,
+   "gate_passes": true,
+   "usable_gib": 58.866,
+   "weights_gib": 52.921,
+   "act_gib": 0.388,
+   "comm_mib": 0.31,
+   "kv_budget_gib": 5.556,
+   "kv_tokens": 291311,
+   "seqs_at_ctx": 80,
+   "ctx": 2048
+  },
+  {
+   "util": 0.9,
+   "requested_gib": 57.586,
+   "free_gib": 59.667,
+   "gate_gap_gib": -2.081,
+   "gate_passes": true,
+   "usable_gib": 57.586,
+   "weights_gib": 52.921,
+   "act_gib": 0.388,
+   "comm_mib": 0.31,
+   "kv_budget_gib": 4.277,
+   "kv_tokens": 224218,
+   "seqs_at_ctx": 61,
+   "ctx": 2048
+  }
+ ]
+}
