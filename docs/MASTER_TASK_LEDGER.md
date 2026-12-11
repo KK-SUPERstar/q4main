@@ -283,7 +283,7 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
   **每层 MoE 完整 FFN 仅 2 次发射**（P1 SwiGLU 融合项闭合）。
 - CPU 差分（test_moe_bf16.py 扩展，ALL_PASS）：vs 生产 bf16(G⊙U) 语义偏差
   linf 4.27e-3 ≤ 1e-2（方向为更精确），分组不变、乱序不变。
-- P1 剩余口径更新：hc_combine+RMSNorm+residual（生产已融合）、SwiGLU（本段闭合）、
+- P1 剩余口径更新：hc_combine+RMSNorm+residual（生产已融合）、SwiGLU（内核已开发，数值待验，接线未闭环）、
   GDN conv1d+scan（生产 aiter fused 单步内核已有，无 aiter 回退路径仍缺）、
   GDN 状态更新与输出融合（B 级已交付）。P1 仅剩 GDN conv1d 回退路径一项。
 
@@ -485,3 +485,30 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 - 本轮文件：`baselines_v3`、`mtp_model_v3`、`budget_v3`、`cp_sat_schedule`、
   `sobol_arch`、`simpy_tp2`、`mem_reuse`（perfsim）；`z3_conv_scan_proof`、
   `htest_conv_scan`（math）；cfgdn_semantics 二次修正。
+
+## U. 2026-12-11 第十四段（v2 十项补充修正落实）
+
+1. **C+Graph 4.843 ms / 206.48 tok/s 引用清理**：v2 §2.4/§2.5/P2 #6/§7 全部改写或标作废；
+   有效下界以 `baselines_v3.json` 为准（P 8.1996 / F_off 6.7596 / F_on40 5.5628 / F_on60 4.9644 ms）。
+2. **686 GB/s 损失修正**：3.324÷0.686 = **4.8455 ms**；相对 1.35 TB/s 下界 2.4622 ms
+   损失 **2.3833 ms**（旧 ≈1.10 ms 错，v2 §7 预算表已改）。
+3. **664.8 GB/s 仅必要条件**：v2 §2.4/§7、REQ_TRACE_MATRIX 均已标注；充分条件 =
+   不可隐藏开销 ≤2.538 ms 且权重流按 1.35 TB/s 完成（`budget_v3.json` 六行表）。
+4. **SwiGLU 状态改**：内核已开发（VGPR 33/60/73）、数值路径待验证（|Δlogits|≈0.0516
+   > 半个 bf16 步长，见 S.5）、生产接线未闭环；**正式路径保留 `bf16(G⊙U)` 中间舍入**。
+5. **P2 扩充**：#11 R07 RCCL 分块归约/双 Rank 调度/通信重叠；#12 GDN A/B/C dispatch +
+   无 aiter 回退（分别验收）；#13 通用 Decode GEMV 接线 + 40 层逐层差分。
+6. **CP-SAT 分层求解**：S1 融合分组 / S2 双 Rank 重叠（Phase1 串行链求上界 → Phase2
+   重叠决策带 hint），输出 status/objective/best_bound/gap/wall_time，全部 OPTIMAL gap 0%
+   （F_748：串行 7.04→重叠 6.44ms；g40：5.84→5.24ms；wall 0.01~0.015s）。
+   联合寻优 `arch_v3_joint.json`（TPE 400 轮，设计变量寻优 + 9 档场景栅格鲁棒，
+   E[N]=Σa^i）：最优设计 S0_26/Bconv_11+grouped_4+g60+qsa20，栅格均值 374.4、
+   最差场景 252.85 tok/s（全部 PREDICTED）。
+7. **P3 接入 B13 v3**：joint 目标 = max(单 token, MTP·E[N]=Σa^i)；Optuna 新轮
+   （`arch_v3_joint.json`），输入 baselines_v3/mtp_model_v3 口径。
+8. **30 项整改统计**：v2 逐行 13✅/10🔄/7📅 → 本轮 #14（Sobol）、#19（复用求解器）完成，
+   现 **15✅/8🔄/7📅**（RECTIFICATION_LEDGER 与 v2 §一 已同步）。
+9. **17 项准入分类**：`docs/ADMISSION_17.md` 逐条区分 CPU 可完成 / 必须真机；
+   剩余 10 项中 P0.6 为纯 CPU 任务，P0.1/P0.2/C03 的 CPU 部分已完成，不得笼统归硬件依赖。
+10. **三文档同步**：v2 方案、REQ_TRACE_MATRIX（R07/R08/R09/R10/R11 行更新）、
+    MASTER_TASK_LEDGER（本段）全部回写；main 提交。

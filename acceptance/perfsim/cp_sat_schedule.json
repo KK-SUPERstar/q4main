@@ -3,6 +3,10 @@
  "s1_fusion_optimal": {
   "off": {
    "status": "OPTIMAL",
+   "objective": 748,
+   "best_bound": 747.9999999999999,
+   "gap_pct": 0.0,
+   "wall_s": 0.012,
    "optimal_proven": true,
    "choice": {
     "Bconv_11": 1,
@@ -17,6 +21,10 @@
   },
   "40pct": {
    "status": "OPTIMAL",
+   "objective": 748,
+   "best_bound": 747.9999999999999,
+   "gap_pct": 0.0,
+   "wall_s": 0.016,
    "optimal_proven": true,
    "choice": {
     "Bconv_11": 1,
@@ -31,6 +39,10 @@
   },
   "60pct": {
    "status": "OPTIMAL",
+   "objective": 748,
+   "best_bound": 747.9999999999999,
+   "gap_pct": 0.0,
+   "wall_s": 0.011,
    "optimal_proven": true,
    "choice": {
     "Bconv_11": 1,
@@ -46,32 +58,88 @@
  },
  "s2_dual_rank": {
   "P_1108": {
+   "phase1": {
+    "serial_makespan_ms": 8.48,
+    "status": "OPTIMAL",
+    "objective": 8480,
+    "best_bound": 8480.0,
+    "gap_pct": 0.0,
+    "wall_s": 0.01
+   },
    "status": "OPTIMAL",
+   "objective": 7880,
+   "best_bound": 7880.0,
+   "gap_pct": 0.0,
+   "wall_s": 0.013,
    "makespan_ms": 7.88,
+   "overlap_on_layers": 80,
    "per_layer_ms": 0.1967,
    "ar_ms": 0.015,
-   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+   "layered": "Phase1 串行链(上界+hint) -> Phase2 重叠决策(限时15s, 报gap)",
+   "note": "AR 延迟 UNMEASURED"
   },
   "F_748": {
+   "phase1": {
+    "serial_makespan_ms": 7.04,
+    "status": "OPTIMAL",
+    "objective": 7040,
+    "best_bound": 7040.0,
+    "gap_pct": 0.0,
+    "wall_s": 0.01
+   },
    "status": "OPTIMAL",
+   "objective": 6440,
+   "best_bound": 6440.0,
+   "gap_pct": 0.0,
+   "wall_s": 0.01,
    "makespan_ms": 6.44,
+   "overlap_on_layers": 80,
    "per_layer_ms": 0.1607,
    "ar_ms": 0.015,
-   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+   "layered": "Phase1 串行链(上界+hint) -> Phase2 重叠决策(限时15s, 报gap)",
+   "note": "AR 延迟 UNMEASURED"
   },
   "F_748_g40": {
+   "phase1": {
+    "serial_makespan_ms": 5.84,
+    "status": "OPTIMAL",
+    "objective": 5840,
+    "best_bound": 5840.0,
+    "gap_pct": 0.0,
+    "wall_s": 0.017
+   },
    "status": "OPTIMAL",
+   "objective": 5240,
+   "best_bound": 5240.0,
+   "gap_pct": 0.0,
+   "wall_s": 0.015,
    "makespan_ms": 5.24,
+   "overlap_on_layers": 80,
    "per_layer_ms": 0.1308,
    "ar_ms": 0.015,
-   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+   "layered": "Phase1 串行链(上界+hint) -> Phase2 重叠决策(限时15s, 报gap)",
+   "note": "AR 延迟 UNMEASURED"
   },
   "F_748_g60": {
+   "phase1": {
+    "serial_makespan_ms": 5.24,
+    "status": "OPTIMAL",
+    "objective": 5240,
+    "best_bound": 5240.0,
+    "gap_pct": 0.0,
+    "wall_s": 0.014
+   },
    "status": "OPTIMAL",
+   "objective": 4640,
+   "best_bound": 4640.0,
+   "gap_pct": 0.0,
+   "wall_s": 0.009,
    "makespan_ms": 4.64,
+   "overlap_on_layers": 80,
    "per_layer_ms": 0.1159,
    "ar_ms": 0.015,
-   "note": "AR 延迟 UNMEASURED；comm 与下一层重叠由求解器逐层决策（OV 全开=重叠最优）"
+   "layered": "Phase1 串行链(上界+hint) -> Phase2 重叠决策(限时15s, 报gap)",
+   "note": "AR 延迟 UNMEASURED"
   }
  }
 }

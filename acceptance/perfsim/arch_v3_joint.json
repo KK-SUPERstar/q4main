@@ -1,0 +1,131 @@
+{
+ "note": "设计变量 TPE 寻优；场景变量栅格鲁棒(9档)；目标=栅格均值；E[N]=Σa^i",
+ "n_trials": 400,
+ "best_params": {
+  "gdn": "S0_26",
+  "moe": "grouped_4",
+  "graph": "60pct",
+  "qsa_per_layer": 20
+ },
+ "mean_over_scenarios": 374.4,
+ "worst_scenario": 252.85,
+ "best_scenario_table": [
+  {
+   "draft_ms": 0.3,
+   "accept": 0.5,
+   "single": 178.43,
+   "mtp": 285.37,
+   "score": 285.37
+  },
+  {
+   "draft_ms": 0.3,
+   "accept": 0.7,
+   "single": 178.43,
+   "mtp": 378.2,
+   "score": 378.2
+  },
+  {
+   "draft_ms": 0.3,
+   "accept": 0.9,
+   "single": 178.43,
+   "mtp": 558.49,
+   "score": 558.49
+  },
+  {
+   "draft_ms": 0.5,
+   "accept": 0.5,
+   "single": 178.43,
+   "mtp": 267.9,
+   "score": 267.9
+  },
+  {
+   "draft_ms": 0.5,
+   "accept": 0.7,
+   "single": 178.43,
+   "mtp": 345.45,
+   "score": 345.45
+  },
+  {
+   "draft_ms": 0.5,
+   "accept": 0.9,
+   "single": 178.43,
+   "mtp": 503.55,
+   "score": 503.55
+  },
+  {
+   "draft_ms": 0.7,
+   "accept": 0.5,
+   "single": 178.43,
+   "mtp": 252.85,
+   "score": 252.85
+  },
+  {
+   "draft_ms": 0.7,
+   "accept": 0.7,
+   "single": 178.43,
+   "mtp": 319.32,
+   "score": 319.32
+  },
+  {
+   "draft_ms": 0.7,
+   "accept": 0.9,
+   "single": 178.43,
+   "mtp": 458.45,
+   "score": 458.45
+  }
+ ],
+ "cross_check": {
+  "P_wired_1108": 121.96,
+  "F_748_graph_off": 147.94,
+  "F_748_graph_40": 179.77,
+  "F_748_graph_60": 201.43,
+  "cp_sat_optimal_n": 748
+ },
+ "top5_designs": [
+  {
+   "params": {
+    "gdn": "S0_26",
+    "moe": "grouped_4",
+    "graph": "60pct",
+    "qsa_per_layer": 20
+   },
+   "mean": 374.4
+  },
+  {
+   "params": {
+    "gdn": "Bconv_11",
+    "moe": "grouped_4",
+    "graph": "60pct",
+    "qsa_per_layer": 20
+   },
+   "mean": 374.4
+  },
+  {
+   "params": {
+    "gdn": "Bconv_11",
+    "moe": "grouped_4",
+    "graph": "60pct",
+    "qsa_per_layer": 20
+   },
+   "mean": 374.4
+  },
+  {
+   "params": {
+    "gdn": "B32_12",
+    "moe": "grouped_4",
+    "graph": "60pct",
+    "qsa_per_layer": 20
+   },
+   "mean": 374.4
+  },
+  {
+   "params": {
+    "gdn": "Bconv_11",
+    "moe": "grouped_4",
+    "graph": "60pct",
+    "qsa_per_layer": 20
+   },
+   "mean": 374.4
+  }
+ ]
+}

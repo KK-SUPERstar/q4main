@@ -9,8 +9,8 @@
 | 2 | R02 逐层逐算子 Roofline（FLOPs/算术强度/HBM/LDS/上下界/资源） | 🔄 | v2 §3.2 排 P2 |
 | 3 | 优先补齐 OR-Tools CP-SAT/Z3/SimPy/SALib 离线 wheel，不因离线永久降级 | ✅ | commit `19192f8`；`vendor/wheels/SHA256SUMS` 17 包；`tools/activate_q4math.sh`；冒烟全 PASS |
 | 4 | 自研列表调度/64 点穷举/简化 DES 仅作基线，不称等价求解器 | ✅ | v2 §3.3 定位声明 |
-| 5 | 双卡/CU/HBM/LDS/通信/提交队列资源约束模型，自动求解执行顺序/融合分组/重叠/复用 | 🔄 | `res_opt.json`（静态）已建；CP-SAT 动态求解排 P2 |
-| 6 | 形式化索引验证、符号 Shape、随机属性测试、反例数据库 | 🔄 | 反例库启用（0001/0002 + 工具）；Z3 冒烟 sat/unsat；Hypothesis 20k 例；Shape 全量验证排 P2 |
+| 5 | 双卡/CU/HBM/LDS/通信/提交队列资源约束模型，自动求解执行顺序/融合分组/重叠/复用 | 🔄 | `res_opt.json`（静态）；CP-SAT S1 融合分组 OPTIMAL=748、S2 双 Rank 重叠 OPTIMAL、mem_reuse OPTIMAL（`a1744ec`）；CU 队列/提交资源建模续 P2 |
+| 6 | 形式化索引验证、符号 Shape、随机属性测试、反例数据库 | 🔄 | Z3 conv_scan **20 项证明全 PASS**；Hypothesis 3 属性 PASS（2 万例）；反例库 0001/0002；其余内核 Shape 全量验证排 P2（`a1744ec`） |
 | 7 | 2.2% 只作模型一致性，不作硬件可信证明 | ✅ | v2 §2.2；全部 tok/s 带「仿真预测」标签 |
 | 8 | 5µs/4µs 无实测证据标 UNMEASURED | ✅ | commit `19192f8`（search_matrix/joint_sim/b13_search 三处） |
 | 9 | MoE 复用率公式：单 token 恰为 1 | ✅ | commit `19192f8`；`test_math_models.py` PASS |
@@ -18,12 +18,12 @@
 | 11 | 发射口径统一（全模型/每层/每 Rank/每 Step），修正"80/层" | ✅ | `9637289`（P1 笔误）+ `launch_closure.json` |
 | 12 | 6/3/1 发射方案完整延迟预算闭合 | ✅ | `launch_closure.json`：1218=4.872ms / 248=0.992 / 128=0.512 / 48=0.192 |
 | 13 | BF16 判据统一 2⁻⁸、近零绝对误差、GDN 长序列、RMSNorm 归约非零风险 | ✅ | `docs/BF16_ACCEPTANCE.md`；down_premult 旧口径作废待重测 |
-| 14 | Sobol 参数范围依据/总效应/交互/不确定性；不以 4 变量排序永久排除方向 | 🔄 | SALib 1.6 已可跑；重做排 P2 |
+| 14 | Sobol 参数范围依据/总效应/交互/不确定性；不以 4 变量排序永久排除方向 | ✅ | `sobol_arch.json`：9 参数 20480 行、S1/ST/置信区间；范围依据即脚本 problem 定义（`a1744ec`） |
 | 15 | Decode Dispatcher/静态执行计划/回退路径/正式 ModelRunner 接线 | 📅 | v2 §4，P2 #3 |
 | 16 | HIP Graph、固定地址 GPU 元数据缓冲、GPU 原生调度、融合、Persistent | 🔄 | Graph v3（DeviceParamBuffer）设计就绪；接线 P2 |
 | 17 | GDN A/B/C 继续；MoE 持久化与 GPU 工作队列可行性研究不提前排除 | 🔄 | A/B/C 内核已交付；可行性研究排 P2 #7 |
 | 18 | BF16 MoE GEMM/Decode GEMV/QSA/PLE/Engram/GPU Sampling 研究或实现；淘汰留据 | 🔄 | MoE/GEMV 交付；QSA/PLE/Engram/Sampling 排 P2 #8，淘汰依据入 LEDGER |
-| 19 | 张量生命周期分析器、区间图着色、显存复用求解器 | 📅 | P2 #5（linprog 起步） |
+| 19 | 张量生命周期分析器、区间图着色、显存复用求解器 | ✅（首版） | `mem_reuse.json`：CP-SAT OPTIMAL 2.06→0.99 MiB + KV 池准入核算（`a1744ec`）；全量生命周期分析续 P2 |
 | 20 | R09 自适应 MTP 控制器 + KV/GDN/PLE 提交/回滚正确性验证 | 📅 | P2 #6 / P3 |
 | 21 | B-2/B-3/B-4、T2/T3 区间模型、7ms 缺口定量分析 | 🔄 | P2 #9（T2/T3 区分度问题未解，不静默丢弃） |
 | 22 | 新 DAG/DES/约束/Roofline/融合分组/敏感性接入 Optuna | 📅 | P3（b13 万轮已饱和，不加轮次） |

@@ -24,12 +24,12 @@
 | 11 | 发射口径统一（全模型/每层/每 Rank/每 Step） | **完成** | `launch_closure.json`，§2.5 |
 | 12 | 6/3/1 发射方案延迟预算逐项闭合 | **完成** | `launch_closure.json`，§2.5 |
 | 13 | BF16 判据统一 2⁻⁸，加近零绝对误差与 GDN 长序列 | **完成** | `docs/BF16_ACCEPTANCE.md` |
-| 14 | Sobol 参数范围依据/总效应/交互/不确定性 | 进行中 | SALib 已可跑，P2 重做 |
+| 14 | Sobol 参数范围依据/总效应/交互/不确定性 | **完成** | `sobol_arch.json`（9 参数 20480 行，S1/ST/置信，`a1744ec`） |
 | 15 | Decode Dispatcher + 静态执行计划 + 回退路径 + ModelRunner 接线 | 排期 | §4，P2 |
 | 16 | HIP Graph、固定地址参数缓冲、GPU 原生调度、融合、Persistent | 进行中 | Graph v3 设计就绪，接线 P2 |
 | 17 | GDN A/B/C 继续；MoE 持久化与 GPU 工作队列可行性研究 | 进行中 | A/B/C 内核已交付；MoE 持久化排 P2 |
 | 18 | BF16 MoE GEMM/Decode GEMV/QSA/PLE/Engram/GPU Sampling 研究或实现，淘汰需留据 | 进行中 | MoE/GEMV 已交付；其余 P2，淘汰记录入 LEDGER |
-| 19 | 张量生命周期分析器、区间图着色、显存复用求解器 | 排期 | P2 |
+| 19 | 张量生命周期分析器、区间图着色、显存复用求解器 | **完成（首版）** | `mem_reuse.json` CP-SAT OPTIMAL：2.06→0.99 MiB；KV 池 310,117 token |
 | 20 | R09 MTP 自适应控制器 + KV/GDN/PLE 提交/回滚验证 | 排期 | P2/P3 |
 | 21 | B-2/B-3/B-4、T2/T3 区间模型、7ms 缺口定量分析 | 进行中 | P2 |
 | 22 | 新 DAG/DES/约束/Roofline/融合分组/敏感性接入 Optuna | 排期 | P3 |
@@ -83,9 +83,10 @@ D_{\text{target}}=1059.4\times 0.0029 = 3.07226\ \text{GB}
 \Delta = 3.324 - 3.07226 = 0.25174\ \text{GB}
 \]
 
-MoE 权重读取 1.007 GB 全部承担时：\(0.25174/1.007 \approx 25\%\)。提高有效带宽是
-另一条独立技术路线（200 tok/s 只需 664.8 GB/s = HBM 1.35 TB/s 的 49%），两者可叠加，
-**不得再把预算改善全部押在 MoE 复用上**。
+MoE 权重读取 1.007 GB 全部承担时：\(0.25174/1.007 \approx 25\%\)。提高有效带宽是另一条独立技术路线，两者可叠加，**不得再把预算改善全部押在 MoE 复用上**。
+664.8 GB/s（3.324 GB÷5 ms）只是 200 tok/s 的**必要条件**，不是单独验收判据；
+充分条件见 §7 预算分解（`budget_v3.py`：不可隐藏开销 ≤ 2.538 ms 且权重流按
+1.35 TB/s 完成 2.462 ms，两者同时成立才可达）。
 
 ### 2.5 发射口径与闭合预算（已修）
 
@@ -101,8 +102,11 @@ MoE 权重读取 1.007 GB 全部承担时：\(0.25174/1.007 \approx 25\%\)。提
 | 3/层 | 128 | 0.512 ms | 4.360 ms |
 | 1/层 persistent | 48 | 0.192 ms | 4.680 ms |
 
-- v1"只减 1.4 ms"的不闭合来源：联合仿真的总延迟下降（7.92→4.843 ms，Δ3.08 ms）=
-  launch 节省 + 带宽达成率变化 + 调度项，三者必须逐项列出，见 §7 预算分解表。
+- v1"只减 1.4 ms"的不闭合来源：联合仿真的总延迟下降（7.92→4.843 ms）=
+  launch 节省 + 带宽达成率变化 + 调度项，三者必须逐项列出。
+  **4.843 ms / C+Graph 预测已作废**（C 级跨步收益在普通 decode 下为 0，
+  见 `joint_sim.json` invalid_rows 与台账 S 段）；有效下界以 `baselines_v3.json` 为准：
+  P 已接线 8.1996 ms / F_off 6.7596 / F_on40 5.5628 / F_on60 4.9644 ms（全部 PREDICTED）。
 
 ### 2.6 BF16 数值判据（已修，见 `docs/BF16_ACCEPTANCE.md`）
 
@@ -188,7 +192,10 @@ TP2 双 Rank 用 abort_epoch 协调终止/恢复，CPU 模拟 + 故障注入验�
 ### P1（生产融合，状态）
 
 - hc_combine+RMSNorm+residual：生产已融合，不重复开发 ✓
-- SwiGLU：`q4_moe_down_premult` 闭合 ✓（MoE FFN 每层 6→2 发射，接线 P2）
+- SwiGLU：`q4_moe_down_premult` **内核已开发**（离线编译 rc=0、VGPR 33/60/73）；
+  **数值路径待验证**（去 bf16 中间舍入 |Δlogits| 量级 0.0516 > 半个 bf16 步长 0.03125，
+  见台账 S.5，不能宣布等价）；**生产接线未闭环**；**正式路径保留 `bf16(G⊙U)` 中间舍入**，
+  fp32 寄存器消费仅作可关闭候选（`Q4_MOE_PREMULT=0` 回退）。
 - GDN conv1d+scan：`q4_gdn_conv_scan` 定版 + 生产接线 ✓（commit `17361e2`）
 - GDN 状态更新与输出融合（B 级）：内核交付 ✓
 
@@ -200,15 +207,27 @@ TP2 双 Rank 用 abort_epoch 协调终止/恢复，CPU 模拟 + 故障注入验�
 3. Graph v3 接正式 ModelRunner + TP2 双 Rank 协调 + 故障注入状态机。
 4. R01 v2 分层 DAG + R02 逐算子 Roofline + CP-SAT 调度模型（用已装工具）。
 5. 张量生命周期分析器 + 区间图着色 + 显存复用求解（linprog 起步）。
-6. MTP 自适应控制器（盈亏平衡 a*=Δd/T 随执行架构重估，当前 T=4.843ms → a*=20.4%）。
+6. MTP 自适应控制器（控制器初版已跑通：AR(1) 轨迹 adaptive 241.45 vs 固定 k 最优 231.64 tok/s；
+   盈亏平衡 a* 以 `mtp_model_v3.json` 为准：k=4 时 0.384(F_off)/0.431(g40)/0.461(g60)；
+   旧 T=4.843ms→a*=20.4% 随 C+Graph 一并作废）。
 7. MoE/GPU 工作队列持久化可行性研究（结论无论做与不做都入 LEDGER）。
 8. QSA/PLE/Engram/GPU Sampling 研究；不适合的方案记录淘汰依据。
 9. B-2/B-3/B-4 与 T2/T3 区间性能模型、7ms 缺口定量分析。
 10. 显存生命周期与 KV 池（291,294 token 理论值）真机核验口径定义。
+11. **R07 RCCL 通信优化**：分块归约、双 Rank 调度、通信重叠。已量化：串行项
+    AR 2.4 ms（4 流×40 层×15µs）+ MoE a2a 1.2 ms；CP-SAT S2 重叠调度与 SimPy 双 Rank
+    仿真已建模（`cp_sat_schedule.json`/`simpy_tp2.json`），真机双 Rank 验证待 GPU。
+12. **GDN A/B/C 生产 dispatch + 无 aiter 回退路径**，两者分别验收；A/B/C 的
+    预计算 gate/beta 语义与生产 sigmoid 门控差异必须先澄清再接线。
+13. **通用 Decode GEMV（`q4_gemv_bf16`）生产接线 + 40 层全量逐层差分**（CPU 差分先行）。
 
 ### P3（数学驱动闭环）
 
-- 新 DAG/DES/约束/Roofline/融合分组/Sobol 接入 Optuna（旧 b13 万轮已饱和，不加轮次）。
+- 联合寻优输入已切换为 **B13 v3 口径**：`baselines_v3.json`（三基线）、
+  `mtp_model_v3.json`（E[N]=Σa^i 条件接受率公式、a* 表）、`arch_model_v3.py`
+  （joint 目标 = max(单 token, MTP)）、`cp_sat_schedule.json`（OPTIMAL 748 互证）、
+  `sobol_arch.json`（主导项 launch_us 0.452 / accept_a 0.836）。旧 b13 万轮已饱和，不加轮次。
+- 新 DAG/DES/约束/Roofline/融合分组/Sobol 接入 Optuna（同上口径）。
 - 联合搜索目标：p50/p99 延迟、峰值显存、有效吞吐、鲁棒性（对 UNMEASURED 参数区间）。
 - 输出 Pareto 集 + 最优界/求解状态 + 合法性证明 + 反例 + 场景候选。
 - 最优方案落生产代码与 Dispatch，再仿真再搜索，禁止只交数学报告。
@@ -233,21 +252,27 @@ TP2 双 Rank 用 abort_epoch 协调终止/恢复，CPU 模拟 + 故障注入验�
 
 ## 七、上机验收（G0-G9 + 17 项准入 + 预算分解）
 
-预算分解（C+Graph 预测 4.843 ms，逐项闭合，真机归因坐标系）：
+预算分解（**v3 充分条件口径**，`budget_v3.json`；旧 C+Graph 4.843 ms 预算表已作废）：
 
-| 项 | 预测 | 来源 |
+| 项 | 值 | 来源 / 状态 |
 | --- | --- | --- |
-| 权重流（带宽下界） | 2.462 ms | 3.324 GB ÷ 1.35 TB/s |
-| 带宽效率损失 | ≈1.10 ms | 686 GB/s 达成率的差值 |
-| GDN 30 层递推 | ≈0.72 ms | 30 × 24 µs 量级（UNMEASURED） |
-| QSA + indexer | ≈0.35 ms | 头 8 + 4×128 |
-| launch + 同步残余 | ≈0.21 ms | launch_closure 的 248 行方案下限 0.992ms 的 Graph 摊薄后 |
-| 合计 | 4.843 ms | 余量 0.157 ms |
+| 权重流最短（1.35 TB/s 下界） | 2.462 ms | 3.324 GB ÷ 1.35 TB/s |
+| 686 GB/s 达成率损失 | **+2.3833 ms** | 3.324÷0.686 = 4.8455 ms，减 2.4622 = 2.3833（用户核算，脚本复核；旧 ≈1.10 ms 错） |
+| 200 tok/s 允许的不可隐藏开销 | ≤ 2.538 ms | 5.0 − 2.462 |
+| P 已接线（1108×4µs）不可隐藏 | 5.160 ms | 不可达（89.1~131.2 tok/s） |
+| F_748 重叠（2.992 ms launch） | 3.720 ms | 161.8 tok/s，不可达 |
+| F_748 g40 重叠 | 2.523 ms | **200.6 tok/s，可达（前提全成立）** |
+| F_748 g60 重叠 | 1.924 ms | 227.96 tok/s，可达 |
+
+结论：664.8 GB/s 只是 200 tok/s 的**必要条件**；充分条件 = 全内核接线 + Graph ≥40%
+折扣成立 + RCCL 全重叠，三者缺一不可（明细见 `budget_v3.json`）。
 
 G0-G9 执行序与判定规则沿用 v1 §7（环境指纹→显存准入→逐层差分→MoE 对拍→Graph
-重放统计→TP2 故障注入→端到端带宽判据 664.8 GB/s→MTP 接受率扫描→准入清单打勾）；
-任一失败回退上一稳定实现并保留证据，不改口径掩盖差异。17 项准入当前 7/17，
-剩余 10 项全部硬件依赖，未上机不得宣称通过。
+重放统计→TP2 故障注入→带宽必要条件下界 664.8 GB/s（**非单独判据**）→MTP 接受率
+扫描→准入清单打勾）；任一失败回退上一稳定实现并保留证据，不改口径掩盖差异。
+17 项准入当前 7/17；**剩余 10 项的 CPU/真机分类见 `docs/ADMISSION_17.md`**，
+其中 P0.6 参数口径核对为纯 CPU 任务、P0.1/P0.2/C03 的 CPU 部分已完成，
+不得笼统归为硬件依赖。
 
 ## 附：复算入口
 
