@@ -1,0 +1,102 @@
+{
+ "overlay_venv_sync": [
+  {
+   "file": "moe_fused.py",
+   "overlay_sha": "1a3f17f54cdfc573",
+   "venv_sha": "1a3f17f54cdfc573",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "gemv_fused.py",
+   "overlay_sha": "cda363e645b24fbc",
+   "venv_sha": "cda363e645b24fbc",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "gdn_fused.py",
+   "overlay_sha": "29bc8b203d3d03e5",
+   "venv_sha": "29bc8b203d3d03e5",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "hc_fused.py",
+   "overlay_sha": "ffbebb9e2e69b8b1",
+   "venv_sha": "ffbebb9e2e69b8b1",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "q4_custom_ops.py",
+   "overlay_sha": "55dcae4c8df8632b",
+   "venv_sha": "55dcae4c8df8632b",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "q4_decode_dispatcher.py",
+   "overlay_sha": "47fb83a1a2d5b28e",
+   "venv_sha": "47fb83a1a2d5b28e",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+   "overlay": "patch tool",
+   "overlay_sha": "n/a",
+   "venv_sha": "c2f6848353c13594",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "vllm/model_executor/layers/logits_processor.py",
+   "overlay": "patch tool",
+   "overlay_sha": "n/a",
+   "venv_sha": "ae8d06097fa562e9",
+   "in_sync": true,
+   "marker": true
+  },
+  {
+   "file": "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+   "overlay": "patch tool",
+   "overlay_sha": "n/a",
+   "venv_sha": "6c9214a3426b056b",
+   "in_sync": true,
+   "marker": true
+  }
+ ],
+ "drift_count": 0,
+ "so_libs": {
+  "libq4moe_bf16.so": {
+   "exists": true,
+   "size": 244032
+  },
+  "libq4gemv_bf16_nt.so": {
+   "exists": true,
+   "size": 37176
+  },
+  "libq4gdncs.so": {
+   "exists": true,
+   "size": 72848
+  },
+  "libq4hc_gemv.so": {
+   "exists": true,
+   "size": 31552
+  }
+ },
+ "q4bak_backups": [
+  "logits_processor.py.q4bak",
+  "unquantized_fused_moe_method.py.q4bak",
+  "qwen_gdn_linear_attn.py.q4bak",
+  "hyperconnection.py.q4bak"
+ ],
+ "env_switches": [
+  "Q4_MOE_FUSED",
+  "Q4_GEMV_FUSED",
+  "Q4_GDN_FUSED",
+  "Q4_HC_FUSED"
+ ],
+ "audit_ok": true
+}
