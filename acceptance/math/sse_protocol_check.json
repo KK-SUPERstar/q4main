@@ -1,0 +1,26 @@
+{
+ "results": {
+  "chunk_frames": {
+   "n_data": 8,
+   "has_done": true,
+   "ok": true
+  },
+  "client_cancel": {
+   "stopped_at_done": true,
+   "ok": true
+  },
+  "worker_error": {
+   "event_error": true,
+   "ok": true
+  },
+  "utf8_cross_chunk": {
+   "rebuilt_ok": true
+  }
+ },
+ "SSE_PROTOCOL_CPU_OK": true,
+ "split": {
+  "SSE_PROTOCOL": "CPU 验证（本脚本）",
+  "SSE_GPU_E2E": "BLOCKED-HW（真模型逐token+GPU推理期间持续SSE）"
+ },
+ "note": "协议层 CPU 闭环；GPU-E2E 真机"
+}
