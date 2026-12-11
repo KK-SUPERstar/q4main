@@ -1,0 +1,61 @@
+{
+ "config": {
+  "H": 2048,
+  "E": 256,
+  "topk": 8,
+  "I": 512,
+  "V": 248320,
+  "L": 40,
+  "HC": 4
+ },
+ "groups": [
+  {
+   "group": "moe_routed",
+   "predicted_B": 64424509440,
+   "actual_B": 64424509440,
+   "dev_pct": 0.0,
+   "ok": true
+  },
+  {
+   "group": "lm_head",
+   "predicted_B": 1017118720,
+   "actual_B": 1017118720,
+   "dev_pct": 0.0,
+   "ok": true
+  },
+  {
+   "group": "embed",
+   "predicted_B": 1017118720,
+   "actual_B": 1017118720,
+   "dev_pct": 0.0,
+   "ok": true
+  },
+  {
+   "group": "moe_shared",
+   "predicted_B": 251658240,
+   "actual_B": 251822080,
+   "dev_pct": 0.065,
+   "ok": true
+  },
+  {
+   "group": "moe_router",
+   "predicted_B": 41943040,
+   "actual_B": 41943040,
+   "dev_pct": 0.0,
+   "ok": true
+  },
+  {
+   "group": "hc",
+   "predicted_B": 671088640,
+   "actual_B": 686047232,
+   "dev_pct": 2.18,
+   "ok": false
+  }
+ ],
+ "ple_table_gib": 38.148,
+ "mtp_gib": 1.599,
+ "total_gib": 105.84157323092222,
+ "subject_params_gib": 66.094,
+ "PLE_MTP_reconciled": true,
+ "P0_6_OK": false
+}
