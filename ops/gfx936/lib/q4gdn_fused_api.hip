@@ -146,11 +146,23 @@ int q4_gdn_decode_a(const void* S, const void* q, const void* k, const void* v,
 }
 
 // B 级入口。单 CTA/head，128 线程，寄存器驻留 D/NW=32 行。
+// 实测 VGPR 238/256（93%），接近上限；B16 是低寄存器对照（VGPR 预期 ~120）。
 int q4_gdn_decode_b(const void* S, const void* q, const void* k, const void* v,
                     const void* beta, const void* g, void* o,
                     int Hv, int Hk, int D, hipStream_t st) {
   if (D != 128) return -3;
   q4gdn::gdn_decode_b<4, 32><<<Hv, 128, sizeof(float) * (2 * D + 2), st>>>(
+      (const float*)S, (const float*)q, (const float*)k, (const float*)v,
+      (const float*)beta, (const float*)g, (float*)o, Hv, Hk, D);
+  return (int)hipGetLastError();
+}
+
+// B16：NW=8 warps × ROWS=16，寄存器驻留减半，256 线程/CTA。
+int q4_gdn_decode_b16(const void* S, const void* q, const void* k, const void* v,
+                      const void* beta, const void* g, void* o,
+                      int Hv, int Hk, int D, hipStream_t st) {
+  if (D != 128) return -3;
+  q4gdn::gdn_decode_b<8, 16><<<Hv, 256, sizeof(float) * (2 * D + 2), st>>>(
       (const float*)S, (const float*)q, (const float*)k, (const float*)v,
       (const float*)beta, (const float*)g, (float*)o, Hv, Hk, D);
   return (int)hipGetLastError();

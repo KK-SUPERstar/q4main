@@ -193,3 +193,26 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 - **口径纠正（重要）** 17 项准入当前 7/17 → **剩余 10 项**；此前口头“剩余 14 项”作废。
 - **Kernel 三口径（新增文档）** `docs/KERNEL_MAPPING.md`：源码 / 14 导出 stub / **26 个 hsaco**；
   历史 27/27 与现存 26 差 1 项，未归因前不得再声明 27/27。
+
+## L. 2026-12-11 第五段（R04 hc GEMV epilogue 融合 + B16 对照 + 占用表）
+
+- **R04 现状核实**：hc_combine+RMSNorm+residual 在生产里**已经融合**（Triton
+  `_hc_combine_norm_kernel`，hyperconnection/ops/hc.py，含“先物化再归一”的舍入边界）。
+  C1 的发射削减在生产代码中已存在；真正缺的是 down/up GEMM 的 epilogue 融合（C4/C5）。
+- **B-17 hc GEMV epilogue 融合（新，离线编译 rc=0）** `ops/gfx936/lib/q4_hc_gemv.hip`：
+  `q4_hc_gemv_down_silu`（[M,K]×[K,256+4+pad]→silu(x/4) 仅前 256 列，injection/pad 原样）
+  `q4_hc_gemv_up_sigmoid`（[M,256]×[256,2048]→sigmoid）。M=1..16 小 M decode 专用。
+  bf16 用显式 uint16 RNE 转换（DTK 26.04 `__hip_bfloat16` 头差异，见代码注释），
+  与 CPU 差分脚本逐位一致。CPU 差分：silu 2.7e-4~4.0e-4，sigmoid 3.9e-3（=输出≈1 时
+  1 ulp bf16 量化差），均 < 1e-2 容差。**未接线**：hc.py 的 down+inject/up GEMM 需按
+  M≤16 走新入口，属调用链待办（C 级前完成）。
+- **B-16b B16 对照（新）** `q4_gdn_decode_b16`：NW=8×ROWS=16，VGPR **123**（B<4,32> 为
+  **238**/256=93%）。占用表（`--save-temps` 逐函数，as 反汇编实测）：
+  | kernel | VGPR | LDS | threads |
+  |---|---|---|---|
+  | gdn_decode_a<4> | 23 | 1024 B | 128 |
+  | gdn_decode_b<4,32> | 238 | 1024 B | 128 |
+  | gdn_decode_b<8,16> | 123 | 1024 B | 256 |
+  | hc_gemv 两 epilogue | 15 | 0 | 128 |
+- **口径**：R05 的 A/B 完成的是 decode 侧（输出门 SiLU 融合、状态单写）；
+  conv1d+scan 融合仍未开工（C 级一并做）。
