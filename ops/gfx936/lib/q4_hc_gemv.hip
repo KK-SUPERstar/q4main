@@ -1,0 +1,101 @@
+// q4_hc_gemv.hip — decode 路径的 HC 投影 GEMV + 激活 epilogue 融合
+//
+// 生产背景（vllm/models/qwen4_exp/amd/hyperconnection.py + ops/hc.py）：
+//   down+inject: [M, 2048] x [2048, 256+4(+pad)] -> [M, 260]，前 256 列（lora）过
+//                hc_silu：y = silu(x/HC)，injection 4 列原样通过（split 语义）
+//   up:          [M, 256] x [256, 2048] -> [M, 2048]，全部过 sigmoid（gate_mix 前）
+// 现状：两条 GEMM 之后各挂一个独立 elementwise kernel（每 HC 边界 2 次发射）。
+// 本文件把 epilogue 融进 GEMV，M=1..16 的小 M decode 场景专用；大 M 仍走框架 GEMM。
+//
+// 数学正确性：
+//   y = sum_k A[m,k]*W[k,n]（bf16 加载，fp32 累加）
+//   down:  n<256 -> y = (y/HC)*sigmoid(y/HC)；n>=256 -> y（原样，含 pad 列）
+//   up:    y = 1/(1+exp(-y))
+//   存储 bf16（__float2bfloat16，RNE），与 Triton 参考的 fp32 计算 + bf16 存储一致。
+//   顺序差异只在 fp32 累加内部，CPU 差分测试给 1e-3 容差。
+#pragma once
+
+#include <hip/hip_runtime.h>
+
+// 不用 __hip_bfloat16：DTK 26.04 头差异导致离线编译不稳。
+// 显式 uint16_t 承载 bf16，转换语义固定为 RNE，与 CPU 差分脚本逐位一致。
+namespace q4bf {
+__device__ __forceinline__ float to_f(uint16_t b) {
+  uint32_t u = static_cast<uint32_t>(b) << 16;
+  return __uint_as_float(u);
+}
+__device__ __forceinline__ uint16_t from_f(float f) {
+  uint32_t u = __float_as_uint(f);
+  uint32_t r = u + 0x7FFFu + ((u >> 16) & 1u);   // RNE 进位（NaN 无需特殊处理，本路径无 NaN）
+  return static_cast<uint16_t>(r >> 16);
+}
+}  // namespace q4bf
+
+#include <cstdint>
+
+namespace q4hc {
+
+enum class Epilogue : int { kNone = 0, kSiluHC = 1, kSigmoid = 2 };
+
+template <typename T>
+__device__ __forceinline__ T sigmoid_f(T x) { return T(1) / (T(1) + expf(-x)); }
+__device__ __forceinline__ float silu_f(float x) { return x * sigmoid_f(x); }
+
+// 一个 CTA 覆盖 N 的 64 列（128 线程 × 2 列 bf16x2 向量化），行 = blockIdx.y。
+// K 循环读 A[m,k]（广播，L1 友好）+ W[k,n]（线程连续列，合并访存）。
+template <Epilogue EP, int HC = 4>
+__global__ void hc_gemv_kernel(const uint16_t* __restrict__ A,
+                               const uint16_t* __restrict__ W,
+                               uint16_t* __restrict__ C,
+                               int M, int K, int N) {
+  const int m = blockIdx.y;
+  const int n0 = blockIdx.x * 64;
+  const int tid = threadIdx.x;          // 0..127
+  const int col0 = n0 + tid * 2;        // 每线程 2 列
+  float acc0 = 0.f, acc1 = 0.f;
+  const bool full = col0 + 1 < N;   // 末 tile 余数列（如 N=272）只取第一列
+  for (int k = 0; k < K; ++k) {
+    const float a = q4bf::to_f(A[(size_t)m * K + k]);
+    const uint16_t* w = W + (size_t)k * N + col0;
+    acc0 = fmaf(a, q4bf::to_f(w[0]), acc0);
+    if (full) acc1 = fmaf(a, q4bf::to_f(w[1]), acc1);
+  }
+  float o0 = acc0, o1 = acc1;
+  if (EP == Epilogue::kSiluHC) {
+    const float inv = 1.f / (float)HC;
+    if (col0 < 256) o0 = silu_f(o0 * inv);
+    if (col0 + 1 < 256) o1 = silu_f(o1 * inv);
+  } else if (EP == Epilogue::kSigmoid) {
+    o0 = sigmoid_f(o0);
+    o1 = sigmoid_f(o1);
+  }
+  C[(size_t)m * N + col0] = q4bf::from_f(o0);
+  if (col0 + 1 < N) C[(size_t)m * N + col0 + 1] = q4bf::from_f(o1);
+}
+
+template <Epilogue EP>
+int launch(const void* A, const void* W, void* C, int M, int K, int N,
+           hipStream_t st) {
+  if (M < 1 || M > 16 || N < 1) return -4;
+  dim3 grid((unsigned)((N + 63) / 64), (unsigned)M);
+  hc_gemv_kernel<EP, 4><<<grid, 128, 0, st>>>(
+      (const uint16_t*)A, (const uint16_t*)W, (uint16_t*)C, M, K, N);
+  return (int)hipGetLastError();
+}
+
+}  // namespace q4hc
+
+extern "C" {
+
+// down+inject：N=260 含 pad 时请传 pad 后的 N（256+4+pad），pad 列原样通过。
+int q4_hc_gemv_down_silu(const void* A, const void* W, void* C, int M, int K, int N,
+                         hipStream_t st) {
+  return q4hc::launch<q4hc::Epilogue::kSiluHC>(A, W, C, M, K, N, st);
+}
+
+int q4_hc_gemv_up_sigmoid(const void* A, const void* W, void* C, int M, int K, int N,
+                          hipStream_t st) {
+  return q4hc::launch<q4hc::Epilogue::kSigmoid>(A, W, C, M, K, N, st);
+}
+
+}  // extern "C"
