@@ -334,8 +334,9 @@ class UnquantizedFusedMoEMethod(FusedMoEMethodBase, CustomOp):
             and x.shape[0] == 1
             and topk_ids is not None
             and topk_weights is not None
-            and shared_experts is None
         ):
+            # Q4_MOE_SHARED_COMPAT: 共享专家不再作为排除条件；routed 走自研核，
+            # shared 走框架原生同步前向（moe_shared.compute_shared_sync），同 dtype 相加。
             _q4_out = _q4_moe_fn(
                 x=x,
                 topk_ids=topk_ids,
@@ -344,7 +345,20 @@ class UnquantizedFusedMoEMethod(FusedMoEMethodBase, CustomOp):
                 w2=layer.w2_weight,
             )
             if _q4_out is not None:
-                return _q4_out
+                if shared_experts is not None:
+                    from vllm.models.qwen4_exp.amd.ops import moe_shared as _q4ms
+                    _shared_out = _q4ms.compute_shared_sync(
+                        shared_experts, shared_experts_input, x
+                    )
+                    if _shared_out is None:
+                        # 共享专家不可同步计算：显式放弃快路径，回退原路径（不丢 shared）
+                        _q4ms.moe_shared_stats()["last_reason"] = (
+                            "shared_sync_unavailable"
+                        )
+                    else:
+                        return _q4ms.combine_shared_routed(_q4_out, _shared_out)
+                else:
+                    return _q4_out
             # 图可捕获路径：custom op（图捕获一等节点）
             try:
                 import torch
@@ -398,6 +412,24 @@ class UnquantizedFusedMoEMethod(FusedMoEMethodBase, CustomOp):
     ) -> torch.Tensor | UnfinalizedMoEOutput:
         assert self.is_monolithic
         assert self.moe_kernel is not None
+        # Q4_MOE_MONO_DISPATCH: monolithic 自研快路径（routing 子集 + 共享专家兼容）。
+        # 守卫不满足或执行异常时显式回退 moe_kernel 原路径，reason 记入 moe_shared_stats。
+        try:
+            from vllm.models.qwen4_exp.amd.ops import moe_shared as _q4ms
+            from vllm.models.qwen4_exp.amd.ops.moe_fused import (
+                _q4_moe_fused_fn as _q4fn,
+            )
+            _q4_mono = _q4ms.moe_monolithic_attempt(
+                layer,
+                x,
+                router_logits,
+                _q4fn(),
+                top_k=getattr(self.moe, "num_experts_per_tok", 4),
+            )
+            if _q4_mono is not None:
+                return _q4_mono
+        except Exception:
+            _q4ms.moe_shared_stats()["last_reason"] = "mono:dispatch_exc"
         return self.moe_kernel.apply_monolithic(
             x,
             layer.w13_weight,

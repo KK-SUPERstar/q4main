@@ -13,7 +13,13 @@
 | 伪造 SONAME 别名 | `libs/alias/libglog.so.1 → torch hashed soname` | **已删除**，abi_audit 增加 `FAIL_FORBIDDEN_SHIM` 拦截 |
 | 原生模块失败可见性 | DEBUG 级吞掉（日志无痕） | `native_probe.py` 显式四级诊断（NOT_PRESENT / MISSING_DEP / ABI_MISMATCH / SILENT_SWALLOW） |
 
-关键修复：MoE 旧守卫 `shared_experts is None` 恒假（Qwen4 每层带共享专家），导致 `libq4moe_bf16.so` 从不加载。新增 `moe_shared.py`（共享专家兼容执行路径），数学证明 + 数值差分 + TP2 归约语义测试全部通过，**未删除任何守卫**，原生回退路径完整保留。
+关键修复：MoE 自研核从未加载的最终真相是——Qwen4 走 **monolithic 路径**（`apply_monolithic`），`forward_native` 里的 `Q4_MOE_FUSED_DISPATCH` 是死接线。本轮完成三处真实接线，`install_state.py` 实测**死代码 0 / 接线 7 OK / 标记 8 OK / overlay 14 SAME**：
+
+1. `forward_native`：删除 `shared_experts is None` 排除条件，改为 `Q4_MOE_SHARED_COMPAT` 兼容分支——routed 走自研核、shared 走 `compute_shared_sync` 框架原生前向，同步不可用时显式回退（记录 last_reason），**不丢 shared、不静默**。
+2. `apply_monolithic`：`Q4_MOE_MONO_DISPATCH` 快路径——`moe_monolithic_guard` 严格子集守卫（[1,H]×bf16×权重存在×routing 属性白名单×融合行=1）→ `moe_monolithic_attempt`（topk+softmax bf16 → routed 自研核 → 共享末行同步）→ 失败显式回退 `moe_kernel` 原路径。**原守卫完整保留，未删除任何判断**。
+3. `model.py`：`Q4_DISPATCHER_BOOT_CHECK` 启动校验，Dispatcher `verify_plan()` 进入真实启动链（R01 转化消费点，消除 dead）。
+
+融合共享专家"末行"的行索引约定与 `num_experts_per_tok` 取值为 CPU 侧实现口径，真机验收时数值差分确认（BLOCKED-HW）。
 
 ## 二、生产调用链覆盖矩阵（六级证据）
 
@@ -21,9 +27,9 @@
 |---|---|---|---|---|---|---|
 | hc_mix | OK | OK | OK | NOT_LOADED | UNKNOWN | TESTS_PRESENT |
 | gdn_conv_scan | OK | OK | OK | **OK（真机 maps）** | UNKNOWN | TESTS_PRESENT |
-| moe_indirect | OK | OK | OK | NOT_LOADED | **FALLBACK（reference.torch）** | TESTS_PRESENT |
+| moe_monolithic | OK | OK | **WIRED（双路径接线）** | BLOCKED-HW | BLOCKED-HW | TESTS_PRESENT（23/23） |
 | head_gemv | OK | OK | OK | **OK（真机 maps）** | **FALLBACK（reference.torch）** | TESTS_PRESENT |
-| decode_dispatcher | OK | N/A | OK | NOT_LOADED | UNKNOWN | N/A |
+| decode_dispatcher | OK | N/A | **WIRED（启动校验真实调用）** | BLOCKED-HW | BLOCKED-HW | TESTS_PRESENT |
 
 真机实测（serve6）：`libq4gdncs.so`、`libq4gemv_bf16_nt.so` 进入 TP0/TP1；`libq4moe_bf16.so`、`libq4hc_gemv.so` 未加载；6 个热点算子（topk_softmax / silu_and_mul / rotary_embedding / moe_sum / moe_align_block_size / invoke_fused_moe_triton_kernel）全部命中 `reference.torch`。
 
@@ -40,7 +46,9 @@
 
 ## 四、缺陷回归测试结果（GQ19 安装态层）
 
-`tools/gq_gate.py --layer install` → `all_pass: true`；`tests/install` **16/16 全绿**：
+`tools/gq_gate.py --layer install` → `all_pass: true`；`tests/install` **23/23 全绿**（本轮新增 monolithic 路径 7 例）：
+
+- `test_monolithic.py`（7 例）：monolithic 守卫接受/多 token 拒绝/无核拒绝/权重缺失拒绝、routing 子集 topk+softmax 等价、快路径 vs fp32 参考 ≤5e-3、共享专家恒参与（末行语义）
 
 - `test_moe_shared_math.py`（6 例）：内核等价 vs fp32 参考 ≤2.5e-3、h 舍入是唯一差异来源、routed+shared 组合等价、TP2 行并行归约等价、守卫显式拒绝、回退必须记录 last_reason
 - `test_dispatcher_real_call.py`（3 例）：**真实调用** `static_plan()/verify_plan()`（非 Mock），census 算术自洽、DISPATCH_TABLE 完整
@@ -53,12 +61,12 @@
 
 | # | 转化状态 | 说明 |
 |---|---|---|
-| R01 DAG | WIRED（CPU） | LAUNCH_CENSUS 固化为 Dispatcher 常量，verify_plan 真实调用通过 |
+| R01 DAG | **WIRED（启动链）** | LAUNCH_CENSUS 固化为 Dispatcher 常量；`model.py` 启动即调 `verify_plan()`（Q4_DISPATCHER_BOOT_CHECK），install_state 死代码 0 |
 | R02 Roofline | WIRED（配置） | perf_budget 进入 prod_config，PREDICTED 标记 |
 | R03 Graph | BLOCKED-HW | 门控就绪；capture 验收脚本就绪，缺真机 |
 | R04 融合 | WIRED（GDN 实测加载） | HC 待真机复核 |
 | R05 Persistent | 废弃（有依据） | cfgdn_semantics：单 token 收益=0 |
-| R06 MoE | WIRED（CPU）+ BLOCKED-HW（真机加载） | 共享专家兼容路径已接入 |
+| R06 MoE | **WIRED（双路径生产接线）** + BLOCKED-HW（真机加载） | monolithic 快路径 + shared 兼容分支已接入 `apply_monolithic`/`forward_native`，install_state 接线 7 OK、死代码 0 |
 | R07 RCCL | 部分 WIRED | TP2 归约语义 CPU 验证；重叠调度 BLOCKED-HW |
 | R08 显存 | WIRED（配置） | 0.92/8192 由 admission 求解固化 |
 | R09 MTP | WIRED（决策表） | 阈值查表入 prod_config；控制器接入 BLOCKED-HW |

@@ -632,6 +632,15 @@ class Qwen4ExpForCausalLM(
         )
         self.set_moe_parameters(self.model.layers)
         enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype)
+        # Q4_DISPATCHER_BOOT_CHECK: 启动即校验发射计划（R01 DAG 转化产物的生产消费点）。
+        # 任何异常都不阻断启动，仅显式告警（Dispatcher 为计划/校验层，非运行时调度器）。
+        try:
+            from .ops.q4_decode_dispatcher import verify_plan as _q4_verify_plan
+            _q4_plan = _q4_verify_plan()
+            if not _q4_plan.get("plan_ok", False):
+                logger.warning("Q4 dispatcher plan not ok: %s", _q4_plan)
+        except Exception as _q4_disp_e:
+            logger.warning("Q4 dispatcher boot check skipped: %s", _q4_disp_e)
 
     @staticmethod
     def get_model_state_cls():
