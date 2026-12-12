@@ -1,9 +1,9 @@
 {
- "head": "bc834f1bdf856daeb1d48fd663559ad269583986",
+ "head": "c3c56581be0f169ba30d53a0a0a58f15b8ed6522",
  "py": {
   "vllm_fl/ops/_C_ops_registry.py": "cad45b16fdb0d34b886d701e0ba5522c1bf863afc0f86ddf0baafe5c67005125",
   "vllm/models/qwen4_exp/__init__.py": "8cf06cea48bb14bc300b0fadd932dc542433bb294e4de86a48bbf96e11e5805b",
-  "vllm/models/qwen4_exp/amd/model.py": "62424374ff0e95991225d0a7231b20ec67146c006cad5936caf27fd03a0cfb4e",
+  "vllm/models/qwen4_exp/amd/model.py": "03084d17e4dcf00220c6a92d3b50ce808f877db0c1d28879020f99623d5c5f8f",
   "vllm/models/qwen4_exp/amd/hyperconnection.py": "d5129874fb2d267236ffb9283d235e96019c6adf0f879086c9884bbf95b08c97",
   "vllm/models/qwen4_exp/amd/ops/gdn_fused.py": "ea564a3ea42bc5f9a63f1f839e8b76c8204baef3ea90b38a919dd4bf437c34ce",
   "vllm/models/qwen4_exp/amd/ops/moe_fused.py": "65c5e5a5b689a535d3ec93cd8b56c4c7bf4b47a14e7b2307d2b5313a79c6479a",
