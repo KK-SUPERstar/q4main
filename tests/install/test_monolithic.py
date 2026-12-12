@@ -29,7 +29,7 @@ class FakeTensor:
 
 
 class FakeLayer:
-    def __init__(self, w13, w2):
+    def __init__(self, w13, w2, n_fused_shared=1):
         self.w13_weight = w13
         self.w2_weight = w2
         self.activation = "silu"
@@ -40,7 +40,7 @@ class FakeLayer:
         self.e_score_correction_bias = None
         self.routed_scaling_factor = 1.0
         self.routing_sink = False
-        self.num_fused_shared_experts = 1
+        self.num_fused_shared_experts = n_fused_shared
 
 
 def mono_ref(x, W13, W2, rl, top_k, n_shared):
@@ -112,6 +112,15 @@ def test_mono_guard_reject_missing_weights():
     bad.w13_weight = None
     ok, why = m.moe_monolithic_guard(bad, FakeTensor(x.shape), FakeTensor(rl.shape), True)
     assert not ok and "weight" in why
+
+
+def test_mono_guard_accept_unfused_shared():
+    """未融合共享专家（nfse=0）也必须被接受：否则快速路径在部分配置下永不触发。"""
+    m = load_mod()
+    x, W13, W2, rl, E = make_mono_case()
+    ok, why = m.moe_monolithic_guard(
+        FakeLayer(W13, W2, n_fused_shared=0), FakeTensor(x.shape), FakeTensor(rl.shape), True)
+    assert ok, why
 
 
 # ---- routing 子集数学等价 ----

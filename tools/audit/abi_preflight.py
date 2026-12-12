@@ -121,7 +121,7 @@ def main() -> int:
                     dtk_dirs.append(p2)
             rec("A0:dtk_root", True, dtk + f"（{len(dtk_dirs)} 个子库目录）")
         extra = [os.path.join(a.repo, "libs/glog1/lib64"), os.path.join(a.repo, "libs/gcc13"),
-                 os.path.join(a.repo, "vendor/src/msgpack/lib"), torch_lib,
+                 os.path.join(a.repo, "libs/msgpack/lib"), torch_lib,
                  os.path.join(a.installed, "torch.libs")] + dtk_dirs
         env["LD_LIBRARY_PATH"] = ":".join(extra + [env.get("LD_LIBRARY_PATH", "")])
         cext = os.path.join(a.installed, "vllm_fl/_C.cpython-310-x86_64-linux-gnu.so")

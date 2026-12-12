@@ -164,9 +164,10 @@ def moe_monolithic_guard(layer, x, router_logits, fused_fn_ok: bool) -> tuple:
     em = getattr(layer, "expert_map", None)
     if em is not None and not (hasattr(em, "numel") and em.numel() == 0):
         return False, "expert_map_nonempty"
-    nfse = getattr(layer, "num_fused_shared_experts", None)
-    if nfse != 1:
-        return False, f"num_fused_shared_experts={nfse}(require 1)"
+    # 融合共享专家：1 = 融合行在最后一行（需拆分）；0 = 未融合（全是 routed）
+    nfse = getattr(layer, "num_fused_shared_experts", 0)
+    if nfse not in (0, 1):
+        return False, f"num_fused_shared_experts={nfse}(require 0|1)"
     return True, "ok"
 
 
@@ -183,7 +184,8 @@ def moe_monolithic_attempt(layer, x, router_logits, fused_op, top_k: int = MONO_
         return None
     try:
         import torch
-        _n_routed = layer.w13_weight.shape[0] - 1  # 融合后最后一行是共享专家
+        _n_shared = 1 if getattr(layer, "num_fused_shared_experts", 0) == 1 else 0
+        _n_routed = layer.w13_weight.shape[0] - _n_shared  # 融合时最后一行才是共享专家
         _w13_r = layer.w13_weight[:_n_routed]
         _w2_r = layer.w2_weight[:_n_routed]
         _logits = router_logits[0]
@@ -197,6 +199,10 @@ def moe_monolithic_attempt(layer, x, router_logits, fused_op, top_k: int = MONO_
             _STATS["fallback"] += 1
             _STATS["last_reason"] = "mono:fused_op_returned_none"
             return None
+        if _n_shared == 0:  # 未融合共享专家：routed 即全部，语义不变
+            _STATS["dispatched"] += 1
+            _STATS["last_reason"] = "mono:ok_no_shared"
+            return routed
         # 共享专家 = 融合表最后一行：silu(g)⊙u @ W2ᵀ（bf16 口径，torch 原生）
         _w13_s = layer.w13_weight[-1:]
         _w2_s = layer.w2_weight[-1:]
