@@ -111,11 +111,40 @@ def _apply_repetition_penalties_impl(
     logits.mul_(scaling)
 
 
+def _top_k_per_row_decode_impl(
+    logits: torch.Tensor,
+    next_n: int,
+    seq_lens: torch.Tensor,
+    indices: torch.Tensor,
+    numRows: int,
+    stride0: int,
+    stride1: int,
+    topK: int,
+) -> None:
+    """Pure-torch per-row masked top-k fallback for _C::top_k_per_row_decode.
+
+    For row r, select the topK column indices with the largest logits among
+    columns c < seq_lens[r]; write them into indices[r]. Mirrors the
+    ROCm/AITER decode indexer kernel semantics (qwen4_exp amd QSA path).
+    """
+    nrows, ncols = logits.shape[0], logits.shape[1]
+    k = min(topK, ncols)
+    if k <= 0:
+        return
+    row_len = seq_lens.to(torch.long).unsqueeze(1)
+    cols = torch.arange(ncols, device=logits.device)
+    mask = cols.unsqueeze(0) < row_len
+    scores = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
+    _, topi = scores.topk(k, dim=1)
+    indices[:, :k] = topi.to(indices.dtype)
+
+
 # Ops that need a CUDA dispatch because vLLM calls them directly
 # (not routed through FL's call_op) and only has _C kernel + torch fallback
 # gated behind is_cuda checks.
 _CUDA_FALLBACK_IMPLS = [
     ("apply_repetition_penalties_", _apply_repetition_penalties_impl),
+    ("top_k_per_row_decode", _top_k_per_row_decode_impl),
 ]
 
 
