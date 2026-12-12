@@ -79,6 +79,13 @@ def main() -> int:
                 shutil.copy2(src, dst)
                 assert sha(src) == sha(dst), f"copy verify failed: {rel}"
                 changed += 1
+                _pkg_dir = os.path.dirname(dst)
+                _stem = os.path.splitext(os.path.basename(dst))[0]
+                _pyc_dir = os.path.join(_pkg_dir, "__pycache__")
+                if os.path.isdir(_pyc_dir):
+                    for _c in list(os.listdir(_pyc_dir)):
+                        if _c.startswith(_stem + ".") and _c.endswith(".pyc"):
+                            os.remove(os.path.join(_pyc_dir, _c))
 
     # 原生内核库随同一安装动作落到 vllm/models/qwen4_exp/amd/lib/，
     # 使"安装态"自包含（此前生产代码从研发仓库 release/ 取 .so，属安装态不一致）。
