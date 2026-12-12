@@ -638,40 +638,46 @@ class Qwen4ExpForCausalLM(
         enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype)
         # Q4_DISPATCHER_BOOT_CHECK: 启动即校验发射计划（R01 DAG 转化产物的生产消费点）。
         # Q4_HC_BOOT_CHECK: HC 融合路径是否真正可用（禁用/导入失败必须显式可见，禁静默）。
-        # 输出通道：logger.warning（vLLM 0.32 对第三方 WARNING 可见、INFO 被吞，真机实测）
-        #          + 诊断文件 /tmp/q4_boot_check_<pid>.json（不依赖日志管道，真机可取证）。
+        # 输出通道（真机实证）：
+        #   - warnings.warn 直通 stderr，worker 日志可见（r6b: torch UserWarning 可见）；
+        #   - logger.warning 被 vLLM 0.32 过滤（LOGTEST 0 输出）；print 被 worker 管道接管；
+        #   - 诊断文件写 NFS 持久位置（/tmp 可能被 worker 私有挂载遮蔽）。
         import json as _json
         import os as _os
+        import warnings as _warnings
         _boot = {}
         try:
             _hc_st = hc_status()
             _boot["hc"] = _hc_st
-            logger.warning("[Q4_HC_BOOT_CHECK] %s", _hc_st)
+            _warnings.warn("[Q4_HC_BOOT_CHECK] %s" % _hc_st)
             if not _hc_st.get("fused_fn_available"):
-                logger.warning("[Q4_HC_BOOT_CHECK] fused path DISABLED (%s)",
-                               _hc_st.get("import_error"))
+                _warnings.warn("[Q4_HC_BOOT_CHECK] fused path DISABLED (%s)"
+                               % _hc_st.get("import_error"))
         except Exception as _e:
             _boot["hc_error"] = "%s: %s" % (type(_e).__name__, _e)
-            logger.warning("[Q4_HC_BOOT_CHECK] failed: %s", _e)
+            _warnings.warn("[Q4_HC_BOOT_CHECK] failed: %s" % _e)
 
         # 任何异常都不阻断启动，仅显式告警（Dispatcher 为计划/校验层，非运行时调度器）。
         try:
             from .ops.q4_decode_dispatcher import verify_plan as _q4_verify_plan
             _q4_plan = _q4_verify_plan()
             _boot["dispatcher"] = _q4_plan
-            logger.warning("[Q4_DISPATCHER_BOOT_CHECK] %s", _q4_plan)
+            _warnings.warn("[Q4_DISPATCHER_BOOT_CHECK] %s" % _q4_plan)
         except Exception as _q4_disp_e:
             _boot["dispatcher_error"] = "%s: %s" % (type(_q4_disp_e).__name__, _q4_disp_e)
-            logger.warning("[Q4_DISPATCHER_BOOT_CHECK] failed: %s", _q4_disp_e)
+            _warnings.warn("[Q4_DISPATCHER_BOOT_CHECK] failed: %s" % _q4_disp_e)
 
-        try:
-            _boot.update({"pid": _os.getpid(),
-                          "hc_count": getattr(config, "hc_count", None),
-                          "hc_lowrank": getattr(config, "hc_lowrank", None)})
-            with open("/tmp/q4_boot_check_%s.json" % _os.getpid(), "w") as _f:
-                _f.write(_json.dumps(_boot, ensure_ascii=False, indent=1, default=str))
-        except Exception:
-            pass
+        # 诊断文件：NFS 持久位置 + /tmp 双写（任一成功即可取证）。
+        _boot.update({"pid": _os.getpid(),
+                      "hc_count": getattr(config, "hc_count", None),
+                      "hc_lowrank": getattr(config, "hc_lowrank", None)})
+        for _d in ("/tmp/q4_boot_check_%s.json" % _os.getpid(),
+                   "/public/home/ac9nhstknb/qwen4_vllm/q4_boot_check_%s.json" % _os.getpid()):
+            try:
+                with open(_d, "w") as _f:
+                    _f.write(_json.dumps(_boot, ensure_ascii=False, indent=1, default=str))
+            except Exception:
+                pass
 
     @staticmethod
     def get_model_state_cls():
