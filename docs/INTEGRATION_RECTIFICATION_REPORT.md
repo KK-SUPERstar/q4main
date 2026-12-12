@@ -149,3 +149,38 @@ Q4_HC_FUSED、lib_state）；`mix()` 内 `_HC_TRACE` 计数 `calls/fused_ok/fuse
 `tools/audit/ledger_count.py` 只认主表 30 行并按编号去重：**✅18 / 🔄7 / 📅5**（此前 grep 的
 ✅32/🔄10/📅6 是主表+证据表重复计数）。剩余 12 项（5、6、16、17、18、20、21、22、23、24、25、28）
 均为 P2/P3 研究项或需真机校准者，不阻断本轮安装态验收。
+
+## 2026-12-12 第二轮真机验收（已授权，已取证，进程已清理）
+
+### 通过项（实测证据）
+
+| # | 项目 | 结果 |
+| --- | --- | --- |
+| 1 | 安装态唯一性 | `install_identity`: **24 文件（16py+8so）0 drift**，manifest head=cb39beb |
+| 2 | ABI 预检+严格导入 | A0–A4 全 PASS，`STRICT_IMPORT_OK`，`START_CHECK_OK` |
+| 3 | 服务 | HEALTH 200；架构 Qwen4ExpForConditionalGeneration；V1 0.32.0；TP2 BF16；双卡 BW |
+| 4 | 8-token | HTTP 200，热态 ttfb=8.367s（冷态首请求含 profile 38.6s）；响应"古都之一，北京城的中轴线是" |
+| 5 | 稳态 decode | **流式逐 token：127 tokens / 100.5s，TTFB 1.005s，中位间隔 0.781s → 稳态 1.281 tok/s**；非流式端到端 1.27 tok/s；1.19 为旧栈端到端口径（不重复使用） |
+| 6 | 算子真实加载 | **TP0/TP1 双 rank maps 均含** `libq4gdncs.so` + `libq4gemv_bf16_nt.so` + `libq4moe_bf16.so`（INSTALLED 路径）。对比上一轮 libq4 全无、6 热点全落 reference.torch：生产接线生效 |
+
+### 本轮真机新发现并已修（CPU 提交）
+
+| 缺陷 | 归因 | 修复 commit |
+| --- | --- | --- |
+| `python -m vllm` 报 No module named vllm.__main__ | venv 无 __main__.py 且 bin/vllm shebang 指向构建机 | `4adaf9a`：入口改 `vllm.entrypoints.cli.main` 并纳入严格导入 |
+| `_C::weak_ref_tensor` 重复注册 rc=134 abort | 注册顺序：py 层 FRAGMENT 定义先于 C++ TORCH_LIBRARY | `4adaf9a`：先 import vllm_fl._C 再走 FRAGMENT |
+| boot check 无日志（3 层原因） | ① model.py 缺 logger 定义（NameError 被 except 吞）② vLLM 0.32 对第三方子 logger INFO 不输出（真机实测 LOGTEST 0 输出）③ 改 print 后 worker stdout 被 vllm 日志管道接管仍不可见 | ①`ba4da03` 补 logger；②③`cf75d47` 改 print——**print 仍不可见，剩余缺陷回 CPU 修**（方向：诊断写固定文件 + vllm warning 通道双写） |
+| install_overlay 不清 __pycache__ | NFS mtime 语义下旧 pyc 遮蔽新 .py | `ba4da03` 覆盖后清对应 pyc |
+
+### 真机性能口径
+
+- NFS 权重加载：33 片 5:26–8:22（冷读 41s/片 → 预热后 8s/片）；日志明示 105.84GiB > 90% RAM，vLLM 自动跳过内存预取
+- 稳态 decode 1.281 tok/s = enforce-eager 下的实测值，与上一轮 1.19 端到端口径的差来自 TTFB 计入方式，非性能倒退
+
+### 遗留（全部 CPU 可修，不阻断安装态验收）
+
+1. boot check 输出通道：改为诊断文件 + vllm warning 双写（下一轮真机验证）
+2. hc_mix 融合路径：本轮 libq4hc_gemv.so 仍未进 maps（与 boot check 输出同源问题——无法在真机日志确认调用计数），回 CPU 用诊断文件方案重验
+3. 17 项准入更新：P0.1/P0.2/C03 已具备真机数据，A03/P0.2b/P0.5/B01/P0.4 仍 BLOCKED-HW
+
+证据目录：真机 `/root/q4ev/r3/`（稳态+8token+首轮 maps）、`/root/q4ev/r5/`（终轮 maps+8token+serve 日志）。
