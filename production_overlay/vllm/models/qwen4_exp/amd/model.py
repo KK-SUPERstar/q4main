@@ -638,21 +638,40 @@ class Qwen4ExpForCausalLM(
         enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype)
         # Q4_DISPATCHER_BOOT_CHECK: 启动即校验发射计划（R01 DAG 转化产物的生产消费点）。
         # Q4_HC_BOOT_CHECK: HC 融合路径是否真正可用（禁用/导入失败必须显式可见，禁静默）。
+        # 输出通道：logger.warning（vLLM 0.32 对第三方 WARNING 可见、INFO 被吞，真机实测）
+        #          + 诊断文件 /tmp/q4_boot_check_<pid>.json（不依赖日志管道，真机可取证）。
+        import json as _json
+        import os as _os
+        _boot = {}
         try:
             _hc_st = hc_status()
-            print("[Q4_HC_BOOT_CHECK] %s" % _hc_st, flush=True)
+            _boot["hc"] = _hc_st
+            logger.warning("[Q4_HC_BOOT_CHECK] %s", _hc_st)
             if not _hc_st.get("fused_fn_available"):
-                print("[Q4_HC_BOOT_CHECK] fused path DISABLED (%s)" % _hc_st.get("import_error"), flush=True)
+                logger.warning("[Q4_HC_BOOT_CHECK] fused path DISABLED (%s)",
+                               _hc_st.get("import_error"))
         except Exception as _e:
-            print("[Q4_HC_BOOT_CHECK] failed: %s" % _e, flush=True)
+            _boot["hc_error"] = "%s: %s" % (type(_e).__name__, _e)
+            logger.warning("[Q4_HC_BOOT_CHECK] failed: %s", _e)
 
         # 任何异常都不阻断启动，仅显式告警（Dispatcher 为计划/校验层，非运行时调度器）。
         try:
             from .ops.q4_decode_dispatcher import verify_plan as _q4_verify_plan
             _q4_plan = _q4_verify_plan()
-            print("[Q4_DISPATCHER_BOOT_CHECK] %s" % _q4_plan, flush=True)
+            _boot["dispatcher"] = _q4_plan
+            logger.warning("[Q4_DISPATCHER_BOOT_CHECK] %s", _q4_plan)
         except Exception as _q4_disp_e:
-            print("[Q4_DISPATCHER_BOOT_CHECK] failed: %s" % _q4_disp_e, flush=True)
+            _boot["dispatcher_error"] = "%s: %s" % (type(_q4_disp_e).__name__, _q4_disp_e)
+            logger.warning("[Q4_DISPATCHER_BOOT_CHECK] failed: %s", _q4_disp_e)
+
+        try:
+            _boot.update({"pid": _os.getpid(),
+                          "hc_count": getattr(config, "hc_count", None),
+                          "hc_lowrank": getattr(config, "hc_lowrank", None)})
+            with open("/tmp/q4_boot_check_%s.json" % _os.getpid(), "w") as _f:
+                _f.write(_json.dumps(_boot, ensure_ascii=False, indent=1, default=str))
+        except Exception:
+            pass
 
     @staticmethod
     def get_model_state_cls():

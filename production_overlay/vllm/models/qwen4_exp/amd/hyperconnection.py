@@ -52,6 +52,22 @@ except Exception as _e:  # 加载失败时禁用融合路径，并记录真实�
 _HC_TRACE = {"calls": 0, "fused_ok": 0, "fused_none": 0, "module_none": 0}
 
 
+def _hc_trace_flush():
+    """把调用计数 + 库解析状态写到 /tmp/q4_hc_trace_<pid>.json（真机取证用）。
+    decode 0.78s/token，每 token 写 ~300B 到 /tmp 开销可忽略；Q4_HC_TRACE=0 时关闭。"""
+    import json as _json
+    import os as _os
+    if _os.environ.get("Q4_HC_TRACE", "1") == "0":
+        return
+    try:
+        rec = dict(_HC_TRACE)
+        rec["status"] = hc_status()
+        with open("/tmp/q4_hc_trace_%s.json" % _os.getpid(), "w") as _f:
+            _f.write(_json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+    except Exception:
+        pass
+
+
 def hc_status():
     import os as _os
     try:
@@ -172,6 +188,7 @@ class GatedResidual(nn.Module):
             if fused is not None:
                 _HC_TRACE["fused_ok"] += 1
                 block_input, injection = fused
+                _hc_trace_flush()
                 return hidden_states, block_input, injection
             _HC_TRACE["fused_none"] += 1
         else:
@@ -190,6 +207,7 @@ class GatedResidual(nn.Module):
         gate = self.input_mix_weight_up(lora)  # [M, D]
         block_input = hc_gate_mix(xn, gate, self.hc_count)
 
+        _hc_trace_flush()
         return hidden_states, block_input, injection
 
     def combine_and_mix(
@@ -240,6 +258,7 @@ class GatedResidual(nn.Module):
         gate = self.input_mix_weight_up(lora)  # [M, D]
         block_input = hc_gate_mix(xn, gate, self.hc_count)
 
+        _hc_trace_flush()
         return hidden_states, block_input, injection
 
     def combine(
