@@ -105,3 +105,47 @@
 ## 七、本轮结论
 
 软件栈集成整改（CPU 可完成部分）**已全部完成**：14 文件 overlay 与安装态逐字节一致、MoE 共享专家路径接入、ABI 伪造别名清除、原生模块失败显式化、数学求解结果经 prod_config 进入真实启动决策链、16 项安装态回归全绿并挂入门禁。此前全部必要组件已装配到同一可复现、可部署的软件版本（main `a8eb71b`），**满足 E11 结束条件**；下一轮真机验收申请待授权。
+
+## 2026-12-12 收口：安装态可复现性与 HC 归因（CPU 阶段最终结论）
+
+### 1. 真机证据与仓库不可对齐（新发现，已上门禁）
+
+对真机证据 `15_sha256_installed.txt` 的 6 个文件逐一比对 `git HEAD:production_overlay/...`：
+
+| 文件 | 真机 sha256 前 8 | 与仓库历史 |
+| --- | --- | --- |
+| `qwen4_exp/__init__.py` | `8cf06cea` | 一致 |
+| `amd/hyperconnection.py` | `e092eda8` | 一致 |
+| `mamba/gdn/qwen_gdn_linear_attn.py` | `6c9214a3` | 一致 |
+| `amd/model.py` | `3621efe7` | **不在任何提交中** |
+| `fused_moe/unquantized_fused_moe_method.py` | `c2f68483` | 早于 `982f36a` 的旧版 |
+| `logits_processor.py` | `e25910be` | 早于 `a8eb71b` 的旧版 |
+
+结论：真机那一轮 `amd/model.py` 的哈希在仓库全部提交中都不存在，`unquantized_fused_moe_method.py`、
+`logits_processor.py` 也是整改前版本。即**真机运行的软件栈无法从任何 commit 复现**，它的启动链、
+MoE 接线、HC 调用点都不是 HEAD 的内容。此前 30 层门禁只校验"仓库源码 vs CPU 桩"，从不校验
+"安装态 vs 仓库 HEAD"，因此这条漂移从未被拦截。
+
+永久门禁：`tools/audit/install_identity.py`（逐个生产文件比对 site-packages 实算 sha256 与 HEAD blob，
+DRIFT/MISSING 即 exit 2）。当前实测 `INSTALL_IDENTITY: OK (15 files, 0 drift)`。
+
+### 2. HC 融合为何在真机未加载
+
+CPU 容器内实测（`tools/audit/hc_probe.py`，Slurm 1409354，DCU=0）：
+
+- 安装态 `hc_fused.hc_decode_fused` **不是 None**；
+- `_load()` 成功，来源 `INSTALLED`（`amd/lib/libq4hc_gemv.so`），无 note_fail；
+- 候选路径 `REPO` 在真机同构 NFS 下也存在。
+
+即"库加载能力"本身没问题。真机 maps 里没有 `libq4hc_gemv.so`，只可能是当时那份
+（不可复现的）`model.py` 根本没有走到 `GatedResidual.mix()` 的融合分支或未导入 `hc_fused`；
+一份在仓库里不存在的文件无法进一步归因，故本项定性为：**真机跑的不是 HEAD 的 HC 接线**。
+下一轮已在三个层面留证据：`Q4_HC_BOOT_CHECK` 启动即打印 `hc_status()`（含 import_error、
+Q4_HC_FUSED、lib_state）；`mix()` 内 `_HC_TRACE` 计数 `calls/fused_ok/fused_none/module_none`；
+`hc_fused` 每个早退分支写 `note_fail(具体原因)`，不再静默返回 None。
+
+### 3. 30 项台账口径
+
+`tools/audit/ledger_count.py` 只认主表 30 行并按编号去重：**✅18 / 🔄7 / 📅5**（此前 grep 的
+✅32/🔄10/📅6 是主表+证据表重复计数）。剩余 12 项（5、6、16、17、18、20、21、22、23、24、25、28）
+均为 P2/P3 研究项或需真机校准者，不阻断本轮安装态验收。
