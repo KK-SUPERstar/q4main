@@ -6,6 +6,7 @@
   · 幂等：已相同则跳过；不同则备份 .q4bak.install 后覆盖
   · 只接受仓库 tracked 文件，禁止从 venv 反向"就地改"成为唯一真相
   · 支持 --check 只校验不写（CI / 真机准入用）
+  · 多根：vllm（模型/算子接线）与 vllm_fl（FlagOS 运行时，如 _C 注册顺序修复）
 """
 from __future__ import annotations
 
@@ -17,7 +18,12 @@ import shutil
 import subprocess
 import sys
 
-OVERLAY_REL = "production_overlay/vllm"
+# (仓库内相对目录, 目标 site-packages 下的包名)
+OVERLAY_ROOTS = [
+    ("production_overlay/vllm", "vllm"),
+    ("production_overlay/vllm_fl", "vllm_fl"),
+]
+OVERLAY_REL = ",".join(r[0] for r in OVERLAY_ROOTS)
 
 
 def sha(p: str) -> str:
@@ -42,32 +48,37 @@ def main() -> int:
     ap.add_argument("--target", required=True, help="目标 site-packages 目录")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    src_root = os.path.join(a.repo, OVERLAY_REL)
-    if not os.path.isdir(src_root):
-        print("overlay 目录不存在:", src_root)
-        return 2
     if not os.path.isdir(os.path.join(a.target, "vllm")):
         print("目标下没有 vllm 包:", a.target)
         return 2
 
     rows, changed = [], 0
-    for root, _, files in os.walk(src_root):
-        for fn in sorted(files):
-            if not fn.endswith(".py"):
-                continue
-            src = os.path.join(root, fn)
-            rel = os.path.relpath(src, src_root)
-            dst = os.path.join(a.target, "vllm", rel)
-            same = os.path.exists(dst) and sha(src) == sha(dst)
-            rows.append({"file": rel, "state": "SAME" if same else ("MISS" if not os.path.exists(dst) else "DIFF")})
-            if same or a.check:
-                continue
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            if os.path.exists(dst):
-                shutil.copy2(dst, dst + ".q4bak.install")
-            shutil.copy2(src, dst)
-            assert sha(src) == sha(dst), f"copy verify failed: {rel}"
-            changed += 1
+    for rel_root, pkg in OVERLAY_ROOTS:
+        src_root = os.path.join(a.repo, rel_root)
+        if not os.path.isdir(src_root):
+            print("overlay 目录不存在:", src_root)
+            return 2
+        if not os.path.isdir(os.path.join(a.target, pkg)):
+            print("目标下没有 %s 包，跳过该根：%s" % (pkg, a.target))
+            continue
+        for root, _, files in os.walk(src_root):
+            for fn in sorted(files):
+                if not fn.endswith(".py"):
+                    continue
+                src = os.path.join(root, fn)
+                rel = os.path.join(pkg, os.path.relpath(src, src_root))
+                dst = os.path.join(a.target, rel)
+                same = os.path.exists(dst) and sha(src) == sha(dst)
+                rows.append({"file": rel, "state": "SAME" if same else ("MISS" if not os.path.exists(dst) else "DIFF"),
+                             "sha256": sha(src)})
+                if same or a.check:
+                    continue
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                if os.path.exists(dst):
+                    shutil.copy2(dst, dst + ".q4bak.install")
+                shutil.copy2(src, dst)
+                assert sha(src) == sha(dst), f"copy verify failed: {rel}"
+                changed += 1
 
     # 原生内核库随同一安装动作落到 vllm/models/qwen4_exp/amd/lib/，
     # 使"安装态"自包含（此前生产代码从研发仓库 release/ 取 .so，属安装态不一致）。
@@ -93,8 +104,7 @@ def main() -> int:
             changed += 1
 
     manifest = {"repo_commit": git_sha(a.repo), "overlay": OVERLAY_REL,
-                "files": [{**r, "sha256": sha(os.path.join(src_root, r["file"]))} for r in rows],
-                "native_libs": lib_rows}
+                "files": rows, "native_libs": lib_rows}
     mpath = os.path.join(a.target, ".q4_install_manifest.json")
     if not a.check:
         json.dump(manifest, open(mpath, "w"), indent=2, ensure_ascii=False)

@@ -25,7 +25,10 @@ print(' '.join(prod_config.derive_launch_args(cfg)))
   exit 1
 fi
 
-CMD=("$Q4_PY" -m vllm serve "$Q4_MODEL" --trust-remote-code \
+# 入口必须与安装态一致：该 venv 的 vllm 包没有 __main__.py，且有 bin/vllm 的
+# shebang 指向构建机 /root/private_data（不可用），故统一走 CLI 模块入口。
+VLLM_ENTRY="${Q4_VLLM_ENTRY:-vllm.entrypoints.cli.main}"
+CMD=("$Q4_PY" -m "$VLLM_ENTRY" serve "$Q4_MODEL" --trust-remote-code \
      --served-model-name qwen4 --port "$Q4_PORT" $ARGS \
      --engram-config '{"cpu_offload": false}')
 
@@ -68,9 +71,9 @@ export LD_LIBRARY_PATH="$Q4_ABI_DIRS:$Q4_TORCH_DIRS${Q4_DTK_DIRS:+:$Q4_DTK_DIRS}
 # 严格导入（正式验收模式）：vllm_fl 上游 __init__ 会用 debug 级吞掉 _C 加载失败，
 # 这里显式导入一次，失败即拒绝启动——不允许"看起来启动了但原生扩展没加载"。
 "$Q4_PY" - <<'PY' || { echo "start_hygon: 原生扩展严格导入失败，拒绝启动" >&2; exit 4; }
-import importlib, sys
+import importlib, os, sys
 bad = []
-for m in ("torch", "vllm", "vllm_fl", "vllm_fl._C"):
+for m in ("torch", "vllm", "vllm_fl", "vllm_fl._C", os.environ.get("Q4_VLLM_ENTRY", "vllm.entrypoints.cli.main")):
     try:
         importlib.import_module(m)
     except Exception as e:
