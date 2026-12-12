@@ -87,6 +87,7 @@
   }
  },
  "q4bak_backups": [
+  "flash_attn.py.q4bak",
   "logits_processor.py.q4bak",
   "unquantized_fused_moe_method.py.q4bak",
   "qwen_gdn_linear_attn.py.q4bak",

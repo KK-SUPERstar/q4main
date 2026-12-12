@@ -1,0 +1,19 @@
+{
+ "versions": {
+  "torch": "Q4PY_MISSING (venv310 生产环境)",
+  "numpy": "MISSING",
+  "ctypes": "MISSING",
+  "transformers": "MISSING",
+  "safetensors": "MISSING"
+ },
+ "torch_in_prod_venv310": true,
+ "missing_packages": [
+  "numpy",
+  "ctypes",
+  "transformers",
+  "safetensors"
+ ],
+ "n_overlay_modules": 7,
+ "banned_cuda_hits": [],
+ "A02_OK": false
+}

@@ -74,21 +74,30 @@ echo "serve_pid=$!"
 
 
 def phase3_monitor(timeout_s: int = 600) -> dict:
-    """监控日志：权重加载 → warmup → API 就绪。"""
+    """监控日志：权重加载 → warmup → Worker 错误 → API 就绪。
+
+    增强：grep Worker_TP ERROR（worker 级崩溃——主日志 tail 可能滞后）。
+    """
     deadline = time.time() + timeout_s
     stage = "starting"
     while time.time() < deadline:
         if SERVE_LOG.exists():
-            tail = subprocess.run(["tail", "-3", str(SERVE_LOG)],
+            full = subprocess.run(["cat", str(SERVE_LOG)],
                                  capture_output=True, text=True).stdout
-            if "Application startup complete" in tail or "Uvicorn running" in tail:
+            # worker 级崩溃（cutlass/其他 NVIDIA-only import）
+            if "ModuleNotFoundError" in full or "WorkerProc hit an exception" in full \
+                    or "Worker failed with error" in full:
+                err = [l for l in full.splitlines()
+                       if "Error" in l or "ModuleNotFound" in l][-3:]
+                return {"phase": 3, "ok": False, "stage": "worker_crash",
+                        "errors": [e[:150] for e in err]}
+            if "Application startup complete" in full or "Uvicorn running" in full:
                 return {"phase": 3, "ok": True, "stage": "api_ready"}
-            if "Traceback" in tail or "Engine core initialization failed" in tail:
-                return {"phase": 3, "ok": False, "stage": "failed",
-                        "tail": tail[-300:]}
-            if "Loading safetensors" in tail:
+            if "Engine core initialization failed" in full:
+                return {"phase": 3, "ok": False, "stage": "engine_failed"}
+            if "Loading safetensors" in full:
                 stage = "weights_loading"
-            elif "warmup" in tail.lower() or "Warmed" in tail:
+            elif "warmup" in full.lower() or "Warmed" in full:
                 stage = "warmup"
         time.sleep(15)
     return {"phase": 3, "ok": False, "stage": "timeout", "last": stage}

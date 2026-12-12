@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 143, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 106, in main
+    "order_inv": order_invariance(W2, H, eids, E, M, 1024, 512, 11, ref_down_swiglu_h),
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 80, in order_invariance
+    Y1 = ref(W, X, expert_ids, E, M, N, K, silu)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 47, in ref_down_swiglu_h
+    Y[e] = np.einsum("mk,nk->mn", gu, wf[expert_ids[e]])
+IndexError: index 62 is out of bounds for axis 0 with size 8

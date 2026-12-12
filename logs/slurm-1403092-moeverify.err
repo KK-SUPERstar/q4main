@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 146, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 105, in main
+    "quant_floor": quant_floor_indirect(W2, H, eids, E, M, 512, 512),
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 57, in quant_floor_indirect
+    wf = W.reshape(W.shape[0], N, K).astype(np.float64)
+ValueError: cannot reshape array of size 67108864 into shape (128,512,512)
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 146, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 105, in main
+    "quant_floor": quant_floor_indirect(W2, H, eids, E, M, 512, 512),
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 57, in quant_floor_indirect
+    wf = W.reshape(W.shape[0], N, K).astype(np.float64)
+ValueError: cannot reshape array of size 67108864 into shape (128,512,512)

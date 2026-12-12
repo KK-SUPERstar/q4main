@@ -33,7 +33,7 @@
    6,
    4
   ],
-  "out_norm": 4.098497569571665e-08
+  "out_norm": 4.0984975695716654e-08
  },
  {
   "stage": "ple",
@@ -139,7 +139,7 @@
  },
  {
   "stage": "gdn_L0",
-  "state_norm": 6.5828908544295e-05,
+  "state_norm": 6.582890854429501e-05,
   "kv_written": true
  },
  {
@@ -199,7 +199,7 @@
  },
  {
   "stage": "gdn_L0",
-  "state_norm": 7.888422633579092e-05,
+  "state_norm": 7.88842263357909e-05,
   "kv_written": true
  },
  {
@@ -379,7 +379,7 @@
  },
  {
   "stage": "gdn_L0",
-  "state_norm": 0.00013944004283166555,
+  "state_norm": 0.00013944004283166558,
   "kv_written": true
  },
  {
@@ -559,7 +559,7 @@
  },
  {
   "stage": "gdn_L0",
-  "state_norm": 0.00020974697865580399,
+  "state_norm": 0.00020974697865580393,
   "kv_written": true
  },
  {
@@ -675,7 +675,7 @@
  },
  {
   "stage": "gdn_L0",
-  "state_norm": 0.00021634834202451786,
+  "state_norm": 0.0002163483420245179,
   "kv_written": true
  },
  {

@@ -1,0 +1,46 @@
+{
+  "probes": [
+    {
+      "module": "vllm._C",
+      "status": "FAIL",
+      "kind": "OTHER",
+      "error": "ModuleNotFoundError: No module named 'vllm'"
+    },
+    {
+      "module": "vllm._C_stable_libtorch",
+      "status": "FAIL",
+      "kind": "OTHER",
+      "error": "ModuleNotFoundError: No module named 'vllm'"
+    },
+    {
+      "module": "vllm._rocm_C",
+      "status": "FAIL",
+      "kind": "OTHER",
+      "error": "ModuleNotFoundError: No module named 'vllm'"
+    },
+    {
+      "module": "amdsmi",
+      "status": "FAIL",
+      "kind": "OTHER",
+      "error": "ModuleNotFoundError: No module named 'amdsmi'"
+    },
+    {
+      "module": "vllm_fl._C",
+      "status": "FAIL",
+      "kind": "OTHER",
+      "error": "ModuleNotFoundError: No module named 'vllm_fl'"
+    }
+  ],
+  "silent_swallow": [
+    {
+      "file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm_fl/__init__.py",
+      "line": 172,
+      "why": "debug-level swallow"
+    },
+    {
+      "file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm_fl/__init__.py",
+      "line": 174,
+      "why": "debug-level swallow"
+    }
+  ]
+}

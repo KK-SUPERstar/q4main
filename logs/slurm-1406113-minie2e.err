@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 272, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 228, in main
+    results[name] = run_e2e(name, {})
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 190, in run_e2e
+    logits = model.forward(ids, decode=False, trace=trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 167, in forward
+    h = self.moe(h, li, trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 117, in moe
+    logits = x[-1] @ router.T                  # [E]
+ValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)

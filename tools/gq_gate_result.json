@@ -1,12 +1,12 @@
 {
- "git_sha": "d7f20199ca7878cf103c1e2dca3bee5f09115628",
+ "git_sha": "2c9ceff1e1a34679a1e0cf785cbd63c23165d12e",
  "results": {
-  "GQ15_e2e_api": [
+  "GQ19_install_state": [
    {
-    "script": "acceptance/math/device_backend.py",
+    "script": "acceptance/math/gq19_install_state.py",
     "ok": true,
     "rc": 0,
-    "sha": "d2ea7362c76cae32"
+    "sha": "0c045ed7aaeb5aa3"
    }
   ]
  },

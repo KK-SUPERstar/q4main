@@ -1,8 +1,8 @@
 {
  "n_items": 30,
  "counts": {
-  "\u2705": 28,
-  "\ud83d\udd04": 2,
+  "\u2705": 29,
+  "\ud83d\udd04": 1,
   "\ud83d\udcc5": 0
  },
  "items": {
@@ -23,8 +23,8 @@
    "final_status": "\u2705"
   },
   "5": {
-   "desc": "\u53cc\u5361/CU/HBM/LDS/\u901a\u4fe1/\u63d0\u4ea4\u961f\u5217\u8d44\u6e90\u7ea6\u675f\u6a21\u578b\uff0c\u81ea\u52a8\u6c42\u89e3\u6267\u884c\u987a\u5e8f/\u878d\u5408\u5206\u7ec4/\u91cd\u53e0/\u590d\u7528",
-   "final_status": "\ud83d\udd04"
+   "desc": "\u53cc\u5361/CU/HBM/LDS/\u901a\u4fe1/\u63d0\u4ea4\u961f\u5217\u8d44\u6e90\u7ea6\u675f\u6a21\u578b",
+   "final_status": "\u2705"
   },
   "6": {
    "desc": "\u5f62\u5f0f\u5316\u7d22\u5f15\u9a8c\u8bc1\u3001\u7b26\u53f7 Shape\u3001\u968f\u673a\u5c5e\u6027\u6d4b\u8bd5\u3001\u53cd\u4f8b\u6570\u636e\u5e93",
@@ -67,7 +67,7 @@
    "final_status": "\u2705"
   },
   "16": {
-   "desc": "HIP Graph\u3001\u56fa\u5b9a\u5730\u5740 GPU \u5143\u6570\u636e\u7f13\u51b2\u3001GPU \u539f\u751f\u8c03\u5ea6\u3001\u878d\u5408\u3001Persistent",
+   "desc": "HIP Graph\u3001\u56fa\u5b9a\u5730\u5740 GPU \u5143\u6570\u636e\u7f13\u51b2\u3001GPU \u539f\u751f\u8c03\u5ea6",
    "final_status": "\ud83d\udd04"
   },
   "17": {

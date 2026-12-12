@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 49, in <module>
+    r = prove_case(rows)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 25, in prove_case
+    s.add(0 <= e, e < E, 0 <= m, m < M)
+NameError: name 'e' is not defined. Did you mean: 'E'?

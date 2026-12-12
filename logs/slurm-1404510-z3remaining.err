@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_remaining_kernels_proof.py", line 81, in <module>
+    out = {"gemv_nt": prove_gemv_nt(), "hc_gemv": prove_hc_gemv()}
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_remaining_kernels_proof.py", line 46, in prove_gemv_nt
+    s.pop(); s.pop(); s.pop(); s.pop()
+  File "/public/home/ac9nhstknb/q4main/vendor/pylibs/z3/z3.py", line 7163, in pop
+    Z3_solver_pop(self.ctx.ref(), self.solver, num)
+  File "/public/home/ac9nhstknb/q4main/vendor/pylibs/z3/z3core.py", line 4192, in Z3_solver_pop
+    _elems.Check(a0)
+  File "/public/home/ac9nhstknb/q4main/vendor/pylibs/z3/z3core.py", line 1583, in Check
+    raise self.Exception(self.get_error_message(ctx, err))
+z3.z3types.Z3Exception: b'index out of bounds'

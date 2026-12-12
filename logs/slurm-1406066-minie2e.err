@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 270, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 226, in main
+    results[name] = run_e2e(name, {})
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 188, in run_e2e
+    logits = model.forward(ids, decode=False, trace=trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 157, in forward
+    h = self.gdn(h, li, slot, trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 93, in gdn
+    self.kv[li][b, off] = bf16(k[:dh])[:dh]
+IndexError: index 8 is out of bounds for axis 1 with size 4
