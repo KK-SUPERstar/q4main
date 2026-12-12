@@ -42,6 +42,13 @@ from .ops.hc import (
     hc_gate_mix,
     hc_silu,
 )
+from .ops.hc_guard import (
+    FUSED as _HC_FUSED,
+    REF as _HC_REF,
+    REJECT as _HC_REJECT,
+    gate_mix_plan as _hc_gate_mix_plan,
+)
+
 try:
     from .ops.hc_fused import hc_decode_fused
     _HC_IMPORT_ERR = None
@@ -49,7 +56,59 @@ except Exception as _e:  # 加载失败时禁用融合路径，并记录真实�
     hc_decode_fused = None
     _HC_IMPORT_ERR = "%s: %s" % (type(_e).__name__, _e)
 
-_HC_TRACE = {"calls": 0, "fused_ok": 0, "fused_none": 0, "module_none": 0}
+_HC_TRACE = {
+    "calls": 0,
+    "fused_ok": 0,
+    "fused_none": 0,
+    "module_none": 0,
+    "gate_mix_ref": 0,
+    "gate_mix_reject": 0,
+}
+
+
+def _hc_gate_mix_ref(x: torch.Tensor, gate: torch.Tensor, hc_count: int) -> torch.Tensor:
+    """PyTorch 参考实现（数学等价，供形状不满足 kernel 前提时回退）。
+
+    block_input[n, j] = (1/HC) * Σ_s σ(gate[n, s*HC_DIM+j]) * x[n, s*HC_DIM+j]
+
+    x 列宽为 HC_DIM 时按 HC 份复制（对应 model.forward 的
+    ``hidden_states.repeat(1, hc_count)`` 语义）；为 HC*HC_DIM 时直接使用。
+    """
+    n, dim = gate.shape
+    hc_dim = dim // hc_count
+    xc = x.contiguous()
+    if xc.shape[1] == hc_dim:
+        xc = xc.repeat(1, hc_count)
+    g = gate.to(torch.float32).view(n, hc_count, hc_dim)
+    xx = xc.to(torch.float32).view(n, hc_count, hc_dim)
+    out = (torch.sigmoid(g) * xx).mean(dim=1)
+    return out.to(gate.dtype)
+
+
+def _hc_gate_mix_guarded(x: torch.Tensor, gate: torch.Tensor, hc_count: int) -> torch.Tensor:
+    """形状守卫：只有完全满足 kernel 前提才启动融合核，否则 PyTorch 回退。
+
+    r8 VMFault 的直接原因是 ``[M, HC_DIM]`` 的 x 被当作 ``[M, HC*HC_DIM]``
+    送入 ``_hc_gate_mix_kernel``，索引越过行尾。此处按 stride/列宽显式判定，
+    禁止"看起来能跑"就把窄张量交给 kernel。
+    """
+    plan = _hc_gate_mix_plan(
+        (x.shape[0], x.shape[1]) if x.dim() == 2 else (0,),
+        int(x.stride(1)) if x.dim() == 2 else 0,
+        (gate.shape[0], gate.shape[1]) if gate.dim() == 2 else (0,),
+        int(gate.stride(1)) if gate.dim() == 2 else 0,
+        hc_count,
+    )
+    if plan == _HC_FUSED:
+        return hc_gate_mix(x, gate, hc_count)
+    if plan == _HC_REF:
+        _HC_TRACE["gate_mix_ref"] += 1
+        return _hc_gate_mix_ref(x, gate, hc_count)
+    _HC_TRACE["gate_mix_reject"] += 1
+    raise RuntimeError(
+        "hc_gate_mix 不支持 x=%s gate=%s hc=%d"
+        % (tuple(x.shape), tuple(gate.shape), hc_count)
+    )
 
 
 def _hc_trace_flush():
@@ -210,7 +269,7 @@ class GatedResidual(nn.Module):
 
         lora = hc_silu(lora, self.hc_count)
         gate = self.input_mix_weight_up(lora)  # [M, D]
-        block_input = hc_gate_mix(xn, gate, self.hc_count)
+        block_input = _hc_gate_mix_guarded(xn, gate, self.hc_count)
 
         _hc_trace_flush()
         return hidden_states, block_input, injection
@@ -261,7 +320,7 @@ class GatedResidual(nn.Module):
 
         lora = hc_silu(lora, self.hc_count)
         gate = self.input_mix_weight_up(lora)  # [M, D]
-        block_input = hc_gate_mix(xn, gate, self.hc_count)
+        block_input = _hc_gate_mix_guarded(xn, gate, self.hc_count)
 
         _hc_trace_flush()
         return hidden_states, block_input, injection
