@@ -36,3 +36,4 @@ acceptance/perfsim/*.db-wal
 
 # 第九段：离线数学工具链运行时（wheel 入库，安装产物不入库）
 vendor/pylibs/
+tools/gq_gate_result.json
