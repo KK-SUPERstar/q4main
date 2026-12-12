@@ -62,8 +62,13 @@ def _hc_trace_flush():
     try:
         rec = dict(_HC_TRACE)
         rec["status"] = hc_status()
-        with open("/tmp/q4_hc_trace_%s.json" % _os.getpid(), "w") as _f:
-            _f.write(_json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+        for _d in ("/tmp/q4_hc_trace_%s.json" % _os.getpid(),
+                   "/public/home/ac9nhstknb/qwen4_vllm/q4_hc_trace_%s.json" % _os.getpid()):
+            try:
+                with open(_d, "w") as _f:
+                    _f.write(_json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+            except Exception:
+                pass
     except Exception:
         pass
 
