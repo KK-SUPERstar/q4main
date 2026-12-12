@@ -25,6 +25,14 @@ import os
 
 import torch
 
+
+def _lr_note(name, reason):
+    try:
+        _libresolve.note_fail(name, reason)
+    except Exception:
+        pass
+
+
 _LIB = None
 _TP_CACHE = {}
 
@@ -91,15 +99,19 @@ def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
     use_combine=True 时 N = lora_rank + hc(+pad)；False 时 N = lora_rank。
     失败/不适用返回 None。"""
     if not _enabled() or xn.dtype != torch.bfloat16 or xn.dim() != 2:
+        _lr_note("libq4hc_gemv.so", "guard_down_pre:enabled=%s,dtype=%s,dim=%s" % (_enabled(), xn.dtype, xn.dim()))
         return None
     M, K = xn.shape
     N = w_down.shape[0]
     if not xn.is_cuda or M > 16 or K != w_down.shape[1]:
+        _lr_note("libq4hc_gemv.so", "guard_down_shape:is_cuda=%s,M=%s,K=%s,W1=%s" % (xn.is_cuda, M, K, w_down.shape[1]))
         return None
     if use_combine:
         if N < lora_rank + hc:
+            _lr_note("libq4hc_gemv.so", "guard_down_n:N=%s,need>=%s" % (N, lora_rank + hc))
             return None
     elif N != lora_rank:
+        _lr_note("libq4hc_gemv.so", "guard_down_n:N=%s,lora_rank=%s" % (N, lora_rank))
         return None
     lib = _load()
     if lib is None:
@@ -107,6 +119,7 @@ def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
     out = torch.empty((M, N), dtype=torch.bfloat16, device=xn.device)
     st = _stream(xn)
     if st is None:
+        _lr_note("libq4hc_gemv.so", "no_stream")
         return None
     rc = lib.q4_hc_gemv_down_silu(
         ctypes.c_void_p(xn.data_ptr()),
@@ -115,6 +128,7 @@ def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
         M, K, N, st,
     )
     if rc != 0:
+        _lr_note("libq4hc_gemv.so", "kernel_rc=%s" % rc)
         return None
     return out
 
@@ -122,12 +136,15 @@ def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
 def hc_up_gate_mix(lora, w_up, xn, hc):
     """[M,256]x[256,2048] -> σ 加权 xn -> [M,512]（up+sigmoid+gate_mix 三合一）。"""
     if not _enabled() or lora.dtype != torch.bfloat16 or lora.dim() != 2:
+        _lr_note("libq4hc_gemv.so", "guard_up_pre:enabled=%s,dtype=%s,dim=%s" % (_enabled(), lora.dtype, lora.dim()))
         return None
     M, K = lora.shape
     if not lora.is_cuda or M > 16 or K != 256 or w_up.shape[0] != K:
+        _lr_note("libq4hc_gemv.so", "guard_up_shape:is_cuda=%s,M=%s,K=%s,W0=%s" % (lora.is_cuda, M, K, w_up.shape[0]))
         return None
     hd = w_up.shape[1] // hc
     if hc != 4 or hd != 512:
+        _lr_note("libq4hc_gemv.so", "guard_up_hc:hc=%s,hd=%s" % (hc, hd))
         return None
     lib = _load()
     if lib is None:
@@ -144,6 +161,7 @@ def hc_up_gate_mix(lora, w_up, xn, hc):
         M, K, hc, hd, st,
     )
     if rc != 0:
+        _lr_note("libq4hc_gemv.so", "kernel_rc=%s" % rc)
         return None
     return out
 

@@ -44,8 +44,28 @@ from .ops.hc import (
 )
 try:
     from .ops.hc_fused import hc_decode_fused
-except Exception:  # .so 缺失/加载失败时融合路径静默禁用，回退原 Triton 路径
+    _HC_IMPORT_ERR = None
+except Exception as _e:  # 加载失败时禁用融合路径，并记录真实原因（禁静默）
     hc_decode_fused = None
+    _HC_IMPORT_ERR = "%s: %s" % (type(_e).__name__, _e)
+
+_HC_TRACE = {"calls": 0, "fused_ok": 0, "fused_none": 0, "module_none": 0}
+
+
+def hc_status():
+    import os as _os
+    try:
+        from .ops import _libresolve as _lr
+        lib_state = _lr.native_lib_resolution()
+    except Exception as _e:
+        lib_state = {"error": "%s: %s" % (type(_e).__name__, _e)}
+    return {
+        "fused_fn_available": hc_decode_fused is not None,
+        "import_error": _HC_IMPORT_ERR,
+        "env_Q4_HC_FUSED": _os.environ.get("Q4_HC_FUSED", "1"),
+        "trace": dict(_HC_TRACE),
+        "lib_state": lib_state,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -138,6 +158,7 @@ class GatedResidual(nn.Module):
             self.hc_count,
         )
 
+        _HC_TRACE["calls"] += 1
         if hc_decode_fused is not None:
             fused = hc_decode_fused(
                 xn,
@@ -149,8 +170,12 @@ class GatedResidual(nn.Module):
                 self.use_combine,
             )
             if fused is not None:
+                _HC_TRACE["fused_ok"] += 1
                 block_input, injection = fused
                 return hidden_states, block_input, injection
+            _HC_TRACE["fused_none"] += 1
+        else:
+            _HC_TRACE["module_none"] += 1
 
         if self.use_combine:
             # produce injection logits for combine
