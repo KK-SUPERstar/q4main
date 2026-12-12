@@ -135,8 +135,13 @@ def _install_env(monkeypatch):
         ns, name = qname.split("::")
         return (ns, name, dispatch_key) in reg.impls
 
+    def _has_any_kernel(qname):
+        ns, name = qname.split("::")
+        return any(k[0] == ns and k[1] == name for k in reg.impls)
+
     fake_torch._C = types.SimpleNamespace(
-        _dispatch_has_kernel_for_dispatch_key=_has_kernel
+        _dispatch_has_kernel_for_dispatch_key=_has_kernel,
+        _dispatch_has_kernel=_has_any_kernel,
     )
 
     for name in ("vllm", "vllm_fl", "vllm_fl.ops", "vllm_fl.ops._C_ops_schemas"):
@@ -176,17 +181,22 @@ def test_schema_dedup_per_op(monkeypatch):
 
 
 def test_impl_registered_when_schema_present_but_no_kernel(monkeypatch):
-    """2)+4) weak_ref_tensor 有 schema+impl 时，topk 仍注册实现。"""
+    """2)+4) weak_ref_tensor 有 schema+impl（任意 Key）时，topk 仍注册实现。"""
     mod, reg = _install_env(monkeypatch)
     reg.ensure_op("_C", "weak_ref_tensor")
     reg.schemas.add(("_C", "weak_ref_tensor", "default"))
     sentinel = object()
-    reg.impls[("_C", "weak_ref_tensor", "CompositeImplicitAutograd")] = sentinel
+    # 真实 vllm_fl._C 的 C++ 实现常落在 CompositeExplicitAutograd 而非 Implicit
+    reg.impls[("_C", "weak_ref_tensor", "CompositeExplicitAutograd")] = sentinel
 
     report = mod.register_op_schemas()
 
     assert report["impl"]["weak_ref_tensor"] == "skipped_impl_exists"
-    assert reg.impls[("_C", "weak_ref_tensor", "CompositeImplicitAutograd")] is sentinel
+    assert reg.impls[("_C", "weak_ref_tensor", "CompositeExplicitAutograd")] is sentinel
+    assert not any(
+        k == ("_C", "weak_ref_tensor", "CompositeImplicitAutograd")
+        for k in reg.impls
+    ), "占位实现不得覆盖已存在的真实实现"
     assert report["impl"]["top_k_per_row_decode"] == "registered"
     assert ("_C", "top_k_per_row_decode", "CUDA") in reg.impls
     assert report["impl"]["apply_repetition_penalties_"] == "registered"
