@@ -640,20 +640,19 @@ class Qwen4ExpForCausalLM(
         # Q4_HC_BOOT_CHECK: HC 融合路径是否真正可用（禁用/导入失败必须显式可见，禁静默）。
         try:
             _hc_st = hc_status()
-            logger.info("Q4_HC_BOOT_CHECK: %s", _hc_st)
+            print("[Q4_HC_BOOT_CHECK] %s" % _hc_st, flush=True)
             if not _hc_st.get("fused_fn_available"):
-                logger.warning("Q4_HC_BOOT_CHECK: fused path DISABLED (%s)", _hc_st.get("import_error"))
+                print("[Q4_HC_BOOT_CHECK] fused path DISABLED (%s)" % _hc_st.get("import_error"), flush=True)
         except Exception as _e:
-            logger.warning("Q4_HC_BOOT_CHECK failed: %s", _e)
+            print("[Q4_HC_BOOT_CHECK] failed: %s" % _e, flush=True)
 
         # 任何异常都不阻断启动，仅显式告警（Dispatcher 为计划/校验层，非运行时调度器）。
         try:
             from .ops.q4_decode_dispatcher import verify_plan as _q4_verify_plan
             _q4_plan = _q4_verify_plan()
-            if not _q4_plan.get("plan_ok", False):
-                logger.warning("Q4 dispatcher plan not ok: %s", _q4_plan)
+            print("[Q4_DISPATCHER_BOOT_CHECK] %s" % _q4_plan, flush=True)
         except Exception as _q4_disp_e:
-            logger.warning("Q4 dispatcher boot check skipped: %s", _q4_disp_e)
+            print("[Q4_DISPATCHER_BOOT_CHECK] failed: %s" % _q4_disp_e, flush=True)
 
     @staticmethod
     def get_model_state_cls():
