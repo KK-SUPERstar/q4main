@@ -3,10 +3,12 @@
 > 与本 v2 方案 §一 对应。状态：✅完成 / 🔄进行中 / 📅排期（P2/P3）。
 > 每条完成项必须有 commit 或文档证据；"进行中"项不得宣称完成。
 
+> 统计口径（2026-12-12 修正）：状态只认**主表 30 行**（`| 1 |`…`| 30 |`）。其后的"接管轮整改更新""第二轮"等表是**证据追加**，同编号不重复计数；历史 grep 统计（✅32/🔄10/📅6=48 行）即因重复计数而虚高。
+
 | # | 整改要求 | 状态 | 证据 |
 | --- | --- | --- | --- |
-| 1 | R01 DAG 建模粒度重审计（算子内部依赖/专家并行/预取/双 Rank/提交与通信资源），禁止把串行图推导为无并行空间 | 🔄 | v2 §2.1/§3.1，分层 DAG 排 P2 |
-| 2 | R02 逐层逐算子 Roofline（FLOPs/算术强度/HBM/LDS/上下界/资源） | 🔄 | v2 §3.2 排 P2 |
+| 1 | R01 DAG 建模粒度重审计（算子内部依赖/专家并行/预取/双 Rank/提交与通信资源），禁止把串行图推导为无并行空间 | ✅ | `18e3664` 分层 DAG（L1 361 节点/最长链 83.4%、L2 top-8、L3 双 Rank 1522 节点+80 AllReduce）；细节见 2026-12-11 表 |
+| 2 | R02 逐层逐算子 Roofline（FLOPs/算术强度/HBM/LDS/上下界/资源） | ✅ | `bc4af22` 8 算子类全覆盖；每卡读取闭合 3.302 GB；全 memory-bound；细节见 2026-12-11 表 |
 | 3 | 优先补齐 OR-Tools CP-SAT/Z3/SimPy/SALib 离线 wheel，不因离线永久降级 | ✅ | commit `19192f8`；`vendor/wheels/SHA256SUMS` 17 包；`tools/activate_q4math.sh`；冒烟全 PASS |
 | 4 | 自研列表调度/64 点穷举/简化 DES 仅作基线，不称等价求解器 | ✅ | v2 §3.3 定位声明 |
 | 5 | 双卡/CU/HBM/LDS/通信/提交队列资源约束模型，自动求解执行顺序/融合分组/重叠/复用 | 🔄 | `res_opt.json`（静态）；CP-SAT S1 融合分组 OPTIMAL=748、S2 双 Rank 重叠 OPTIMAL、mem_reuse OPTIMAL（`a1744ec`）；CU 队列/提交资源建模续 P2 |
@@ -19,7 +21,7 @@
 | 12 | 6/3/1 发射方案完整延迟预算闭合 | ✅ | `launch_closure.json`：1218=4.872ms / 248=0.992 / 128=0.512 / 48=0.192 |
 | 13 | BF16 判据统一 2⁻⁸、近零绝对误差、GDN 长序列、RMSNorm 归约非零风险 | ✅ | `docs/BF16_ACCEPTANCE.md`；down_premult 旧口径作废待重测 |
 | 14 | Sobol 参数范围依据/总效应/交互/不确定性；不以 4 变量排序永久排除方向 | ✅ | `sobol_arch.json`：9 参数 20480 行、S1/ST/置信区间；范围依据即脚本 problem 定义（`a1744ec`） |
-| 15 | Decode Dispatcher/静态执行计划/回退路径/正式 ModelRunner 接线 | 📅 | v2 §4，P2 #3 |
+| 15 | Decode Dispatcher/静态执行计划/回退路径/正式 ModelRunner 接线 | ✅ | `a88fd80`+`d58d329`+`11b4b9b` 静态计划；2026-12-12 `Q4_DISPATCHER_BOOT_CHECK` 在 `amd/model.py` 启动即 `verify_plan()`（死代码归零），`tests/install/test_dispatcher_real_call.py` 3 例真实调用 |
 | 16 | HIP Graph、固定地址 GPU 元数据缓冲、GPU 原生调度、融合、Persistent | 🔄 | Graph v3（DeviceParamBuffer）设计就绪；接线 P2 |
 | 17 | GDN A/B/C 继续；MoE 持久化与 GPU 工作队列可行性研究不提前排除 | 🔄 | A/B/C 内核已交付；可行性研究排 P2 #7 |
 | 18 | BF16 MoE GEMM/Decode GEMV/QSA/PLE/Engram/GPU Sampling 研究或实现；淘汰留据 | 🔄 | MoE/GEMV 交付；QSA/PLE/Engram/Sampling 排 P2 #8，淘汰依据入 LEDGER |

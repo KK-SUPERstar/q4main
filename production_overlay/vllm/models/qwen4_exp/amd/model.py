@@ -74,7 +74,7 @@ from vllm.tokenizers.registry import cached_tokenizer_from_config
 from vllm.v1.attention.backends.registry import MambaAttentionBackendEnum
 from vllm.v1.kv_cache_interface import MambaSpec
 
-from .hyperconnection import GatedResidual, HyperConnectionConfig
+from .hyperconnection import GatedResidual, HyperConnectionConfig, hc_status
 from .low_latency_gemm import enable_qwen4_exp_low_latency_gemm
 from .ple_layer import Qwen4ExpPLELayer
 from .qsa import Qwen4ExpQSAAttention
@@ -633,6 +633,15 @@ class Qwen4ExpForCausalLM(
         self.set_moe_parameters(self.model.layers)
         enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype)
         # Q4_DISPATCHER_BOOT_CHECK: 启动即校验发射计划（R01 DAG 转化产物的生产消费点）。
+        # Q4_HC_BOOT_CHECK: HC 融合路径是否真正可用（禁用/导入失败必须显式可见，禁静默）。
+        try:
+            _hc_st = hc_status()
+            logger.info("Q4_HC_BOOT_CHECK: %s", _hc_st)
+            if not _hc_st.get("fused_fn_available"):
+                logger.warning("Q4_HC_BOOT_CHECK: fused path DISABLED (%s)", _hc_st.get("import_error"))
+        except Exception as _e:
+            logger.warning("Q4_HC_BOOT_CHECK failed: %s", _e)
+
         # 任何异常都不阻断启动，仅显式告警（Dispatcher 为计划/校验层，非运行时调度器）。
         try:
             from .ops.q4_decode_dispatcher import verify_plan as _q4_verify_plan
