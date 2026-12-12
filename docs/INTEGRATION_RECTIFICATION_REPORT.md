@@ -31,7 +31,7 @@
 | 冻结运行库 | 只有 ABI_FREEZE 文档口径，`libglog.so.1` 被当作"别名问题" | **真实补齐**：glog 0.6.0 源码构建（SONAME 由上游写入）+ msgpack-c；容器内 7/7 模块导入成功，对照组精确复现 `libglog.so.1` 缺失 |
 | 伪造 SONAME | 删除 `libs/alias` 但门禁仍按"出现同名文件即失败"判定 | 语义化：**同名文件解析出的实体必须自证 SONAME**；跨包改名桩才判 FAIL |
 | 自研库安装态 | `site-packages` 内 **0 个** `.so`，运行时从研发仓库取 | `install_overlay` 同时安装 **8 个 `.so`** + MANIFEST 哈希；`_libresolve` 令 INSTALLED 优先，来源可取证 |
-| 启动 ABI 预检 | 无 | `abi_preflight.py` A1–A4 强制前置，失败 `exit 3`（禁止静默回退） |
+| 启动 ABI 预检 | 无 | `abi_preflight.py` A1–A4 强制前置，失败 `exit 3`；容器内 `start_hygon.sh --check` 实测 **START_CHECK_OK**（Slurm 1408284） |
 | 算子盘点 | 5 行（仅热点） | **13 条台账**：4 ACTIVE 内核 + 4 Python 生产模块 + 1 UNWIRED + 3 SUPERSEDED + 1 ARCH_LEGACY |
 | 门禁复盘 | 无逐缺陷归因 | `docs/GATE_RETRO_30.md`：7 类缺陷 → 遗漏层 → 永久回归逐一对应 |
 
@@ -63,11 +63,11 @@
 
 ## 四、缺陷回归测试结果（GQ19 安装态层）
 
-`tools/gq_gate.py --layer install` → `all_pass: true`；`tests/install` **30/30 全绿**：
+`tools/gq_gate.py --layer install` → `all_pass: true`；`tests/install` **31/31 全绿**：
 
 - `test_abi_preflight.py`（4 例）：冻结件哈希、glog 必须是真实库、release 目录禁软链、安装态 `.so` 哈希一致
 - `test_libresolve.py`（3 例）：ENV→INSTALLED→REPO 顺序、无 env 时 INSTALLED 优先、来源/失败可取证
-- `test_monolithic.py`（7 例）：monolithic 守卫接受/多 token 拒绝/无核拒绝/权重缺失拒绝、routing 子集 topk+softmax 等价、快路径 vs fp32 参考 ≤5e-3、共享专家恒参与（末行语义）
+- `test_monolithic.py`（8 例）：monolithic 守卫接受/多 token 拒绝/无核拒绝/权重缺失拒绝、routing 子集 topk+softmax 等价、快路径 vs fp32 参考 ≤5e-3、共享专家恒参与（末行语义）
 
 - `test_moe_shared_math.py`（6 例）：内核等价 vs fp32 参考 ≤2.5e-3、h 舍入是唯一差异来源、routed+shared 组合等价、TP2 行并行归约等价、守卫显式拒绝、回退必须记录 last_reason
 - `test_dispatcher_real_call.py`（3 例）：**真实调用** `static_plan()/verify_plan()`（非 Mock），census 算术自洽、DISPATCH_TABLE 完整

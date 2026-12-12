@@ -42,7 +42,22 @@ Q4_CHECK_ONLY=0
 # msgpack：libs/msgpack（DTK librocblas 的 DT_NEEDED，集群侧未随 DTK 提供时启用）
 Q4_ABI_DIRS="$REPO_DIR/libs/glog1/lib64:$REPO_DIR/libs/gcc13:$REPO_DIR/libs/msgpack/lib"
 Q4_TORCH_DIRS="$Q4_PY_SP/torch/lib:$Q4_PY_SP/torch.libs"
-export LD_LIBRARY_PATH="$Q4_ABI_DIRS:$Q4_TORCH_DIRS:$LD_LIBRARY_PATH"
+
+# DTK 库目录（等价 /opt/dtk/env.sh）：缺 libomp/rocm_smi/hip* 时 _C 无法解析
+Q4_DTK="${Q4_DTK:-}"
+if [ -z "$Q4_DTK" ]; then
+  for c in /opt/dtk /public/software/compiler/dtk-26.04; do
+    [ -d "$c" ] && Q4_DTK="$c" && break
+  done
+fi
+Q4_DTK_DIRS=""
+if [ -n "$Q4_DTK" ]; then
+  for sub in .hyhal/rocm_smi/lib lib lib64 .hyhal/lib .hyhal/lib64 hip/lib dcc/lib llvm/lib opencl/lib dushmem/lib hsa/lib; do
+    [ -d "$Q4_DTK/$sub" ] && Q4_DTK_DIRS="$Q4_DTK_DIRS:$Q4_DTK/$sub"
+  done
+  Q4_DTK_DIRS="${Q4_DTK_DIRS#:}"
+fi
+export LD_LIBRARY_PATH="$Q4_ABI_DIRS:$Q4_TORCH_DIRS${Q4_DTK_DIRS:+:$Q4_DTK_DIRS}:$LD_LIBRARY_PATH"
 
 # 启动前强制 ABI 预检：任何 not found / 缺失安装态库都直接中止（正式验收禁止静默回退）
 "$Q4_PY" "$REPO_DIR/tools/audit/abi_preflight.py" --repo "$REPO_DIR" --installed "$Q4_PY_SP" || {

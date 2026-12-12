@@ -18,7 +18,7 @@ triton / xgrammar / llguidance / torch / vllm / vllm_fl / vllm_fl._C **7/7 OK**�
 | sandbox | `q4sandbox`（已解包，复用） | 存在 | ABI_FREEZE 原口径 |
 | libstdc++ | `libs/gcc13/libstdc++.so.6.0.32` | sha256 `6f727fd9…9861`（与冻结清单一致） | 冻结件 |
 | **libglog.so.1** | `libs/glog1/lib64/libglog.so.1` | SONAME = `libglog.so.1`；GLIBCXX ≤ 3.4.21；GLIBC ≤ 2.14 | **glog v0.6.0 源码构建**（tar sha256 `8a83bf98…bad6`，Slurm 1408024，gcc 8.5） |
-| **libmsgpackc.so.2** | `vendor/src/msgpack/lib/libmsgpackc.so.2` | SONAME = `libmsgpackc.so.2` | msgpack-c 3.3.0 conda-forge 包解包（pkg sha256 `6f0b78bd…2801`） |
+| **libmsgpackc.so.2** | `libs/msgpack/lib/libmsgpackc.so.2` | SONAME = `libmsgpackc.so.2` | msgpack-c 3.3.0 conda-forge 包解包（pkg sha256 `6f0b78bd…2801`） |
 | DTK | `/public/software/compiler/dtk-26.04` | env.sh 库目录 11 个 | 冻结 DTK 口径 |
 
 `libglog.so.1` 是**上游构建系统产出的真实库**，soname 由 CMake 写入，不是改名的软链。
@@ -33,7 +33,7 @@ triton / xgrammar / llguidance / torch / vllm / vllm_fl / vllm_fl._C **7/7 OK**�
 | `libstdc++.so.6` | `libs/gcc13/libstdc++.so.6` → GLIBCXX 3.4.32 | OK |
 | `libgalaxyhip.so.5` / `libMIOpen.so.1` / `libhipblas.so.2` / `librccl.so.1` / `librocblas.so.4` … | `<DTK>/lib` 等 11 个子目录 | OK |
 | `librocm_smi64.so.2` | `<DTK>/.hyhal/rocm_smi/lib` | OK（env.sh 提供） |
-| `libmsgpackc.so.2`（由 `librocblas.so.4` 引入） | `vendor/src/msgpack/lib` | OK（新，集群 DTK 未随带） |
+| `libmsgpackc.so.2`（由 `librocblas.so.4` 引入） | `libs/msgpack/lib` | OK（新，集群 DTK 未随带） |
 
 关键事实：`_C` 对 glog **没有任何未定义符号需求**（`readelf --dyn-syms` 中 0 个 google 符号），
 `libglog.so.1` 纯粹是 `DT_NEEDED` 的 soname 解析要求——这也是为什么早期"指向 torch 旧 glog 的别名"能骗过加载器，
@@ -50,7 +50,7 @@ triton / xgrammar / llguidance / torch / vllm / vllm_fl / vllm_fl._C **7/7 OK**�
 `ops/launch/start_hygon.sh` 现在按固定顺序构造 `LD_LIBRARY_PATH`，并在 `exec` 前强制运行
 `tools/audit/abi_preflight.py`：
 
-1. `libs/glog1/lib64` → 2. `libs/gcc13` → 3. `vendor/src/msgpack/lib` →
+1. `libs/glog1/lib64` → 2. `libs/gcc13` → 3. `libs/msgpack/lib` →
 4. `<sp>/torch/lib`、`<sp>/torch.libs` → 5. DTK 11 个子库目录
 
 预检 A1（冻结件哈希/SONAME）、A2（`ldd` 无 `not found`）、A3（禁止同名软链）、A4（安装态 `.so` 哈希）
