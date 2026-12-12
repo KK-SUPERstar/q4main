@@ -1,117 +1,85 @@
-"""Explicit phase machine for the q4 service lifecycle.
+"""q4runtime.state — Qwen4 Runtime Hot Switching 状态面。
 
-The old flow was `launch -> wait -> hang -> pkill -> relaunch`: no phase
-boundary, no deadline, no evidence. Every phase here is named, timed and
-recorded, so a stall is attributable to one phase instead of "it hung".
+设计（用户技术路线）：
+- 复用 Dispatcher 现有 switch_enabled()/stats 机制，不重造调度
+- 控制面：本地控制文件（原子写：tmp+rename），TP2 双 Rank 共享文件系统
+  在请求边界自然对齐（两 Rank 同一文件，同步读）
+- 运行时读取：switch_enabled() 每次调用 stat 控制文件（cheap），
+  mtime 变化才重载——零侵入热切换
+- Graph 变更：graph_epoch 计数器+1，Graph 路径按需重新捕获
+- 权重常驻：仅状态切换，不重启 Worker/不重载权重
+
+控制文件 schema（JSON，原子写）：
+{
+  "switches": {"hc_mix": true, "moe_up_gate": true, ...},
+  "timing": {"hc": false, "moe": false},
+  "graph_epoch": 0,
+  "version": 1
+}
 """
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from enum import Enum
-from typing import Callable, Dict, FrozenSet, List, Optional
+import json
+import os
+import threading
+
+_DEFAULT_CTRL = os.environ.get(
+    "Q4_RUNTIME_CTRL",
+    "/public/home/ac9nhstknb/q4tmp/q4ctl.state",
+)
+
+_LOCK = threading.Lock()
+_CACHE = {"mtime": -1.0, "data": None}
 
 
-class Phase(str, Enum):
-    INIT = "init"
-    ENV_CHECK = "env_check"
-    HW_CHECK = "hw_check"
-    STARTING = "starting"
-    WORKER_INIT = "worker_init"
-    READY = "ready"
-    SERVING = "serving"
-    STOPPING = "stopping"
-    STOPPED = "stopped"
-    FAILED = "failed"
+def ctrl_path() -> str:
+    return os.environ.get("Q4_RUNTIME_CTRL", _DEFAULT_CTRL)
 
 
-# Seconds. None means no deadline for that phase.
-DEFAULT_TIMEOUTS: Dict[Phase, Optional[float]] = {
-    Phase.ENV_CHECK: 60.0,
-    Phase.HW_CHECK: 90.0,
-    Phase.STARTING: 180.0,
-    Phase.WORKER_INIT: 900.0,   # weight load dominates; bounded anyway
-    Phase.READY: 120.0,
-    Phase.STOPPING: 120.0,
-}
+def _read() -> dict:
+    """读取控制文件（mtime 缓存——stat 廉价，未变不重载）。"""
+    p = ctrl_path()
+    try:
+        mtime = os.path.getmtime(p)
+    except OSError:
+        return {"switches": {}, "timing": {}, "graph_epoch": 0, "version": 1}
+    with _LOCK:
+        if _CACHE["data"] is not None and _CACHE["mtime"] == mtime:
+            return _CACHE["data"]
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return {"switches": {}, "timing": {}, "graph_epoch": 0, "version": 1}
+    with _LOCK:
+        _CACHE["mtime"] = mtime
+        _CACHE["data"] = data
+    return data
 
 
-ALLOWED: Dict[Phase, FrozenSet[Phase]] = {
-    Phase.INIT: frozenset({Phase.ENV_CHECK, Phase.FAILED}),
-    Phase.ENV_CHECK: frozenset({Phase.HW_CHECK, Phase.FAILED}),
-    Phase.HW_CHECK: frozenset({Phase.STARTING, Phase.FAILED}),
-    Phase.STARTING: frozenset({Phase.WORKER_INIT, Phase.FAILED}),
-    Phase.WORKER_INIT: frozenset({Phase.READY, Phase.FAILED}),
-    Phase.READY: frozenset({Phase.SERVING, Phase.STOPPING, Phase.FAILED}),
-    Phase.SERVING: frozenset({Phase.STOPPING, Phase.FAILED}),
-    Phase.STOPPING: frozenset({Phase.STOPPED, Phase.FAILED}),
-    Phase.STOPPED: frozenset(),
-    Phase.FAILED: frozenset({Phase.STOPPING}),
-}
+def get_switch(op: str):
+    """运行时开关：控制文件优先，env 回退（Q4_*_FUSED）。"""
+    data = _read()
+    sw = data.get("switches", {})
+    if op in sw:
+        return bool(sw[op])
+    # env 回退（保持现有行为）
+    env = os.environ.get("Q4_" + op.upper().replace("-", "_") + "_FUSED", "1")
+    return env not in ("0", "false", "False")
 
 
-class IllegalTransition(RuntimeError):
-    """Raised when a caller tries to skip a phase or leave a terminal one."""
+def get_timing(op: str) -> bool:
+    """计时开关（运行时）。"""
+    return bool(_read().get("timing", {}).get(op, False))
 
 
-@dataclass(frozen=True)
-class Transition:
-    frm: Phase
-    to: Phase
-    at: float
-    reason: str
+def get_graph_epoch() -> int:
+    return int(_read().get("graph_epoch", 0))
 
 
-@dataclass
-class StateMachine:
-    phase: Phase = Phase.INIT
-    timeouts: Dict[Phase, Optional[float]] = field(
-        default_factory=lambda: dict(DEFAULT_TIMEOUTS)
+def get_stats_path() -> str:
+    """stats 文件路径（q4ctl stats 读取）。"""
+    return os.environ.get(
+        "Q4_RUNTIME_STATS",
+        os.path.join(os.path.dirname(ctrl_path()), "q4ctl.stats"),
     )
-    history: List[Transition] = field(default_factory=list)
-    entered_at: float = field(default_factory=time.time)
-    _listeners: List[Callable[[Transition], None]] = field(
-        default_factory=list, repr=False
-    )
-
-    def on_transition(self, cb: Callable[[Transition], None]) -> None:
-        self._listeners.append(cb)
-
-    def can(self, to: Phase) -> bool:
-        return to in ALLOWED[self.phase]
-
-    def transition(self, to: Phase, reason: str = "") -> Transition:
-        if not self.can(to):
-            raise IllegalTransition(
-                f"{self.phase.value} -> {to.value} is not an allowed edge"
-            )
-        t = Transition(self.phase, to, time.time(), reason)
-        self.phase = to
-        self.entered_at = t.at
-        self.history.append(t)
-        for cb in list(self._listeners):
-            cb(t)
-        return t
-
-    def fail(self, reason: str) -> Transition:
-        return self.transition(Phase.FAILED, reason)
-
-    @property
-    def elapsed(self) -> float:
-        return time.time() - self.entered_at
-
-    def budget(self) -> Optional[float]:
-        return self.timeouts.get(self.phase)
-
-    def deadline_left(self) -> Optional[float]:
-        b = self.budget()
-        return None if b is None else b - self.elapsed
-
-    def expired(self) -> bool:
-        left = self.deadline_left()
-        return left is not None and left <= 0.0
-
-    def trail(self) -> str:
-        return " -> ".join(
-            [self.history[0].frm.value] + [t.to.value for t in self.history]
-        ) if self.history else self.phase.value
