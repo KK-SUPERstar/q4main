@@ -32,6 +32,18 @@
 | GPU 端 Sampling | 无 | 未做 |
 | 全模型静态执行计划 | 无（DAG 为分析模型，非执行计划） | 未做 |
 
+## 2026-12-12 第二轮（ABI 恢复 + 安装态整改）
+
+| 要求 | 当前实现 | 证据 | 状态 |
+| --- | --- | --- | --- |
+| 恢复 ABI_FREEZE 冻结运行库（禁伪造 SONAME） | glog v0.6.0 源码构建 `libs/glog1/lib64/libglog.so.1`（SONAME 由上游写入）；msgpack-c 3.3.0 补齐 `libmsgpackc.so.2` | Slurm 1408024 构建；1408176 容器内 7/7 导入 OK；抽掉 glog 对照组精确复现缺失 | CPU 已验证 |
+| 安装态自包含 | `install_overlay` 同时安装 15 个 `.py` + 8 个 `.so` 到 `amd/lib/`，MANIFEST 记哈希 | `--check` 23/23 SAME；`abi_preflight` A4 哈希一致 | CPU 已验证 |
+| 库解析唯一入口 | `amd/ops/_libresolve.py`（ENV→INSTALLED→REPO→CWD，来源可取证） | `tests/install/test_libresolve.py` 3 例 | CPU 已验证 |
+| 启动禁止静默回退 | `start_hygon.sh` 强制 `abi_preflight`（exit 3）+ 严格导入（exit 4）+ `--check` 模式 | Slurm 1408269 自检作业 | CPU 已验证 |
+| MoE 双路径接线 | `Q4_MOE_MONO_DISPATCH`（apply_monolithic）+ `Q4_MOE_SHARED_COMPAT`（forward_native） | `test_monolithic.py` 7 例；install_state 死代码 0 | CPU 已验证（真机待验） |
+| 全量算子台账 | 13 条：4 ACTIVE 内核 + 4 Python + 1 UNWIRED + 3 SUPERSEDED + 1 ARCH_LEGACY | `docs/CHAIN_COVERAGE_MATRIX.md`、`tools/audit/op_registry.py` | CPU 已验证 |
+| 门禁缺陷复盘 | 7 类真机缺陷 → 遗漏门禁 → 永久回归 | `docs/GATE_RETRO_30.md` | 已完成 |
+
 ## 强制约束继承
 
 | 约束 | 状态 |

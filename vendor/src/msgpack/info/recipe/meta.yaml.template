@@ -1,0 +1,59 @@
+{% set name = "msgpack-c" %}
+{% set version = "3.3.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  fn: {{ name }}-{{ version }}.tar.gz
+  url: https://github.com/msgpack/{{ name }}/archive/cpp-{{ version }}.tar.gz
+  sha256: 754c3ace499a63e45b77ef4bcab4ee602c2c414f58403bce826b76ffc2f77d0b
+  patches:
+    # This is needed for a bug in gcc version used where isnan is ambiguous. (::isnan and std::isnan)
+    - ambiguous_nan_inf.patch   # [linux]
+
+build:
+  number: 1
+  skip: true  # [win and vc<14]
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - make  # [unix]
+  host:
+    - boost-cpp
+    - gtest
+    - zlib
+  run:
+    - boost-cpp
+    - zlib
+
+test:
+  commands:
+    - test -f $PREFIX/include/msgpack.h                         # [unix]
+    - test -f $PREFIX/include/msgpack.hpp                       # [unix]
+    - test -f $PREFIX/lib/libmsgpackc.a                         # [unix]
+    - test -f $PREFIX/lib/libmsgpackc.so                        # [linux]
+    - test -f $PREFIX/lib/libmsgpackc.dylib                     # [osx]
+    - if not exist %LIBRARY_INC%\\msgpack.h exit 1              # [win]
+    - if not exist %LIBRARY_INC%\\msgpack.hpp exit 1            # [win]
+    - if not exist %LIBRARY_LIB%\\msgpackc.lib exit 1           # [win]
+    - if not exist %LIBRARY_LIB%\\msgpackc_static.lib exit 1    # [win]
+    - if not exist %LIBRARY_BIN%\\msgpackc.dll exit 1           # [win]
+
+about:
+  home: https://github.com/msgpack/msgpack-c
+  license: Boost-1.0
+  license_file: LICENSE_1_0.txt
+  summary: MessagePack implementation for C and C++.
+  doc_url: https://github.com/msgpack/msgpack-c/blob/master/README.md
+  dev_url: https://github.com/msgpack/msgpack-c
+
+extra:
+  recipe-maintainers:
+    - bluescarni
+    - mcs07

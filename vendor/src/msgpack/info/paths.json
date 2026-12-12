@@ -1,0 +1,4495 @@
+{
+  "paths": [
+    {
+      "_path": "include/msgpack.h",
+      "path_type": "hardlink",
+      "sha256": "58316d8acd57cb66bd9919e9eca1e360e2a4e80b55fe9d5f22b624822e4a4bef",
+      "size_in_bytes": 526
+    },
+    {
+      "_path": "include/msgpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "1f19581cb5a012e98705377be9cb8b632385f3fd7d394598a661edf5da3cd87f",
+      "size_in_bytes": 648
+    },
+    {
+      "_path": "include/msgpack/adaptor/adaptor_base.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3c670caf7c8dddc9e7e1cde1f0dfbc2b13bf8b6cb3018c8676305601f579b65",
+      "size_in_bytes": 563
+    },
+    {
+      "_path": "include/msgpack/adaptor/adaptor_base_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "f7a0f14cd577ead096a2f554889b950e0740efbee8bf29cf3e1b5e4d53904e0d",
+      "size_in_bytes": 538
+    },
+    {
+      "_path": "include/msgpack/adaptor/array_ref.hpp",
+      "path_type": "hardlink",
+      "sha256": "9c0ced55ef8b10edaf477e4ca411fb0babeb92129f1607147f4910f6105c6690",
+      "size_in_bytes": 493
+    },
+    {
+      "_path": "include/msgpack/adaptor/array_ref_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9af45f37e2aefd57934cf9703c5c56666d86678b52b2ca293a34d3200bf68137",
+      "size_in_bytes": 563
+    },
+    {
+      "_path": "include/msgpack/adaptor/bool.hpp",
+      "path_type": "hardlink",
+      "sha256": "ae0642673dca1bcbbad88034b8ac304ed7661b2ff6b82de189e92ab2709eb212",
+      "size_in_bytes": 425
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/fusion.hpp",
+      "path_type": "hardlink",
+      "sha256": "c401cbcb04fce2ef6a5ce321169d145f5e9b538ccf6500f6308c9e3a69f574e2",
+      "size_in_bytes": 429
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/msgpack_variant.hpp",
+      "path_type": "hardlink",
+      "sha256": "c1d1f42667179c2ba5d8f5bf74004467ee70183a431f440e44a6146fba281a2e",
+      "size_in_bytes": 587
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/msgpack_variant_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "87477feb3183500242450007e18bf04fe0d65a90f7af68f28186fbbc534df2f7",
+      "size_in_bytes": 607
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/optional.hpp",
+      "path_type": "hardlink",
+      "sha256": "6ace1f68231893118228d1c24ffa23d67776a6df34bcf128cd35811fdd14ff98",
+      "size_in_bytes": 437
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/string_ref.hpp",
+      "path_type": "hardlink",
+      "sha256": "0c205c9a3fab36a4eb8203e91c76c0cfb10dabe546cfadb627f9a7cf8ab7ccd0",
+      "size_in_bytes": 445
+    },
+    {
+      "_path": "include/msgpack/adaptor/boost/string_view.hpp",
+      "path_type": "hardlink",
+      "sha256": "70531a07146c19835246550e0e38caf65fec84f725f50ae93799fb553e88f8c6",
+      "size_in_bytes": 449
+    },
+    {
+      "_path": "include/msgpack/adaptor/carray.hpp",
+      "path_type": "hardlink",
+      "sha256": "c1af42e011ed5482717f6f184d982222545d672c3337e9fce88a3c8e3d6e04e2",
+      "size_in_bytes": 405
+    },
+    {
+      "_path": "include/msgpack/adaptor/char_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "9500c65366d45abb7c9de5d2426ed9400eabfb3bb2ad9c7ebcd9f268df14d8ad",
+      "size_in_bytes": 413
+    },
+    {
+      "_path": "include/msgpack/adaptor/check_container_size.hpp",
+      "path_type": "hardlink",
+      "sha256": "96b736cc3f6fa0203e678bbe92727d454687a939f9ae245badf8f13e7f943fc8",
+      "size_in_bytes": 509
+    },
+    {
+      "_path": "include/msgpack/adaptor/check_container_size_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "ab86ef07593b76de03b348cb5a0f2fc1958aff380fd4e3ee0d94eca86becf829",
+      "size_in_bytes": 586
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/array.hpp",
+      "path_type": "hardlink",
+      "sha256": "9ad366d4519a5754bbf7c661824c0408ec4e9da7f0373ff1d0df52e66cc3c2da",
+      "size_in_bytes": 426
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/array_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "5fab6b5347afc1e6fdbe949976abca0387a21fb7ca01e5e5c05d053a4f2a9f59",
+      "size_in_bytes": 446
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/array_unsigned_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "579cd5c3e71b076ca3719809ede710d62ade49f594b00a81e10de1c027e13acf",
+      "size_in_bytes": 482
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/chrono.hpp",
+      "path_type": "hardlink",
+      "sha256": "5af4da5566ab280db11cc3dfa3d436cf8c8693b2ce40fe133f2cca3042021003",
+      "size_in_bytes": 430
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/forward_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "c4aa31892bb931a424aced9d6f6b7f2cadeb846a63caa5fa5699f06b0f1dc6d6",
+      "size_in_bytes": 454
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/reference_wrapper.hpp",
+      "path_type": "hardlink",
+      "sha256": "c865780612caf456ca38c602374c12b32ea8a8646278799a2a40c94101fb48bb",
+      "size_in_bytes": 474
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/shared_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "9699ca823b7ea199fe6543c00b6cba82465990448c306c080e38da4a22390c64",
+      "size_in_bytes": 446
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/timespec.hpp",
+      "path_type": "hardlink",
+      "sha256": "0a1b5015ec1206b9c0371708c90dd8d0a3e8ad3b0232bdcc0b0e837aa68ad4ac",
+      "size_in_bytes": 438
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "f6aa516c7e43e7473eb81438c8364bd70d51628018930ee03041174dafae2701",
+      "size_in_bytes": 426
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/unique_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "cdd3fcd8c5e4f6e298453244c65b559e9ddf36c8e432d1c72b0c09feeccf5d6f",
+      "size_in_bytes": 446
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/unordered_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "06f2f6dc69cb07ef00816d1f12c8d58c7c5fab347081ed90ce5c7a921ce8e978",
+      "size_in_bytes": 458
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp11/unordered_set.hpp",
+      "path_type": "hardlink",
+      "sha256": "2c0386ffbca9ca6b33cd9851af18bcc6b45079974f8ca1d28b51d3970d61b015",
+      "size_in_bytes": 458
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp17/byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "1b919c4e69eb925b361ca605a85d94353cbda4cabb82e233b38e18dd4c6d67ca",
+      "size_in_bytes": 422
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp17/carray_byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "a967c151353caaa85475f5a9d522de12a53d3bcc6e32523acaa12efe8e57cba7",
+      "size_in_bytes": 450
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp17/optional.hpp",
+      "path_type": "hardlink",
+      "sha256": "b384b979b2797650ff12cc79077ffc641767032aa43454b8f33c5178b543a75c",
+      "size_in_bytes": 438
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp17/string_view.hpp",
+      "path_type": "hardlink",
+      "sha256": "1b1998c28160518a4f77b48e13d8d7e713873fb103d881486c5ad32c8da2b820",
+      "size_in_bytes": 450
+    },
+    {
+      "_path": "include/msgpack/adaptor/cpp17/vector_byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "07734b5360f1f2ae27edc82f90a5877423fdc1e2bb0a7dfb843d822b7a9667e8",
+      "size_in_bytes": 450
+    },
+    {
+      "_path": "include/msgpack/adaptor/define.hpp",
+      "path_type": "hardlink",
+      "sha256": "76d98a6a9930b9329db7a219729b59a5700cbc40ef09604a7531998eb4277666",
+      "size_in_bytes": 462
+    },
+    {
+      "_path": "include/msgpack/adaptor/define_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "31d98a5be22c03053148655035bbe2f1a109510da1c566d4f0b1ac5d782bd70b",
+      "size_in_bytes": 5109
+    },
+    {
+      "_path": "include/msgpack/adaptor/deque.hpp",
+      "path_type": "hardlink",
+      "sha256": "756a7dbdff7739dbcc6b10931a7154f365cba00f5e4cf5006af292b26254d245",
+      "size_in_bytes": 401
+    },
+    {
+      "_path": "include/msgpack/adaptor/ext.hpp",
+      "path_type": "hardlink",
+      "sha256": "cccbb0d814d171c0ddcb50a2019cbd852d48ccf067d522c7810e582be1a6c12c",
+      "size_in_bytes": 435
+    },
+    {
+      "_path": "include/msgpack/adaptor/ext_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "1138c17ddfb93d5c1aed1ef1db5c85da6d35ffa832d299ec4cf5b449322a37eb",
+      "size_in_bytes": 499
+    },
+    {
+      "_path": "include/msgpack/adaptor/fixint.hpp",
+      "path_type": "hardlink",
+      "sha256": "acb357e95b8aa4a246cb59a15681da0fbbb94b47b8db677647ac2558de1e674c",
+      "size_in_bytes": 472
+    },
+    {
+      "_path": "include/msgpack/adaptor/fixint_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3edfa977ec89e1b1027dbce5dc9b45982b80d7cc299ef105a4519071a906573b",
+      "size_in_bytes": 540
+    },
+    {
+      "_path": "include/msgpack/adaptor/float.hpp",
+      "path_type": "hardlink",
+      "sha256": "15ecc8f2901a1a5d419d29fea3d7ad10abfbdc6d8288521d02693c01463b34c6",
+      "size_in_bytes": 401
+    },
+    {
+      "_path": "include/msgpack/adaptor/int.hpp",
+      "path_type": "hardlink",
+      "sha256": "107719fb958b007f480b50a95dabdc952fe572add19a8675fdd85233e654c107",
+      "size_in_bytes": 434
+    },
+    {
+      "_path": "include/msgpack/adaptor/int_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "61c1958a74ffe738f73f87917f0b6f1659b52a14410d8050d2b525d622962d90",
+      "size_in_bytes": 499
+    },
+    {
+      "_path": "include/msgpack/adaptor/list.hpp",
+      "path_type": "hardlink",
+      "sha256": "8a83d7b36e781fbcd5fcb4261c087c832b15ac1da4eb8a747050db67f38d5932",
+      "size_in_bytes": 397
+    },
+    {
+      "_path": "include/msgpack/adaptor/map.hpp",
+      "path_type": "hardlink",
+      "sha256": "f623e25ff0e89b40abc3f526814f403422fdbf3496fd7309fd6bcca26b17eb88",
+      "size_in_bytes": 463
+    },
+    {
+      "_path": "include/msgpack/adaptor/map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "fa440f648b71d7491fded9644c8a999e6a40b4aba5f83c52fff6fd75b10554e8",
+      "size_in_bytes": 527
+    },
+    {
+      "_path": "include/msgpack/adaptor/msgpack_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "cbf4ded45d578a7a459ea74750ceb7902d03235df3b6a73a546c898aa1d7af49",
+      "size_in_bytes": 497
+    },
+    {
+      "_path": "include/msgpack/adaptor/msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "f8e273872a13868dbbe55fa4578cb94e190e46afa2ac61c0a3f85f285cfbb6fc",
+      "size_in_bytes": 544
+    },
+    {
+      "_path": "include/msgpack/adaptor/nil.hpp",
+      "path_type": "hardlink",
+      "sha256": "e345e655a0217a04caf28bff3290b44af75659ba03ec246b86cabc7878978c02",
+      "size_in_bytes": 462
+    },
+    {
+      "_path": "include/msgpack/adaptor/nil_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9d669096b25f2f08c565f004a37004cfbc002b8e771de2319ed6a5abe20623e0",
+      "size_in_bytes": 499
+    },
+    {
+      "_path": "include/msgpack/adaptor/pair.hpp",
+      "path_type": "hardlink",
+      "sha256": "f51071036aa8ced0785c9d41aaafcde726aeb475aeb08e294178be150a629747",
+      "size_in_bytes": 397
+    },
+    {
+      "_path": "include/msgpack/adaptor/raw.hpp",
+      "path_type": "hardlink",
+      "sha256": "abdf93f57b077d29f30b51a9d9e5fa87b996aded56eae2c338c6a1271c16158d",
+      "size_in_bytes": 462
+    },
+    {
+      "_path": "include/msgpack/adaptor/raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e5bbed6fcf785f9d4d2d9f6df176ee33adb3fec96f53b1433dcb03b0397b153f",
+      "size_in_bytes": 499
+    },
+    {
+      "_path": "include/msgpack/adaptor/set.hpp",
+      "path_type": "hardlink",
+      "sha256": "8aa75d84bf1f3c64600b0801cd5b9ec1ce826e29d0a50442db884874574e511d",
+      "size_in_bytes": 393
+    },
+    {
+      "_path": "include/msgpack/adaptor/size_equal_only.hpp",
+      "path_type": "hardlink",
+      "sha256": "2c61714d22991e1cdc4f774afacf2e8e775b6de835921f8ae7c1feb632e0d316",
+      "size_in_bytes": 495
+    },
+    {
+      "_path": "include/msgpack/adaptor/size_equal_only_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "0bf7bb85abe7af6857def542c10f124fbe6298adfab05c20f59782b64b20c149",
+      "size_in_bytes": 571
+    },
+    {
+      "_path": "include/msgpack/adaptor/string.hpp",
+      "path_type": "hardlink",
+      "sha256": "4398cc14ab27ffcf156a5b7b64c451128944a30596781c1dc7a8729809d3adfa",
+      "size_in_bytes": 405
+    },
+    {
+      "_path": "include/msgpack/adaptor/tr1/unordered_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "b98784ed55d2f32c12f05be9ce4ec5e6d3a8316f0bf6dcd4921324144e2175b3",
+      "size_in_bytes": 6435
+    },
+    {
+      "_path": "include/msgpack/adaptor/tr1/unordered_set.hpp",
+      "path_type": "hardlink",
+      "sha256": "fc6dc4059960b9c418b70871932c5a5a4615de022688712950916b44205d42b5",
+      "size_in_bytes": 6023
+    },
+    {
+      "_path": "include/msgpack/adaptor/v4raw.hpp",
+      "path_type": "hardlink",
+      "sha256": "a8894900cb0db8c81027f4b1a991d5c2d02a29d42d77098ed6c035a71655baf0",
+      "size_in_bytes": 472
+    },
+    {
+      "_path": "include/msgpack/adaptor/v4raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e14898bb12d5db0867be56396eb6bfb565740fad156059389175ddb020e1360a",
+      "size_in_bytes": 511
+    },
+    {
+      "_path": "include/msgpack/adaptor/vector.hpp",
+      "path_type": "hardlink",
+      "sha256": "dd10abbf3286d8cd12f5c8cfac6dceef88576d782b4dfec9fa8b2ac51aace86d",
+      "size_in_bytes": 405
+    },
+    {
+      "_path": "include/msgpack/adaptor/vector_bool.hpp",
+      "path_type": "hardlink",
+      "sha256": "3c81c9742d9c209c3511c17c1e6430db6f0ff6e9329db13547b5249e0547c483",
+      "size_in_bytes": 425
+    },
+    {
+      "_path": "include/msgpack/adaptor/vector_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "569ca072560b7581ff9750284c3d442395e8f71deb2efd4c6946516f473b9817",
+      "size_in_bytes": 425
+    },
+    {
+      "_path": "include/msgpack/adaptor/vector_unsigned_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "58a9da37ca616a9b27c0aa2e3a86a934511335f436bc5705d7ee1c40f86ea2e5",
+      "size_in_bytes": 461
+    },
+    {
+      "_path": "include/msgpack/adaptor/wstring.hpp",
+      "path_type": "hardlink",
+      "sha256": "50559275aa46fee3a2ef6ce4528bd61a59a296677f70e66a6825e8d74a2dbfc7",
+      "size_in_bytes": 409
+    },
+    {
+      "_path": "include/msgpack/cpp_config.hpp",
+      "path_type": "hardlink",
+      "sha256": "f9e7736d22f7410c8732c7187b6b8cb361a919e5852a365e8fea9e70e380f2d3",
+      "size_in_bytes": 440
+    },
+    {
+      "_path": "include/msgpack/cpp_config_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "67bb155ec3d633c30122b6b3176342971d3770828aa8bb39554f5bcb8a7c6054",
+      "size_in_bytes": 499
+    },
+    {
+      "_path": "include/msgpack/create_object_visitor.hpp",
+      "path_type": "hardlink",
+      "sha256": "65e00c3bf22836093f83b12038d9cb7bede9bca6130cbdc70dce846bc5f5820e",
+      "size_in_bytes": 489
+    },
+    {
+      "_path": "include/msgpack/create_object_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "f94f08f0462f219eb1ca12a1e9534befa472958fd8cc087f14d456af23f4a1e2",
+      "size_in_bytes": 511
+    },
+    {
+      "_path": "include/msgpack/fbuffer.h",
+      "path_type": "hardlink",
+      "sha256": "314f1a1931854838ace4c520e28f5c1bc1bb2fd96a5fcfa4f3a177b329b7b9b5",
+      "size_in_bytes": 677
+    },
+    {
+      "_path": "include/msgpack/fbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "e7457884aa84605cc1415c42c9a80119645f100b7efc82702ac59de8c6e21ed0",
+      "size_in_bytes": 419
+    },
+    {
+      "_path": "include/msgpack/fbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "46480eeca571726bc9e3705e026799c987c4a6ca01305ebb64d6c04d2e2c8013",
+      "size_in_bytes": 479
+    },
+    {
+      "_path": "include/msgpack/gcc_atomic.h",
+      "path_type": "hardlink",
+      "sha256": "c3c7f3c5c0506d33f8f506a130d16da2d6f7176a0d0ba5337f7004cdda192410",
+      "size_in_bytes": 537
+    },
+    {
+      "_path": "include/msgpack/gcc_atomic.hpp",
+      "path_type": "hardlink",
+      "sha256": "6189946dbbb8b9819f9158877359867b5aaa24059875f1a38b81d62939ca5dd9",
+      "size_in_bytes": 822
+    },
+    {
+      "_path": "include/msgpack/iterator.hpp",
+      "path_type": "hardlink",
+      "sha256": "2cf41729bd59353249eae5923877f7b6c920dfa5da85ed77ea897938ebc94e96",
+      "size_in_bytes": 432
+    },
+    {
+      "_path": "include/msgpack/iterator_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "5bcd7e67f10160cdd9408d0d3375ab88ae7273e5098079b77208e852fe0ccc86",
+      "size_in_bytes": 491
+    },
+    {
+      "_path": "include/msgpack/meta.hpp",
+      "path_type": "hardlink",
+      "sha256": "0247214b1b78499830511e8f7708cb9a11b3ac0ff7f06ad79ca9bc400548c74b",
+      "size_in_bytes": 414
+    },
+    {
+      "_path": "include/msgpack/meta_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "ecfc0ce158c0b020f36dbb0e36092153ab9b1083e142ec6ce48d5d377cc409c9",
+      "size_in_bytes": 472
+    },
+    {
+      "_path": "include/msgpack/null_visitor.hpp",
+      "path_type": "hardlink",
+      "sha256": "09f78ac96c8089da38dbbf78eb842c859d080234355c823ebcc26214aca89132",
+      "size_in_bytes": 444
+    },
+    {
+      "_path": "include/msgpack/null_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9e5195ee13bfec07f9fd44a230d5c9308db32a723f3034dba4aa6bff560d50e9",
+      "size_in_bytes": 466
+    },
+    {
+      "_path": "include/msgpack/object.h",
+      "path_type": "hardlink",
+      "sha256": "7882315d96bff7d42d0a6ab20401aa9d0fcb5e85bfa04a05794b4234a7632dd8",
+      "size_in_bytes": 2741
+    },
+    {
+      "_path": "include/msgpack/object.hpp",
+      "path_type": "hardlink",
+      "sha256": "07e62161a2dbb74414c43ef846e18528e7a629cd5eecde90b7bd403c7efffdac",
+      "size_in_bytes": 479
+    },
+    {
+      "_path": "include/msgpack/object_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d82e83cb3601ed8e4ce338d1fe5134a8d6b4572901dfe880914f16ea060ddc55",
+      "size_in_bytes": 479
+    },
+    {
+      "_path": "include/msgpack/object_fwd.hpp",
+      "path_type": "hardlink",
+      "sha256": "357663281803b3e229f47fb03b5ecaafa0514bae251d4828b6fa3a03aa0fd70f",
+      "size_in_bytes": 541
+    },
+    {
+      "_path": "include/msgpack/object_fwd_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "0b8f317c305348b65cc46a78691d1ca09b87f6aa979d0a0a68635077ec335548",
+      "size_in_bytes": 503
+    },
+    {
+      "_path": "include/msgpack/pack.h",
+      "path_type": "hardlink",
+      "sha256": "8fab4fa2c0643e9ca779d9a4b6b2f79213bbb3b95f3a05138b46fb866d5c95c7",
+      "size_in_bytes": 5845
+    },
+    {
+      "_path": "include/msgpack/pack.hpp",
+      "path_type": "hardlink",
+      "sha256": "e9d32cece86b0d51dd04afb78455205d1427e1715a354ed1e40e31d902717d63",
+      "size_in_bytes": 430
+    },
+    {
+      "_path": "include/msgpack/pack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "35dcddbb427998dcc882a82fd1f726091a6ade6d768b5dd72f59a2c895b0e863",
+      "size_in_bytes": 460
+    },
+    {
+      "_path": "include/msgpack/pack_define.h",
+      "path_type": "hardlink",
+      "sha256": "4d0cc20cac5e4e7beda8ec15a721318fbb9c719f640950275352165c7b53cd84",
+      "size_in_bytes": 432
+    },
+    {
+      "_path": "include/msgpack/pack_template.h",
+      "path_type": "hardlink",
+      "sha256": "455f5731fbf5eb5bde86bae33e7871c43401a10967c23f10abe8d0cd5cf4f3eb",
+      "size_in_bytes": 24810
+    },
+    {
+      "_path": "include/msgpack/parse.hpp",
+      "path_type": "hardlink",
+      "sha256": "af649e4a8f38b410228cac8d61547947fd10006da5f68595e5deac4336c0bbc2",
+      "size_in_bytes": 441
+    },
+    {
+      "_path": "include/msgpack/parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "a0bfb476ea69d43c7e680166cd39c48370881ed88bf907c7b2b82586014483c7",
+      "size_in_bytes": 431
+    },
+    {
+      "_path": "include/msgpack/parse_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "f06daa8edab9927c94ae85e2ad94b120a27c4baa5d0400269baca4559f501b62",
+      "size_in_bytes": 480
+    },
+    {
+      "_path": "include/msgpack/predef.h",
+      "path_type": "hardlink",
+      "sha256": "e3b41824b41d1db6b6e42710bbcab1c46d90283f59758501b471b8ef8419d6a5",
+      "size_in_bytes": 661
+    },
+    {
+      "_path": "include/msgpack/predef/architecture.h",
+      "path_type": "hardlink",
+      "sha256": "8ad3268e58ffdd69320a5befb605661b867fdf922c75c125525a8d9480d97b6e",
+      "size_in_bytes": 1259
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/alpha.h",
+      "path_type": "hardlink",
+      "sha256": "c0b14165826624db35858f88f4923a2e8991209ebdbb351852f87deb21ccb2a3",
+      "size_in_bytes": 1672
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/arm.h",
+      "path_type": "hardlink",
+      "sha256": "f5434a27332192d4ff3a66dd4b2f2e1a3b4fde6c545643bd47fe036976211a05",
+      "size_in_bytes": 2539
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/blackfin.h",
+      "path_type": "hardlink",
+      "sha256": "e6267e4bea1bb8e48ccd5b7113c9cec077edfdb0d77f5c1e82bc8ac26d67bbfa",
+      "size_in_bytes": 1172
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/convex.h",
+      "path_type": "hardlink",
+      "sha256": "b85fc3e71694beee6ea1d97812b0f977d6c126deb6ffc9c9fac51278728a2d6f",
+      "size_in_bytes": 1927
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/ia64.h",
+      "path_type": "hardlink",
+      "sha256": "611a6a111159052b007eb7edb64fe1d7da0e55f8eeec2a12be6a4c1f7b122093",
+      "size_in_bytes": 1305
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/m68k.h",
+      "path_type": "hardlink",
+      "sha256": "09013dc49fa0317f62cb1ab29c2e48a50690fc93a719b37811aba4d8a2a2076d",
+      "size_in_bytes": 2648
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/mips.h",
+      "path_type": "hardlink",
+      "sha256": "093218e11acad1b7460c56f9df7b94401dc139b0b7a363445d3b7db765b91075",
+      "size_in_bytes": 2260
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/parisc.h",
+      "path_type": "hardlink",
+      "sha256": "0f491696839ddeb77e69f77c0663793aa5e2e2c070ebd34895d0d307f79077ef",
+      "size_in_bytes": 1944
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/ppc.h",
+      "path_type": "hardlink",
+      "sha256": "1b8598ef3d736d7a33f983a1b472b2f00b33c94f7f919a99b44b96ad8cf9cff7",
+      "size_in_bytes": 2199
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/ptx.h",
+      "path_type": "hardlink",
+      "sha256": "98299786273c89a0223b1196fca7aad9eb7e9c94c412d2094c073106b4d8757c",
+      "size_in_bytes": 1021
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/pyramid.h",
+      "path_type": "hardlink",
+      "sha256": "6ea0518821f12844a47c05a5075c710969005beb461efe9ca42436188a5d71dd",
+      "size_in_bytes": 962
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/rs6k.h",
+      "path_type": "hardlink",
+      "sha256": "dffdcad29052116e7b054258ba0a0ea2e5e0f6b9dca50fb35f9e4d3f4b908296",
+      "size_in_bytes": 1426
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/sparc.h",
+      "path_type": "hardlink",
+      "sha256": "45e43d6b7cca0f83a78ed58888c4090cbf2aa18ffeb860a22e7e00db22509208",
+      "size_in_bytes": 1408
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/superh.h",
+      "path_type": "hardlink",
+      "sha256": "d04dc33a1135817ee7c06819fa021194a5b3fce426688cf1a5e82cb543192bbc",
+      "size_in_bytes": 1859
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/sys370.h",
+      "path_type": "hardlink",
+      "sha256": "dca30e9bc2daf089a0666f676003066cdc0841988aa92b5210bee3ffd3be6183",
+      "size_in_bytes": 1067
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/sys390.h",
+      "path_type": "hardlink",
+      "sha256": "d958706122ca5bf7fb3d80b119ba25edc0322c6bea6a5452c40d9898ed3cc5d2",
+      "size_in_bytes": 1065
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/x86.h",
+      "path_type": "hardlink",
+      "sha256": "4afb1967cfa72ee57c1baccc83fc2f76ceab45cce98b63fc9fc247d736f5446a",
+      "size_in_bytes": 1002
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/x86/32.h",
+      "path_type": "hardlink",
+      "sha256": "ef3eb5b48dda80a21ab88436c93a50f3856940466cc0dbe1c865289ebb543483",
+      "size_in_bytes": 2768
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/x86/64.h",
+      "path_type": "hardlink",
+      "sha256": "05f5554463e24d7a26f373bc502be4909349fe10bb5f3ca9267b68ddd78c2783",
+      "size_in_bytes": 1307
+    },
+    {
+      "_path": "include/msgpack/predef/architecture/z.h",
+      "path_type": "hardlink",
+      "sha256": "ddebad5fbbaf7dce9c988ee8c693b3bc0de25d58fc5db6fb27c0380d4dc718b1",
+      "size_in_bytes": 969
+    },
+    {
+      "_path": "include/msgpack/predef/compiler.h",
+      "path_type": "hardlink",
+      "sha256": "dc19ecb3ccc6aacc8a83ec6f6fcb3121aa648e3418ecbb0e801e3d173468cca6",
+      "size_in_bytes": 1676
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/borland.h",
+      "path_type": "hardlink",
+      "sha256": "3b206bd5c60c47936997893dc72523bb288296c5c5dce6f0f67c068a7879724d",
+      "size_in_bytes": 1917
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/clang.h",
+      "path_type": "hardlink",
+      "sha256": "65ef14e3a91c2f712f82f882fc78a009e36879c32f080dc487ee5ddd6fff8d0b",
+      "size_in_bytes": 1588
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/comeau.h",
+      "path_type": "hardlink",
+      "sha256": "f375f41b04be09bb77f750b6c1f3b73151c1fe40fcbad61910f4bfe174ece91d",
+      "size_in_bytes": 1738
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/compaq.h",
+      "path_type": "hardlink",
+      "sha256": "89c90d88f45432c122abfd2115d800215d31e1df0383985281900fb13010f77e",
+      "size_in_bytes": 1980
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/diab.h",
+      "path_type": "hardlink",
+      "sha256": "688bc40c356d46b46453c00609c0bc68f3f63d5f1d64e41673deb9abc05704a5",
+      "size_in_bytes": 1545
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/digitalmars.h",
+      "path_type": "hardlink",
+      "sha256": "2ac4c7ad8c237b6d08100b3706f0edfcb9b4533fa7624e29a56d5fff27e56e0d",
+      "size_in_bytes": 1493
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/dignus.h",
+      "path_type": "hardlink",
+      "sha256": "baa6e956393bd17f4fdc6675e905ede740343a0f3064b076050b0776b786639f",
+      "size_in_bytes": 1511
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/edg.h",
+      "path_type": "hardlink",
+      "sha256": "db5b223c6eb1bcc2a16a306e2c758f43897d5fe759b1919ebc6a827fb0173563",
+      "size_in_bytes": 1508
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/ekopath.h",
+      "path_type": "hardlink",
+      "sha256": "e66be9ac50802d8d760e7276f9afe39fc301b1c7616a0dd7258389cf3d68dd4b",
+      "size_in_bytes": 1590
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/gcc.h",
+      "path_type": "hardlink",
+      "sha256": "18335ced63681f5da0ca81e617b75d4cd9fe0287e19b4d5962ea0cf4722feac5",
+      "size_in_bytes": 2025
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/gcc_xml.h",
+      "path_type": "hardlink",
+      "sha256": "432f0dc822ffb4b0ce4f929d2fbec4006539499ff833135e5a4d865493785eb2",
+      "size_in_bytes": 1427
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/greenhills.h",
+      "path_type": "hardlink",
+      "sha256": "e4a9cd2665880d311ec72f44af0d0fd1a063388bceebaa00df8fa821c65a8b09",
+      "size_in_bytes": 1990
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/hp_acc.h",
+      "path_type": "hardlink",
+      "sha256": "2cebea823af13000f110286ea6486e0317bc329aecc5a663581bfa415d590ca9",
+      "size_in_bytes": 1678
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/iar.h",
+      "path_type": "hardlink",
+      "sha256": "9131983f10c52cfe5690d374fecdd35585770ca4d7cb1bee6c9fb152542cdda7",
+      "size_in_bytes": 1451
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/ibm.h",
+      "path_type": "hardlink",
+      "sha256": "dcc8f0bac2aaa75a9225de25c53a6673ccec2aa873abd9f6fe4391308f19f069",
+      "size_in_bytes": 2233
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/intel.h",
+      "path_type": "hardlink",
+      "sha256": "fb412a29d083c9eb9b439f2e74a4e3e56e0fed3e688d0e2a8d4a4e2efcab8cac",
+      "size_in_bytes": 2755
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/kai.h",
+      "path_type": "hardlink",
+      "sha256": "1347fc6b6b528010244b544bef101033fe29d260bbbbc7d68287130995381954",
+      "size_in_bytes": 1431
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/llvm.h",
+      "path_type": "hardlink",
+      "sha256": "15db3dc1581a4bb01c74d0f5007612d2c0f7ddbeaed1b332b222c74066fa3638",
+      "size_in_bytes": 1506
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/metaware.h",
+      "path_type": "hardlink",
+      "sha256": "6e2ad2b61b39aa4adc54f50f2e61a3616bca88e5ef4ac78e8d443460cad4be0e",
+      "size_in_bytes": 1409
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/metrowerks.h",
+      "path_type": "hardlink",
+      "sha256": "b3706a7666fc519ba4a4d0bd0630617072c1fa4d6d39b2d06013b73c2c746c75",
+      "size_in_bytes": 2660
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/microtec.h",
+      "path_type": "hardlink",
+      "sha256": "7fa0d73df890e202f53bfde3f1777c4bfafb7c502006d225fb2aeabd6d4f7a3a",
+      "size_in_bytes": 1392
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/mpw.h",
+      "path_type": "hardlink",
+      "sha256": "6a5d9f33d558ca2a55135610b3b29c83f24116ef76775dce9887baa03e1e0d8f",
+      "size_in_bytes": 1811
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/nvcc.h",
+      "path_type": "hardlink",
+      "sha256": "5e082b3f421a82cd7b1dd40b65a62e616af82a2d0e9383ce9577c845bb05c38a",
+      "size_in_bytes": 1836
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/palm.h",
+      "path_type": "hardlink",
+      "sha256": "12791b5952f42f416cea6186b7e1b8554884ef502d756d090027031dcbb8b72c",
+      "size_in_bytes": 1459
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/pgi.h",
+      "path_type": "hardlink",
+      "sha256": "fef0d7037fd4b81060c5c1a74ed6fff514afd672a9068b2f853b9b27a68e8e77",
+      "size_in_bytes": 1785
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/sgi_mipspro.h",
+      "path_type": "hardlink",
+      "sha256": "9bbaf89bee551ea5e9fb6cc0555accaf71c97affb5e054519cf677a65d69f17a",
+      "size_in_bytes": 1992
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/sunpro.h",
+      "path_type": "hardlink",
+      "sha256": "393f942091f20c2b8fbe7675a5b09608649398f2ed5eed3c861175f623b9a6b0",
+      "size_in_bytes": 2427
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/tendra.h",
+      "path_type": "hardlink",
+      "sha256": "f2df40ee82d5a1dfea851069dcd5e3a9e3b20617354f907f15fa2956551d703b",
+      "size_in_bytes": 1457
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/visualc.h",
+      "path_type": "hardlink",
+      "sha256": "64cc56fcc903f6abd80bcc25bb5273dc0ec0d4e77eeb7633c88c00e5b7c09aae",
+      "size_in_bytes": 3387
+    },
+    {
+      "_path": "include/msgpack/predef/compiler/watcom.h",
+      "path_type": "hardlink",
+      "sha256": "c55162b186c1c483ca0a3907e7f8c2e923c484478c60ae563532d2d4f8cdbe8c",
+      "size_in_bytes": 1531
+    },
+    {
+      "_path": "include/msgpack/predef/detail/_cassert.h",
+      "path_type": "hardlink",
+      "sha256": "16f8e91d02e100ce6c2e640309454afd7d8c73c4aaaf8ed680e6598296df8740",
+      "size_in_bytes": 354
+    },
+    {
+      "_path": "include/msgpack/predef/detail/_exception.h",
+      "path_type": "hardlink",
+      "sha256": "3f5e5c55b25a575de8914ac20b06e1866e059b594d80613979f498cee0738522",
+      "size_in_bytes": 334
+    },
+    {
+      "_path": "include/msgpack/predef/detail/comp_detected.h",
+      "path_type": "hardlink",
+      "sha256": "32751adbc6cd23ac93ca4e6c9152da15958be08066609d4a4514fbd34a01a5c4",
+      "size_in_bytes": 278
+    },
+    {
+      "_path": "include/msgpack/predef/detail/endian_compat.h",
+      "path_type": "hardlink",
+      "sha256": "0aa2cc2ec7cbd8f5690a4745172a049f69962da760bf0aedc7c4da3553384a6b",
+      "size_in_bytes": 633
+    },
+    {
+      "_path": "include/msgpack/predef/detail/os_detected.h",
+      "path_type": "hardlink",
+      "sha256": "96582138cbaa5c4cb408ebc93e75afde0774fdf620010dfecf883c0d44a6a5b2",
+      "size_in_bytes": 274
+    },
+    {
+      "_path": "include/msgpack/predef/detail/platform_detected.h",
+      "path_type": "hardlink",
+      "sha256": "acfdc4c627906fd558370655fddc5d20c4d6427102c55d616d1221268e3f154f",
+      "size_in_bytes": 278
+    },
+    {
+      "_path": "include/msgpack/predef/detail/test.h",
+      "path_type": "hardlink",
+      "sha256": "24037926004179a4ddebd2a328d555914cc1cefb88b72092d84a87b7fbdb4924",
+      "size_in_bytes": 372
+    },
+    {
+      "_path": "include/msgpack/predef/detail/test_def.h",
+      "path_type": "hardlink",
+      "sha256": "9173af7df4d64c29a404633c43ed5bfc992e9afe8c20e3b361f280978019e4aa",
+      "size_in_bytes": 1964
+    },
+    {
+      "_path": "include/msgpack/predef/hardware.h",
+      "path_type": "hardlink",
+      "sha256": "c2ea686f6bfa3673de7be7023feb48938c63d8561dd584faf66107518c341acd",
+      "size_in_bytes": 430
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd.h",
+      "path_type": "hardlink",
+      "sha256": "a5bbeccc0a1982d03ae97a8a73d5d9f58761938a772a9904391720586298a49f",
+      "size_in_bytes": 3662
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/arm.h",
+      "path_type": "hardlink",
+      "sha256": "847ec6cda43123b7d46ad8caa3ee2cfba46f962bc6555308f0b0b4d7d5913411",
+      "size_in_bytes": 1700
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/arm/versions.h",
+      "path_type": "hardlink",
+      "sha256": "b2ef321e44ef95b833c04b6e4f2f9fafc0be986fb4efedf8b6fef30d7a21fba7",
+      "size_in_bytes": 818
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/ppc.h",
+      "path_type": "hardlink",
+      "sha256": "8b1c80f781a60f357144dd5b20b6f430c4dba980280b832ccb0d36c15f378292",
+      "size_in_bytes": 1924
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/ppc/versions.h",
+      "path_type": "hardlink",
+      "sha256": "40aa68c14adedfe5293fb410a1ade43b4b3e8d00d5bdfab17ffe17a4377084a7",
+      "size_in_bytes": 1243
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/x86.h",
+      "path_type": "hardlink",
+      "sha256": "1c0743b03879cb6684d9dcbe03fce5762601a97cf2d69451db3a67c4ac25d688",
+      "size_in_bytes": 3931
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/x86/versions.h",
+      "path_type": "hardlink",
+      "sha256": "9faf56849a31cdc784ff993af3ac42a24e5add5da90f711f37e4aa70854f229f",
+      "size_in_bytes": 3320
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/x86_amd.h",
+      "path_type": "hardlink",
+      "sha256": "a3579fd55594a635ece4bd3ba69ad7b967cb21ec4c40da98846402b541aa855a",
+      "size_in_bytes": 2755
+    },
+    {
+      "_path": "include/msgpack/predef/hardware/simd/x86_amd/versions.h",
+      "path_type": "hardlink",
+      "sha256": "56264f7e93a7638fcf44129a94f6704022df63393156ea1306b5592edc28f7c3",
+      "size_in_bytes": 1353
+    },
+    {
+      "_path": "include/msgpack/predef/language.h",
+      "path_type": "hardlink",
+      "sha256": "3c45a62e5136679d70aa070d82ab7a8977d47d3db4880d32f3436bda7da7bc85",
+      "size_in_bytes": 531
+    },
+    {
+      "_path": "include/msgpack/predef/language/cuda.h",
+      "path_type": "hardlink",
+      "sha256": "d3ea77f352b5c0815cde088b0bcdbf21bff87d64f34b11573356ea9e5b33be90",
+      "size_in_bytes": 1262
+    },
+    {
+      "_path": "include/msgpack/predef/language/objc.h",
+      "path_type": "hardlink",
+      "sha256": "7f34e2ae8841fd33ef2f5ab6c18f008750adee5fb854e0246cb5915ebe5c83f1",
+      "size_in_bytes": 969
+    },
+    {
+      "_path": "include/msgpack/predef/language/stdc.h",
+      "path_type": "hardlink",
+      "sha256": "7327cd3bdd658fc580f5853bbf075ec130a8d78f38aeab925b2e288b8ec063d4",
+      "size_in_bytes": 1371
+    },
+    {
+      "_path": "include/msgpack/predef/language/stdcpp.h",
+      "path_type": "hardlink",
+      "sha256": "77a90971cc8373fdc6c64f10b3cf939e881acaaa20fd3698c5f5949a01a65803",
+      "size_in_bytes": 3258
+    },
+    {
+      "_path": "include/msgpack/predef/library.h",
+      "path_type": "hardlink",
+      "sha256": "0451c0662867dac086d4769005e1794bf24adcbb8a2ceaab29e0ec3f02ad41ca",
+      "size_in_bytes": 436
+    },
+    {
+      "_path": "include/msgpack/predef/library/c.h",
+      "path_type": "hardlink",
+      "sha256": "80d2e58dafc154ef1d080b3c471c049fd2a994d67b782f55423b31a10fed79fa",
+      "size_in_bytes": 625
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/_prefix.h",
+      "path_type": "hardlink",
+      "sha256": "093acd1e3c1ddd3ccb3b8048ccbe3965db2a888a0d3ae8f4f537f5f363124f0a",
+      "size_in_bytes": 325
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/cloudabi.h",
+      "path_type": "hardlink",
+      "sha256": "5111c1aa7f5678971ba9872f425547e94626e0bdc8e9434ec5ef1f280acb18e7",
+      "size_in_bytes": 1327
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/gnu.h",
+      "path_type": "hardlink",
+      "sha256": "f650e2a7d96e70afc9450bddc4847c9f264ad99a45ce6f54a32ac658b478d562",
+      "size_in_bytes": 1531
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/uc.h",
+      "path_type": "hardlink",
+      "sha256": "1a9b3ae02e28fe6d675a8214fe6c86e91d7f35213aeaf3a82caaae6b3dacd9e2",
+      "size_in_bytes": 1138
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/vms.h",
+      "path_type": "hardlink",
+      "sha256": "e3872320db735335d5a4607088a9ffcac94295594db09b07c0bef52c00095cf6",
+      "size_in_bytes": 1070
+    },
+    {
+      "_path": "include/msgpack/predef/library/c/zos.h",
+      "path_type": "hardlink",
+      "sha256": "a4a6df7bc21296c90b2e8ce89df2e8c76ace858a7981386737b6ff1dc07d0168",
+      "size_in_bytes": 1438
+    },
+    {
+      "_path": "include/msgpack/predef/library/std.h",
+      "path_type": "hardlink",
+      "sha256": "8b0f9e57f225cd95764d1c74220398af9ce6eaf7f7345ed2b9b9793514a67dc7",
+      "size_in_bytes": 888
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/_prefix.h",
+      "path_type": "hardlink",
+      "sha256": "6064734e7007794a6a26a4007d8c95fdee8809e16e9fcd294791dd1a9fa94796",
+      "size_in_bytes": 831
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/cxx.h",
+      "path_type": "hardlink",
+      "sha256": "5686c578cddb37b9a4133b3dcf307b3cf0d542c79d47377568877a59fed73ccd",
+      "size_in_bytes": 1086
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/dinkumware.h",
+      "path_type": "hardlink",
+      "sha256": "756f82d2b879a57863539ff586501ff1b00cdea1c607825b26b7f26cf8ddd7f4",
+      "size_in_bytes": 1452
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/libcomo.h",
+      "path_type": "hardlink",
+      "sha256": "899ccbf060fcdcad4c5fba938e94abe72646796df5f6c3f6cfbdf190483f5baf",
+      "size_in_bytes": 1173
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/modena.h",
+      "path_type": "hardlink",
+      "sha256": "ca4929bdc345102e1875b8bc00038bacf5e4c8b897639287a8b77adf09394f70",
+      "size_in_bytes": 1168
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/msl.h",
+      "path_type": "hardlink",
+      "sha256": "d9be68ed06af335fd759b86d8b0283e5b9b0140b34247f243edc0dd51bd63d47",
+      "size_in_bytes": 1343
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/roguewave.h",
+      "path_type": "hardlink",
+      "sha256": "7e31a4a2c6fe616cc46e90980c20165e7547fa66c9a662bc02ff98a316c3a785",
+      "size_in_bytes": 1482
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/sgi.h",
+      "path_type": "hardlink",
+      "sha256": "003104aa7605a8f94d0082d88294e0bba52348335d2ee674f0a212626132908e",
+      "size_in_bytes": 1243
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/stdcpp3.h",
+      "path_type": "hardlink",
+      "sha256": "ce5540591af897da585cdc32dea79ee283ae36bcd35f2ad01e1a8d46d1279d9f",
+      "size_in_bytes": 1378
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/stlport.h",
+      "path_type": "hardlink",
+      "sha256": "6fe8395905b81cac8f15aed3224cf39063521673e974ce0620b6fe19f8c77ca1",
+      "size_in_bytes": 1809
+    },
+    {
+      "_path": "include/msgpack/predef/library/std/vacpp.h",
+      "path_type": "hardlink",
+      "sha256": "987eed5ec322fed038173bc21bc775b24a8e7ac9c17e7d1ddd708d2309426dc5",
+      "size_in_bytes": 1059
+    },
+    {
+      "_path": "include/msgpack/predef/make.h",
+      "path_type": "hardlink",
+      "sha256": "9dfda2d9672edfc01782a365dbd1225d76f23016b4ea32e19da2ab2e858cdd36",
+      "size_in_bytes": 5293
+    },
+    {
+      "_path": "include/msgpack/predef/os.h",
+      "path_type": "hardlink",
+      "sha256": "c37a6e36a9d8ea146de733ac9dd3fa980d1b09d4fc4e7a0230d546f6f1b9a68f",
+      "size_in_bytes": 1034
+    },
+    {
+      "_path": "include/msgpack/predef/os/aix.h",
+      "path_type": "hardlink",
+      "sha256": "4b5011001c4783ff120fcf0555e54cb8e3e4d499c2193adefb0f399e24eb8d7b",
+      "size_in_bytes": 1793
+    },
+    {
+      "_path": "include/msgpack/predef/os/amigaos.h",
+      "path_type": "hardlink",
+      "sha256": "dcaeef9ec67114378428e6c316cf4b0d1ed5cd86f4226304e9df7f7dea5367e5",
+      "size_in_bytes": 1144
+    },
+    {
+      "_path": "include/msgpack/predef/os/android.h",
+      "path_type": "hardlink",
+      "sha256": "3f32ca89c7e0c37978938275c97f136bfb50faebf681b6eabdcf4b003ea3f649",
+      "size_in_bytes": 1105
+    },
+    {
+      "_path": "include/msgpack/predef/os/beos.h",
+      "path_type": "hardlink",
+      "sha256": "5d9378a30ea7061046161a4553aaec6031aada29dd5083449eee7878a383e879",
+      "size_in_bytes": 1039
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd.h",
+      "path_type": "hardlink",
+      "sha256": "ff71dcc5ff313d733cfab02c11df94a7771a258e3b2fa437b524784dc1f37a1d",
+      "size_in_bytes": 3197
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd/bsdi.h",
+      "path_type": "hardlink",
+      "sha256": "d5af9d64e332e5a740084f7f3657be64136acf3cec05dade84ca888b1a829267",
+      "size_in_bytes": 1207
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd/dragonfly.h",
+      "path_type": "hardlink",
+      "sha256": "34b2e421fbd57ab54c04bc8452db14508c52477712b36b93e942a8f01ec958f8",
+      "size_in_bytes": 1327
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd/free.h",
+      "path_type": "hardlink",
+      "sha256": "b2f88d1edecfb915769dcd225afcc48b641a6a2f02879bfd5ddc08ce5f3dbf85",
+      "size_in_bytes": 1867
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd/net.h",
+      "path_type": "hardlink",
+      "sha256": "ab765a019d452b50507d63234ba31929f56ee7e8193c2044f92995eb9dba51b1",
+      "size_in_bytes": 2605
+    },
+    {
+      "_path": "include/msgpack/predef/os/bsd/open.h",
+      "path_type": "hardlink",
+      "sha256": "d75e55f88a7d604ab852c4b0e218b1be7cba26c6577eeec8541f14ba041353a2",
+      "size_in_bytes": 9458
+    },
+    {
+      "_path": "include/msgpack/predef/os/cygwin.h",
+      "path_type": "hardlink",
+      "sha256": "9c41923f1671a90fba0e6d73a237081860959ef0e76f4ed4893338ada0b1137c",
+      "size_in_bytes": 1065
+    },
+    {
+      "_path": "include/msgpack/predef/os/haiku.h",
+      "path_type": "hardlink",
+      "sha256": "e0d7d1740c5c6f54952e3f6f2cf5909c36753f813432f31390e4b356e1304106",
+      "size_in_bytes": 1106
+    },
+    {
+      "_path": "include/msgpack/predef/os/hpux.h",
+      "path_type": "hardlink",
+      "sha256": "b342a4033f3d749d65fa5217d5d789b55d5981206943b4b9f0756e4aa043e99b",
+      "size_in_bytes": 1150
+    },
+    {
+      "_path": "include/msgpack/predef/os/ios.h",
+      "path_type": "hardlink",
+      "sha256": "ececbbb291fe05fdbb7afee64ec763ac0031f89c62300e72d2d5abac35ffa08e",
+      "size_in_bytes": 1390
+    },
+    {
+      "_path": "include/msgpack/predef/os/irix.h",
+      "path_type": "hardlink",
+      "sha256": "8716653ca6b48ecd5dddfb9c4bd5fc59d29cb044d4dd60766e0cdf3d7648dfd1",
+      "size_in_bytes": 1086
+    },
+    {
+      "_path": "include/msgpack/predef/os/linux.h",
+      "path_type": "hardlink",
+      "sha256": "56673507d13ec21aecc57ad6e9851700523a2fe4f8dd4bb88e86f1ed9f72ce2f",
+      "size_in_bytes": 1108
+    },
+    {
+      "_path": "include/msgpack/predef/os/macos.h",
+      "path_type": "hardlink",
+      "sha256": "093859cfabba66aed8283ceecdc62059d6155b92016b27fc2e783e9e7afb4f10",
+      "size_in_bytes": 1861
+    },
+    {
+      "_path": "include/msgpack/predef/os/os400.h",
+      "path_type": "hardlink",
+      "sha256": "c026bc73c9fc89dd42585bb1136fb5dc467b2a91a21969d9a6ff100b17b43c77",
+      "size_in_bytes": 1065
+    },
+    {
+      "_path": "include/msgpack/predef/os/qnxnto.h",
+      "path_type": "hardlink",
+      "sha256": "7dc319b73a00914e334b71639d0c4b175c7e795f8c59123a82705694d54cd74e",
+      "size_in_bytes": 1559
+    },
+    {
+      "_path": "include/msgpack/predef/os/solaris.h",
+      "path_type": "hardlink",
+      "sha256": "ae3bb16997b746d5009fcfcaec8248e26904378b80d8d69e5d97dfec6d99792b",
+      "size_in_bytes": 1150
+    },
+    {
+      "_path": "include/msgpack/predef/os/unix.h",
+      "path_type": "hardlink",
+      "sha256": "42c0d6604a20ffd72ceb085799eb97ed051790cb54522482d629eadd86203e9e",
+      "size_in_bytes": 1935
+    },
+    {
+      "_path": "include/msgpack/predef/os/vms.h",
+      "path_type": "hardlink",
+      "sha256": "7fa478d55c4d1762cc515d003191fb5d39a26cbf31362467deaf12f9023d0848",
+      "size_in_bytes": 1225
+    },
+    {
+      "_path": "include/msgpack/predef/os/windows.h",
+      "path_type": "hardlink",
+      "sha256": "57b347d5997334678e36363764c4d9932dbe4525e72d0891d7da581ebae19d2f",
+      "size_in_bytes": 1390
+    },
+    {
+      "_path": "include/msgpack/predef/other.h",
+      "path_type": "hardlink",
+      "sha256": "bc5fee94203341159a8216da9561739a1e3ced89ee8f41d7050ace0ce601f014",
+      "size_in_bytes": 432
+    },
+    {
+      "_path": "include/msgpack/predef/other/endian.h",
+      "path_type": "hardlink",
+      "sha256": "465a2d44ce99cbf4229f551a7893837dee02b2fe6cc8313ea194998ca8f48c37",
+      "size_in_bytes": 7601
+    },
+    {
+      "_path": "include/msgpack/predef/other/workaround.h",
+      "path_type": "hardlink",
+      "sha256": "b99ce2fdacb2f97c92b38ccfd2e97bf77612ef29502e907bd1290c0e828e6f4a",
+      "size_in_bytes": 2887
+    },
+    {
+      "_path": "include/msgpack/predef/platform.h",
+      "path_type": "hardlink",
+      "sha256": "10fefa8d707b49d12c94c564e45b8e03675332fdf2af239a9ba6658ecc7802e1",
+      "size_in_bytes": 1039
+    },
+    {
+      "_path": "include/msgpack/predef/platform/cloudabi.h",
+      "path_type": "hardlink",
+      "sha256": "aa2f6bc3305ad82415e0661f9d9859fef66cc28b1b78a3da2d1ccd940350947f",
+      "size_in_bytes": 1069
+    },
+    {
+      "_path": "include/msgpack/predef/platform/ios.h",
+      "path_type": "hardlink",
+      "sha256": "70c5e11432c028535b41b9c4b644c8433948702a68659904b80406159b53804a",
+      "size_in_bytes": 1844
+    },
+    {
+      "_path": "include/msgpack/predef/platform/mingw.h",
+      "path_type": "hardlink",
+      "sha256": "7d27836cfc01ce47f5443bcc5c78bcdc01edfa7318092a73330d09859d355778",
+      "size_in_bytes": 2311
+    },
+    {
+      "_path": "include/msgpack/predef/platform/mingw32.h",
+      "path_type": "hardlink",
+      "sha256": "f2894ab2617aa61b2c66fe6674e26b6dbc29b74ce0bd929bd1ece4fb4be765a8",
+      "size_in_bytes": 1910
+    },
+    {
+      "_path": "include/msgpack/predef/platform/mingw64.h",
+      "path_type": "hardlink",
+      "sha256": "a09e65085f12f4713abb4f72669330f480baf7e457afee3c80204aa31c35f267",
+      "size_in_bytes": 1919
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_desktop.h",
+      "path_type": "hardlink",
+      "sha256": "72879518f3b1964b11f2b090fa3be1bf36f6df86ecad00b1553338d263793a7f",
+      "size_in_bytes": 1622
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_phone.h",
+      "path_type": "hardlink",
+      "sha256": "ecc05caa3ba7226e805eda972a8f76e35d81333646484d670dd4f2a6b695bc52",
+      "size_in_bytes": 1428
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_runtime.h",
+      "path_type": "hardlink",
+      "sha256": "4bb8ffda5e5fbe3a65722b8adac0e3fa169b140fdd202b4d51e052c236cb917d",
+      "size_in_bytes": 1704
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_server.h",
+      "path_type": "hardlink",
+      "sha256": "c5f8be765d649a55707d89e34cdd4927676a4f597d796bbee0c9cc55ca44ced9",
+      "size_in_bytes": 1398
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_store.h",
+      "path_type": "hardlink",
+      "sha256": "0fe17748aaa7c80828268d6de7ee0783daeec7b86070ead3d3be033cf563568b",
+      "size_in_bytes": 1580
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_system.h",
+      "path_type": "hardlink",
+      "sha256": "1ddb31e3efdc7fd70e6c6c58abe32eecceee017fcd861eb96aa30d0d51736999",
+      "size_in_bytes": 1409
+    },
+    {
+      "_path": "include/msgpack/predef/platform/windows_uwp.h",
+      "path_type": "hardlink",
+      "sha256": "61e0b9bd0df5ec4ef56601a95df03ddfcd00a5b1e2a5c6b7ad6b485c7731be36",
+      "size_in_bytes": 1898
+    },
+    {
+      "_path": "include/msgpack/predef/version.h",
+      "path_type": "hardlink",
+      "sha256": "32f5500ce3ca35f6f6108b87cc474c21da12a558a79648b83b3e2bb8866e6839",
+      "size_in_bytes": 366
+    },
+    {
+      "_path": "include/msgpack/predef/version_number.h",
+      "path_type": "hardlink",
+      "sha256": "abf3f94106d74b56d920467b1a49685ae06445786ebf3691a7e343eb885fbb00",
+      "size_in_bytes": 2147
+    },
+    {
+      "_path": "include/msgpack/preprocessor.hpp",
+      "path_type": "hardlink",
+      "sha256": "73dd70598024a66ac27c0e3598f57ac797442f6f25ccb3c6c42530183544841f",
+      "size_in_bytes": 493
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic.hpp",
+      "path_type": "hardlink",
+      "sha256": "e8ccd82ff90e33f2a28ec6405bb8a578553a436c122eb21d383247488c7ee3da",
+      "size_in_bytes": 821
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/add.hpp",
+      "path_type": "hardlink",
+      "sha256": "a6a617f662c641e7dae18db0229afa1c96440cfaa61b64c6cf2e48c993b2d6da",
+      "size_in_bytes": 1958
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/dec.hpp",
+      "path_type": "hardlink",
+      "sha256": "8522ce67939bb3ed93b0dc7d1bea04210c38180ba93ed74e2a1f9507b83e9594",
+      "size_in_bytes": 8867
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/detail/div_base.hpp",
+      "path_type": "hardlink",
+      "sha256": "eef72483186f2dea116dd0f20615dbed44b860baff6c5909cbbf65e0bd53e431",
+      "size_in_bytes": 2696
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/div.hpp",
+      "path_type": "hardlink",
+      "sha256": "c172d2a4a6555b5edc564b9ea619bec371c1d4164a39510305b6d2e285eef8fa",
+      "size_in_bytes": 1328
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/inc.hpp",
+      "path_type": "hardlink",
+      "sha256": "a727041061310eef96a05ffdcf48f17b72be7c8c2e196cde8589e8893d289958",
+      "size_in_bytes": 8839
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/mod.hpp",
+      "path_type": "hardlink",
+      "sha256": "c1a081d75d5f9fbe55dc5113cec1e3bc3aa9a20e31f45bdb60e3889cc51060d9",
+      "size_in_bytes": 1328
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/mul.hpp",
+      "path_type": "hardlink",
+      "sha256": "93a32f8dc0a463d404aeba02f396b25392c36b02ae44703c8ed2ac2fc1aac890",
+      "size_in_bytes": 2172
+    },
+    {
+      "_path": "include/msgpack/preprocessor/arithmetic/sub.hpp",
+      "path_type": "hardlink",
+      "sha256": "7141628345f11c07efee956cb4111111bd2a97111ca64edd6543ce19baaf6934",
+      "size_in_bytes": 1906
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array.hpp",
+      "path_type": "hardlink",
+      "sha256": "6f14859d9b9998ce8a93538dc326bc4fecf3ea9f99cd3b828e796bb538f0908e",
+      "size_in_bytes": 1634
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/data.hpp",
+      "path_type": "hardlink",
+      "sha256": "eb52c60a6c61e075106d73c475a31c4a64b14292c1fc76b20e7299d8e5557ccb",
+      "size_in_bytes": 1186
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/detail/get_data.hpp",
+      "path_type": "hardlink",
+      "sha256": "7acb51a59be5fbc48ac29b4ee4b6a2b06226a3c8dfef1f27fc34013640b8c036",
+      "size_in_bytes": 2224
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/elem.hpp",
+      "path_type": "hardlink",
+      "sha256": "dca25a00c99f906a85f8f1d2aa98aded911c06730b668a3388a1cdafd9ba642d",
+      "size_in_bytes": 1344
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "108fff77975fb52e39ea90a6e8910a198776e62afee7076d178a89555c73d8ad",
+      "size_in_bytes": 1665
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/insert.hpp",
+      "path_type": "hardlink",
+      "sha256": "f5f6644db1d7ea0c518b83e57e292352ce179b1735d9e51435121f04a2f9b90d",
+      "size_in_bytes": 3221
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/pop_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "2149cbbda3c4958796d405307e85810f35c46a644e588db9e99f6f86952f093a",
+      "size_in_bytes": 1790
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/pop_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "c5f545636f47826d676b4fa44a0cd79ac776b5ce0f4014eb34974616d194c1f7",
+      "size_in_bytes": 1873
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/push_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "5d671cd454639d45e5468001a0240b38fc651889113022861aa81d498b628ff6",
+      "size_in_bytes": 1781
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/push_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "916608ccbfe14c71963c008d1e9932571983565e28d6a0042854d3f5cf2678d9",
+      "size_in_bytes": 1791
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/remove.hpp",
+      "path_type": "hardlink",
+      "sha256": "59a0f4ea31f778317ab548e94902a5d9fe83c53c221c7f5fa42cb19bc87cb494",
+      "size_in_bytes": 3034
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/replace.hpp",
+      "path_type": "hardlink",
+      "sha256": "e067829ab48aada70a504d3a6a2794070de315aa368ae3fac3716bd811906717",
+      "size_in_bytes": 2833
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/reverse.hpp",
+      "path_type": "hardlink",
+      "sha256": "c66b986f6758cd310d2a9f24bf3ac4e8ae418d7a1fe7f3d25029b6906fec1385",
+      "size_in_bytes": 1420
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/size.hpp",
+      "path_type": "hardlink",
+      "sha256": "2b7cf386ba1a2021cbfa7c5ec33c9a250cebbe2a543cc4327f470d23717bda93",
+      "size_in_bytes": 1186
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/to_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "1377cf57a76dec9fc1de081b148fd0c6c4e9ded78cd2f6797034ebb06d0072c3",
+      "size_in_bytes": 2076
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/to_seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "a0beffecbac37cfe9c874271428760b5d8e2ff4fa4cf48c22617e6fee017ba0e",
+      "size_in_bytes": 2039
+    },
+    {
+      "_path": "include/msgpack/preprocessor/array/to_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "79f0391601e6add5a2140137ef413b3aea7fd7d32ba4521e649978869c2566cd",
+      "size_in_bytes": 1322
+    },
+    {
+      "_path": "include/msgpack/preprocessor/assert_msg.hpp",
+      "path_type": "hardlink",
+      "sha256": "d9f4d01b3d8f8ed2162679c08fab75ebdb066656a6915596d0c3eb73fdd68dc9",
+      "size_in_bytes": 754
+    },
+    {
+      "_path": "include/msgpack/preprocessor/cat.hpp",
+      "path_type": "hardlink",
+      "sha256": "8adf5633a198149a386fca2004690f734dd3ed678f1dfd2d2355e0a9ffafd323",
+      "size_in_bytes": 1054
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comma.hpp",
+      "path_type": "hardlink",
+      "sha256": "da92e0f814fbb3ac51c6d311fc56e1ee5635ec513521a3a4fee75cca2caf97a8",
+      "size_in_bytes": 749
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comma_if.hpp",
+      "path_type": "hardlink",
+      "sha256": "0cb8c70cc5fafdb5847d6df089df7d3a96b59c593e3ffd437a15d107fe32eaac",
+      "size_in_bytes": 758
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison.hpp",
+      "path_type": "hardlink",
+      "sha256": "25d9546bb18eb969f1f3e1673ad39ae3002ff44ad0b9a2abdaa42be9e930cd55",
+      "size_in_bytes": 799
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/equal.hpp",
+      "path_type": "hardlink",
+      "sha256": "d1d1c30b7a548ed448a5b2a8f524194b9c67548b37c8184d6271be159f9fc822",
+      "size_in_bytes": 1044
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/greater.hpp",
+      "path_type": "hardlink",
+      "sha256": "8bed7becc6dc23fb1fb2cf42f388dacc29673ec5f198affa1591ef7f28c75411",
+      "size_in_bytes": 1185
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/greater_equal.hpp",
+      "path_type": "hardlink",
+      "sha256": "480a1541b041ffb437d803da7e3037c5b2c0d44227ba750d2a80ca12145131c6",
+      "size_in_bytes": 1287
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/less.hpp",
+      "path_type": "hardlink",
+      "sha256": "c2fa9e8b68942215b18c6e8f1f6b923a50c5d39c03cf47d7e4d8b0696ae6970b",
+      "size_in_bytes": 2069
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/less_equal.hpp",
+      "path_type": "hardlink",
+      "sha256": "3303e4a108d74dc451830cffa9d0b89396334b1c3f7ab0db3edd3587494fddfb",
+      "size_in_bytes": 1329
+    },
+    {
+      "_path": "include/msgpack/preprocessor/comparison/not_equal.hpp",
+      "path_type": "hardlink",
+      "sha256": "28a498f1005d06a059ea00a7d79da5b00b70280b71329c6cdd9d511581fc74f2",
+      "size_in_bytes": 70115
+    },
+    {
+      "_path": "include/msgpack/preprocessor/config/config.hpp",
+      "path_type": "hardlink",
+      "sha256": "afd5cf59179f128967c092e91b9b96a034cd22096dbd5e368f273dce73610624",
+      "size_in_bytes": 5159
+    },
+    {
+      "_path": "include/msgpack/preprocessor/config/limits.hpp",
+      "path_type": "hardlink",
+      "sha256": "8c2111a11cc5ce93bea6f664256633b38fbe6df89c5aefb20f55cdf6f7209fc9",
+      "size_in_bytes": 904
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control.hpp",
+      "path_type": "hardlink",
+      "sha256": "454608bc1bf08097b4dcc2909423e5b6687c47df7c4cd3cc0ddd0edea172649d",
+      "size_in_bytes": 1007
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/deduce_d.hpp",
+      "path_type": "hardlink",
+      "sha256": "fee781dceabddb65b62dad5b61433e7c77f1ba806406a7276a52107c9c25393b",
+      "size_in_bytes": 928
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/detail/dmc/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "53d3e7c0f2109c1a3029ce937c399f15d4bd5a190b8e3a8eaf3d944d67143f79",
+      "size_in_bytes": 70387
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/detail/edg/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "4e8cc0668da7578a8829fb4312e1840f99cc3e65ee30dc3c630d4ed7adf6897c",
+      "size_in_bytes": 51654
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/detail/msvc/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "00a9b84e0dfcc17d18aba3a1bc6b4b0a358af023f70774bce2db1d6e828d24a0",
+      "size_in_bytes": 33182
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/detail/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "275f0e5635da88d5a92b216c3fa2d542570c233384c3d10362db4e8db8c586c5",
+      "size_in_bytes": 72691
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/expr_if.hpp",
+      "path_type": "hardlink",
+      "sha256": "58fceeefdc81a54059aba628a3861b201af9d74d9f5dda0583356d5844f81d4e",
+      "size_in_bytes": 988
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/expr_iif.hpp",
+      "path_type": "hardlink",
+      "sha256": "d520b23e776bdb63eeba3b306639ea10af1dd01e3e918ed3feef92c5d09da600",
+      "size_in_bytes": 1256
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/if.hpp",
+      "path_type": "hardlink",
+      "sha256": "d991023841d6c06653eab947e6f63054dba9d325d96d93681c3862ab87330637",
+      "size_in_bytes": 938
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/iif.hpp",
+      "path_type": "hardlink",
+      "sha256": "e8d369accf5ccf2870773dda3065657c0e87b55dbbf69787d61ed01a45f20219",
+      "size_in_bytes": 1367
+    },
+    {
+      "_path": "include/msgpack/preprocessor/control/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "480005749c95106ebdd59680cc6d1b1c8c085dcc205ccbf136293d74e6075809",
+      "size_in_bytes": 18721
+    },
+    {
+      "_path": "include/msgpack/preprocessor/debug.hpp",
+      "path_type": "hardlink",
+      "sha256": "b2e2745029bc7604c61d039ae03b0724fc50f5fa30e8a5902dc79aa9f0e9fc37",
+      "size_in_bytes": 792
+    },
+    {
+      "_path": "include/msgpack/preprocessor/debug/assert.hpp",
+      "path_type": "hardlink",
+      "sha256": "0723472709a37ed7e65b6a850261dd75c78e44999bfb0e185ae0cf437984fda0",
+      "size_in_bytes": 1434
+    },
+    {
+      "_path": "include/msgpack/preprocessor/debug/error.hpp",
+      "path_type": "hardlink",
+      "sha256": "076446a175519b24c504cdb713795f7d7c58301a50556c3502300ed4f423019e",
+      "size_in_bytes": 1640
+    },
+    {
+      "_path": "include/msgpack/preprocessor/debug/line.hpp",
+      "path_type": "hardlink",
+      "sha256": "9eb4faa4496d72b22a1935d37cd043e13f284120f27b9b767130a4755c0a9b59",
+      "size_in_bytes": 1754
+    },
+    {
+      "_path": "include/msgpack/preprocessor/dec.hpp",
+      "path_type": "hardlink",
+      "sha256": "3636ca6338c2c961c7ce3418c123d5be53ddb0caa5d377d91d83dfc59ec663da",
+      "size_in_bytes": 742
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/auto_rec.hpp",
+      "path_type": "hardlink",
+      "sha256": "022ac546a7e81b20232c4693522b986d1e4dc250c44123df7bab0167b5e0abf1",
+      "size_in_bytes": 27716
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/check.hpp",
+      "path_type": "hardlink",
+      "sha256": "bfb7c4054c8c8b22b7e07dc089065ad965cd3eb8ea5b6282b767e5df0e3cd78f",
+      "size_in_bytes": 2285
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/dmc/auto_rec.hpp",
+      "path_type": "hardlink",
+      "sha256": "f9d5ca07b59ec96be0fca40f1d99588dba59b6fd4abb4aa15de45ff4594788cf",
+      "size_in_bytes": 28038
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/is_binary.hpp",
+      "path_type": "hardlink",
+      "sha256": "e78f0472b9d56bcbb1f363413c7dde1855d2d381fbfffed2adffec9098715a95",
+      "size_in_bytes": 1279
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/is_nullary.hpp",
+      "path_type": "hardlink",
+      "sha256": "56dba871563fc49c1484391b34076ab4968ffa557b2a48682cd6f64688a036a4",
+      "size_in_bytes": 1286
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/is_unary.hpp",
+      "path_type": "hardlink",
+      "sha256": "779826f4c7871909c64004f9ffb0dd7f9d67dbe18c0a1c6f5773dabcfde59592",
+      "size_in_bytes": 1265
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/null.hpp",
+      "path_type": "hardlink",
+      "sha256": "37ca1e1cdbe8a702122123151addeec2065155d3d5955eb2f3cacfaed3e50f8f",
+      "size_in_bytes": 725
+    },
+    {
+      "_path": "include/msgpack/preprocessor/detail/split.hpp",
+      "path_type": "hardlink",
+      "sha256": "5e42e3c3d95ef60d53a2de17e98e41de293e92155e7c79ac9cb1af3c1196e850",
+      "size_in_bytes": 1593
+    },
+    {
+      "_path": "include/msgpack/preprocessor/empty.hpp",
+      "path_type": "hardlink",
+      "sha256": "70bb3298b366f01d13deda6b0a80971cc981f70d0893b67767dabfa9dfff5d6c",
+      "size_in_bytes": 748
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "bef0326d1197d2688823ab2134c9154ab2377048cf6e1f69806237719c7d6732",
+      "size_in_bytes": 745
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "e70c33daa953d6563938893032bbb45e99d2c39e273e0fad9b22b07f3898ec23",
+      "size_in_bytes": 766
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum_params_with_a_default.hpp",
+      "path_type": "hardlink",
+      "sha256": "6c6a8e7f1d11871de78023e23f7caad89b37007fe8a748ca35c214ad6f3e1e5e",
+      "size_in_bytes": 811
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum_params_with_defaults.hpp",
+      "path_type": "hardlink",
+      "sha256": "bc399baaf25017b22a68db8d7cd13c56e14d181b21c51235eff19a726651f7b0",
+      "size_in_bytes": 808
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum_shifted.hpp",
+      "path_type": "hardlink",
+      "sha256": "4725ad905047ba1493acbc52e4b23ee761eab4e68553d9e830fc1034a54fb833",
+      "size_in_bytes": 769
+    },
+    {
+      "_path": "include/msgpack/preprocessor/enum_shifted_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "d88689d42732d5941a44efee32fd23a99196e0a1479e898883724ec7fb01769b",
+      "size_in_bytes": 790
+    },
+    {
+      "_path": "include/msgpack/preprocessor/expand.hpp",
+      "path_type": "hardlink",
+      "sha256": "8c5b9062739010333a5e18ed256c7486c14ddb453b2e81b5da0663672d47ee75",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/preprocessor/expr_if.hpp",
+      "path_type": "hardlink",
+      "sha256": "0f6525cce7ee6e2cc1f4053fa48ba84de39fc952157bdfd87c81de4ce95f1a03",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities.hpp",
+      "path_type": "hardlink",
+      "sha256": "8398bc07a7604bcd59b4ac0b9b0884b439230f2d4be6d91c624db7358ccea83a",
+      "size_in_bytes": 1220
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/apply.hpp",
+      "path_type": "hardlink",
+      "sha256": "60917cb3ebc8bae14c3c8d5712786436bc5840ea2d2e5bc464777ef6ac8ae552",
+      "size_in_bytes": 1531
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/detail/is_empty.hpp",
+      "path_type": "hardlink",
+      "sha256": "a6934c8fc73172b8a19943ccb4e6b3cd42ff3ef27886e72badafa8d4cad89441",
+      "size_in_bytes": 1761
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/empty.hpp",
+      "path_type": "hardlink",
+      "sha256": "84449c7a662474a922068ac742df582e1ce53a1db53007ae43d39a93e028e8be",
+      "size_in_bytes": 577
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/expand.hpp",
+      "path_type": "hardlink",
+      "sha256": "24b7d728d82cd805bf8721c02f88ae94107c7d7b593ed15a9582340aef8949c4",
+      "size_in_bytes": 870
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/identity.hpp",
+      "path_type": "hardlink",
+      "sha256": "31c9de733539205e00eda4da76040ef071ea7aec7c3086a43872b308dffb8197",
+      "size_in_bytes": 777
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/intercept.hpp",
+      "path_type": "hardlink",
+      "sha256": "36eb0be9eab3df9ead8def6722c733a3abb5fc0d9a998a39e8a2225a44f2477b",
+      "size_in_bytes": 9437
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/is_1.hpp",
+      "path_type": "hardlink",
+      "sha256": "3503b17141bdbc405b6248b7d44c903e42008f9c777c400650e33e84f8c11943",
+      "size_in_bytes": 966
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/is_empty.hpp",
+      "path_type": "hardlink",
+      "sha256": "f28054a56f5209ab6ed6bcef8a176d8f18dc7eac7859fd031b73c32098f64769",
+      "size_in_bytes": 2656
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/is_empty_or_1.hpp",
+      "path_type": "hardlink",
+      "sha256": "d83e29d659c13c00f8a032d06c9b0db26fbe62bc224ebe1c81a69771826bc18e",
+      "size_in_bytes": 1233
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/is_empty_variadic.hpp",
+      "path_type": "hardlink",
+      "sha256": "a2325e83af5f8f72455c482ba21d414ba593f6022349422978e7dbea556baa53",
+      "size_in_bytes": 1824
+    },
+    {
+      "_path": "include/msgpack/preprocessor/facilities/overload.hpp",
+      "path_type": "hardlink",
+      "sha256": "4e3ad5188e720ed787acd623e48fe6c0cc7744ee34337b29782b1ec39bb924fc",
+      "size_in_bytes": 1168
+    },
+    {
+      "_path": "include/msgpack/preprocessor/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "12cd652bf6874ed0cdf07c8fd51b0c5f87906fcbabb23c8004c1406a23ae00ef",
+      "size_in_bytes": 742
+    },
+    {
+      "_path": "include/msgpack/preprocessor/identity.hpp",
+      "path_type": "hardlink",
+      "sha256": "d2f6dec897ac1a096efd768ad8692ac6a7644966b3046239986d0abb5250d268",
+      "size_in_bytes": 757
+    },
+    {
+      "_path": "include/msgpack/preprocessor/if.hpp",
+      "path_type": "hardlink",
+      "sha256": "af17b71ed921dfa8cbc88c3e01c376b82a0206ab8032b460ad9dddcd1f70ff6c",
+      "size_in_bytes": 736
+    },
+    {
+      "_path": "include/msgpack/preprocessor/inc.hpp",
+      "path_type": "hardlink",
+      "sha256": "406be95befcbfb3c773be3ae7027a60cdd947dd1395160a627b2c2a0ea6df17e",
+      "size_in_bytes": 742
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iterate.hpp",
+      "path_type": "hardlink",
+      "sha256": "649c603bd610d9280f71995576ea960c1efd3bbd1d31714538ea169ed53f0dd6",
+      "size_in_bytes": 753
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration.hpp",
+      "path_type": "hardlink",
+      "sha256": "7095c6f27c10336ccfc6fb9c170b7edec5fd4cc55f315c8c4997e94531d50086",
+      "size_in_bytes": 862
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/lower1.hpp",
+      "path_type": "hardlink",
+      "sha256": "27f0accf8251b630c43fa5d1c9a51341af65c1b10a5e804e80493fc9a4167c22",
+      "size_in_bytes": 4249
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/lower2.hpp",
+      "path_type": "hardlink",
+      "sha256": "fc40813bf141efb41993732bbd41aa70ef593e246f6a4f50606518f1cc6ba965",
+      "size_in_bytes": 4249
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/lower3.hpp",
+      "path_type": "hardlink",
+      "sha256": "c049d162520a366eacce050c4192382a2b642657051178caed9db4e21932faa6",
+      "size_in_bytes": 4249
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/lower4.hpp",
+      "path_type": "hardlink",
+      "sha256": "7363647ef6f1264d41c25748117afb8ac740eded29fac166a055e6bffc8024fd",
+      "size_in_bytes": 4249
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/lower5.hpp",
+      "path_type": "hardlink",
+      "sha256": "093b9eff4e9f914164a4d4e8f1951ee93a1ad50e80aeb6c7e22fb0adfd80d73b",
+      "size_in_bytes": 4249
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/upper1.hpp",
+      "path_type": "hardlink",
+      "sha256": "10695037eab09cab85a49db1f4960053901a79ece17d22b931a788699da02e1f",
+      "size_in_bytes": 4301
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/upper2.hpp",
+      "path_type": "hardlink",
+      "sha256": "11fdeeffb355024501fd7f361e0561515c27c8ddaffafca6eb814670b163aeb2",
+      "size_in_bytes": 4301
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/upper3.hpp",
+      "path_type": "hardlink",
+      "sha256": "684fe285703c795d65fc24bc311f7442e6dd6275061c3ecfb8f76c083c490024",
+      "size_in_bytes": 4301
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/upper4.hpp",
+      "path_type": "hardlink",
+      "sha256": "a78f67b2107e86b5e71a06622142041b0aee34534da5e811fe67d653d08e7859",
+      "size_in_bytes": 4301
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/bounds/upper5.hpp",
+      "path_type": "hardlink",
+      "sha256": "66258007c8119e80c5e740d7e7acbe59edd12b875af63389da55d1e8e0beabf6",
+      "size_in_bytes": 4301
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/finish.hpp",
+      "path_type": "hardlink",
+      "sha256": "5ebf46b02fe8e4cee2d1a76c7252f8c7123b7e0a816a0ba7e12b4b1a99d571f9",
+      "size_in_bytes": 3787
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/forward1.hpp",
+      "path_type": "hardlink",
+      "sha256": "01e7b8062d6847c0f240eb40fe470f56f14da7180f494bd22cc3a7266cb38214",
+      "size_in_bytes": 57438
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/forward2.hpp",
+      "path_type": "hardlink",
+      "sha256": "eb59bbe6612d3aebe326a3f33827e176d122e43785fd894168644f1269b73c13",
+      "size_in_bytes": 57367
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/forward3.hpp",
+      "path_type": "hardlink",
+      "sha256": "cf91e69662e5f2260673c967d08092933f1bf9617161cffd0bd1f0ecc40ae5ae",
+      "size_in_bytes": 57367
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/forward4.hpp",
+      "path_type": "hardlink",
+      "sha256": "3fe8bc882fb53f47ad1acaa69dea70cfe99eb0de32620561ad09b391eec55f1b",
+      "size_in_bytes": 57367
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/forward5.hpp",
+      "path_type": "hardlink",
+      "sha256": "612df5bd1181313caf2a51d30c90c89df34ec9c3faea2e4931d955d7ceca25f7",
+      "size_in_bytes": 57367
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/reverse1.hpp",
+      "path_type": "hardlink",
+      "sha256": "4041d409af04f8ed5d829056b26a374d22afaad811ead53575f140b2e76de5aa",
+      "size_in_bytes": 50901
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/reverse2.hpp",
+      "path_type": "hardlink",
+      "sha256": "721fa15ef41ac1a53095cfdf1e0e5ad23bea50c9833522d13ba4a93acef4185e",
+      "size_in_bytes": 50901
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/reverse3.hpp",
+      "path_type": "hardlink",
+      "sha256": "52e5bf87631e3371cdcfb230b9a3e200390db3cec004dc27827974def3388aed",
+      "size_in_bytes": 50901
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/reverse4.hpp",
+      "path_type": "hardlink",
+      "sha256": "d1d27224e3665b56a5b47b199aec37355777ab94ec22eaccc267c12d0420ec03",
+      "size_in_bytes": 50901
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/iter/reverse5.hpp",
+      "path_type": "hardlink",
+      "sha256": "5d90649b28440fbafa361c27f7502d320a85ebb6d2a8ac7910aa5d8de18a11d6",
+      "size_in_bytes": 50901
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/local.hpp",
+      "path_type": "hardlink",
+      "sha256": "027c759fb31b241264699fb1d3258178fbc7add6f44341f9888f93f917c23062",
+      "size_in_bytes": 21859
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/rlocal.hpp",
+      "path_type": "hardlink",
+      "sha256": "2f5cef6f1735ad5048780455a1a8f76a4edde16b02eb5b08b69bbecaa7fc69a6",
+      "size_in_bytes": 18115
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/self.hpp",
+      "path_type": "hardlink",
+      "sha256": "d11d148dc0156d5168da279c3f346b010b0dc1f750201110cddc5e586f5e84c2",
+      "size_in_bytes": 845
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/detail/start.hpp",
+      "path_type": "hardlink",
+      "sha256": "442cc4805258e203cfe03b9bed3a82a61a6b6e939ba9d2ea97bb474e931358b7",
+      "size_in_bytes": 3787
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/iterate.hpp",
+      "path_type": "hardlink",
+      "sha256": "7fca4f27ddacccb196066ee1455642bcc476c6f69197b96c65c1e0a2ea0aa59b",
+      "size_in_bytes": 3922
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/local.hpp",
+      "path_type": "hardlink",
+      "sha256": "9d88a6e7b70c7ae3507f66f255c8c425e62c94ed7edd88fb83562730137c31d7",
+      "size_in_bytes": 1157
+    },
+    {
+      "_path": "include/msgpack/preprocessor/iteration/self.hpp",
+      "path_type": "hardlink",
+      "sha256": "0eff3408acc3c326dfc318b49ac3d7ce0fbf168c3750b2a272d3ddd9a4648fe9",
+      "size_in_bytes": 830
+    },
+    {
+      "_path": "include/msgpack/preprocessor/library.hpp",
+      "path_type": "hardlink",
+      "sha256": "0fc7c003dad9f254008b05ca3de4362dcb274ef79e2bfc5232747323f8d6a01b",
+      "size_in_bytes": 1791
+    },
+    {
+      "_path": "include/msgpack/preprocessor/limits.hpp",
+      "path_type": "hardlink",
+      "sha256": "2e1a9bbb05aada0855d7a3930e57f80a7fa6fdc2c868b2e9fcf1d7171ed264b6",
+      "size_in_bytes": 747
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list.hpp",
+      "path_type": "hardlink",
+      "sha256": "c7df40629da5cbda494e9561b3727e075ef418540067d98ab742fe2cbdcee892",
+      "size_in_bytes": 1394
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/adt.hpp",
+      "path_type": "hardlink",
+      "sha256": "45240d5fa4258bf41520241a89f84b4ee882d6bf7ad2a3b0fed990f51b7a1123",
+      "size_in_bytes": 2275
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/append.hpp",
+      "path_type": "hardlink",
+      "sha256": "82a323b99f115c94730e380a714fc8c405b5dbb6249cc3cb642e02a7c0a07b52",
+      "size_in_bytes": 1413
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/at.hpp",
+      "path_type": "hardlink",
+      "sha256": "51aa0a96b0b550b2a70d2ee72b0adb37cb441528170d79ab053267d0c75e0337",
+      "size_in_bytes": 1409
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/cat.hpp",
+      "path_type": "hardlink",
+      "sha256": "c6a7b08a74559dcd9d159f1ccb3a14ab31ccb15062bb1f60d859fa505ec67f40",
+      "size_in_bytes": 1662
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/detail/dmc/fold_left.hpp",
+      "path_type": "hardlink",
+      "sha256": "9baebb4f6f9d3e9905c7a878ce3133e1fa59e0d0d77f7c0b56bf4042f78517d4",
+      "size_in_bytes": 73318
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/detail/edg/fold_left.hpp",
+      "path_type": "hardlink",
+      "sha256": "8d37f6c6ef8db37bed76ceadfc3af04ba3937adef915354166bb127eae57b388",
+      "size_in_bytes": 90519
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/detail/edg/fold_right.hpp",
+      "path_type": "hardlink",
+      "sha256": "785120cce99c4c446bd112d7fb3241da036d02e6bcb6586a1e5f64f17a96fe5e",
+      "size_in_bytes": 121654
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/detail/fold_left.hpp",
+      "path_type": "hardlink",
+      "sha256": "d52bd256408232b370cf6e672766874fd40a8c45bd59f3d1839ba87e29b0bb42",
+      "size_in_bytes": 67429
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/detail/fold_right.hpp",
+      "path_type": "hardlink",
+      "sha256": "e27a606170b907696806fef69db136da9884c2a6c5eaff4af643bf5f6db763c6",
+      "size_in_bytes": 30981
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "b41ff8e244cb15daf35c605dd5be28979fd8c85a85183fa15124bce2b09fde33",
+      "size_in_bytes": 1526
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/filter.hpp",
+      "path_type": "hardlink",
+      "sha256": "73d27429a05d09aefad1c5fd743e33f41505138fd0efd93cf5d17867d5937360",
+      "size_in_bytes": 2648
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/first_n.hpp",
+      "path_type": "hardlink",
+      "sha256": "dcbe7b30a37cf819d618511796c3888bb1fcf6f50bf824fcadf9a4a2ded2c83a",
+      "size_in_bytes": 2818
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/fold_left.hpp",
+      "path_type": "hardlink",
+      "sha256": "190e27ca533469c2d84c61ca1f9f8134fbd8df1d1a5995496f2ce5cb69df8fb5",
+      "size_in_bytes": 22467
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/fold_right.hpp",
+      "path_type": "hardlink",
+      "sha256": "4f8687c2dbb5103b7dff5ee53d8c3e7e125d23976af05378f8c26130d1bd09bd",
+      "size_in_bytes": 1374
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/for_each.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3330f23e46ffdd7aa662df1cbbb72176f3adf9a56207a6246f343391519081a",
+      "size_in_bytes": 2169
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/for_each_i.hpp",
+      "path_type": "hardlink",
+      "sha256": "5cf0dda7905c29effa77a63cd50295ba7e898cc3752baac3043d288f3e5f32f7",
+      "size_in_bytes": 3445
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/for_each_product.hpp",
+      "path_type": "hardlink",
+      "sha256": "5a23910f91f794f19c7ac62f8d750f9b6ab95805215835b8b6efd2ccd5446ed8",
+      "size_in_bytes": 14454
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/rest_n.hpp",
+      "path_type": "hardlink",
+      "sha256": "5d81218d2676e81ab182450a8397677b9bc0371f6708b72870cdc9f132d769c9",
+      "size_in_bytes": 2462
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/reverse.hpp",
+      "path_type": "hardlink",
+      "sha256": "ebfee598d15fb3feddcb16c8f58792b861e0be1615b184fb4a6a35a5cbc9b2d4",
+      "size_in_bytes": 1489
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/size.hpp",
+      "path_type": "hardlink",
+      "sha256": "c00d163ea00e7f37ac29dfa52d6100d20963c5185a8299fe4a5fdf796ac49344",
+      "size_in_bytes": 2598
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/to_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "ef8b2a55da79d1b0492e4d5bdd5fbe4883ed49efe33c7a306956b4ca274b5bf7",
+      "size_in_bytes": 26081
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/to_seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "cb5967dafd2df35b3c256cb4e8ebea651081c90cf1a134080a88f17a5a1aa499",
+      "size_in_bytes": 1222
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/to_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "52139c8eedd8ae6121e9035f00dca6c708d718365b6867018d328b8c27e24f48",
+      "size_in_bytes": 1808
+    },
+    {
+      "_path": "include/msgpack/preprocessor/list/transform.hpp",
+      "path_type": "hardlink",
+      "sha256": "c4f7cfef36932d680a47b71f64be66cfb042f44d6e5def573ed3ed1cf8eb0362",
+      "size_in_bytes": 2403
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical.hpp",
+      "path_type": "hardlink",
+      "sha256": "0167689659cbd19dec414e58583ae96b68ff7a2de948e7c4f803263db6428c65",
+      "size_in_bytes": 1003
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/and.hpp",
+      "path_type": "hardlink",
+      "sha256": "e1ac813c4d9be255e6ca2e7abc141977d5db3e9442914a2b72ccc6ca4dba6b8f",
+      "size_in_bytes": 952
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/bitand.hpp",
+      "path_type": "hardlink",
+      "sha256": "2d73ce7395e28771f5a9f4fcd9cd00c8d7685ae9ba8afb0fa0a8d347f3ef97c3",
+      "size_in_bytes": 1463
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/bitnor.hpp",
+      "path_type": "hardlink",
+      "sha256": "d910bc59ed1bd3b0d7af703507d89095bc99e42c6306e893dba6864306a7a480",
+      "size_in_bytes": 1461
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/bitor.hpp",
+      "path_type": "hardlink",
+      "sha256": "f8b9f0c43e3d636cff360ce84744e85d419b2167c3a3cedce22984a5daaa9c7d",
+      "size_in_bytes": 1442
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/bitxor.hpp",
+      "path_type": "hardlink",
+      "sha256": "3a7f9d936497c59f2f4dec3dbfb3a90b634ad07c4578181e1a15ebd3208a1d76",
+      "size_in_bytes": 1461
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/bool.hpp",
+      "path_type": "hardlink",
+      "sha256": "676686461a50282890cf1113cc8079c5f3ff45fcf1d7b144895ed4479146a082",
+      "size_in_bytes": 8695
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/compl.hpp",
+      "path_type": "hardlink",
+      "sha256": "141b76f8b418c789a97fc51dcf838d2d1d807bb245b0f8e2bea9c7d9b93f352a",
+      "size_in_bytes": 1350
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/nor.hpp",
+      "path_type": "hardlink",
+      "sha256": "6b9047d27929f2a754f36022d024ad1c5b12020bad15f1f61415129da31e0c40",
+      "size_in_bytes": 952
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/not.hpp",
+      "path_type": "hardlink",
+      "sha256": "57e06452323454c906c2b4a18520f0e037aa4e38051a37bb1488f1adc2141d38",
+      "size_in_bytes": 897
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/or.hpp",
+      "path_type": "hardlink",
+      "sha256": "7681f6553dce0a2294a9c0ee5455d8e75ae5cc2a9f3d1e1c7121659db50effa8",
+      "size_in_bytes": 942
+    },
+    {
+      "_path": "include/msgpack/preprocessor/logical/xor.hpp",
+      "path_type": "hardlink",
+      "sha256": "294686e7dc63b9f38042bdc3154abc42949962e9bb5069e23948ed66d59ecc94",
+      "size_in_bytes": 952
+    },
+    {
+      "_path": "include/msgpack/preprocessor/max.hpp",
+      "path_type": "hardlink",
+      "sha256": "a4e11c5eca2802e849bc99ea8ee7927c69660129f696144e150bf6f7a5e11e42",
+      "size_in_bytes": 741
+    },
+    {
+      "_path": "include/msgpack/preprocessor/min.hpp",
+      "path_type": "hardlink",
+      "sha256": "4ddc7692ca3e65cc3c2bf5ee4c6f9fa86a81305b605d01cd43d19170e1a1e61a",
+      "size_in_bytes": 741
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation.hpp",
+      "path_type": "hardlink",
+      "sha256": "f71c909702191bf64f7619ff19223c5cf03fc7b29db9c042aa133685c2e59d15",
+      "size_in_bytes": 1060
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/comma.hpp",
+      "path_type": "hardlink",
+      "sha256": "793712fb5a5ddc730b3916115f94332ee7bdf782fb8711b333472cedd8416772",
+      "size_in_bytes": 528
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/comma_if.hpp",
+      "path_type": "hardlink",
+      "sha256": "c3bb842f307f7118ae75e3d0aedf8bb0167b81a0834b4ff6f2d23493509d274f",
+      "size_in_bytes": 1050
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/detail/is_begin_parens.hpp",
+      "path_type": "hardlink",
+      "sha256": "47e37e4aff1c2c7574f66922701111c7b6f9af60689ba42aa9c49e9e5efc7db6",
+      "size_in_bytes": 1957
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/is_begin_parens.hpp",
+      "path_type": "hardlink",
+      "sha256": "737f21e55e922f5daf0d850b4075dd33cda5e5394bca7e09a2b6fded308e087a",
+      "size_in_bytes": 1606
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/paren.hpp",
+      "path_type": "hardlink",
+      "sha256": "48ab741acd2ff7f831449f4608b0968e128c22f323d4e90542aaa882c4aafcef",
+      "size_in_bytes": 838
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/paren_if.hpp",
+      "path_type": "hardlink",
+      "sha256": "43eb8188ab7578e3636c94ae7b69ecf962fd6f2eebb7938218087bd81017abf0",
+      "size_in_bytes": 1676
+    },
+    {
+      "_path": "include/msgpack/preprocessor/punctuation/remove_parens.hpp",
+      "path_type": "hardlink",
+      "sha256": "17c72ca01a1c13f60289ed179d37096e4c98d679406786ac887f301a1dfa2741",
+      "size_in_bytes": 1392
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat.hpp",
+      "path_type": "hardlink",
+      "sha256": "381fc227fd48c00d9bcfb9bf8d0fb9c6dcd80379b036528fb7145e398ce98963",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat_2nd.hpp",
+      "path_type": "hardlink",
+      "sha256": "d46a98a4307f6b3929516e00ff8cf65a0ec250e03f9d0445bee7bcb07c3522e6",
+      "size_in_bytes": 759
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat_3rd.hpp",
+      "path_type": "hardlink",
+      "sha256": "fc9f0fd1b5bbfd7a1fa7944ad395039ad487d0f774f2d521e7c1e3da79a84379",
+      "size_in_bytes": 759
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat_from_to.hpp",
+      "path_type": "hardlink",
+      "sha256": "c14e8adf976be518654b6ba82014dba109782e3a684c163ef64e1b76ffc074df",
+      "size_in_bytes": 775
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat_from_to_2nd.hpp",
+      "path_type": "hardlink",
+      "sha256": "01142ad22228f4ce96c8f69479304ddc6a9f73c82cb480e13b8c80a92c268adc",
+      "size_in_bytes": 783
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repeat_from_to_3rd.hpp",
+      "path_type": "hardlink",
+      "sha256": "69454eda825c9850591ce8267eed5cd8e66f5d07216fb004c2256870362df131",
+      "size_in_bytes": 783
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition.hpp",
+      "path_type": "hardlink",
+      "sha256": "a825a34e088cc55cd036e4759195a2b2f1a91f85eacfa190224b5524922bd3f4",
+      "size_in_bytes": 1728
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/deduce_r.hpp",
+      "path_type": "hardlink",
+      "sha256": "7ff7a911f3ca551b393e31c6e2a11270e6674e9e21bcae32600fcecd85999186",
+      "size_in_bytes": 933
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/deduce_z.hpp",
+      "path_type": "hardlink",
+      "sha256": "eef258e935d3abc31c6f425ebcef148410f3f94867b5eb47cfb2b30028bca66a",
+      "size_in_bytes": 937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/detail/dmc/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "d605b13415ef2000f96ced205e9d30d6fb1da5595e7c539bf7a60514911bc2cb",
+      "size_in_bytes": 78527
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/detail/edg/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "f5aa6ae720116238d9e6cd7e62001fd485f34544caea2eff1252574e16939d70",
+      "size_in_bytes": 67316
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/detail/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "d27968c9aba292e51bc0e3572d4af16b79d2463ad39471143b6e9c1ea388c4ae",
+      "size_in_bytes": 78015
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/detail/msvc/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "75e64a2196fcd6ad7271eafc86e3c7a34dc2913877a96ed725d3baae5f6b18e2",
+      "size_in_bytes": 48332
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "7a7cd658f042e1199c73724b308f42aa98cc2ceaa4cca95a7c289a2f17b9b822",
+      "size_in_bytes": 3202
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_binary_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "da2e4690e5d2ef4356f7dafb811eeb3c33b15364041174271342d8c2db7e2ca2",
+      "size_in_bytes": 2890
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "6642e111b4316806699ad49ac6ec090b87e1b5902dd3e746c1b49698c60ba00f",
+      "size_in_bytes": 1586
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_params_with_a_default.hpp",
+      "path_type": "hardlink",
+      "sha256": "fc06cf21b9e6f8c326d9c28dba6d6ca64dfa6add05e8c53e17be2cdb8bd89b4b",
+      "size_in_bytes": 875
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_params_with_defaults.hpp",
+      "path_type": "hardlink",
+      "sha256": "b50ccf0e105f28690aa21fd936638f8157c028993ff67ff6d43903e0e03553bd",
+      "size_in_bytes": 792
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_shifted.hpp",
+      "path_type": "hardlink",
+      "sha256": "f65e92771a7f9fecbd62b2efa4f018187d3e8c300aa70158642cb1ebf373dadd",
+      "size_in_bytes": 3818
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_shifted_binary_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "15a290803da766c6a0033bb2c7a5e44d561a622b084b19b821c9512d8ac64ddf",
+      "size_in_bytes": 3089
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_shifted_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "7a88a94be9a4201c64814ae77fe4285c67786458d00a7f28373947610155818d",
+      "size_in_bytes": 1961
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_trailing.hpp",
+      "path_type": "hardlink",
+      "sha256": "75befa10dc51a1082ca597f74f0f8ae50bb680b6e6662c36897ec09ab896d394",
+      "size_in_bytes": 3742
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_trailing_binary_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "84d5515728dc32ee50fae538dd1615619e46fb60e67543402c162642229e65c1",
+      "size_in_bytes": 3024
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/enum_trailing_params.hpp",
+      "path_type": "hardlink",
+      "sha256": "cda9d63b85a34f2d7118921cc6c0f991c430e82f1255612bb89c978aab31f772",
+      "size_in_bytes": 1907
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/for.hpp",
+      "path_type": "hardlink",
+      "sha256": "a4969215b77a4b6677f33078de3d6c77b2d006a7b9b10393ea15aa44af47311a",
+      "size_in_bytes": 18215
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/repeat.hpp",
+      "path_type": "hardlink",
+      "sha256": "cd0020174d86ffc98dbf7d80e50f44f91734a2169789ff51f9d0da39e451eb58",
+      "size_in_bytes": 63988
+    },
+    {
+      "_path": "include/msgpack/preprocessor/repetition/repeat_from_to.hpp",
+      "path_type": "hardlink",
+      "sha256": "a5f9b51c34d88879a2271add2ac88a40fb06dfa71f0fe784b43554b5eba608f5",
+      "size_in_bytes": 5508
+    },
+    {
+      "_path": "include/msgpack/preprocessor/selection.hpp",
+      "path_type": "hardlink",
+      "sha256": "7cb1bc7b2a7fe67926d2ea9efbc621c886c7df2df85173356d41f340e5632ee4",
+      "size_in_bytes": 804
+    },
+    {
+      "_path": "include/msgpack/preprocessor/selection/max.hpp",
+      "path_type": "hardlink",
+      "sha256": "1391b64ba83f021554c95f7080a1fe8e0f0ab8d0e89ccbbc58386aaa6e02bd12",
+      "size_in_bytes": 1302
+    },
+    {
+      "_path": "include/msgpack/preprocessor/selection/min.hpp",
+      "path_type": "hardlink",
+      "sha256": "10af407e17fb38c360c3af724400d61109b82e6e7e7cde94679efa2f5a29d81f",
+      "size_in_bytes": 1302
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "6abce24b0094267d3ee69a031215417af6336f75c87fffb055caf261662ab79a",
+      "size_in_bytes": 2214
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/cat.hpp",
+      "path_type": "hardlink",
+      "sha256": "72bfd2d3d2dd2592eb4d4492016acfbcc2acb67464dc63e7d881f453e025363d",
+      "size_in_bytes": 1974
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/detail/binary_transform.hpp",
+      "path_type": "hardlink",
+      "sha256": "609cfb282154bc3b1309c32619cd0ac016965ab097641ffc6d9c49e73d5d7bc6",
+      "size_in_bytes": 2719
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/detail/is_empty.hpp",
+      "path_type": "hardlink",
+      "sha256": "8f3264b7de7649108fd9428ece7ebf0e3e94277b8742071d16b7589555e02a8d",
+      "size_in_bytes": 1637
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/detail/split.hpp",
+      "path_type": "hardlink",
+      "sha256": "c86820abd1d66f3e54220ea7e445af544a9f21cb4c2b2deb0dafc655e6646359",
+      "size_in_bytes": 17758
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/detail/to_list_msvc.hpp",
+      "path_type": "hardlink",
+      "sha256": "046ef6693022a1a1281b02dba89f02291bd55f1ff87668e9a383eaa38014bee2",
+      "size_in_bytes": 2223
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/elem.hpp",
+      "path_type": "hardlink",
+      "sha256": "c42fd98ff2bc91cac43e435d75b0d5f8af63bb4afb73aeea4ae784b16473066e",
+      "size_in_bytes": 17336
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "172403d48565313fd4dd2cf7bd30cc48aba664623f4e6398f18dee2b22527058",
+      "size_in_bytes": 17347
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/filter.hpp",
+      "path_type": "hardlink",
+      "sha256": "c64adeb6e2107d9494d348124b448bde2e5d8c67437f01ba7982a91ca0a88fd0",
+      "size_in_bytes": 2995
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/first_n.hpp",
+      "path_type": "hardlink",
+      "sha256": "eb68c548526658259fb978cfeae6e9df743bd95e5dd4fddf4a4e23a984568423",
+      "size_in_bytes": 1438
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/fold_left.hpp",
+      "path_type": "hardlink",
+      "sha256": "9817fb53a5fb14b482bd6b7cfa1c1eec97bc2f35d1d96cc05baa79ae780a122d",
+      "size_in_bytes": 177282
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/fold_right.hpp",
+      "path_type": "hardlink",
+      "sha256": "a0b99333915518a77e50d0b65ae3610ad0d83d8dc602373feea023f1d033d8d5",
+      "size_in_bytes": 39354
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/for_each.hpp",
+      "path_type": "hardlink",
+      "sha256": "38ba1c3faf23c5c1e875366e0f3796dbdda46cd3b60fe21c4f4687d874176dec",
+      "size_in_bytes": 4738
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/for_each_i.hpp",
+      "path_type": "hardlink",
+      "sha256": "08fbf85eab1aea0d7c7d514464fb5c818a72a4a152e7a999d1c4b08425e139ab",
+      "size_in_bytes": 4999
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/for_each_product.hpp",
+      "path_type": "hardlink",
+      "sha256": "30adb60ed62444e5ba19540276ecc284fdfae4a69a4de4bd77ae631fbbd1fed4",
+      "size_in_bytes": 13155
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/insert.hpp",
+      "path_type": "hardlink",
+      "sha256": "b960b92a7e60945bbc16470dae58aec26a10ba001a069d13657ccd031f49e71a",
+      "size_in_bytes": 1279
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/pop_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "bcc6fd9fe85d5373058eab31dabf01565f4ba5d597ac3f8623ca7cbcf6609a20",
+      "size_in_bytes": 1311
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/pop_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "e185e2c8a83c8dced5449d0213f464fd15530d6b5d141e64ad8b9bd243dfdfe6",
+      "size_in_bytes": 1126
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/push_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "c43589d5ccff8ef3ef41b6ec3e58809ed183b52d9f985350f3672b9faca33241",
+      "size_in_bytes": 800
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/push_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "5e8fdc2d339a070575c3ac0e09c184864b40b8b396e9a626e05cd469675e4cce",
+      "size_in_bytes": 804
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/remove.hpp",
+      "path_type": "hardlink",
+      "sha256": "8b86dff483a884c482e483ce5d5e0612173db0528dcde30bde81300fd8b96ffe",
+      "size_in_bytes": 1325
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/replace.hpp",
+      "path_type": "hardlink",
+      "sha256": "d949f6e10c5ae343f451c2576f7a4950f6dcea095922f52d7316b37616197c64",
+      "size_in_bytes": 2003
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/rest_n.hpp",
+      "path_type": "hardlink",
+      "sha256": "82ce086f3e6802cbc5af083fa3a60012b821d4229d08e87bcd890d764e9b31a9",
+      "size_in_bytes": 1961
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/reverse.hpp",
+      "path_type": "hardlink",
+      "sha256": "8e0d58146ccc295f1b7e9aead3b7164cbe7a081748b305ae24f00b28214fd6bc",
+      "size_in_bytes": 1785
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "cef3e7e5bc21682f8fcb22f8eca35e1cecc9b8063fea57bc10a4265d41c4463f",
+      "size_in_bytes": 1738
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/size.hpp",
+      "path_type": "hardlink",
+      "sha256": "a36fc0295f8ad441abab98d19365bbf4b8640bed2ead01a7182fcffe3aa69cde",
+      "size_in_bytes": 31350
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/subseq.hpp",
+      "path_type": "hardlink",
+      "sha256": "1c8df82fa73d69ea7bcb58304803fc93db6d982cc831a6fc758d7000debae13e",
+      "size_in_bytes": 1257
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/to_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "c1955fe6c71763e6c1379dd0fe20b1f8c88b01a12dd0818324153fc8b5fec895",
+      "size_in_bytes": 1226
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/to_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "1ead47fc91a2c931e43eca7559a671a338a5f180e50788e16d1eaa0fb6edb4d2",
+      "size_in_bytes": 2041
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/to_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "e147998aaf6abfca59f82f31f70a4110a4a911b0c75aee74ad3adc5c929d5486",
+      "size_in_bytes": 1124
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/transform.hpp",
+      "path_type": "hardlink",
+      "sha256": "610a1f8a2483053c61f10d49678f77dd8cc4c2ad61cd9665dde531f89bb90a01",
+      "size_in_bytes": 2713
+    },
+    {
+      "_path": "include/msgpack/preprocessor/seq/variadic_seq_to_seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "5099af9176ffad3dae13cc672999a608de98d6245ee054a748d39923a8704f5c",
+      "size_in_bytes": 1396
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot.hpp",
+      "path_type": "hardlink",
+      "sha256": "74407dc1949e0366cacb6c2043c97a64c702e5cb192eef2819c5bce565661d18",
+      "size_in_bytes": 739
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/counter.hpp",
+      "path_type": "hardlink",
+      "sha256": "ccac3fa4cca81a8089194b9ea68bd2cc496ef4fbbee56241c64240cb7ff3dc30",
+      "size_in_bytes": 1045
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/counter.hpp",
+      "path_type": "hardlink",
+      "sha256": "b0ffaf752de02d5c534de5acb74e7ce41d0b8ce05e1658c746e7109678a01f99",
+      "size_in_bytes": 11254
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/def.hpp",
+      "path_type": "hardlink",
+      "sha256": "f785867860bba85860f2687944d771dba7231c1f35bda3c3fd598e880f5dae77",
+      "size_in_bytes": 2943
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/shared.hpp",
+      "path_type": "hardlink",
+      "sha256": "9389865a4f34aae9010a4596d1e2c2072ff7f707b7fee4f979c975dacee1e1d2",
+      "size_in_bytes": 11088
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/slot1.hpp",
+      "path_type": "hardlink",
+      "sha256": "e6810be760e108401d55e48f60a2939de623f2e0b135d70e83c8018d44a70900",
+      "size_in_bytes": 10937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/slot2.hpp",
+      "path_type": "hardlink",
+      "sha256": "a4f6eadb7d8869ddea6eeec622f38e2a1fb85da80e6acdd25b819e23826699af",
+      "size_in_bytes": 10937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/slot3.hpp",
+      "path_type": "hardlink",
+      "sha256": "6a4d2cd4c7ca92be40afdad28e9e7fc01b2bde64aef2886d2dbd68af7c9305ec",
+      "size_in_bytes": 10937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/slot4.hpp",
+      "path_type": "hardlink",
+      "sha256": "2f41bb2e2aa62abe1c7e38d7d5658d5e7f5c7874676cbea0939cb38f84e8301b",
+      "size_in_bytes": 10937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/detail/slot5.hpp",
+      "path_type": "hardlink",
+      "sha256": "2590e79b536faa1b76d6afdf5a79e6b34ab5a52a7a5e038f2bd6b9f5ae1834ad",
+      "size_in_bytes": 10937
+    },
+    {
+      "_path": "include/msgpack/preprocessor/slot/slot.hpp",
+      "path_type": "hardlink",
+      "sha256": "970b51f55e8c772d206f072774f61c3772c63a7f8a962303d737bb51812d429c",
+      "size_in_bytes": 1400
+    },
+    {
+      "_path": "include/msgpack/preprocessor/stringize.hpp",
+      "path_type": "hardlink",
+      "sha256": "879abed40ac4b3b8b0cbfcc4f97d810c5a5e8efbd7aea06c9feaa5cec0c9c9c1",
+      "size_in_bytes": 1065
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "8ff39e27f4bff2354e3e2028f4f766ca4db3708a205bebec0c827caee16b98d7",
+      "size_in_bytes": 1297
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/detail/is_single_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "d63798d0eab4821aa6f5b3cb30002f3ba76e15ba6cbc48edb23ffbca8172ac0f",
+      "size_in_bytes": 1407
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/eat.hpp",
+      "path_type": "hardlink",
+      "sha256": "1a37e6cbf1a25c128cdcc08b7ecc6bef0a8730a6f875cf23ec00e7e261b889e9",
+      "size_in_bytes": 13471
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/elem.hpp",
+      "path_type": "hardlink",
+      "sha256": "1cb7f13ae66d13bc516c022de07483415b92fdf59ebf0cdf429d61de4e805c93",
+      "size_in_bytes": 53633
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/enum.hpp",
+      "path_type": "hardlink",
+      "sha256": "e33758bf2daf59a55908d66c7f2f842d38c86a7308d6bd4655a8cc7a59c41c6b",
+      "size_in_bytes": 1023
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/insert.hpp",
+      "path_type": "hardlink",
+      "sha256": "19bcf0caf930ba5dfb39914a596f4c59874eb0f0ba6bf1feb9dfc67b341922ff",
+      "size_in_bytes": 1406
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/pop_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "852db987b1d318a04ef121645a759b0f482d669dc6388f01d81e8e7559b6a58f",
+      "size_in_bytes": 2126
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/pop_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "cca222ee2bee556d7f4e4fb4d987b9b3ee08e1b3baf6d04ddcdbab007e944886",
+      "size_in_bytes": 2146
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/push_back.hpp",
+      "path_type": "hardlink",
+      "sha256": "2f528de73cb9ec07757644312c6aed6a298fe592d6ff7d70b6a67a28e6ef26a9",
+      "size_in_bytes": 1220
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/push_front.hpp",
+      "path_type": "hardlink",
+      "sha256": "f63f87cf1dd4b719acd2b982175cf8ecbbc35b727b1466213b16247a3daa7d19",
+      "size_in_bytes": 1229
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/rem.hpp",
+      "path_type": "hardlink",
+      "sha256": "44105dd8e3406ef076c679bd7aa24f5d7173340cba6a746e933900d9548feb65",
+      "size_in_bytes": 25704
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/remove.hpp",
+      "path_type": "hardlink",
+      "sha256": "dfcf147004c3716e1dbe8629ad5361e7fe2b0f9cde1465c7eac4f0e6df6024cb",
+      "size_in_bytes": 2126
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/replace.hpp",
+      "path_type": "hardlink",
+      "sha256": "13ddf0b501177e0a0bcb674b32745b25154f8e527b3a1e1eef0a90d7a77ad2e7",
+      "size_in_bytes": 1416
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/reverse.hpp",
+      "path_type": "hardlink",
+      "sha256": "38f5abdf3b91443c40b363805236065b49b813e8775068a6a2ca84ad7ac901d5",
+      "size_in_bytes": 24506
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/size.hpp",
+      "path_type": "hardlink",
+      "sha256": "9a1e4fdbac502cb3350c3a474742aba15bb9ca17fd38e5d92c527a0e3d05d262",
+      "size_in_bytes": 1288
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/to_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "e5be8bd8d44366b95c55ab32bf3332dac5605dc9d130a4b4557e51a4bbc10b91",
+      "size_in_bytes": 2032
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/to_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "7d3e3125f1356dfc8ccf4aee607d1782d662814abd9cb226aaf0108cccba4e9c",
+      "size_in_bytes": 29564
+    },
+    {
+      "_path": "include/msgpack/preprocessor/tuple/to_seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "d14c0b4c2fae9fdde8cc641bf360c12f4ad67ac5486c990c59f4157675771112",
+      "size_in_bytes": 24873
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic.hpp",
+      "path_type": "hardlink",
+      "sha256": "60d1e2cdc3584c791bfb1be8b427ef79590802ee9212470a4276961e47c93f25",
+      "size_in_bytes": 1200
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/detail/is_single_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "0200342aba40f717871c2bd901a3aea1e48d2e88d92b7b8be7c27647c25a6c4a",
+      "size_in_bytes": 1432
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/elem.hpp",
+      "path_type": "hardlink",
+      "sha256": "d949ee24a2aa5173737c884caefc174eb79a37709fa6ff3af62421b058ed90c9",
+      "size_in_bytes": 14356
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/size.hpp",
+      "path_type": "hardlink",
+      "sha256": "539cb31dd6e879b06eb9cb93c1512994111429c547715eaf07188fe49324d5ba",
+      "size_in_bytes": 2159
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/to_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "3aa3514d3c35edf7521168bb29b63f89b70f4b016402993f2dde99903e77a781",
+      "size_in_bytes": 1447
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/to_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "56bc5c4b7dc28823dbedb522bbe02afc56a883bb792f609579da615984cd0688",
+      "size_in_bytes": 1158
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/to_seq.hpp",
+      "path_type": "hardlink",
+      "sha256": "9c38761e029cc676b48641111de10952c04d99e95e8d418d551db4e332b524d5",
+      "size_in_bytes": 1152
+    },
+    {
+      "_path": "include/msgpack/preprocessor/variadic/to_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "e47b05e59d97ae9230e758b3050cc572b346a16970cfa55f008fc39f10ec1696",
+      "size_in_bytes": 1085
+    },
+    {
+      "_path": "include/msgpack/preprocessor/while.hpp",
+      "path_type": "hardlink",
+      "sha256": "537fc14448eaec38c68a449637a4e672c46b03e3ab618a1d73abc0158d2dbfe2",
+      "size_in_bytes": 745
+    },
+    {
+      "_path": "include/msgpack/preprocessor/wstringize.hpp",
+      "path_type": "hardlink",
+      "sha256": "c8eceab41942fe38d2239a3c345e41eaf3fb70db4e19bd9b9eb4215e23d71645",
+      "size_in_bytes": 1200
+    },
+    {
+      "_path": "include/msgpack/sbuffer.h",
+      "path_type": "hardlink",
+      "sha256": "12a4c5d984ae3cdcc51d7e108ad8c4fc8b0b12547b9318856946348363be307b",
+      "size_in_bytes": 2277
+    },
+    {
+      "_path": "include/msgpack/sbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3765a4142e0b49c8f1ecbe2f597d503a70c941747f2b016c0b327b03ae14f4d",
+      "size_in_bytes": 454
+    },
+    {
+      "_path": "include/msgpack/sbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "20495acdbc03d51157cd071509a355b6fe394ecffa24fe5e25503b66a559f5d4",
+      "size_in_bytes": 488
+    },
+    {
+      "_path": "include/msgpack/sysdep.h",
+      "path_type": "hardlink",
+      "sha256": "8ffc96ac4dbb055deef5a22b995a2391c7f715c8e514e2cba8165e81a5089b30",
+      "size_in_bytes": 6992
+    },
+    {
+      "_path": "include/msgpack/timestamp.h",
+      "path_type": "hardlink",
+      "sha256": "20ddd5508b345423efb9a1eca0020d031467cd6ed9938bada575ea45d7d763ce",
+      "size_in_bytes": 1399
+    },
+    {
+      "_path": "include/msgpack/type.hpp",
+      "path_type": "hardlink",
+      "sha256": "acd49b23a5c58f3b59ebb2c9b6c0c1f6f74b0fc0523063c33eae454d8264228d",
+      "size_in_bytes": 2106
+    },
+    {
+      "_path": "include/msgpack/unpack.h",
+      "path_type": "hardlink",
+      "sha256": "3209d6f6556bd0752f8fa249a2a507964c0b67a683b862f6b824dba5d7a2c827",
+      "size_in_bytes": 7846
+    },
+    {
+      "_path": "include/msgpack/unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "1e6d88aee02c92e38c5ff7909e042a71b8ae124bf9b359d714a017f4eff8afb2",
+      "size_in_bytes": 508
+    },
+    {
+      "_path": "include/msgpack/unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "2a45f842a6e78ca80bc1a83bd1454c0c326def56adc741990560f85ccd0ba9d0",
+      "size_in_bytes": 474
+    },
+    {
+      "_path": "include/msgpack/unpack_define.h",
+      "path_type": "hardlink",
+      "sha256": "8700cee61d220dd840f765b4b3dfa07519fdac12b5190674f0532cd9159b3f8f",
+      "size_in_bytes": 2305
+    },
+    {
+      "_path": "include/msgpack/unpack_exception.hpp",
+      "path_type": "hardlink",
+      "sha256": "0f1cc69dd1592f8fbf9671c686c681815b6659b21562526c46882e2b661e7048",
+      "size_in_bytes": 418
+    },
+    {
+      "_path": "include/msgpack/unpack_template.h",
+      "path_type": "hardlink",
+      "sha256": "249a5c70be3da68e485db8cc5fee071565c09521352302988600907f0b01b787",
+      "size_in_bytes": 16648
+    },
+    {
+      "_path": "include/msgpack/util.h",
+      "path_type": "hardlink",
+      "sha256": "1c2c93bd9be9cbbbc06b5bd638c14bdb4120d889ba894d575a8b9836ba14e871",
+      "size_in_bytes": 362
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/adaptor_base.hpp",
+      "path_type": "hardlink",
+      "sha256": "7b5865f24931641da79dcdbbdcde417a1cf625de362cf3208f923dcc84e4192d",
+      "size_in_bytes": 2778
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/adaptor_base_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "03593d27b233e23334be3e8b239f7dbf5e3f3ad1948bc28cdce95eda1556c7c8",
+      "size_in_bytes": 2086
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/array_ref.hpp",
+      "path_type": "hardlink",
+      "sha256": "e094ac59829dce87a380043b9d5f75cdc06e93670140a732b62b5a16ab5491fc",
+      "size_in_bytes": 9302
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/array_ref_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "92141d730efea8c06555af6524d61db8478f49d28e5926e8143ed991165c4c37",
+      "size_in_bytes": 1207
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/bool.hpp",
+      "path_type": "hardlink",
+      "sha256": "f14d8c717e52956e183d801a07aa6e92510e815eb192578109a2654fcbbc5b43",
+      "size_in_bytes": 1501
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/fusion.hpp",
+      "path_type": "hardlink",
+      "sha256": "574c14dbcd90d4f93943f53012b1290bfc84218787ed8d5f023f3e57ce48f939",
+      "size_in_bytes": 6129
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/msgpack_variant.hpp",
+      "path_type": "hardlink",
+      "sha256": "f9f4736281b729ba8b7c5f850e5a33267c76d1a0f68331282517d667deab911a",
+      "size_in_bytes": 15111
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/msgpack_variant_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "46c62c961d32073b17485e4e405fafbc63a27daf5dd344dc1305b66d5b27064a",
+      "size_in_bytes": 1965
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/optional.hpp",
+      "path_type": "hardlink",
+      "sha256": "82ca62e4654fd497d3de3259fec7155b6df88b639921e1fcecd3a2c662a618f2",
+      "size_in_bytes": 2802
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/string_ref.hpp",
+      "path_type": "hardlink",
+      "sha256": "96786ce2c2d22e57bbd0bad2446a98324b9ab6313354ff9f148136e70bffba36",
+      "size_in_bytes": 2327
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/boost/string_view.hpp",
+      "path_type": "hardlink",
+      "sha256": "6e455a3f51e1684499d44d815c3ef858742652b1f544cbd73db4b665eccf586a",
+      "size_in_bytes": 2341
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/carray.hpp",
+      "path_type": "hardlink",
+      "sha256": "08d74d89892c69aee44a268c67fabdf37c3d03b92be1270aed89ecfb5b1ac97c",
+      "size_in_bytes": 8648
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/char_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "578f0bf0b7d3b2a0bea869066201e45fbc60ab49bfd6ca3cd1fc68af691c59fa",
+      "size_in_bytes": 2309
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/check_container_size.hpp",
+      "path_type": "hardlink",
+      "sha256": "434448c3e8fa106711a98604d32d9a00c9901cac1b3dfea21caacd4aa60d3106",
+      "size_in_bytes": 1791
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/check_container_size_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "faa6e768a9b9d4306110b2941d58765fb20821eb23f28573e1023853a88de396",
+      "size_in_bytes": 986
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/array.hpp",
+      "path_type": "hardlink",
+      "sha256": "e269d9ae5c23c000b85b9030a95c436f55115f55c7cee1c0dcc68a1f30519cdf",
+      "size_in_bytes": 4142
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/array_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "fef4e209d61c8fb26e1fa554232ed67391ef9840fab4a2b87d17ac66bb51b974",
+      "size_in_bytes": 2757
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/array_unsigned_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "12437849c9d33c3e739d625618f6a6123c90361b15c50996227d6335e0386eac",
+      "size_in_bytes": 2936
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/chrono.hpp",
+      "path_type": "hardlink",
+      "sha256": "05e46b60ebda0f61832275ae50265c607dcd598cb095e32d43294a2e24cd636b",
+      "size_in_bytes": 7803
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/forward_list.hpp",
+      "path_type": "hardlink",
+      "sha256": "e1a63bfe8b13f3bc844ff63fdc133f0627238e6db140a4edd29cfdec66fe9b55",
+      "size_in_bytes": 3000
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/reference_wrapper.hpp",
+      "path_type": "hardlink",
+      "sha256": "49fb5d361476ffd8e6e98a23a2a76c8ea23d53458f921386581bc35653d09bc8",
+      "size_in_bytes": 1837
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/shared_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "1b47edfaf3532c0589ca6da08dbdcfe3671b9fe4977bc29a9e6e84f4c0bf931b",
+      "size_in_bytes": 2167
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/timespec.hpp",
+      "path_type": "hardlink",
+      "sha256": "1809e0f76035ba44971bee9bbec9f2fe79447a1f2ec7ef1510b31742bb8e5cda",
+      "size_in_bytes": 4710
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "2f973112f7e994228cbfd4ffac424449bec3fb58361f607bf2718421572fa420",
+      "size_in_bytes": 4801
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/unique_ptr.hpp",
+      "path_type": "hardlink",
+      "sha256": "68e5ac3dbb57a7ed4b07e1827928ef70c9775e7ccf37e8252109d1b67fd32048",
+      "size_in_bytes": 2162
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/unordered_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "8996c0dfaa25c66f419da8b6deb5fecb4a3a8882782f098fec25d5517c01283f",
+      "size_in_bytes": 7315
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp11/unordered_set.hpp",
+      "path_type": "hardlink",
+      "sha256": "580ed3c82115911db9a40d87b210d82d0bccaa0b188c12d8f47279258e13491c",
+      "size_in_bytes": 6761
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp17/byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "74cdb9d0373e49d8741ee4e7a261b8b389508ae506518e995820c42f165be65e",
+      "size_in_bytes": 1734
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp17/carray_byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "7b4c27e14c6fa909151c5cc16a60f2aff71c98ee268c03591079ad716c122432",
+      "size_in_bytes": 3226
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp17/optional.hpp",
+      "path_type": "hardlink",
+      "sha256": "b24c9a64fe765a8c1adb00d48ac6263c1a131e8c213e318bee2f23085cf71c1b",
+      "size_in_bytes": 2240
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp17/string_view.hpp",
+      "path_type": "hardlink",
+      "sha256": "bad5f18f8b0fdd9207351544040ac70c5da9c5ced21c9c9e17f9029ee476ebf7",
+      "size_in_bytes": 2160
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/cpp17/vector_byte.hpp",
+      "path_type": "hardlink",
+      "sha256": "20561891a792d6d5e4d453a16ff911a231f9c21fc28e502424ec234464849818",
+      "size_in_bytes": 4081
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/define.hpp",
+      "path_type": "hardlink",
+      "sha256": "59ad0002e1bb753a6e5f552c1254de8b0a3fc690f867d94426fdb5d5f0540ac7",
+      "size_in_bytes": 709
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/define_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b22f579b9cc6200e084bd938175790086fb47862e39d99539561499a1d793b3c",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/deque.hpp",
+      "path_type": "hardlink",
+      "sha256": "95f05500f8920c9ef02bb0def75df70586f3bb28863b4926df55dc7eca012ced",
+      "size_in_bytes": 3417
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_define_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "a96b9a6016e9501e73830bbcd8cd738bcedb7b1db3cc5364dc5dd405df80299f",
+      "size_in_bytes": 160032
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "4357f28388f1c7d245f7edb1526b5d25aea8b769d2e9a652e0a376aae0a5b37b",
+      "size_in_bytes": 17290
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_define_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "7da2d93993b08b8ebec02f1c9cbfa31739c11db606ffa7c4faa5540f21cb4a12",
+      "size_in_bytes": 107525
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "c291bf11f396626898f2a930d0dc64ed072e7db6036f4163243c6db8f335199a",
+      "size_in_bytes": 16903
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_msgpack_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "8389ec66b226a50a478e07f69e8b1bf9afdf817c6059a3918f677c2a5bedb39d",
+      "size_in_bytes": 1200216
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp03_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "41e60ff553c781cc9883e2eb232cb065195639ba5bbd5f30123e4c97c1dd01b1",
+      "size_in_bytes": 50390
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_convert_helper.hpp",
+      "path_type": "hardlink",
+      "sha256": "d2361ffaa8fa7a5d0d353dc7494b2267723bf769ee14927d3aecd5a856ede6b1",
+      "size_in_bytes": 966
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_define_array.hpp",
+      "path_type": "hardlink",
+      "sha256": "50d2ae7f4e4d717d76bfc655ba4eadc91cb91e75c6432714bd4f59d89a543bf9",
+      "size_in_bytes": 3850
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d78787240f2addf16f50d82bab4ce5c1c436b9627d6686d9ea480533cee7b3f6",
+      "size_in_bytes": 967
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_define_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "286126e4abe6c3c25371aeb0f46587b32f1fa1f801e3b8319f94a1ec5939cfce",
+      "size_in_bytes": 3663
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "fb3c3a996b1a66b163a2fa3e1ae806a5cdbd9f6a1b83665246f6b3b15af9913e",
+      "size_in_bytes": 909
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_msgpack_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "113469718714f6ee31bdb785e3fa56d831bc83f0947867fe008062327b4329b3",
+      "size_in_bytes": 6339
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/detail/cpp11_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "66470cbe0a7cc642b0e8b7d0ab8bfad458fa67debced66a8423db6e0749fb3f3",
+      "size_in_bytes": 3603
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/ext.hpp",
+      "path_type": "hardlink",
+      "sha256": "45b87ad684182ea6a8f2ce53500381c8144382eb983cca110b71bfd255b11022",
+      "size_in_bytes": 6828
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/ext_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "92b2c27fb9b34e561dff37e3ad1a9fa0011ade663ebb2103b969ef1ce2d819b1",
+      "size_in_bytes": 752
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/fixint.hpp",
+      "path_type": "hardlink",
+      "sha256": "cee051e4e1f5c13cebe8a0bfbe4c49a6e098778820dee569f4f5ca291a18bcd7",
+      "size_in_bytes": 8183
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/fixint_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "2f8b18cba18573011f12a1da03cf07b4ff75dda8facda74a5c00c026deae5a4d",
+      "size_in_bytes": 1069
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/float.hpp",
+      "path_type": "hardlink",
+      "sha256": "3abdcf0f15ebdd2308af10fc78db01b9ed597514c1c0646925c8d98589fe4b6f",
+      "size_in_bytes": 2999
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/int.hpp",
+      "path_type": "hardlink",
+      "sha256": "9df62d1634ed865a7f30cd56da3d6e2f0d07f71fea0d0759649786802624ebcf",
+      "size_in_bytes": 12870
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/int_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "a9e2caea1815ad26412e5bb9da00fa33afb84a5f5bd0e7dcfbeed51de6d62549",
+      "size_in_bytes": 1038
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/list.hpp",
+      "path_type": "hardlink",
+      "sha256": "c00543c46c9f7c10ab90084a80e0ceb08daa875f1120f508a6b582c7591a1e8d",
+      "size_in_bytes": 3327
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/map.hpp",
+      "path_type": "hardlink",
+      "sha256": "8f494479fbdf60d5bc5c9bc3bba617d99d3ca0bda0af3a1663d9ffe5dc9c93ed",
+      "size_in_bytes": 11739
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "11f9da0a97ae7f7e4ce668d6a36af1a9435c1d4f8429bc3958f5e4dbb5f1bcfb",
+      "size_in_bytes": 812
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/msgpack_tuple.hpp",
+      "path_type": "hardlink",
+      "sha256": "0a3cb575e7ea9efc99955f2cdb7687fe899145232894d668c40bdca5171bd0e6",
+      "size_in_bytes": 651
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "11eeedf1a280220058705c8a63657e00a1aa03033d0bbb5d71ff07c3d2e1403b",
+      "size_in_bytes": 676
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/nil.hpp",
+      "path_type": "hardlink",
+      "sha256": "97a72201e9dce9770f1a9a12c3e8c39a0f4f2db389a64effa32b9a44991112b1",
+      "size_in_bytes": 1662
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/nil_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "544da81b4da6fb471f9fc57405eec0b48c010b8302cdfe188224afb4ede6b223",
+      "size_in_bytes": 927
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/pair.hpp",
+      "path_type": "hardlink",
+      "sha256": "4cccfb35faafe7873897bde9e038f793165927544bac349c91cecd29a1cd26df",
+      "size_in_bytes": 2519
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/raw.hpp",
+      "path_type": "hardlink",
+      "sha256": "3dfe6aa99a0096b3bc4f9171768d95a428c68bdc09d117f619c6350bd0ec8a1a",
+      "size_in_bytes": 2481
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "19a06dc9907879b3287603fc66f4470e69252c26ce915bccd42790afd2a0c158",
+      "size_in_bytes": 746
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/set.hpp",
+      "path_type": "hardlink",
+      "sha256": "5346dd31ef9db7b7271d9b3024ec5b5fb428091294eeadd5ec18d75f27a6a7b3",
+      "size_in_bytes": 6407
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/size_equal_only.hpp",
+      "path_type": "hardlink",
+      "sha256": "ac2238020da3a11349ae745e48ae6ec5ab441e06449447e0c31db3a043c7ccc3",
+      "size_in_bytes": 2786
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/size_equal_only_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "798ccbeb4d48efeebd90ba4c2cee5e71e61bdbe9b56038e0f057b0c13bf1f4c1",
+      "size_in_bytes": 1127
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/string.hpp",
+      "path_type": "hardlink",
+      "sha256": "fae5ca54b876cd47df54016e1b8f06120e9fa0bdd59a7d8e470e61f2c4bcee91",
+      "size_in_bytes": 2299
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/tr1/unordered_map.hpp",
+      "path_type": "hardlink",
+      "sha256": "b98784ed55d2f32c12f05be9ce4ec5e6d3a8316f0bf6dcd4921324144e2175b3",
+      "size_in_bytes": 6435
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/tr1/unordered_set.hpp",
+      "path_type": "hardlink",
+      "sha256": "fc6dc4059960b9c418b70871932c5a5a4615de022688712950916b44205d42b5",
+      "size_in_bytes": 6023
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/v4raw.hpp",
+      "path_type": "hardlink",
+      "sha256": "fe158f4cc9481dc7e02537197341c976d879752c03d69a6278887b77ca047b85",
+      "size_in_bytes": 2542
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/v4raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "f3cb84d63c5ca3bea72d88aaf6d72256db40e4388c75cc304f4791a8cc49f815",
+      "size_in_bytes": 717
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/vector.hpp",
+      "path_type": "hardlink",
+      "sha256": "fac09692e817a84937073f0bf74d86582d78fe74a0a266b7c1449d737914781a",
+      "size_in_bytes": 4147
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/vector_bool.hpp",
+      "path_type": "hardlink",
+      "sha256": "f89691bcd8c2090892e6a3c166afbae6c7655b88c2524673843891dba07b6bd3",
+      "size_in_bytes": 2808
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/vector_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "d646fa932adb3a9ad193f6c5245e3c2d9e794583630940b3221eefebcad70632",
+      "size_in_bytes": 3905
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/vector_unsigned_char.hpp",
+      "path_type": "hardlink",
+      "sha256": "c849e47e3131ea669ecc3453b66c915f16fd54aaafa4944fc2baf7e71d4e8033",
+      "size_in_bytes": 4066
+    },
+    {
+      "_path": "include/msgpack/v1/adaptor/wstring.hpp",
+      "path_type": "hardlink",
+      "sha256": "211c68c91b71ecd43b9eb4065285f5455a717884cc8d795f27d54320b165f50a",
+      "size_in_bytes": 3828
+    },
+    {
+      "_path": "include/msgpack/v1/cpp_config.hpp",
+      "path_type": "hardlink",
+      "sha256": "cb70ad9b6d4dfa998fae043c0ec0df27cb9afaa8d1a916d7a269d128a5e58bda",
+      "size_in_bytes": 2888
+    },
+    {
+      "_path": "include/msgpack/v1/cpp_config_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "cd1f1c287926a3e802e343ccc897c44ca04e7c38dc9689a743f6b430d021382e",
+      "size_in_bytes": 2765
+    },
+    {
+      "_path": "include/msgpack/v1/detail/cpp03_zone.hpp",
+      "path_type": "hardlink",
+      "sha256": "1d91de8a6d02df31c0e41e20b52a926fb50f53b09ffead4a187febea7a7697bf",
+      "size_in_bytes": 20361
+    },
+    {
+      "_path": "include/msgpack/v1/detail/cpp03_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "99153f431e335a39035f366416ec02fb33abb432b9ce557887677583fbebdec8",
+      "size_in_bytes": 1169
+    },
+    {
+      "_path": "include/msgpack/v1/detail/cpp11_zone.hpp",
+      "path_type": "hardlink",
+      "sha256": "ce547794fe95a7b383b528258cdfb60db2c58d6e9bfefff7e581145ea6f2ae16",
+      "size_in_bytes": 9244
+    },
+    {
+      "_path": "include/msgpack/v1/detail/cpp11_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "de0d634286b17674468407ba7fb20ad4e0d1588d5292047618247d83db28de80",
+      "size_in_bytes": 1203
+    },
+    {
+      "_path": "include/msgpack/v1/fbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "b31a8251cc4de12a16888c9f279297063e04fb0acac98fe705b6d4ae3e8957cf",
+      "size_in_bytes": 1230
+    },
+    {
+      "_path": "include/msgpack/v1/fbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "c6289ecd882da94099e3214184b82f6216fac24e65b650aaf5b5a9fc3c2c9ba9",
+      "size_in_bytes": 657
+    },
+    {
+      "_path": "include/msgpack/v1/iterator.hpp",
+      "path_type": "hardlink",
+      "sha256": "630074c1489e0f1fbddaf958c6b8d891650212b07b6b657ffb520094ff2d4202",
+      "size_in_bytes": 1321
+    },
+    {
+      "_path": "include/msgpack/v1/iterator_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "6f28b54c31674d95506172fa71eb042de38014c5c249860bdba7789537d633fc",
+      "size_in_bytes": 1067
+    },
+    {
+      "_path": "include/msgpack/v1/meta.hpp",
+      "path_type": "hardlink",
+      "sha256": "15d189135051a4508d1ac54cb3ac31bb34fdc78c4d943e39311bebd277409054",
+      "size_in_bytes": 1158
+    },
+    {
+      "_path": "include/msgpack/v1/meta_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "795c6733dedd7f69a1f8b989e701a7a7a34c96a131a11bd2badf17c04e603586",
+      "size_in_bytes": 1191
+    },
+    {
+      "_path": "include/msgpack/v1/object.hpp",
+      "path_type": "hardlink",
+      "sha256": "70401104a30d62a4d976ed96c85a18b436bb97ac544e32cb04c1fe1ba7d6c98f",
+      "size_in_bytes": 33356
+    },
+    {
+      "_path": "include/msgpack/v1/object_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "7973aed52db5f92bfe6289f209c6cd76d1ace32fcecc604ba02a9c6d750aa35c",
+      "size_in_bytes": 3047
+    },
+    {
+      "_path": "include/msgpack/v1/object_fwd.hpp",
+      "path_type": "hardlink",
+      "sha256": "364f9f1ca73c13b623b8415e13b774413101b609f2221881b1ac756b73d3d1bb",
+      "size_in_bytes": 7031
+    },
+    {
+      "_path": "include/msgpack/v1/object_fwd_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "8410fabdf334dafb0abd97a34ec1ed89b6cfccfd28ef179877f9d63f6d9ad158",
+      "size_in_bytes": 1953
+    },
+    {
+      "_path": "include/msgpack/v1/pack.hpp",
+      "path_type": "hardlink",
+      "sha256": "f987e01cc376fb4a56fc74fa8f9086feaa3056de5c84feaabc39fda7f9a2f907",
+      "size_in_bytes": 45915
+    },
+    {
+      "_path": "include/msgpack/v1/pack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "86bc52f5da92679301b96599015d39563fc23bb5faeb093d1cf8114d108fe584",
+      "size_in_bytes": 2184
+    },
+    {
+      "_path": "include/msgpack/v1/parse_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "f773ce341adfc656687683431f9cc388c999c773d627e9b81408039645b39414",
+      "size_in_bytes": 804
+    },
+    {
+      "_path": "include/msgpack/v1/preprocessor.hpp",
+      "path_type": "hardlink",
+      "sha256": "73dd70598024a66ac27c0e3598f57ac797442f6f25ccb3c6c42530183544841f",
+      "size_in_bytes": 493
+    },
+    {
+      "_path": "include/msgpack/v1/sbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "77a92659b977772010cc992c5764ead2655b9ca905c088da987bfec3acdc7bed",
+      "size_in_bytes": 3045
+    },
+    {
+      "_path": "include/msgpack/v1/sbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9668819a65cd3af7ab79d7bf9e34a0b248a4fbb7fb85d8d3f2830478cd09e1e2",
+      "size_in_bytes": 708
+    },
+    {
+      "_path": "include/msgpack/v1/unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "b49759552e1dfa9eb6084dd59f8ec050541fa8f36974adc658c4a4d0ab12848e",
+      "size_in_bytes": 50008
+    },
+    {
+      "_path": "include/msgpack/v1/unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9437549ce2e87f6aaba64010276c34caab29dce78a8192a7dfd30161e971e7de",
+      "size_in_bytes": 15405
+    },
+    {
+      "_path": "include/msgpack/v1/unpack_exception.hpp",
+      "path_type": "hardlink",
+      "sha256": "f62f781de20df8cabec8ff8ceef725e05654cedae5bb85f0710b564cea8bbec1",
+      "size_in_bytes": 3199
+    },
+    {
+      "_path": "include/msgpack/v1/version.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3b64fccbd4629bf4035e55c89c0923a944de438ae470948b8379983eaea1b87",
+      "size_in_bytes": 962
+    },
+    {
+      "_path": "include/msgpack/v1/versioning.hpp",
+      "path_type": "hardlink",
+      "sha256": "8a77097a5fddda9c3d3d9d84cdba3cb48b1644b49ccc4380a0b4bfc8fd27e828",
+      "size_in_bytes": 2517
+    },
+    {
+      "_path": "include/msgpack/v1/vrefbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "a95fdae0461bff7a6fda4f50f208fddef1afe1185fc4f66bcf1ded1d2233a086",
+      "size_in_bytes": 7463
+    },
+    {
+      "_path": "include/msgpack/v1/vrefbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9fa253a606d1ce4e6ee0fb3048a765990e7bf9c9215acb18cc66574eb48c6a79",
+      "size_in_bytes": 834
+    },
+    {
+      "_path": "include/msgpack/v1/zbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "0490a2dbf4bd687f75a9ae4dcd1feab9843be8084ea85a8c73628cfac6cc0889",
+      "size_in_bytes": 3846
+    },
+    {
+      "_path": "include/msgpack/v1/zbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "2793fde4239ea5f5ba41e08fa92c1c66088a60b49edab3e69b0c2e023f12b064",
+      "size_in_bytes": 795
+    },
+    {
+      "_path": "include/msgpack/v1/zone.hpp",
+      "path_type": "hardlink",
+      "sha256": "b5be3cbf849fb439437bc86f1b2e8dd38b9b4ffae332d8490949b9d177042de5",
+      "size_in_bytes": 576
+    },
+    {
+      "_path": "include/msgpack/v1/zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "af557d2b0b6a309372fb4c6c27fd917987fc2389d76fa4e4dff80e8b135a39f2",
+      "size_in_bytes": 601
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/adaptor_base.hpp",
+      "path_type": "hardlink",
+      "sha256": "1330935e79b9c63aeebc9f18e7eb050ae95ee778d34948bde4de51fb9584b6b0",
+      "size_in_bytes": 1223
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/adaptor_base_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "343f5b2b9a347943aad78d2321d12cac32f0e34494e01dc4357290af026a2771",
+      "size_in_bytes": 1042
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/array_ref_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3d591719a19f7d859e4c9ff16c6ab2a928399def675871989382b11c486c8dab",
+      "size_in_bytes": 715
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/boost/msgpack_variant_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b5aa27428fffd052159c0443ffd369a4d883d599db5362b92f15f65288d2c21d",
+      "size_in_bytes": 904
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/check_container_size_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9b8c8a08af60fe0e9552a300f026ec5a3e9a2191bffe2beb11f57d43a6af3828",
+      "size_in_bytes": 853
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/define_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "0f2ab5e7222cc93b3b4661b1ed04e8e6cf21a34c5807dcda317dd56f836a0039",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp03_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "25e86655d3483a45d749e8f84657f21021f5e382234c29fb8fa927485799832e",
+      "size_in_bytes": 775
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp03_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b24eb1025ea81ad4641bb949133e47ae2eabe34196ef8aa2d083050e2e8e0172",
+      "size_in_bytes": 740
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp03_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9fad34b3153def80d19509a1f07479578384226465a0d651406252be2e410cfa",
+      "size_in_bytes": 862
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp11_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "a87ca24b5ebe5cef397446a8f677f400ca84b791f9ca7a387a49e1ee3676c5b0",
+      "size_in_bytes": 809
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp11_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "4a777b70124c761a400d4631527b038f4ecdc7f0eae9f7584bcae627459b01bc",
+      "size_in_bytes": 766
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/detail/cpp11_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d3b6f620efcafef81ed93914f798ec6ffe3f06f316cf19a7ca385c7d1deaf43b",
+      "size_in_bytes": 1279
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/ext_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d77f5a1d23f031f93c26a424e444f3cbca01388e1c430258bb3f1c299b230f6a",
+      "size_in_bytes": 676
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/fixint_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "1ed6761826c506e71fe8cb4c43d12f48246f123cf553a63abd9c1e5f8cd974c9",
+      "size_in_bytes": 913
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/int_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "bf3ba94da6e486b178c0ff0c4b531937e16509863541781af01ec2d89ef92063",
+      "size_in_bytes": 1060
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "7c82dc20044db27885b899e653270c41d3c12d3eb3d5a415667a4ddd9c78bc5f",
+      "size_in_bytes": 662
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "358c1b43aa58ec56a4f1227c51fe904288a81f21846da9c752278758b44efd05",
+      "size_in_bytes": 676
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/nil_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e51fa138d0c912570af2b1574a5cdfabe276ac86999827f542c0612e3aaeffea",
+      "size_in_bytes": 840
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e31d43159c2dfa66f45d08c5b6437643e25dc44cb6b99f46c95ac2e58e1a2305",
+      "size_in_bytes": 655
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/size_equal_only_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "266a580835acc8808698ed1846e3f750418e39f6f9174d5c02bbec04e823edbe",
+      "size_in_bytes": 771
+    },
+    {
+      "_path": "include/msgpack/v2/adaptor/v4raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b42015b9f6a6ccea459adf5fd5ad9b902cfa831f2f88c5effecfe36c5a2178b0",
+      "size_in_bytes": 698
+    },
+    {
+      "_path": "include/msgpack/v2/cpp_config_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "6fb48b301f5b25c64d7840f20ef7df5dcedeb573acd857a073e69be4d9574c17",
+      "size_in_bytes": 1432
+    },
+    {
+      "_path": "include/msgpack/v2/create_object_visitor.hpp",
+      "path_type": "hardlink",
+      "sha256": "951b791f555dab8a83b7967622c221e015c3bdea17a0140d229afbc13d92b05b",
+      "size_in_bytes": 8459
+    },
+    {
+      "_path": "include/msgpack/v2/create_object_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "ffe78dd2c90dc7d0da4138f40e5e36cd91f068e9392446e5d586bf2ebd7bda95",
+      "size_in_bytes": 681
+    },
+    {
+      "_path": "include/msgpack/v2/detail/cpp03_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3cadfbcf32238fdfb0070e4d1c05e7fc1bac7cab4058bc244483717cffe5911e",
+      "size_in_bytes": 632
+    },
+    {
+      "_path": "include/msgpack/v2/detail/cpp11_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "7aa1985105b5e08cb638f61b4738432cf798f00ac3c63c72687375bb57ae8367",
+      "size_in_bytes": 619
+    },
+    {
+      "_path": "include/msgpack/v2/fbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "9f8ddcb88224b5b092e021ca7f3e2a4630eea477e224fce256884d902246dfb4",
+      "size_in_bytes": 666
+    },
+    {
+      "_path": "include/msgpack/v2/iterator_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d0203f9c7870533ab8f21ae8019603d327d035bddca3b9aefdf01d51cc69adb7",
+      "size_in_bytes": 633
+    },
+    {
+      "_path": "include/msgpack/v2/meta_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "1d421bc4bd647e9306a2cdc83ba396210823a67fb6d637ce1d4bddf539376f26",
+      "size_in_bytes": 858
+    },
+    {
+      "_path": "include/msgpack/v2/null_visitor.hpp",
+      "path_type": "hardlink",
+      "sha256": "a799447ca6810518138e38ac1620a7d028652368e9d5b5281f158630db9cbbf0",
+      "size_in_bytes": 2124
+    },
+    {
+      "_path": "include/msgpack/v2/null_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "0408e1aaac8d0706d8a0af38246ebd02226d5e293b253b67a79577b4b3cbebf5",
+      "size_in_bytes": 613
+    },
+    {
+      "_path": "include/msgpack/v2/object.hpp",
+      "path_type": "hardlink",
+      "sha256": "b2b877c24b9cafa32310a9c7bacb4db9c523aa92eeba6677728b0f90f043b3a9",
+      "size_in_bytes": 655
+    },
+    {
+      "_path": "include/msgpack/v2/object_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "208a358b0eaede36d0929e391c18f97035cf2b68f5811cc7f781cf44e5d21d7d",
+      "size_in_bytes": 999
+    },
+    {
+      "_path": "include/msgpack/v2/object_fwd.hpp",
+      "path_type": "hardlink",
+      "sha256": "5f38ef0902b3ff76d4ceb879756d48e8e28724ae5e384f29e4ca66f389fd261f",
+      "size_in_bytes": 3022
+    },
+    {
+      "_path": "include/msgpack/v2/object_fwd_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "2d7254b97ccec3b71c7c6d6d69e83ef66f10494fcf6b895e5c932545e04289ad",
+      "size_in_bytes": 1488
+    },
+    {
+      "_path": "include/msgpack/v2/pack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "780c3a146a09d1943e6a01672d99b6fe3dde1b7f2ff7b2d0c65f75eb6a9e2414",
+      "size_in_bytes": 935
+    },
+    {
+      "_path": "include/msgpack/v2/parse.hpp",
+      "path_type": "hardlink",
+      "sha256": "25ded5c34f58f7c1e593ccbc0745796c9ff49c1903edef1a91fa33efce780966",
+      "size_in_bytes": 38636
+    },
+    {
+      "_path": "include/msgpack/v2/parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3759f83dbce58058d0914a32e65692b5385425df4bb76901939c98ad7ba4e4de",
+      "size_in_bytes": 1986
+    },
+    {
+      "_path": "include/msgpack/v2/parse_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "643fd54a28248f74b97dd3f4d0fb8d0b4156bb8acf9f68720101b3cb2022913d",
+      "size_in_bytes": 915
+    },
+    {
+      "_path": "include/msgpack/v2/sbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3a7adb8df63603e7b32d4494eaaf9e9abb5f379342ee605141140de1fea06cda",
+      "size_in_bytes": 684
+    },
+    {
+      "_path": "include/msgpack/v2/unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "d4937d1ef968252b2e2cec6d801205b657e9a6d5b6118534e5ac761c0e05f721",
+      "size_in_bytes": 9825
+    },
+    {
+      "_path": "include/msgpack/v2/unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e87106d64e6bc49cf85cea04af8330374b6a299607d1b6ae7937385512b637fa",
+      "size_in_bytes": 11124
+    },
+    {
+      "_path": "include/msgpack/v2/vrefbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "13001e973ec12f8b11c9a1db7517d83545701c2808c57f67e90351a1e3b29f5e",
+      "size_in_bytes": 626
+    },
+    {
+      "_path": "include/msgpack/v2/x3_parse.hpp",
+      "path_type": "hardlink",
+      "sha256": "62885c37985e0b3257cc801ae71af2ba1eaaa3bf9c9ef1dde22054576165a95a",
+      "size_in_bytes": 26746
+    },
+    {
+      "_path": "include/msgpack/v2/x3_parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "4dd66df188ccc115b9de61a1df1c20316ae5bf14da96532b3890f27342d37c96",
+      "size_in_bytes": 766
+    },
+    {
+      "_path": "include/msgpack/v2/x3_unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "94ae84dd8c422b40db788de00c1d33c4ce535803cec09e4fbbf8e578545d3834",
+      "size_in_bytes": 3187
+    },
+    {
+      "_path": "include/msgpack/v2/x3_unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b7c94aab7828aad3fa46d1544debf5c49721b8634957819d73e9ce745194d346",
+      "size_in_bytes": 2003
+    },
+    {
+      "_path": "include/msgpack/v2/zbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "55e80d9c9b6a35edbfec295a66336ca1034b711dca3b6ac8e5698df72115dcc8",
+      "size_in_bytes": 609
+    },
+    {
+      "_path": "include/msgpack/v2/zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "264b5d50e6a0335714ddfcaa4790d3a2c22fb6853bca01da34cd593dee3c88c1",
+      "size_in_bytes": 601
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/adaptor_base.hpp",
+      "path_type": "hardlink",
+      "sha256": "3052ca8e5322f84cd0bef1290768485f998cd53330493039fbff61796c1d0f35",
+      "size_in_bytes": 1223
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/adaptor_base_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "4265c5a24ad2c3cc6640ea3843c9539d8446568c3a7979a379ad6b84321e395a",
+      "size_in_bytes": 1042
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/array_ref_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "8a7d4a4273093339f5978d8269527277c35ff8d5d7e6b66dab6c5db91cbf6c3c",
+      "size_in_bytes": 715
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/boost/msgpack_variant_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "fa83404aeaa75b04dbd15dbfc7a7866482f36930df86bed727b37d042044e504",
+      "size_in_bytes": 904
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/check_container_size_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "93d5f1421bb533a9a3d68e24f0bc6405ac46ce9605a3cc27d56be5bf600330c2",
+      "size_in_bytes": 853
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/define_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "ca7f8fa1ede36996f421d80c08ee78add02e0857d780adcf6e771ea52a712b2a",
+      "size_in_bytes": 751
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp03_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "58fbae49f9da041f40152af9d1acce087860d1f41fe26f49bd7151f58136ef7b",
+      "size_in_bytes": 775
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp03_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "8600f0d2d02e1ebb0a1ad753c3d66b2537651d492915f7e97378c6e8244d7af9",
+      "size_in_bytes": 740
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp03_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "1d92272fc653b47ec7242fdab8250784b0d516aaf8617720da16adc25149785f",
+      "size_in_bytes": 862
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp11_define_array_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "77f0030f056c6c2301a03c91e076a59118c238ad852fed5d845b3775fb236c22",
+      "size_in_bytes": 809
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp11_define_map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "84cc0156436da266ae81a6590f54ea4c73096499a6855bfb6fc0763ad4a378bb",
+      "size_in_bytes": 766
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/detail/cpp11_msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "87f206aee886a4d2f7575d3344129bfc80d2854923e502f7e6b1388069788888",
+      "size_in_bytes": 1279
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/ext_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "de264f2bc62ed827e6733c06f85cc8d25fa6d34fa1e475064426739f4f3241e3",
+      "size_in_bytes": 676
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/fixint_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "79163265293d3d2007cb7dedfaaca00f61270a271761bebceed6b857f2c75ad8",
+      "size_in_bytes": 913
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/int_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "848afeff5531cfd1b664eb3b1d3deffb21eca0169ab8605146bbe85c0b5445a3",
+      "size_in_bytes": 1060
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/map_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "5081e64963133ac8dd5daf12b10485c80310f78caa8e81f53ff776f5a41d63b2",
+      "size_in_bytes": 662
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/msgpack_tuple_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "89d825e025572124f85b32bcf74e7bcab5493f6842a974023a2a1b2a3e7a3384",
+      "size_in_bytes": 676
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/nil_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "38cc16bc530ba2b266791f31070ad560990989428142d1b6f290c9ae432cd209",
+      "size_in_bytes": 840
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "f49fc546bdf9ede9b23219109bf4ec87a82e7bddc8c35264a1f10019d479882c",
+      "size_in_bytes": 655
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/size_equal_only_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "05d5baec468d2881a50174d5970d308e462b7e56f201f7c27ef22c33c6c3cf20",
+      "size_in_bytes": 771
+    },
+    {
+      "_path": "include/msgpack/v3/adaptor/v4raw_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "92a1bb0c9fca2ac17d6e6ac3e337049e6c20c1f3de6ac69cce94a9338e9c7446",
+      "size_in_bytes": 698
+    },
+    {
+      "_path": "include/msgpack/v3/cpp_config_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "788158cf5175de2cba8c487a91746e7f414c4c17cd07c54c5312177349d2844c",
+      "size_in_bytes": 1432
+    },
+    {
+      "_path": "include/msgpack/v3/create_object_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "01e544408a048c982d74ed5858c5e8c6294a03d0433100d91b6dde6630c53623",
+      "size_in_bytes": 712
+    },
+    {
+      "_path": "include/msgpack/v3/detail/cpp03_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "993ff11f3105887835f267bfc7b42bc10898e6d2ca087485b301ff3d50dd8a92",
+      "size_in_bytes": 632
+    },
+    {
+      "_path": "include/msgpack/v3/detail/cpp11_zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "09d0fbd4333987d3f9afa2b17be5e771f2de23c20b69c79a58f81e2274c10f7c",
+      "size_in_bytes": 619
+    },
+    {
+      "_path": "include/msgpack/v3/fbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "3208297b2e800b263e19edcf8d41cfbba811c8b354c2cbda6f026742a043f9ea",
+      "size_in_bytes": 666
+    },
+    {
+      "_path": "include/msgpack/v3/iterator_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "993d925d6cdc63a22250ec1b49e9778f9d1fe95edd6cd3ec1284ee3699fa6289",
+      "size_in_bytes": 633
+    },
+    {
+      "_path": "include/msgpack/v3/meta_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "57f7717c05d72f33f0126f9b5ed059862e3c20132dc7a5f31667e610446df8bc",
+      "size_in_bytes": 858
+    },
+    {
+      "_path": "include/msgpack/v3/null_visitor_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "8fdfa13d6ca3e7fe5be70bf8372111f855f544ee84179dd0c91053a21f1f2e5c",
+      "size_in_bytes": 626
+    },
+    {
+      "_path": "include/msgpack/v3/object_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "c4aa11510364d61f11efd3a8726edc5c041c29fe7eebc22cedf95cf50fcd264f",
+      "size_in_bytes": 999
+    },
+    {
+      "_path": "include/msgpack/v3/object_fwd.hpp",
+      "path_type": "hardlink",
+      "sha256": "c1a1ba837deba271cd3f651ee99160d5330b8c8b0f79ee1f93f8b172de42f6da",
+      "size_in_bytes": 1718
+    },
+    {
+      "_path": "include/msgpack/v3/object_fwd_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "cc6345cc3cb0ba69c4524aa898716b7c309b7813a3aabe16006a87b253114fcd",
+      "size_in_bytes": 1491
+    },
+    {
+      "_path": "include/msgpack/v3/pack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "65da87e5002eb2b8df15ba00681f8a138386908ccddb630c3982dbce7a581d43",
+      "size_in_bytes": 934
+    },
+    {
+      "_path": "include/msgpack/v3/parse.hpp",
+      "path_type": "hardlink",
+      "sha256": "86cb3ddeb3259d822daa7c1368360064917e52247a6291e57f04672e131d7d4a",
+      "size_in_bytes": 26727
+    },
+    {
+      "_path": "include/msgpack/v3/parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "5c966216e93b31035939a989cce811f15a4d23fa71e3fa5f4044e8cfc9adbcea",
+      "size_in_bytes": 896
+    },
+    {
+      "_path": "include/msgpack/v3/parse_return.hpp",
+      "path_type": "hardlink",
+      "sha256": "85e4a5f12fb6f324cf7ea539f7bf102efeefa58d1b791391b2807e3001724a13",
+      "size_in_bytes": 774
+    },
+    {
+      "_path": "include/msgpack/v3/sbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e56b326c903223c9988d033f2fa05b5a188fabe33aef819e4298a83a9336a56d",
+      "size_in_bytes": 684
+    },
+    {
+      "_path": "include/msgpack/v3/unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "1fdf7b1219e73db5173be8b4a10559caaa516c7a211b1f3a0e9f28b9c83273b4",
+      "size_in_bytes": 5434
+    },
+    {
+      "_path": "include/msgpack/v3/unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "c030f49617ee3f601b462dcca7eddd14d9484b67af115f960c16067146116b5e",
+      "size_in_bytes": 11007
+    },
+    {
+      "_path": "include/msgpack/v3/vrefbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "b0ed3378a3820c5887282106ae495b013394b7774750b281e624f54a3ffc6bae",
+      "size_in_bytes": 626
+    },
+    {
+      "_path": "include/msgpack/v3/x3_parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e665d38ec26c5436d4ba9a87cf26d716de9ae026dbd2d770d6c917327e5e649e",
+      "size_in_bytes": 680
+    },
+    {
+      "_path": "include/msgpack/v3/x3_unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "ed7365d691ee1066344dd742e850422c70df6bc774640002d0a35d5b180b4501",
+      "size_in_bytes": 2548
+    },
+    {
+      "_path": "include/msgpack/v3/x3_unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "129d14845b193081cec0f693cde3048486c22ecaa787902ce8e17fcec39749f6",
+      "size_in_bytes": 1723
+    },
+    {
+      "_path": "include/msgpack/v3/zbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "d96f92f580d9ca6fb877d1c7cf2a834b45e26a00052fd5d56808df7c099e8539",
+      "size_in_bytes": 609
+    },
+    {
+      "_path": "include/msgpack/v3/zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "fefd90a3095e4fdc5a18d21e960e6b5f50c7423a702659921c54a236d1c39b15",
+      "size_in_bytes": 601
+    },
+    {
+      "_path": "include/msgpack/version.h",
+      "path_type": "hardlink",
+      "sha256": "e400e9e08cdf93f76584c9c5eec78e1ee8e0ec04974bc6dcd5193b47a3c43459",
+      "size_in_bytes": 900
+    },
+    {
+      "_path": "include/msgpack/version.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3b64fccbd4629bf4035e55c89c0923a944de438ae470948b8379983eaea1b87",
+      "size_in_bytes": 962
+    },
+    {
+      "_path": "include/msgpack/version_master.h",
+      "path_type": "hardlink",
+      "sha256": "d62a9a7ac4c11ea3726689f9a5a5eed30a725ed5285b1da8ef7875b2dae4ba62",
+      "size_in_bytes": 105
+    },
+    {
+      "_path": "include/msgpack/versioning.hpp",
+      "path_type": "hardlink",
+      "sha256": "e49c2becfe93bcf7b2060d6423e9f1a9d80e5a2b121cd081f8c0d5181e187df7",
+      "size_in_bytes": 2600
+    },
+    {
+      "_path": "include/msgpack/vrefbuffer.h",
+      "path_type": "hardlink",
+      "sha256": "bf513a7d7d0cab34fc7aefd7180e087f4cd4876fbb9e70f473fe97d70e8da518",
+      "size_in_bytes": 3645
+    },
+    {
+      "_path": "include/msgpack/vrefbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "bf41d59d45a37b6b3e25444d166e0981141ff26ca4fb599037b5d4f7038a2641",
+      "size_in_bytes": 472
+    },
+    {
+      "_path": "include/msgpack/vrefbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "297b66c8f1a10d4cf8f74a2c0b0dc8b3d1413b288c947a0c4c46ca95a17fdf42",
+      "size_in_bytes": 508
+    },
+    {
+      "_path": "include/msgpack/x3_parse.hpp",
+      "path_type": "hardlink",
+      "sha256": "6d61d8808142e5b6b54a91d209af1d39c777ae7e16a11c52cbfd1337ae04c031",
+      "size_in_bytes": 386
+    },
+    {
+      "_path": "include/msgpack/x3_parse_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "db844ced3d937ef9ea9b53d7b731dcc87c053903754575b3a6d8a3127a719f06",
+      "size_in_bytes": 446
+    },
+    {
+      "_path": "include/msgpack/x3_unpack.hpp",
+      "path_type": "hardlink",
+      "sha256": "8cdcf51210b075ebbd5866433229af6cfdd6930bf4044df38a059efddc5a0c02",
+      "size_in_bytes": 426
+    },
+    {
+      "_path": "include/msgpack/x3_unpack_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e3de8882adf04a6f1d2f187c75483629be7d9cd1b30878eb116c574761632dd1",
+      "size_in_bytes": 451
+    },
+    {
+      "_path": "include/msgpack/zbuffer.h",
+      "path_type": "hardlink",
+      "sha256": "0cb460c7aec0e22343d44015ab4975af2df36fbeb6ce0e8dbc5cd0eb3d9e8012",
+      "size_in_bytes": 4993
+    },
+    {
+      "_path": "include/msgpack/zbuffer.hpp",
+      "path_type": "hardlink",
+      "sha256": "a2f60b7da41ac88aa3145bca73c526469462672aa3428eb0709839283cffd9e2",
+      "size_in_bytes": 455
+    },
+    {
+      "_path": "include/msgpack/zbuffer_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "e2f2096500dad2b1ffdcaca345d89a9d55d6dc3752401ac7b153cb6d79002896",
+      "size_in_bytes": 488
+    },
+    {
+      "_path": "include/msgpack/zone.h",
+      "path_type": "hardlink",
+      "sha256": "27ffaf8bddf08d9f83820dba39544d95e90c712229db654f72cfe3ae80c91709",
+      "size_in_bytes": 3923
+    },
+    {
+      "_path": "include/msgpack/zone.hpp",
+      "path_type": "hardlink",
+      "sha256": "f0f4bcd879493adfdc964e8e4d178db66f502e75722239ce731b145cf845b66e",
+      "size_in_bytes": 422
+    },
+    {
+      "_path": "include/msgpack/zone_decl.hpp",
+      "path_type": "hardlink",
+      "sha256": "5510fa24a9a12f758889319821a55a92a5c80707bab71d542e934bc1a9db77bd",
+      "size_in_bytes": 452
+    },
+    {
+      "_path": "lib/cmake/msgpack/msgpack-config-version.cmake",
+      "path_type": "hardlink",
+      "sha256": "2a87ae0af8e155d67ca3fd719fef9caba5f243fa100d4b0410d201a5993439cf",
+      "size_in_bytes": 1722
+    },
+    {
+      "_path": "lib/cmake/msgpack/msgpack-config.cmake",
+      "path_type": "hardlink",
+      "sha256": "e556f54c1d45a73ed2cdba1732bb53a71d95eee4cb595effa537d89eadee9637",
+      "size_in_bytes": 1186
+    },
+    {
+      "_path": "lib/cmake/msgpack/msgpack-targets-release.cmake",
+      "path_type": "hardlink",
+      "sha256": "7a5079591346710da27ea520895f3a660424eaa8c4a9047d67deac3793f9ba7a",
+      "size_in_bytes": 1274
+    },
+    {
+      "_path": "lib/cmake/msgpack/msgpack-targets.cmake",
+      "path_type": "hardlink",
+      "sha256": "7906a6470a0c4afe004eae9518e63ce100e33dc90dbe03e542aa56c8d0149aab",
+      "size_in_bytes": 3781
+    },
+    {
+      "_path": "lib/libmsgpackc.a",
+      "path_type": "hardlink",
+      "sha256": "930951e472c3d8a74fffe9595e07776c57a053572b2bb6ed4c6ff23c94077545",
+      "size_in_bytes": 43826
+    },
+    {
+      "_path": "lib/libmsgpackc.so",
+      "path_type": "softlink",
+      "sha256": "6cca58a479cdfb3e9fb254219dde096dd0d068cbf40a0c253e2114b4b1dfe4e6",
+      "size_in_bytes": 34840
+    },
+    {
+      "_path": "lib/libmsgpackc.so.2",
+      "path_type": "softlink",
+      "sha256": "6cca58a479cdfb3e9fb254219dde096dd0d068cbf40a0c253e2114b4b1dfe4e6",
+      "size_in_bytes": 34840
+    },
+    {
+      "_path": "lib/libmsgpackc.so.2.0.0",
+      "path_type": "hardlink",
+      "sha256": "6cca58a479cdfb3e9fb254219dde096dd0d068cbf40a0c253e2114b4b1dfe4e6",
+      "size_in_bytes": 34840
+    },
+    {
+      "_path": "lib/pkgconfig/msgpack.pc",
+      "file_mode": "text",
+      "path_type": "hardlink",
+      "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/msgpack-c_1592471926456/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_p",
+      "sha256": "c5547a1ed45e63161329aa16bc6f31685a748b751d86c05b818a26fbcc134d8f",
+      "size_in_bytes": 492
+    }
+  ],
+  "paths_version": 1
+}

@@ -29,12 +29,23 @@ llguidance 需 GLIBC_2.30，固定 libstdc++ 补不了 glibc）。
 | 容器（3.4.30）+ glog 别名 | 仅 `vllm_fl._C` 失败：`GLIBCXX_3.4.32 not found` |
 | 容器 + 固定 libstdc++ | **6 模块 OK**，worker SKIP（No HIP GPUs，无卡属正常） |
 
-结论：glibc 靠容器，GLIBCXX_3.4.32 靠固定库。`libglog.so.1` 是打包别名问题，
-单独放 `libs/alias/`，不参与 ABI 判定（早期与固定库混放曾造成“容器 3.4.30 够用”的假象）。
+结论：glibc 靠容器，GLIBCXX_3.4.32 靠固定库。
+
+**2026-12-12 修订（重要）**：原先"把 `libglog.so.1` 做成指向 torch 旧 glog 的别名"属于
+**SONAME 伪造**（实体 soname 为 `libglog.so.0`），已删除 `libs/alias/` 并在门禁中禁止复发。
+现改为**真实构建**：`libs/glog1/lib64/libglog.so.1`（glog v0.6.0 源码 + 上游 CMake，
+SONAME 由构建系统写入）。同批补齐 `vendor/src/msgpack/lib/libmsgpackc.so.2`
+（DTK `librocblas.so.4` 的 `DT_NEEDED`，集群 DTK 未随带）。
+
+实测（Slurm 1408176，CPU 节点、容器内）：triton/xgrammar/llguidance/torch/vllm/vllm_fl/vllm_fl._C **7/7 导入成功**；
+抽掉 glog 目录的对照组精确复现 `ImportError: libglog.so.1`。
 
 ## 3. 硬性约束
 
 1. 禁止修改超算宿主机系统库。
 2. 禁止用裸节点 + 环境变量组合替代容器。
-3. 运行前置固定为：`apptainer exec q4sandbox` + `LD_LIBRARY_PATH` 前置 `libs/gcc13`。
+3. 运行前置固定为：`apptainer exec q4sandbox` + `LD_LIBRARY_PATH` 依次前置
+   `libs/glog1/lib64`、`libs/gcc13`、`vendor/src/msgpack/lib`，再并入 torch 与 DTK 子目录。
+   启动脚本 `ops/launch/start_hygon.sh` 已内置该顺序，并在 `exec` 前强制执行
+   `tools/audit/abi_preflight.py`（失败 `exit 3`）。
 4. 生产加载链验证对象：EngineCore、Worker、Triton、`vllm_fl._C`。

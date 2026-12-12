@@ -1,77 +1,158 @@
 [
   {
-    "op": "hc_mix",
-    "L1": "OK",
-    "L2": "OK",
-    "L3": "OK",
-    "L4": "NOT_LOADED",
-    "L5": "UNKNOWN",
-    "L6": "TESTS_PRESENT",
-    "detail": {
-      "L1": "ops/gfx936/lib/q4_hc_gemv.hip",
-      "L2": "libq4hc_gemv.so",
-      "L4": "",
-      "L5": ""
-    }
-  },
-  {
     "op": "gdn_conv_scan",
+    "tier": "ACTIVE",
     "L1": "OK",
     "L2": "OK",
     "L3": "OK",
     "L4": "OK",
     "L5": "UNKNOWN",
-    "L6": "TESTS_PRESENT",
-    "detail": {
-      "L1": "ops/gfx936/lib/q4_gdn_conv_scan.hip",
-      "L2": "libq4gdncs.so",
-      "L4": "02_maps_libq4_before.txt",
-      "L5": ""
-    }
+    "L6": "PASS",
+    "verdict": "真机已加载（执行待 profiler）",
+    "basis": ""
   },
   {
-    "op": "moe_indirect",
+    "op": "moe_monolithic",
+    "tier": "ACTIVE",
     "L1": "OK",
     "L2": "OK",
     "L3": "OK",
     "L4": "NOT_LOADED",
     "L5": "FALLBACK",
-    "L6": "TESTS_PRESENT",
-    "detail": {
-      "L1": "ops/gfx936/lib/q4_moe_bf16_grouped_indirect.hip",
-      "L2": "libq4moe_bf16.so",
-      "L4": "",
-      "L5": "op hits = reference.torch"
-    }
+    "L6": "PASS",
+    "verdict": "接线就绪，真机未加载 → BLOCKED-HW",
+    "basis": ""
   },
   {
-    "op": "head_gemv",
+    "op": "head_gemv_nt",
+    "tier": "ACTIVE",
     "L1": "OK",
     "L2": "OK",
     "L3": "OK",
     "L4": "OK",
-    "L5": "FALLBACK",
-    "L6": "TESTS_PRESENT",
-    "detail": {
-      "L1": "ops/gfx936/lib/q4_gemv_bf16_nt.hip",
-      "L2": "libq4gemv_bf16_nt.so",
-      "L4": "02_maps_libq4_before.txt",
-      "L5": "op hits = reference.torch"
-    }
+    "L5": "UNKNOWN",
+    "L6": "PASS",
+    "verdict": "真机已加载（执行待 profiler）",
+    "basis": ""
+  },
+  {
+    "op": "hc_mix",
+    "tier": "ACTIVE",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "OK",
+    "L4": "NOT_LOADED",
+    "L5": "UNKNOWN",
+    "L6": "PASS",
+    "verdict": "接线就绪，真机未加载 → BLOCKED-HW",
+    "basis": ""
+  },
+  {
+    "op": "gdn_decode_fused",
+    "tier": "UNWIRED",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "NONE",
+    "L4": "NOT_LOADED",
+    "L5": "N/A",
+    "L6": "NONE",
+    "verdict": "未接线（登记在册）",
+    "basis": "decode_a/b/c 为独立 decode 核；生产 decode 走 conv_scan 融合 + 框架 ssm，无调用点"
+  },
+  {
+    "op": "gdn_fp32_legacy",
+    "tier": "SUPERSEDED",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "NONE",
+    "L4": "NOT_LOADED",
+    "L5": "N/A",
+    "L6": "NONE",
+    "verdict": "已取代（有依据）",
+    "basis": "FP32 conv1d/decode 分离实现，已被 conv+scan 融合核 libq4gdncs（b/f 双精度组合）取代"
+  },
+  {
+    "op": "gemv_fp16_legacy",
+    "tier": "SUPERSEDED",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "NONE",
+    "L4": "NOT_LOADED",
+    "L5": "N/A",
+    "L6": "NONE",
+    "verdict": "已取代（有依据）",
+    "basis": "FP16 GEMV，生产走 BF16 NT 布局核 libq4gemv_bf16_nt（lm_head 需 BF16 输出）"
+  },
+  {
+    "op": "moe_fp16_legacy",
+    "tier": "SUPERSEDED",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "NONE",
+    "L4": "NOT_LOADED",
+    "L5": "N/A",
+    "L6": "NONE",
+    "verdict": "已取代（有依据）",
+    "basis": "FP16 融合 MoE，生产走 BF16 grouped/indirect + down_swiglu_h"
   },
   {
     "op": "decode_dispatcher",
+    "tier": "ACTIVE",
     "L1": "OK",
     "L2": "N/A",
     "L3": "OK",
-    "L4": "NOT_LOADED",
+    "L4": "N/A",
     "L5": "UNKNOWN",
-    "L6": "N/A",
-    "detail": {
-      "L1": "production_overlay/vllm/models/qwen4_exp/amd/ops/q4_decode_dispatcher.py",
-      "L2": "",
-      "L4": "",
-      "L5": ""
-    }
+    "L6": "PASS",
+    "verdict": "Python 侧已接线（无独立 .so，随启动链生效）",
+    "basis": ""
+  },
+  {
+    "op": "moe_shared",
+    "tier": "ACTIVE",
+    "L1": "OK",
+    "L2": "N/A",
+    "L3": "OK",
+    "L4": "N/A",
+    "L5": "UNKNOWN",
+    "L6": "PASS",
+    "verdict": "Python 侧已接线（无独立 .so，随启动链生效）",
+    "basis": ""
+  },
+  {
+    "op": "lib_resolver",
+    "tier": "ACTIVE",
+    "L1": "OK",
+    "L2": "N/A",
+    "L3": "OK",
+    "L4": "N/A",
+    "L5": "UNKNOWN",
+    "L6": "PASS",
+    "verdict": "Python 侧已接线（无独立 .so，随启动链生效）",
+    "basis": ""
+  },
+  {
+    "op": "custom_ops_dispatch",
+    "tier": "ACTIVE",
+    "L1": "OK",
+    "L2": "N/A",
+    "L3": "OK",
+    "L4": "N/A",
+    "L5": "UNKNOWN",
+    "L6": "PASS",
+    "verdict": "Python 侧已接线（无独立 .so，随启动链生效）",
+    "basis": ""
+  },
+  {
+    "op": "gfx906_research_kernels",
+    "tier": "ARCH_LEGACY",
+    "L1": "OK",
+    "L2": "N/A",
+    "L3": "NONE",
+    "L4": "N/A",
+    "L5": "N/A",
+    "L6": "NONE",
+    "verdict": "架构遗留（非生产）",
+    "basis": "gfx906 wave64 研究线（QSA/PLE/MTP/engram/router/fuse/gemm），release/lib_gfx936 无对应产物；gfx936 生产未使用（ops/STATUS.md 记为研究结论，非生产件）"
   }
 ]

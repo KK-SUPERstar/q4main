@@ -1,0 +1,10 @@
+prefix=/home/conda/feedstock_root/build_artifacts/msgpack-c_1592471926456/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_p
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: MessagePack
+Description: Binary-based efficient object serialization library
+Version: 3.3.0
+Libs: -L${libdir} -lmsgpackc
+Cflags: -I${includedir}

@@ -19,6 +19,8 @@
 不满足或任何失败一律返回 None，调用方走原 Triton 路径（语义不回退冲突）。
 """
 import ctypes
+
+from . import _libresolve
 import os
 
 import torch
@@ -30,13 +32,22 @@ _TP_CACHE = {}
 def _load():
     global _LIB
     if _LIB is None:
-        so = os.environ.get(
-            "Q4_HC_GEMM_SO",
-            "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4hc_gemv.so",
-        )
-        if not os.path.exists(so):
+        from . import _libresolve as _lr
+        _lib = None
+        for _src, so in _lr.candidates("libq4hc_gemv.so", "Q4_HC_GEMM_SO"):
+            if not so or not os.path.exists(so):
+                continue
+            try:
+                _lib = ctypes.CDLL(so)
+            except OSError as _e:
+                _lr.note_fail("libq4hc_gemv.so", f"{_src}:{type(_e).__name__}")
+                continue
+            _lr.note("libq4hc_gemv.so", _src, so)
+            break
+        if _lib is None:
+            _lr.note_fail("libq4hc_gemv.so", "no_candidate_loadable")
             return None
-        lib = ctypes.CDLL(so)
+        lib = _lib
         lib.q4_hc_gemv_down_silu.restype = ctypes.c_int
         lib.q4_hc_gemv_down_silu.argtypes = [
             ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,

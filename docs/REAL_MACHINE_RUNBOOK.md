@@ -7,6 +7,20 @@
 ## 执行顺序
 
 ### Phase 0 — 环境核验（30 min）
+
+**0.0 启动前冷热态探测（2026-12-12 新增，缺陷 D6 回归）**
+NFSv3 元数据延迟会让"看起来正常"的环境启动失败：实测 507 文件冷态 stat 19.4 s、
+热态 4.5–7 s；`import torch` 从 NFS 37 s、本地 4 s。启动前先跑：
+
+```bash
+time python -c "import torch"          # 期望 < 8 s（热态）
+time bash -c 'ls -l <sp>/vllm | wc -l' # 期望 < 2 s
+```
+
+超过阈值 → 先做 local-stage 缓存预热（缓存必须可重建、启动器负责），
+**不得**把 venv/权重随意复制到 `/root` 这类关机即丢的位置，也不得把证据写进本地盘。
+证据目录固定：`/public/home/ac9nhstknb/q4tmp/EVIDENCE_<date>/`。
+
 1. `git_sha=` 记录（应与 FREEZE_MANIFEST 一致）
 2. `module load apps/apptainer/1.3.4` + `apptainer exec` 容器启动
 3. `hipcc --version`（dcc 25.10.0-0）+ DTK 26.04 绑定（sha256 判据）

@@ -72,6 +72,22 @@ def scan_silent(repo: str, installed: str) -> list:
     return hits
 
 
+def lib_resolution_report(repo: str) -> dict:
+    """读取 _libresolve 的解析状态（若本进程已加载过自研库）。
+
+    说明：L4「加载」级证据需要运行期事实；本函数只做"解析来源"取证，
+    不推断是否真的 dlopen 成功（那由 /proc/<pid>/maps 判定）。
+    """
+    import importlib.util
+    p = os.path.join(repo, "production_overlay/vllm/models/qwen4_exp/amd/ops/_libresolve.py")
+    if not os.path.exists(p):
+        return {"error": "resolver_missing"}
+    spec = importlib.util.spec_from_file_location("_q4_libresolve_probe", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.native_lib_resolution()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
