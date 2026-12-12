@@ -104,7 +104,12 @@ OP_ENV = {
 
 
 def switch_enabled(op: str) -> bool:
-    """运行时开关：默认开；Q4_*_FUSED=0 关闭（显式回退生产路径）。"""
+    """运行时开关：q4ctl 控制文件优先，env Q4_*_FUSED 回退。"""
+    try:
+        from q4runtime.state import get_switch as _rt_get
+        return _rt_get(op)
+    except Exception:
+        pass
     env = OP_ENV.get(op)
     if env is None:
         return False
