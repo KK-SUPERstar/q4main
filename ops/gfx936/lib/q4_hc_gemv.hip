@@ -55,11 +55,12 @@ __global__ void hc_gemv_kernel(const uint16_t* __restrict__ A,
                                uint16_t* __restrict__ C,
                                int M, int K, int N) {
   const int m = blockIdx.y;
-  const int n0 = blockIdx.x * 64;
+  const int n0 = blockIdx.x * 256;      // Q4-GRIDFIX: 每块 128 线程 x 2 列 = 256 列
   const int tid = threadIdx.x;          // 0..127
   const int col0 = n0 + tid * 2;        // 每线程 2 列
   float acc0 = 0.f, acc1 = 0.f;
-  const bool full = col0 + 1 < N;   // 末 tile 余数列（如 N=272）只取第一列
+  if (col0 >= N) return;                // Q4-GRIDFIX: 余数 tile 越界列跳过（防 OOB）
+  const bool full = col0 + 1 < N;       // 末 tile 余数列只取第一列
   for (int k = 0; k < K; ++k) {
     const float a = q4bf::to_f(A[(size_t)m * K + k]);
     const uint16_t* w = W + (size_t)k * N + col0;
@@ -83,7 +84,7 @@ template <Epilogue EP>
 int launch(const void* A, const void* W, void* C, int M, int K, int N,
            hipStream_t st) {
   if (M < 1 || M > 16 || N < 1) return -4;
-  dim3 grid((unsigned)((N + 63) / 64), (unsigned)M);
+  dim3 grid((unsigned)((N + 255) / 256), (unsigned)M);  // Q4-GRIDFIX: 256 列/块
   hc_gemv_kernel<EP, 4><<<grid, 128, 0, st>>>(
       (const uint16_t*)A, (const uint16_t*)W, (uint16_t*)C, M, K, N);
   return (int)hipGetLastError();
