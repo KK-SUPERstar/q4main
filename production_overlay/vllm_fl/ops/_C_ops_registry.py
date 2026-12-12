@@ -243,6 +243,19 @@ def _impl_present(namespace: str, op_name: str, dispatch_key: str) -> bool:
     return bool(probe("%s::%s" % (namespace, op_name), dispatch_key))
 
 
+def _any_impl_present(namespace: str, op_name: str) -> bool:
+    """该算子是否已有任意 Dispatch Key 的实现（调用前 schema 必须已定义）。
+
+    占位类算子（如 weak_ref_tensor 的"不可用"实现）只应在完全没有任何实现
+    时注册；vllm_fl._C 的 C++ 实现可能落在 CompositeExplicitAutograd/CUDA 等
+    任意 Key，必须用 any-kernel 判断，不能只查单一 Key。
+    """
+    probe = getattr(getattr(torch, "_C", None), "_dispatch_has_kernel", None)
+    if not callable(probe):
+        return False
+    return bool(probe("%s::%s" % (namespace, op_name)))
+
+
 def _is_duplicate_registration_error(exc: RuntimeError) -> bool:
     """仅在错误文本命中确定性重复注册标记时返回 True。"""
     msg = str(exc)
@@ -266,7 +279,8 @@ def _define_schema(lib, namespace: str, schema: str, full_name: str) -> str:
     return "defined"
 
 
-def _register_impl(lib, op_name: str, fn, dispatch_key: str) -> str:
+def _register_impl(lib, op_name: str, fn, dispatch_key: str,
+                   any_impl: bool = False) -> str:
     """按 Dispatch Key 独立注册实现，返回注册结果状态。
 
     schema 缺失时不再靠异常吞掉，而是明确记为 skipped_no_schema；
@@ -274,7 +288,10 @@ def _register_impl(lib, op_name: str, fn, dispatch_key: str) -> str:
     """
     if not _schema_present("_C", op_name):
         return "skipped_no_schema"
-    if _impl_present("_C", op_name, dispatch_key):
+    if any_impl:
+        if _any_impl_present("_C", op_name):
+            return "skipped_impl_exists"
+    elif _impl_present("_C", op_name, dispatch_key):
         return "skipped_impl_exists"
     try:
         lib.impl(op_name, fn, dispatch_key)
@@ -361,7 +378,7 @@ def register_op_schemas() -> dict:
     if c_lib is not None:
         for name, fn in _QUERY_OP_IMPLS:
             report["impl"][name] = _register_impl(
-                c_lib, name, fn, "CompositeImplicitAutograd"
+                c_lib, name, fn, "CompositeImplicitAutograd", any_impl=True
             )
 
         # The accelerator view takes a *pinned CPU* tensor, so it dispatches on
