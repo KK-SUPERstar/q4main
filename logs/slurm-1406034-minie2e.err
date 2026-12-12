@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 268, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 224, in main
+    results[name] = run_e2e(name, {})
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 186, in run_e2e
+    logits = model.forward(ids, decode=False, trace=trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 145, in forward
+    h = self.embed(ids)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 69, in embed
+    return self.sd["embed.weight"][ids].astype(np.float64)
+IndexError: index 3974 is out of bounds for axis 0 with size 1024

@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""install_overlay — 把 production_overlay 安装到目标 venv，并生成可核验清单。
+
+设计目标（对应"安装态一致性"整改）：
+  · 安装 = 复制 + 逐文件 SHA256 校验 + 写 MANIFEST.json（含源仓库 commit）
+  · 幂等：已相同则跳过；不同则备份 .q4bak.install 后覆盖
+  · 只接受仓库 tracked 文件，禁止从 venv 反向"就地改"成为唯一真相
+  · 支持 --check 只校验不写（CI / 真机准入用）
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+OVERLAY_REL = "production_overlay/vllm"
+
+
+def sha(p: str) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def git_sha(repo: str) -> str:
+    try:
+        return subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
+                              capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--target", required=True, help="目标 site-packages 目录")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    src_root = os.path.join(a.repo, OVERLAY_REL)
+    if not os.path.isdir(src_root):
+        print("overlay 目录不存在:", src_root)
+        return 2
+    if not os.path.isdir(os.path.join(a.target, "vllm")):
+        print("目标下没有 vllm 包:", a.target)
+        return 2
+
+    rows, changed = [], 0
+    for root, _, files in os.walk(src_root):
+        for fn in sorted(files):
+            if not fn.endswith(".py"):
+                continue
+            src = os.path.join(root, fn)
+            rel = os.path.relpath(src, src_root)
+            dst = os.path.join(a.target, "vllm", rel)
+            same = os.path.exists(dst) and sha(src) == sha(dst)
+            rows.append({"file": rel, "state": "SAME" if same else ("MISS" if not os.path.exists(dst) else "DIFF")})
+            if same or a.check:
+                continue
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.exists(dst):
+                shutil.copy2(dst, dst + ".q4bak.install")
+            shutil.copy2(src, dst)
+            assert sha(src) == sha(dst), f"copy verify failed: {rel}"
+            changed += 1
+
+    manifest = {"repo_commit": git_sha(a.repo), "overlay": OVERLAY_REL,
+                "files": [{**r, "sha256": sha(os.path.join(src_root, r["file"]))} for r in rows]}
+    mpath = os.path.join(a.target, ".q4_install_manifest.json")
+    if not a.check:
+        json.dump(manifest, open(mpath, "w"), indent=2, ensure_ascii=False)
+
+    for r in rows:
+        print(f"  {r['state']:>4}  {r['file']}")
+    print(f"共 {len(rows)} 个文件，变更 {changed} 个，check={a.check}")
+    bad = [r for r in rows if r["state"] != "SAME"]
+    return 0 if (a.check is False or not bad) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

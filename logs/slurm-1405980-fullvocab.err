@@ -1,0 +1,9 @@
+DEBUG moe: xl (1, 2048) w13 (8, 1024, 2048) w13e (1024, 2048) I 512
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 185, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 128, in main
+    h = model.moe(h, layer)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 91, in moe
+    g = xl @ w13[:I].T              # [1, I]（契约 X@W.T）
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1024 is different from 2048)

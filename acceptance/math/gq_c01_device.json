@@ -1,0 +1,13 @@
+{
+ "dtk_2604": true,
+ "hipcc": true,
+ "target_arch": "gfx936 (--offload-arch=gfx936)",
+ "real_hw_evidence": {
+  "machine": "crdnotebook-...-90422 (ssh.zzai.scnet.cn:58222)",
+  "smi": "hy-smi：2x HCU（TP2 环境）",
+  "dtk_bind": "sha256 判据（作业 1398530 历史）",
+  "status": "真机已关机（2026-12-12 02:10）——BLOCKED-HW 待授权重启"
+ },
+ "device_execution": "BLOCKED-HW（真机授权后）",
+ "C01_CPU_PARTIAL_OK": true
+}

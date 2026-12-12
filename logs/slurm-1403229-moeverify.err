@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 142, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 98, in main
+    "order_inv": order_invariance(W, X, eids, E, M, N, K, 7, ref_indirect),
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_moe_bf16_indirect_cpu.py", line 80, in order_invariance
+    Y1 = ref(W, X, expert_ids, E, M, N, K)
+TypeError: ref_indirect() missing 1 required positional argument: 'silu'
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 48, in <module>
+    out = prove()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 12, in prove
+    E, N, K, M, ROWS, POOL = Ints("E N K M ROWS POOL")
+NameError: name 'Ints' is not defined. Did you mean: 'Int'?

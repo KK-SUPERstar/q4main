@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 183, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 126, in main
+    h = model.moe(h, layer)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 89, in moe
+    g = w13[:I] @ xl
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1 is different from 2048)

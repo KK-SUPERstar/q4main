@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 270, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 226, in main
+    results[name] = run_e2e(name, {})
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 188, in run_e2e
+    logits = model.forward(ids, decode=False, trace=trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 157, in forward
+    h = self.gdn(h, li, slot, trace)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/mini_e2e_numerical.py", line 89, in gdn
+    S_new = S + np.outer(k[:dh], dd[:dh]).reshape(heads, dh, dh).sum(axis=0) * 0.1
+ValueError: cannot reshape array of size 4096 into shape (4,64,64)

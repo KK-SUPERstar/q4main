@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_gemv_bf16_nt_cpu.py", line 65, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/test_gemv_bf16_nt_cpu.py", line 41, in main
+    for name, M, K, N in {
+ValueError: not enough values to unpack (expected 4, got 2)

@@ -1,0 +1,77 @@
+[
+  {
+    "op": "hc_mix",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "OK",
+    "L4": "NOT_LOADED",
+    "L5": "UNKNOWN",
+    "L6": "TESTS_PRESENT",
+    "detail": {
+      "L1": "ops/gfx936/lib/q4_hc_gemv.hip",
+      "L2": "libq4hc_gemv.so",
+      "L4": "",
+      "L5": ""
+    }
+  },
+  {
+    "op": "gdn_conv_scan",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "OK",
+    "L4": "OK",
+    "L5": "UNKNOWN",
+    "L6": "TESTS_PRESENT",
+    "detail": {
+      "L1": "ops/gfx936/lib/q4_gdn_conv_scan.hip",
+      "L2": "libq4gdncs.so",
+      "L4": "02_maps_libq4_before.txt",
+      "L5": ""
+    }
+  },
+  {
+    "op": "moe_indirect",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "OK",
+    "L4": "NOT_LOADED",
+    "L5": "FALLBACK",
+    "L6": "TESTS_PRESENT",
+    "detail": {
+      "L1": "ops/gfx936/lib/q4_moe_bf16_grouped_indirect.hip",
+      "L2": "libq4moe_bf16.so",
+      "L4": "",
+      "L5": "op hits = reference.torch"
+    }
+  },
+  {
+    "op": "head_gemv",
+    "L1": "OK",
+    "L2": "OK",
+    "L3": "OK",
+    "L4": "OK",
+    "L5": "FALLBACK",
+    "L6": "TESTS_PRESENT",
+    "detail": {
+      "L1": "ops/gfx936/lib/q4_gemv_bf16_nt.hip",
+      "L2": "libq4gemv_bf16_nt.so",
+      "L4": "02_maps_libq4_before.txt",
+      "L5": "op hits = reference.torch"
+    }
+  },
+  {
+    "op": "decode_dispatcher",
+    "L1": "OK",
+    "L2": "N/A",
+    "L3": "OK",
+    "L4": "NOT_LOADED",
+    "L5": "UNKNOWN",
+    "L6": "N/A",
+    "detail": {
+      "L1": "production_overlay/vllm/models/qwen4_exp/amd/ops/q4_decode_dispatcher.py",
+      "L2": "",
+      "L4": "",
+      "L5": ""
+    }
+  }
+]

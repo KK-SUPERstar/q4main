@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 183, in <module>
+    main()
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 126, in main
+    h = model.moe(h, layer)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/fullvocab_e2e.py", line 88, in moe
+    w13e = layer["moe_w13"][e].reshape(2, I, H)   # [2, I, H] 显式
+ValueError: cannot reshape array of size 16777216 into shape (2,512,2048)

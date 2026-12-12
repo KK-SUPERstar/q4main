@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 38, in <module>
+    r = prove_case(rows)
+  File "/public/home/ac9nhstknb/q4main/acceptance/math/z3_moe_indirect_proof.py", line 17, in prove_case
+    s.add(sub == tx - (tx / ROWS) * ROWS)
+NameError: name 'ROWS' is not defined

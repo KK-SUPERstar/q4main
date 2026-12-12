@@ -1,0 +1,55 @@
+{
+ "z3": {
+  "result": "sat",
+  "note": "x in [0,128) 且 2x+1>128 -> x>=64 有解，形状约束可满足/不可满足判定可用"
+ },
+ "cp_sat": {
+  "status": "OPTIMAL",
+  "makespan": 9,
+  "wall_s": 0.02,
+  "note": "手算下界 = ceil((3+5+2+7)/2) = 9；自由指派应取 9（3+5 与 2+7 各一台）"
+ },
+ "simpy": {
+  "done": [
+   [
+    "a",
+    0.5
+   ],
+   [
+    "b",
+    0.8
+   ]
+  ],
+  "note": "a(500B@1000B/s=0.5s) 后 b(0.3s) 串行完成"
+ },
+ "salib": {
+  "S1": [
+   0.948,
+   0.002,
+   0.049,
+   0.0
+  ],
+  "ST": [
+   0.952,
+   0.001,
+   0.051,
+   0.0
+  ],
+  "note": "S1: fusion 主导；ST3>0 捕获交互"
+ },
+ "scipy_linprog": {
+  "x": [
+   1.333,
+   1.333
+  ],
+  "fun": 2.667,
+  "status": 0,
+  "note": "max x+y s.t. 2x+y<=4, x+2y<=4 -> (4/3, 4/3), 目标 8/3"
+ },
+ "hypothesis": {
+  "max_examples": 20000,
+  "property": "rne_bf16 ∈ [0, 0xFFFF] 全域通过",
+  "result": "PASS"
+ },
+ "ALL_PASS": true
+}

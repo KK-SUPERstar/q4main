@@ -1,0 +1,172 @@
+{
+  "overlay": [
+    {
+      "file": "models/qwen4_exp/__init__.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/model.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/hyperconnection.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/gdn_fused.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/moe_fused.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/gemv_fused.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/hc_fused.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/q4_decode_dispatcher.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/q4_custom_ops.py",
+      "state": "SAME"
+    },
+    {
+      "file": "models/qwen4_exp/amd/ops/moe_shared.py",
+      "state": "SAME"
+    },
+    {
+      "file": "model_executor/layers/logits_processor.py",
+      "state": "SAME"
+    },
+    {
+      "file": "model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+      "state": "SAME"
+    },
+    {
+      "file": "model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+      "state": "SAME"
+    },
+    {
+      "file": "model_executor/layers/fused_moe/routed_experts.py",
+      "state": "SAME"
+    }
+  ],
+  "markers": [
+    {
+      "component": "hc_mix",
+      "state": "OK",
+      "file": "models/qwen4_exp/amd/hyperconnection.py",
+      "missing": []
+    },
+    {
+      "component": "gdn_conv_scan",
+      "state": "OK",
+      "file": "model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+      "missing": []
+    },
+    {
+      "component": "moe_indirect",
+      "state": "OK",
+      "file": "model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+      "missing": []
+    },
+    {
+      "component": "head_gemv",
+      "state": "OK",
+      "file": "model_executor/layers/logits_processor.py",
+      "missing": []
+    },
+    {
+      "component": "kv_write_fallback",
+      "state": "FILE_MISS",
+      "file": "model_executor/layers/attention/flash_attn.py"
+    },
+    {
+      "component": "graph_gate",
+      "state": "OK",
+      "file": "../vllm_fl/platform.py",
+      "missing": []
+    }
+  ],
+  "wiring": [
+    {
+      "component": "hc_mix",
+      "file": "models/qwen4_exp/amd/hyperconnection.py",
+      "state": "OK"
+    },
+    {
+      "component": "gdn_conv_scan",
+      "file": "model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+      "state": "OK"
+    },
+    {
+      "component": "moe_indirect",
+      "file": "model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+      "state": "CALL_MISS"
+    },
+    {
+      "component": "head_gemv",
+      "file": "model_executor/layers/logits_processor.py",
+      "state": "OK"
+    },
+    {
+      "component": "graph_gate",
+      "file": "../vllm_fl/platform.py",
+      "state": "OK"
+    }
+  ],
+  "dead": [
+    {
+      "module": "moe_shared",
+      "file": "models/qwen4_exp/amd/ops/moe_shared.py"
+    },
+    {
+      "module": "q4_decode_dispatcher",
+      "file": "models/qwen4_exp/amd/ops/q4_decode_dispatcher.py"
+    }
+  ],
+  "install_only": [
+    {
+      "file": "models/qwen4_exp/__init__.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    },
+    {
+      "file": "models/qwen4_exp/amd/model.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    },
+    {
+      "file": "model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    },
+    {
+      "file": "model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    },
+    {
+      "file": "model_executor/layers/fused_moe/routed_experts.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    },
+    {
+      "file": "model_executor/layers/logits_processor.py",
+      "overlay": true,
+      "installed": true,
+      "break": false
+    }
+  ]
+}

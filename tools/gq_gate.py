@@ -42,6 +42,7 @@ GQ_ASSETS = {
                     "acceptance/math/roofline_per_operator.py"],
     "GQ17_buildrepro": ["acceptance/math/gq17_build_repro.py"],
     "GQ18_global": ["acceptance/math/gq18_mutation_check.py"],
+    "GQ19_install_state": ["acceptance/math/gq19_install_state.py"],
 }
 
 # 反向验证（质量门禁自身拦截测试）
@@ -77,7 +78,7 @@ def main():
     results = {}
     LAYER_MAP = {"math": "GQ04_math", "interface": "GQ08_contract",
                 "state": "GQ10_state", "fault": "GQ14_fault",
-                "e2e": "GQ15_e2e_api"}
+                "e2e": "GQ15_e2e_api", "install": "GQ19_install_state"}
     for gq, assets in GQ_ASSETS.items():
         if layer != "all" and gq != LAYER_MAP.get(layer):
             continue  # 按映射过滤（math→GQ04 等）

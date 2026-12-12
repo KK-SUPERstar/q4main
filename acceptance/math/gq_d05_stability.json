@@ -1,0 +1,22 @@
+{
+ "repeat_runs": [
+  {
+   "run": 1,
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "run": 2,
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "run": 3,
+   "rc": 0,
+   "ok": true
+  }
+ ],
+ "deterministic": true,
+ "backend_leak_free": true,
+ "D05_OK": true
+}

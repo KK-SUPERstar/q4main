@@ -1,0 +1,43 @@
+[
+  {
+    "path": "release/lib_gfx936/libq4moe_bf16.so",
+    "realpath": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe_bf16.so",
+    "needed": [
+      "libpthread.so.0",
+      "libm.so.6",
+      "librt.so.1",
+      "libgalaxyhip.so.5",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "soname": null,
+    "runpath": [
+      "/public/software/compiler/dtk-26.04/hip/lib:/public/software/compiler/dtk-26.04/lib"
+    ],
+    "version_needs": {
+      "libgalaxyhip.so.5": [
+        "HIP"
+      ],
+      "libc.so.6": [
+        "GLIBC_2.2.5"
+      ]
+    },
+    "undefined_sample": [
+      "_ITM_deregisterTMCloneTable",
+      "_ITM_registerTMCloneTable",
+      "__gmon_start__"
+    ],
+    "undefined_count": 3,
+    "missing": [
+      "libgalaxyhip.so.5"
+    ],
+    "forbidden_shims": [],
+    "version_bad": [],
+    "version_ok": [
+      "libc.so.6:GLIBC_2.2.5"
+    ],
+    "runpath_ok": false,
+    "status": "FAIL_MISSING"
+  }
+]
