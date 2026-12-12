@@ -667,6 +667,14 @@ class Qwen4ExpForCausalLM(
             _boot["dispatcher_error"] = "%s: %s" % (type(_q4_disp_e).__name__, _q4_disp_e)
             _warnings.warn("[Q4_DISPATCHER_BOOT_CHECK] failed: %s" % _q4_disp_e)
 
+        try:
+            from .ops.moe_shared import moe_shared_stats as _q4_mss
+            _boot["moe"] = _q4_mss()
+            _warnings.warn("[Q4_MOE_BOOT_CHECK] %s" % _q4_mss())
+        except Exception as _e:
+            _boot["moe_error"] = "%s: %s" % (type(_e).__name__, _e)
+            _warnings.warn("[Q4_MOE_BOOT_CHECK] failed: %s" % _e)
+
         # 诊断文件：NFS 持久位置 + /tmp 双写（任一成功即可取证）。
         _boot.update({"pid": _os.getpid(),
                       "hc_count": getattr(config, "hc_count", None),
