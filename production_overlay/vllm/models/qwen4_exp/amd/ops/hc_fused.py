@@ -91,7 +91,8 @@ def _stream(x):
 
 
 def _enabled():
-    return os.environ.get("Q4_HC_FUSED", "1") != "0"
+    from .q4_decode_dispatcher import switch_enabled
+    return switch_enabled("hc_mix")
 
 
 def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
