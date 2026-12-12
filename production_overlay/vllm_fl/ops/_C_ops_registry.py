@@ -6,7 +6,6 @@
 
 import logging
 import os
-from contextlib import suppress
 from functools import lru_cache
 
 import torch
@@ -111,6 +110,9 @@ def _apply_repetition_penalties_impl(
     logits.mul_(scaling)
 
 
+_TOPK_TRACE_HITS: set[int] = set()
+
+
 def _top_k_per_row_decode_impl(
     logits: torch.Tensor,
     next_n: int,
@@ -137,6 +139,24 @@ def _top_k_per_row_decode_impl(
     scores = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
     _, topi = scores.topk(k, dim=1)
     indices[:, :k] = topi.to(indices.dtype)
+    if os.environ.get("Q4_TOPK_TRACE") == "1":
+        _pid = os.getpid()
+        if _pid not in _TOPK_TRACE_HITS:
+            _TOPK_TRACE_HITS.add(_pid)
+            try:
+                with open("/tmp/q4_topk_hits.log", "a", encoding="utf-8") as _f:
+                    _f.write(
+                        "%d shape=%s next_n=%d topK=%d rowlen_max=%d\n"
+                        % (
+                            _pid,
+                            tuple(logits.shape),
+                            int(next_n),
+                            int(topK),
+                            int(row_len.max().item()),
+                        )
+                    )
+            except OSError:
+                pass
 
 
 # Ops that need a CUDA dispatch because vLLM calls them directly
@@ -185,38 +205,114 @@ def _is_metax_backend() -> bool:
         return False
 
 
-def _C_ops_present() -> bool:
-    """True when torch.ops._C already carries ops this module would define."""
-    ops = getattr(torch.ops, "_C", None)
+# 重复注册的确定性信号：命中即视为幂等成功；其余 RuntimeError 一律上抛，
+# 禁止用宽泛 except 掩盖真实注册失败（如 schema 缺失、签名不匹配）。
+_DUP_REGISTRATION_MARKERS = (
+    "with the same name and overload name multiple times",
+    "already a kernel registered",
+    "already registered for dispatch key",
+    "already exists for dispatch key",
+    "already an implementation",
+    "Duplicate registration",
+)
+
+
+def _schema_present(namespace: str, op_name: str, overload: str = "default") -> bool:
+    """该 namespace 下是否已存在该算子该 overload 的 schema。"""
+    ops = getattr(torch.ops, namespace, None)
     if ops is None:
         return False
-    names = [name for name, _ in _QUERY_OP_IMPLS]
-    names += [name for name, _ in _CUDA_FALLBACK_IMPLS]
-    return any(hasattr(ops, name) for name in names)
+    op = getattr(ops, op_name, None)
+    if op is None:
+        return False
+    return hasattr(op, overload)
 
 
-def register_op_schemas():
-    """Register missing vLLM schemas in their upstream namespaces."""
+def _impl_present(namespace: str, op_name: str, dispatch_key: str) -> bool:
+    """该算子在该 Dispatch Key 上是否已有 kernel 实现。
+
+    必须按 Dispatch Key 独立判断：hygon 部署里 vllm_fl._C 只带了
+    weak_ref_tensor 等少数算子的 C++ 实现，其余 _C 算子只有 schema。
+    schema 存在被当成"实现已存在"，正是 top_k_per_row_decode 缺失实现的
+    直接原因。
+    """
+    probe = getattr(getattr(torch, "_C", None),
+                    "_dispatch_has_kernel_for_dispatch_key", None)
+    if not callable(probe):
+        return False
+    return bool(probe("%s::%s" % (namespace, op_name), dispatch_key))
+
+
+def _is_duplicate_registration_error(exc: RuntimeError) -> bool:
+    """仅在错误文本命中确定性重复注册标记时返回 True。"""
+    msg = str(exc)
+    return any(marker in msg for marker in _DUP_REGISTRATION_MARKERS)
+
+
+def _define_schema(lib, namespace: str, schema: str, full_name: str) -> str:
+    """按算子独立去重地定义 schema，返回注册结果状态。"""
+    op_name = full_name.split(".")[0]
+    overload = full_name.split(".")[1] if "." in full_name else "default"
+    if _schema_present(namespace, op_name, overload):
+        return "exists"
+    try:
+        lib.define(schema)
+    except RuntimeError as exc:
+        if _is_duplicate_registration_error(exc):
+            return "dup_recovered"
+        raise RuntimeError(
+            f"Failed to register the vLLM 0.32 schema {namespace}::{full_name}"
+        ) from exc
+    return "defined"
+
+
+def _register_impl(lib, op_name: str, fn, dispatch_key: str) -> str:
+    """按 Dispatch Key 独立注册实现，返回注册结果状态。
+
+    schema 缺失时不再靠异常吞掉，而是明确记为 skipped_no_schema；
+    实现已存在（同 key）则跳过，绝不因 schema 已存在而误判实现已存在。
+    """
+    if not _schema_present("_C", op_name):
+        return "skipped_no_schema"
+    if _impl_present("_C", op_name, dispatch_key):
+        return "skipped_impl_exists"
+    try:
+        lib.impl(op_name, fn, dispatch_key)
+    except RuntimeError as exc:
+        if _is_duplicate_registration_error(exc):
+            return "dup_recovered"
+        raise
+    return "registered"
+
+
+def register_op_schemas() -> dict:
+    """注册缺失的 vLLM _C schema 与纯 torch 回退实现，返回逐项结果。
+
+    幂等：第二次调用直接返回首次注册报告，不重复 define / impl。
+    """
     if getattr(register_op_schemas, "_libs", None) is not None:
-        return
+        return getattr(register_op_schemas, "_report", {})
 
-    # Bail out before touching vllm._C when the active backend already owns _C.
-    if _is_metax_backend() or _C_ops_present():
+    # MetaX 由 mcoplib._C 独占 _C，必须整体跳过；其余后端（含 hygon/gfx936）
+    # 的重复注册由下面逐算子 / 逐 Dispatch Key 去重处理。
+    if _is_metax_backend():
         logger.debug(
             "Skipping vllm._C import: _C ops are already provided by the active backend"
         )
-        return
+        register_op_schemas._libs = {}
+        register_op_schemas._report = {"skipped": "metax"}
+        return register_op_schemas._report
 
+    native_extension = None
     try:
         import vllm._C  # noqa: F401
 
-        return
+        native_extension = "vllm._C"
     except (ImportError, OSError):
         pass
 
     # Pre-load mcoplib._C (MetaX) so its TORCH_LIBRARY registrations land
-    # before our FRAGMENT definitions.  The hasattr check below will then
-    # skip any ops already registered by mcoplib, avoiding c10::Error.
+    # before our FRAGMENT definitions.
     import importlib.util
 
     if importlib.util.find_spec("mcoplib") is not None:
@@ -226,24 +322,29 @@ def register_op_schemas():
             logger.warning("Failed to import mcoplib._C")
 
     # FlagOS/Hygon：先把 vllm_fl._C 拉起来，让其 C++ TORCH_LIBRARY 注册早于本模块的
-    # FRAGMENT 定义。否则 `_C::weak_ref_tensor` 被注册两次，torch.library 直接 abort
-    # （真机实测 rc=134: Duplicate registration ... torch_bindings.cpp:18）。
-    try:
-        import vllm_fl._C  # noqa: F401
-    except Exception as _e:  # 加载失败时保持原行为（后续 define 仍可兜底 schema）
-        logger.debug("vllm_fl._C preload failed: %s", _e)
-    if _C_ops_present():
-        logger.info("Skip schema registration: vllm_fl._C already provides _C ops")
-        register_op_schemas._libs = {}
-        return
+    # FRAGMENT 定义，避免 `_C::weak_ref_tensor` 重复注册导致 abort。
+    # 只有原生 vllm._C 缺失时才预加载 vllm_fl._C：两者同时加载会重复注册同名
+    # C++ TORCH_LIBRARY（真机实测 rc=134 Duplicate registration）。
+    if native_extension is None:
+        try:
+            import vllm_fl._C  # noqa: F401
+        except Exception as _e:  # 仅记录加载失败；后续 define 仍兜底 schema
+            logger.debug("vllm_fl._C preload failed: %s", _e)
 
     from vllm_fl.ops._C_ops_schemas import SCHEMAS as schemas
 
     if not schemas:
         logger.warning("No op schemas found; torch.compile may not work.")
-        return
+        register_op_schemas._libs = {}
+        register_op_schemas._report = {"skipped": "no_schemas"}
+        return register_op_schemas._report
 
     libs = {}
+    report = {
+        "native_extension": native_extension,
+        "schema": {},
+        "impl": {},
+    }
 
     for namespace, schema in schemas:
         full_name = schema.split("(")[0]
@@ -252,37 +353,27 @@ def register_op_schemas():
             continue
         if namespace not in libs:
             libs[namespace] = torch.library.Library(namespace, "FRAGMENT")
-        lib = libs[namespace]
-        ops = getattr(torch.ops, namespace)
-        overload = full_name.split(".")[1] if "." in full_name else "default"
-        if hasattr(ops, op_name) and hasattr(getattr(ops, op_name), overload):
-            continue
-        try:
-            lib.define(schema)
-        except Exception as e:
-            raise RuntimeError(
-                f"Failed to register the vLLM 0.32 schema {namespace}::{full_name}"
-            ) from e
+        report["schema"][full_name] = _define_schema(
+            libs[namespace], namespace, schema, full_name
+        )
 
     c_lib = libs.get("_C")
     if c_lib is not None:
         for name, fn in _QUERY_OP_IMPLS:
-            with suppress(RuntimeError):
-                c_lib.impl(name, fn, "CompositeImplicitAutograd")
-
-        # The accelerator view takes a *pinned CPU* tensor, so it dispatches on
-        # the CPU key rather than CompositeImplicitAutograd. Resolved here, not
-        # call time, so it works regardless of registration order.
-        with suppress(RuntimeError):
-            c_lib.impl(
-                "get_cuda_view_from_cpu_tensor",
-                _accelerator_view_from_cpu_tensor,
-                "CPU",
+            report["impl"][name] = _register_impl(
+                c_lib, name, fn, "CompositeImplicitAutograd"
             )
 
-        for name, fn in _CUDA_FALLBACK_IMPLS:
-            with suppress(RuntimeError):
-                c_lib.impl(name, fn, "CUDA")
+        # The accelerator view takes a *pinned CPU* tensor, so it dispatches on
+        # the CPU key rather than CompositeImplicitAutograd.
+        report["impl"]["get_cuda_view_from_cpu_tensor"] = _register_impl(
+            c_lib, "get_cuda_view_from_cpu_tensor",
+            _accelerator_view_from_cpu_tensor, "CPU",
+        )
 
-    # Library registrations are removed when the Library is garbage-collected.
+        for name, fn in _CUDA_FALLBACK_IMPLS:
+            report["impl"][name] = _register_impl(c_lib, name, fn, "CUDA")
+
     register_op_schemas._libs = libs
+    register_op_schemas._report = report
+    return report
