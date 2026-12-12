@@ -29,20 +29,22 @@ WIRING = {
     "hc_mix": ("models/qwen4_exp/amd/hyperconnection.py", ["hc_decode_fused"], "hc_decode_fused("),
     "gdn_conv_scan": ("model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
                       ["Q4_GDN_FUSED_DISPATCH"], "gdn_fused"),
-    "moe_indirect": ("model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
-                     ["Q4_MOE_FUSED_DISPATCH"], "q4_moe_bf16_decode_op("),
+    "moe_monolithic": ("model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+                       ["Q4_MOE_MONO_DISPATCH"], "moe_monolithic_attempt("),
+    "moe_shared": ("model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
+                   ["Q4_MOE_SHARED_COMPAT"], "from vllm.models.qwen4_exp.amd.ops import moe_shared"),
+    "q4_dispatcher": ("models/qwen4_exp/amd/model.py",
+                      ["Q4_DISPATCHER_BOOT_CHECK"], "q4_decode_dispatcher"),
     "head_gemv": ("model_executor/layers/logits_processor.py",
                   ["Q4_GEMV_HEAD_DISPATCH"], "gemv_bf16_nt"),
-    "kv_write_fallback": ("model_executor/layers/attention/flash_attn.py",
+    "kv_write_fallback": ("v1/attention/backends/flash_attn.py",
                           ["Q4-HYGON-FALLBACK"], None),
     "graph_gate": ("../vllm_fl/platform.py", ["VLLM_FL_HYGON_GRAPH"], "support_static_graph_mode"),
 }
 # 安装态里应当存在、但仓库 overlay 目前未跟踪的接线文件（I5 断点清单）
 WIRING_ONLY_INSTALL = [
     "models/qwen4_exp/__init__.py",
-    "models/qwen4_exp/amd/model.py",
     "model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
-    "model_executor/layers/fused_moe/unquantized_fused_moe_method.py",
     "model_executor/layers/fused_moe/routed_experts.py",
     "model_executor/layers/logits_processor.py",
 ]

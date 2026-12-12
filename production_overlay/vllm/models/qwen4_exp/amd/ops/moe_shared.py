@@ -42,6 +42,9 @@ __all__ = [
     "should_use_fused",
     "combine_shared_routed",
     "moe_bf16_decode_with_shared",
+    "moe_monolithic_attempt",
+    "moe_monolithic_guard",
+    "compute_shared_sync",
     "moe_shared_stats",
 ]
 
@@ -122,3 +125,112 @@ def moe_bf16_decode_with_shared(
 
 def moe_shared_stats() -> dict:
     return dict(_STATS, env_switch=os.environ.get("Q4_MOE_SHARED", "1"))
+
+
+# ---------------------------------------------------------------- monolithic --
+# 背景：Qwen4 的 FusedMoE 走 monolithic 路径（router 在 MoE 内部），
+# forward_native 的 Q4_MOE_FUSED_DISPATCH 永不被评估（真机实证 libq4moe_bf16.so
+# 从未加载）。monolithic 的 routing 语义（分组/偏置/sink/scaling/expert_map）由
+# Triton kernel 内部完成，自研快路径只覆盖"最简 routing 子集 + 单共享专家融合
+# 最后一行"的可证明等价情形，其余一律显式拒绝并记录原因。
+
+MONO_DEFAULT_TOP_K = 4
+
+
+def moe_monolithic_guard(layer, x, router_logits, fused_fn_ok: bool) -> tuple:
+    """纯判定（不依赖 torch，CPU 可测）：返回 (ok, reason)。"""
+    if not fused_fn_ok:
+        return False, "fused_lib_unavailable"
+    if getattr(x, "dim", lambda: -1)() != 2 or tuple(x.shape)[0] != 1:
+        return False, f"x_shape={tuple(x.shape)}(only [1,H])"
+    if str(getattr(x, "dtype", "")).replace("torch.", "") != "bfloat16":
+        return False, f"dtype={getattr(x, 'dtype', '')}"
+    if getattr(router_logits, "dim", lambda: -1)() != 2 or tuple(router_logits.shape)[0] != 1:
+        return False, "router_logits_not_[1,E]"
+    if getattr(layer, "w13_weight", None) is None or getattr(layer, "w2_weight", None) is None:
+        return False, "weight_missing"
+    for attr, val in (
+        ("num_expert_group", (None, 0, 1)),
+        ("topk_group", (None, 1)),
+        ("e_score_correction_bias", (None,)),
+        ("routing_sink", (None, False)),
+        ("routed_scaling_factor", (None, 1.0)),
+    ):
+        got = getattr(layer, attr, None)
+        if got not in val:
+            return False, f"{attr}={got} unsupported"
+    if getattr(layer, "apply_router_weight_on_input", False):
+        return False, "apply_router_weight_on_input=True"
+    em = getattr(layer, "expert_map", None)
+    if em is not None and not (hasattr(em, "numel") and em.numel() == 0):
+        return False, "expert_map_nonempty"
+    nfse = getattr(layer, "num_fused_shared_experts", None)
+    if nfse != 1:
+        return False, f"num_fused_shared_experts={nfse}(require 1)"
+    return True, "ok"
+
+
+def moe_monolithic_attempt(layer, x, router_logits, fused_op, top_k: int = MONO_DEFAULT_TOP_K):
+    """monolithic 自研快路径：routing 子集 + routed 自研核 + 共享专家（融合最后一行）。
+
+    返回 None 表示守卫不满足或执行失败，调用方回退原路径；reason 记入 stats。
+    """
+    _STATS["calls"] += 1
+    ok, reason = moe_monolithic_guard(layer, x, router_logits, fused_op is not None)
+    if not ok:
+        _STATS["fallback"] += 1
+        _STATS["last_reason"] = f"mono:{reason}"
+        return None
+    try:
+        import torch
+        _n_routed = layer.w13_weight.shape[0] - 1  # 融合后最后一行是共享专家
+        _w13_r = layer.w13_weight[:_n_routed]
+        _w2_r = layer.w2_weight[:_n_routed]
+        _logits = router_logits[0]
+        _k = min(top_k, _logits.shape[0])
+        _vals, _ids = torch.topk(_logits, _k)
+        _w = torch.softmax(_vals, dim=-1).to(torch.bfloat16)
+        _ids = _ids.unsqueeze(0)
+        _w = _w.unsqueeze(0)
+        routed = fused_op(x=x, topk_ids=_ids, topk_weights=_w, w13=_w13_r, w2=_w2_r)
+        if routed is None:
+            _STATS["fallback"] += 1
+            _STATS["last_reason"] = "mono:fused_op_returned_none"
+            return None
+        # 共享专家 = 融合表最后一行：silu(g)⊙u @ W2ᵀ（bf16 口径，torch 原生）
+        _w13_s = layer.w13_weight[-1:]
+        _w2_s = layer.w2_weight[-1:]
+        _inter = _w13_s.shape[1] // 2
+        _g = torch.nn.functional.linear(x, _w13_s[:, :_inter, :].squeeze(0))
+        _u = torch.nn.functional.linear(x, _w13_s[:, _inter:, :].squeeze(0))
+        _h = (torch.nn.functional.silu(_g.float()) * _u.float())
+        shared = torch.nn.functional.linear(
+            _h.to(torch.bfloat16), _w2_s.squeeze(0).t()
+        ).to(torch.bfloat16)
+        _STATS["dispatched"] += 1
+        _STATS["last_reason"] = "mono:ok"
+        return combine_shared_routed(routed, shared)
+    except Exception as _e:  # 执行期任何异常都不吞：记录并回退
+        _STATS["fallback"] += 1
+        _STATS["last_reason"] = f"mono:exc:{type(_e).__name__}"
+        return None
+
+
+def compute_shared_sync(shared_experts, shared_experts_input, x):
+    """非 monolithic 路径：共享专家对象存在时的同步计算（框架原生模块前向）。
+
+    shared_experts._layer 即共享 MLP（nn.Module），直接前向 = 框架原生语义。
+    返回 None 表示不可用（调用方回退原路径）。
+    """
+    try:
+        import torch  # noqa: F401
+    except Exception:
+        return None
+    try:
+        inp = shared_experts_input if shared_experts_input is not None else x
+        mod = getattr(shared_experts, "_layer", None)
+        if mod is None:
+            return None
+        return mod(inp)
+    except Exception:
+        return None
