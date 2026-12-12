@@ -184,3 +184,24 @@ Q4_HC_FUSED、lib_state）；`mix()` 内 `_HC_TRACE` 计数 `calls/fused_ok/fuse
 3. 17 项准入更新：P0.1/P0.2/C03 已具备真机数据，A03/P0.2b/P0.5/B01/P0.4 仍 BLOCKED-HW
 
 证据目录：真机 `/root/q4ev/r3/`（稳态+8token+首轮 maps）、`/root/q4ev/r5/`（终轮 maps+8token+serve 日志）。
+
+
+---
+
+## 收口轮：数学优化成果生产接线（CPU 完成，tag gfx936-acceptance-v2）
+
+### 本轮接入项
+
+| 成果 | 生产接线 | 状态 |
+|---|---|---|
+| R01 Dispatcher | 新增运行时决策出口 `switch_enabled(op)` / `runtime_allowed(op, num_tokens, dtype)`；moe/gemv/gdn/hc 四模块开关统一改调 Dispatcher，消除各模块重复 getenv | WIRED，CPU 真实调用测试通过 |
+| R03 Graph | `prod_config.graph` 段（默认 OFF、gate_env=VLLM_FL_HYGON_GRAPH、note 注明真机 capture 验收前禁止默认开）；`prod_config.graph_gate_env(cfg)` 派生；`start_hygon.sh` 启动时导出门控环境变量 | WIRED（配置侧）；capture 本体在上游 vllm_fl/platform 包，实测 BLOCKED-HW |
+| R10/R02 Optuna | 启动参数派生链已通（ARGS=TP2/8192/0.92/bf16/enforce-eager；perf_budget 配置保留；MTP 阈值决策 `mtp_pick_threshold` 保留，当前 speculative_config=None 未启用 MTP） | WIRED，配置消费测试通过 |
+| R04 HC 融合 | 未进 maps；CPU 静态候选断点：①`xn.is_cuda` 在 DTK HCU 张量返回值未实测；②维度守卫 K==w_down.shape[1]（K=hidden 2048，down 输入维 hyper_hidden_size=8192）。CPU 阶段不盲改内核，下一轮按 hc_trace last_reason 定案 | BLOCKED-HW |
+
+### 验证与冻结
+
+- 全量 `tests/install`：**34 passed**；install 层门禁 `GQ_GATE_OK: True`
+- 安装态身份：24 文件 0 drift（manifest 对齐代码冻结点 baf056d）
+- 冻结 tag：`gfx936-acceptance-v2`（HEAD 76ce8dd）
+- 本轮全程 GPU/DCU=0，未连真机；未新增门禁、未新增监控、未重复建模
