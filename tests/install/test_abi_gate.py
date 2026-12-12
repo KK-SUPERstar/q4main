@@ -15,20 +15,39 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TOOL = os.path.join(REPO, "tools/audit/abi_audit.py")
 
 
+def _prov_soname(path):
+    out = subprocess.run(["readelf", "-d", path], capture_output=True, text=True, timeout=60).stdout
+    for ln in out.splitlines():
+        if "SONAME" in ln and "[" in ln:
+            return ln.split("[", 1)[1].rstrip("]")
+    return ""
+
+
 def test_repo_has_no_soname_shim():
+    """禁止 SONAME 伪造：同名文件解析到的实体必须自证其 SONAME == 请求名。
+
+    允许"同一软件包内"的正常 soname 软链（如 libglog.so.1 → libglog.so.0.6.0，
+    后者 SONAME 即 libglog.so.1），禁止跨包改名桩（如 libglog.so.1 → torch 的
+    libglog-<hash>.so.0.0.0，其 SONAME 为 libglog.so.0）。
+    """
     alias = os.path.join(REPO, "libs/alias")
-    assert not os.path.exists(alias), (
-        "libs/alias 必须删除：其中的 libglog.so.1 是指向 soname=libglog-*.so.0.0.0 的伪造别名"
-    )
-    # 全仓库不得再出现名为 libglog.so.1 的文件/软链
-    hits = []
+    assert not os.path.exists(alias), "libs/alias 必须删除（历史伪造别名目录）"
+    bad = []
     for root, _, files in os.walk(REPO):
-        if "/.git" in root:
+        if "/.git" in root or "/.q4py" in root:
             continue
         for f in files:
-            if f.startswith("libglog.so.1"):
-                hits.append(os.path.join(root, f))
-    assert not hits, f"发现伪造 SONAME 实体: {hits}"
+            if not (f.startswith("libglog.so.1") or f.endswith(".so.1")):
+                continue
+            p = os.path.join(root, f)
+            real = os.path.realpath(p)
+            if not os.path.exists(real):
+                bad.append((p, "dangling"))
+                continue
+            so = _prov_soname(real)
+            if so != f and not f.startswith(so + "."):
+                bad.append((os.path.relpath(p, REPO), f"real={os.path.basename(real)} soname={so}"))
+    assert not bad, f"发现 SONAME 伪造: {bad}"
 
 
 def _mk_shim(tmp_path):

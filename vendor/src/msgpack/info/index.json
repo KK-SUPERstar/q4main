@@ -1,0 +1,17 @@
+{
+  "arch": "x86_64",
+  "build": "hac5445f_1",
+  "build_number": 1,
+  "depends": [
+    "boost-cpp >=1.72.0,<1.72.1.0a0",
+    "libgcc-ng >=7.5.0",
+    "libstdcxx-ng >=7.5.0",
+    "zlib >=1.2.11,<1.3.0a0"
+  ],
+  "license": "Boost-1.0",
+  "name": "msgpack-c",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1592472193336,
+  "version": "3.3.0"
+}

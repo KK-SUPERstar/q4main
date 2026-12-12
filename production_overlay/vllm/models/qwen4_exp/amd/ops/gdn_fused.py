@@ -15,6 +15,8 @@ fused_recurrent_gated_delta_rule_packed_decode_kernel 逐项对齐（见内核�
 from __future__ import annotations
 
 import ctypes
+
+from . import _libresolve
 import os
 
 import torch
@@ -31,19 +33,12 @@ _HEAD_V_DIM = 128
 
 
 def _candidate_paths():
-    env = os.environ.get("Q4_GDN_LIB")
-    if env:
-        yield env
-    yield "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4gdncs.so"
-    here = os.path.dirname(os.path.abspath(__file__))
-    for up in range(3, 8):
-        root = os.path.abspath(os.path.join(here, *([".."] * up)))
-        for rel in (
-            "release/lib_gfx936/libq4gdncs.so",
-            "q4main/release/lib_gfx936/libq4gdncs.so",
-            "lib/libq4gdncs.so",
-        ):
-            yield os.path.join(root, rel)
+    """解析顺序见 _libresolve：ENV → INSTALLED → REPO → CWD（每次解析记录来源）。"""
+    from . import _libresolve as _lr
+    for _src, _p in _lr.candidates("libq4gdncs.so", "Q4_GDN_LIB"):
+        if _p:
+            yield _src, _p
+
 
 
 def _load():
@@ -59,7 +54,7 @@ def _load():
     except Exception:
         return None
     seen = set()
-    for p in _candidate_paths():
+    for _src, p in _candidate_paths():
         if not p or p in seen:
             continue
         seen.add(p)
@@ -67,6 +62,7 @@ def _load():
             continue
         try:
             _LIB = ctypes.CDLL(p)
+            _libresolve.note("libq4gdncs.so", _src, p)
             return _LIB
         except OSError:
             continue

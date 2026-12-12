@@ -24,6 +24,8 @@ torch 内单算子完成，与生产路径口径一致（上游 moe_kernel 同�
 from __future__ import annotations
 
 import ctypes
+
+from . import _libresolve
 import os
 
 import torch
@@ -36,12 +38,12 @@ _STATS = {"calls": 0, "dispatched": 0, "fallback": 0, "last_reason": ""}
 
 
 def _candidate_libs():
-    yield os.environ.get("Q4_MOE_LIB", "")
-    yield "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe_bf16.so"
-    yield os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                       "..", "release", "lib_gfx936", "libq4moe_bf16.so")
-    yield "release/lib_gfx936/libq4moe_bf16.so"
-    yield "libq4moe_bf16.so"
+    """解析顺序见 _libresolve：ENV → INSTALLED → REPO → CWD（每次解析记录来源）。"""
+    from . import _libresolve as _lr
+    for _src, _p in _lr.candidates("libq4moe_bf16.so", "Q4_MOE_LIB"):
+        if _p:
+            yield _src, _p
+
 
 
 def _load():
@@ -52,11 +54,12 @@ def _load():
     if os.environ.get("Q4_MOE_FUSED", "1") == "0":
         _STATS["last_reason"] = "disabled_by_env"
         return None
-    for p in _candidate_libs():
+    for _src, p in _candidate_libs():
         if not p or not os.path.exists(p):
             continue
         try:
             lib = ctypes.CDLL(p)
+            _libresolve.note('libq4moe_bf16.so', _src, p)
             lib.q4_moe_grouped_bf16_indirect.restype = ctypes.c_int
             lib.q4_moe_grouped_bf16_indirect.argtypes = [
                 ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,

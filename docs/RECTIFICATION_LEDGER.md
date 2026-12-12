@@ -67,3 +67,11 @@
 | 16 | HIP Graph、固定地址 GPU 元数据缓冲、GPU 原生调度 | 🔄 | Graph v3 注册+生命周期脚本化已完成（`q4_custom_ops` + `graph_lifecycle`）；真机 capture/双 Rank 重放待授权——如实标注进行中 |
 | —— | R09 MTP 状态管理 | 🔄（如实） | 控制器 CPU 仿真完成；生产集成（草稿链/verify 批量/KV-GDN-PLE 提交回滚/接受率统计）待真机——不将仿真等同于整体交付 |
 | —— | 台账统一 | ✅ | `ledger_unified_mapping`：30 项唯一映射（28✅/2🔄），消除重复行计数矛盾 |
+
+# ---- 2026-12-12 第二轮（ABI 恢复 / 安装态 / 盘点） ----
+| —— | ABI_FREEZE 冻结运行库恢复 | ✅（CPU） | glog 0.6.0 真实构建（Slurm 1408024，SONAME=libglog.so.1）+ msgpack-c 3.3.0；容器内 7/7 导入（1408176），对照组复现 `libglog.so.1` 缺失；禁止软链伪造已入禁则 |
+| —— | 安装态自包含（.so 落地） | ✅（CPU） | `install_overlay` 安装 15 py + 8 so，MANIFEST 哈希；`abi_preflight` A4 全一致 |
+| —— | 库解析唯一入口 | ✅（CPU） | `_libresolve.py`；`test_libresolve.py` 3 例 |
+| —— | 启动禁静默回退 | ✅（CPU） | `start_hygon.sh`：preflight exit 3 + strict import exit 4 + `--check`；Slurm 1408269 |
+| —— | 30 层门禁复盘 | ✅ | `docs/GATE_RETRO_30.md`：7 缺陷逐一归因 + 永久回归 |
+| —— | 算子全量六级矩阵 | ✅（CPU）/L4-L5 待真机 | 13 条台账；`docs/CHAIN_COVERAGE_MATRIX.md` |

@@ -8,6 +8,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 Q4_PY="${Q4_PY:-}"
 Q4_MODEL="${Q4_MODEL:-/public/home/ac9nhstknb/qwen4_vllm/model_qwen4_exp}"
 Q4_PORT="${Q4_PORT:-8100}"
+Q4_PY_SP="${Q4_PY_SP:-$(dirname "$Q4_PY")/../lib/python3.10/site-packages}"
 Q4_PROD_CONFIG="${Q4_PROD_CONFIG:-$REPO_DIR/release/prod_config/qwen4_bw_bf16_tp2.json}"
 DRY="${1:-}"
 
@@ -32,7 +33,42 @@ if [ "$DRY" = "--dry-run" ]; then
   printf '%s\n' "${CMD[@]}"
   exit 0
 fi
+Q4_CHECK_ONLY=0
+[ "$DRY" = "--check" ] && Q4_CHECK_ONLY=1
 
-source /opt/dtk/env.sh 2>/dev/null || true
+# ---- ABI 前置（ABI_FREEZE 冻结件；禁止用 SONAME 软链伪造依赖）----
+# glog.so.1：libs/glog1/lib64（真实构建，soname=libglog.so.1）
+# libstdc++：libs/gcc13（GLIBCXX_3.4.32）
+# msgpack：libs/msgpack（DTK librocblas 的 DT_NEEDED，集群侧未随 DTK 提供时启用）
+Q4_ABI_DIRS="$REPO_DIR/libs/glog1/lib64:$REPO_DIR/libs/gcc13:$REPO_DIR/libs/msgpack/lib"
+Q4_TORCH_DIRS="$Q4_PY_SP/torch/lib:$Q4_PY_SP/torch.libs"
+export LD_LIBRARY_PATH="$Q4_ABI_DIRS:$Q4_TORCH_DIRS:$LD_LIBRARY_PATH"
+
+# 启动前强制 ABI 预检：任何 not found / 缺失安装态库都直接中止（正式验收禁止静默回退）
+"$Q4_PY" "$REPO_DIR/tools/audit/abi_preflight.py" --repo "$REPO_DIR" --installed "$Q4_PY_SP" || {
+  echo "start_hygon: ABI 预检失败，拒绝启动（见上表）" >&2
+  exit 3
+}
+
+# 严格导入（正式验收模式）：vllm_fl 上游 __init__ 会用 debug 级吞掉 _C 加载失败，
+# 这里显式导入一次，失败即拒绝启动——不允许"看起来启动了但原生扩展没加载"。
+"$Q4_PY" - <<'PY' || { echo "start_hygon: 原生扩展严格导入失败，拒绝启动" >&2; exit 4; }
+import importlib, sys
+bad = []
+for m in ("torch", "vllm", "vllm_fl", "vllm_fl._C"):
+    try:
+        importlib.import_module(m)
+    except Exception as e:
+        bad.append("%s: %s: %s" % (m, type(e).__name__, str(e)[:160]))
+if bad:
+    print("\n".join(bad)); sys.exit(1)
+print("STRICT_IMPORT_OK")
+PY
+
+if [ "$Q4_CHECK_ONLY" = "1" ]; then
+  echo "START_CHECK_OK（ABI 预检 + 严格导入通过；未启动服务）"
+  exit 0
+fi
+
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 exec "${CMD[@]}"

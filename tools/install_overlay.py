@@ -69,16 +69,42 @@ def main() -> int:
             assert sha(src) == sha(dst), f"copy verify failed: {rel}"
             changed += 1
 
+    # 原生内核库随同一安装动作落到 vllm/models/qwen4_exp/amd/lib/，
+    # 使"安装态"自包含（此前生产代码从研发仓库 release/ 取 .so，属安装态不一致）。
+    lib_src = os.path.join(a.repo, "release", "lib_gfx936")
+    lib_dst = os.path.join(a.target, "vllm", "models", "qwen4_exp", "amd", "lib")
+    lib_rows = []
+    if os.path.isdir(lib_src):
+        os.makedirs(lib_dst, exist_ok=True)
+        for fn in sorted(os.listdir(lib_src)):
+            if not fn.endswith(".so"):
+                continue
+            src = os.path.join(lib_src, fn)
+            dst = os.path.join(lib_dst, fn)
+            same = os.path.exists(dst) and sha(src) == sha(dst)
+            lib_rows.append({"file": fn, "state": "SAME" if same else ("MISS" if not os.path.exists(dst) else "DIFF"),
+                             "sha256": sha(src)})
+            if same or a.check:
+                continue
+            if os.path.exists(dst):
+                shutil.copy2(dst, dst + ".q4bak.install")
+            shutil.copy2(src, dst)
+            assert sha(src) == sha(dst), f"lib copy verify failed: {fn}"
+            changed += 1
+
     manifest = {"repo_commit": git_sha(a.repo), "overlay": OVERLAY_REL,
-                "files": [{**r, "sha256": sha(os.path.join(src_root, r["file"]))} for r in rows]}
+                "files": [{**r, "sha256": sha(os.path.join(src_root, r["file"]))} for r in rows],
+                "native_libs": lib_rows}
     mpath = os.path.join(a.target, ".q4_install_manifest.json")
     if not a.check:
         json.dump(manifest, open(mpath, "w"), indent=2, ensure_ascii=False)
 
     for r in rows:
         print(f"  {r['state']:>4}  {r['file']}")
-    print(f"共 {len(rows)} 个文件，变更 {changed} 个，check={a.check}")
-    bad = [r for r in rows if r["state"] != "SAME"]
+    for r in lib_rows:
+        print(f"  {r['state']:>4}  amd/lib/{r['file']}")
+    print(f"共 {len(rows)} 个 py + {len(lib_rows)} 个 .so，变更 {changed} 个，check={a.check}")
+    bad = [r for r in rows if r["state"] != "SAME"] + [r for r in lib_rows if r["state"] != "SAME"]
     return 0 if (a.check is False or not bad) else 1
 
 
