@@ -17,6 +17,7 @@ from __future__ import annotations
 import ctypes
 
 from . import _libresolve
+from .q4_decode_dispatcher import switch_enabled
 import os
 
 import torch
@@ -46,7 +47,7 @@ def _load():
     if _LIB_TRIED:
         return _LIB
     _LIB_TRIED = True
-    if os.environ.get("Q4_GDN_FUSED", "1") == "0":
+    if not switch_enabled("gdn_conv_scan"):
         return None
     try:
         if not (torch.cuda.is_available() and torch.cuda.device_count() > 0):

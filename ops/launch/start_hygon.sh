@@ -13,17 +13,22 @@ Q4_PROD_CONFIG="${Q4_PROD_CONFIG:-$REPO_DIR/release/prod_config/qwen4_bw_bf16_tp
 DRY="${1:-}"
 
 # 由求解结果派生参数（唯一事实来源：prod_config.json）
-if ! ARGS="$("$Q4_PY" -c "
+if ! DERIVED="$("$Q4_PY" -c "
 import sys
 sys.path.insert(0, '$REPO_DIR/release/prod_config')
 import prod_config
 cfg = prod_config.load_prod_config('$Q4_PROD_CONFIG'.rsplit('/', 1)[-1].removesuffix('.json'),
                                     base='$Q4_PROD_CONFIG')
 print(' '.join(prod_config.derive_launch_args(cfg)))
+print(' '.join(f'{k}={v}' for k, v in prod_config.graph_gate_env(cfg).items()))
 ")"; then
   echo "start_hygon: prod_config 派生参数失败（禁止手填参数绕过）" >&2
   exit 1
 fi
+ARGS="$(printf '%s\n' "$DERIVED" | sed -n '1p')"
+GRAPH_ENV="$(printf '%s\n' "$DERIVED" | sed -n '2p')"
+# R03 Graph 门控环境变量（默认 OFF；gate 在 vllm_fl/platform 上游包）
+[ -n "$GRAPH_ENV" ] && export $GRAPH_ENV
 
 # 入口必须与安装态一致：该 venv 的 vllm 包没有 __main__.py，且有 bin/vllm 的
 # shebang 指向构建机 /root/private_data（不可用），故统一走 CLI 模块入口。

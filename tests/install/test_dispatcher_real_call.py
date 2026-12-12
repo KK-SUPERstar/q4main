@@ -54,3 +54,22 @@ def test_launch_census_arithmetic():
     c = m.LAUNCH_CENSUS
     assert c["raw_per_step"] - c["fusion_saved"] == c["post_fusion"]
     assert c["full_wired_target"] <= c["post_fusion"]
+
+
+def test_runtime_allowed_real_call():
+    """R01 运行时决策出口：真实调用 switch_enabled/runtime_allowed（非 Mock）。"""
+    m = load_dispatcher()
+    # 默认环境开关开
+    for op in ("hc_mix", "gdn_conv_scan", "moe_up_gate", "moe_down", "lm_head_gemv"):
+        assert m.switch_enabled(op) is True, op
+    # 单 token decode 允许；多 token 回退
+    ok, reason = m.runtime_allowed("moe_up_gate", 1)
+    assert ok is True and reason == "decode_fast_path", (ok, reason)
+    ok, reason = m.runtime_allowed("moe_up_gate", 8)
+    assert ok is False and reason == "prefill_or_multi_token", (ok, reason)
+    # 生产路径算子（QSA）不进快路径
+    ok, reason = m.runtime_allowed("qsa_attention", 1)
+    assert ok is False and reason == "production_path", (ok, reason)
+    # 未知 op
+    ok, reason = m.runtime_allowed("nope", 1)
+    assert ok is False and reason == "unknown_op", (ok, reason)

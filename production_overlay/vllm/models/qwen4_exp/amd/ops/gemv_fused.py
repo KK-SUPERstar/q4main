@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 
 from . import _libresolve
+from .q4_decode_dispatcher import switch_enabled
 import os
 
 import torch
@@ -40,7 +41,7 @@ def _load():
     if _LIB_TRIED:
         return _LIB
     _LIB_TRIED = True
-    if os.environ.get("Q4_GEMV_FUSED", "1") == "0":
+    if not switch_enabled("lm_head_gemv"):
         _STATS["last_reason"] = "disabled_by_env"
         return None
     for _src, p in _candidate_libs():

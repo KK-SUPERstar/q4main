@@ -93,6 +93,38 @@ DISPATCH_TABLE = {
     },
 }
 
+# op → 环境开关变量（单一事实源；各 fused 模块统一从 Dispatcher 读，禁止各自重复 getenv）
+OP_ENV = {
+    "hc_mix": "Q4_HC_FUSED",
+    "gdn_conv_scan": "Q4_GDN_FUSED",
+    "moe_up_gate": "Q4_MOE_FUSED",
+    "moe_down": "Q4_MOE_FUSED",
+    "lm_head_gemv": "Q4_GEMV_FUSED",
+}
+
+
+def switch_enabled(op: str) -> bool:
+    """运行时开关：默认开；Q4_*_FUSED=0 关闭（显式回退生产路径）。"""
+    env = OP_ENV.get(op)
+    if env is None:
+        return False
+    return os.environ.get(env, "1") != "0"
+
+
+def runtime_allowed(op: str, num_tokens: int, dtype=None) -> tuple[bool, str]:
+    """运行时守卫汇总。细粒度 dtype/形状守卫留在各 fused 模块（不重复建模）。
+    返回 (是否允许快路径, 原因)。"""
+    if op not in DISPATCH_TABLE:
+        return False, "unknown_op"
+    if DISPATCH_TABLE[op].get("status") == "production_path":
+        return False, "production_path"
+    if not switch_enabled(op):
+        return False, "disabled_by_env"
+    if num_tokens != 1:
+        return False, "prefill_or_multi_token"
+    return True, "decode_fast_path"
+
+
 ENV_SWITCHES = {
     "Q4_MOE_FUSED": "MoE 间接索引快路径开关（默认开）",
     "Q4_GEMV_FUSED": "lm_head NT GEMV 快路径开关（默认开）",
