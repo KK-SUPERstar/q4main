@@ -62,11 +62,18 @@ def test_runtime_allowed_real_call():
     # 默认环境开关开
     for op in ("hc_mix", "gdn_conv_scan", "moe_up_gate", "moe_down", "lm_head_gemv"):
         assert m.switch_enabled(op) is True, op
-    # 单 token decode 允许；多 token 回退
-    ok, reason = m.runtime_allowed("moe_up_gate", 1)
-    assert ok is True and reason == "decode_fast_path", (ok, reason)
-    ok, reason = m.runtime_allowed("moe_up_gate", 8)
-    assert ok is False and reason == "prefill_or_multi_token", (ok, reason)
+    # Switch state alone cannot activate kernels excluded by the production path.
+    for op in ("moe_up_gate", "moe_down", "gdn_conv_scan"):
+        for batch in (1, 8):
+            assert m.runtime_allowed(op, batch) == (False, "production_path")
+    assert m.runtime_allowed("lm_head_gemv", 1) == (True, "decode_fast_path")
+    assert m.runtime_allowed("lm_head_gemv", 8) == (False, "prefill_or_multi_token")
+    for layer, included, excluded in (
+        ("linear_attention", "gdn_conv_scan", "qsa_attention"),
+        ("full_attention", "qsa_attention", "gdn_conv_scan"),
+    ):
+        ops = {v["op"] for v in m.static_plan(layer, 1)["steps"]}
+        assert included in ops and excluded not in ops
     # 生产路径算子（QSA）不进快路径
     ok, reason = m.runtime_allowed("qsa_attention", 1)
     assert ok is False and reason == "production_path", (ok, reason)
