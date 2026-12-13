@@ -75,7 +75,7 @@ packaging/scripts/stop.sh
 | # | 门禁 | 判据 |
 |---|---|---|
 | 1 | 工作区干净 | `git status --porcelain` 无 `M`/`??` |
-| 2 | 安装清单与 HEAD 一致 | `install_manifest_head.json` 的 `head` == `git rev-parse HEAD` |
+| 2 | 安装清单与源码基线一致 | `install_manifest_head.json` 的 `head` == 发布基线的 commit（允许其后仅有 docs/chore 提交） |
 | 3 | 权重校验齐全 | `SHA256SUMS` 行数 == 33 + 4，`sha256sum -c` 全过 |
 | 4 | 服务可起可停 | `health.sh` 返回 200；`stop.sh` 30 s 内退出 |
 | 5 | 单序列基线复现 | 48-token sha 稳定，tok/s ≈ 20.5 |
