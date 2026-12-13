@@ -242,6 +242,20 @@ int main() {
     }
     printf("\n");
 
+    // M 不变性：同一 A 行在 M=1 与 M=4 下必须逐位相同（并发不等于换结果）
+    {
+      Ctx c1{dA, dW, dC1, dScratch, K, N, 0, 1};
+      Ctx c4{dA, dW, dC1, dScratch, K, N, 0, 4};
+      run_once(&c1);
+      hipDeviceSynchronize();
+      hipMemcpy(h1, dC1, sizeof(uint16_t) * N, hipMemcpyDeviceToHost);
+      run_once(&c4);
+      hipDeviceSynchronize();
+      hipMemcpy(h2, dC1, sizeof(uint16_t) * N, hipMemcpyDeviceToHost);
+      printf("        M-invariance(row0, M1 vs M4): %s\n",
+             memcmp(h1, h2, sizeof(uint16_t) * N) == 0 ? "ok" : "DIV");
+    }
+
     if (bytes <= 40.0 * 1024 * 1024) {
       const int NC = 8;
       uint16_t* dWc[8];
