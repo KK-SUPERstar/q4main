@@ -940,7 +940,13 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
         The RMSNormGated + quant sequence is eligible for fusion
         by the compilation pass when fuse_norm_quant is enabled.
         """
-        core_attn_out = self.norm(core_attn_out, z)
+        # Q4_GDN_SIGMOID_NORM
+        normalized = None
+        if _q4_gdn_norm_enabled():
+            from vllm.models.qwen4_exp.amd.ops.gdn_sigmoid_norm import try_gdn_sigmoid_norm
+
+            normalized = try_gdn_sigmoid_norm(core_attn_out, z, self.norm)
+        core_attn_out = self.norm(core_attn_out, z) if normalized is None else normalized
         output, _ = self.out_proj(core_attn_out.flatten(-2))
         return output
 
@@ -2060,3 +2066,10 @@ direct_register_custom_op(
     op_func=qwen_gdn_attention_core_fused_norm_packed,
     mutates_args=["core_attn_out"],
 )
+
+
+
+def _q4_gdn_norm_enabled():
+    import os
+
+    return os.environ.get("Q4_GDN_SIGMOID_NORM") == "1"
