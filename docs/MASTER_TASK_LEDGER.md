@@ -570,3 +570,8 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 
 - Study launched from b20035c. Match the live sigmoid gate, FlagGems mean and reciprocal-square-root semantics, and BF16 output before considering TP2 activation. Evidence: q4tmp/opt_20261213_1335/gdn_norm_exact/.
 - Accepted the single-token gfx936 fused sigmoid gated RMSNorm. The production entry matched 1,048,576 BF16 elements in the strided gate smoke test and measured 25.435 to 2.127 us per graph replay. TP2 median 19.827 to 20.22 tok/s, six serial SHA matches. Long context TPOT 49.64 to 48.836 ms with exact output. The existing kernel remains the batch and layout fallback. Q4_GDN_SIGMOID_NORM=0 disables the fast path.
+
+## 2026-12-13 GDN Q/K history repair
+
+- Repair all Q/K channels and remove cross-block history races in the experimental HIP kernel. Verify actual GPU outputs and history before accepting the source. Artifacts: q4tmp/opt_20261213_1335/gdn_history/.
+- gfx936 standalone regression passed for 1, 2, 3 and 5-token launches, Q/K-to-V ratios 1 and 2, BF16/FP32 history, plus 4 consecutive graph replays. All Q/K and V history channels matched after every replay. Reproduce with acceptance/math/verify_gdn_history_gfx936.py LIBRARY. The live GDN recurrence still uses the native device-slot path.

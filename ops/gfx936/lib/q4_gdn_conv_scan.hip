@@ -1,4 +1,4 @@
-// q4_gdn_conv_scan.hip — GDN decode：causal conv1d(W=4) + delta-rule scan 单内核融合
+// q4_gdn_conv_scan.hip — GDN decode：causal conv1d(W=4) + delta-rule scan + Q/K history commit
 //
 // 语义严格对齐生产（vllm/third_party/flash_linear_attention/ops/fused_recurrent.py::
 // fused_recurrent_gated_delta_rule_packed_decode_kernel + mamba causal_conv1d_update）：
@@ -104,7 +104,6 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
   for (int i = 0; i < SEG; ++i) hs[i] = srow[i];
 
   const bool write_conv = (sub == 0);
-  const bool own_qk = (h % VPERK) == 0;
 
   for (int t = 0; t < T; ++t) {
     const TIN* rowp = qkv + (size_t)t * conv_dim;
@@ -116,10 +115,11 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
     xv = silu_f(xv);
 
     // 2) q/k conv + SiLU + L2 归一（仅 tid<128）
+    float xq = 0.f, xk = 0.f;
     if (qk_owner) {
       const float inq = ld(rowp[cq]), ink = ld(rowp[ck]);
-      float xq = hq[0] * wq[0] + hq[1] * wq[1] + hq[2] * wq[2] + inq * wq[3] + bq;
-      float xk = hk[0] * wk[0] + hk[1] * wk[1] + hk[2] * wk[2] + ink * wk[3] + bk;
+      xq = hq[0] * wq[0] + hq[1] * wq[1] + hq[2] * wq[2] + inq * wq[3] + bq;
+      xk = hk[0] * wk[0] + hk[1] * wk[1] + hk[2] * wk[2] + ink * wk[3] + bk;
       hq[0] = hq[1]; hq[1] = hq[2]; hq[2] = inq;
       hk[0] = hk[1]; hk[1] = hk[2]; hk[2] = ink;
       xq = silu_f(xq); xk = silu_f(xk);
@@ -127,25 +127,20 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
       float sq = xq * xq, sk = xk * xk;
 #pragma unroll
       for (int off = 16; off > 0; off >>= 1) {
-        sq += __shfl_xor(sq, off);
-        sk += __shfl_xor(sk, off);
+        sq += __shfl_xor(sq, off, 32);
+        sk += __shfl_xor(sk, off, 32);
       }
       const int lane = tid & 31, warp = tid >> 5;
       if (lane == 0) { red[0][warp] = sq; red[1][warp] = sk; }
-      __syncthreads();
+    }
+    __syncthreads();
+    if (qk_owner) {
       float nq2 = 0.f, nk2 = 0.f;
 #pragma unroll
       for (int w = 0; w < 4; ++w) { nq2 += red[0][w]; nk2 += red[1][w]; }
       lq[tid] = xq * scale / sqrtf(nq2 + 1e-6f);
       lk[tid] = xk / sqrtf(nk2 + 1e-6f);
 
-      if (own_qk && write_conv) {
-#pragma unroll
-        for (int i = 0; i < 3; ++i) {
-          st(&conv_state[(size_t)cq * 3 + i], hq[i]);
-          st(&conv_state[(size_t)ck * 3 + i], hk[i]);
-        }
-      }
     }
     if (write_conv) {
 #pragma unroll
@@ -183,6 +178,25 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
   for (int i = 0; i < SEG; ++i) srow[i] = hs[i];
 }
 
+// Q/K history is shared by V-head blocks. Commit it after every reader
+// has finished, in the same stream. V history already has one writer.
+template <class TIN, class TCS>
+__global__ void commit_qk_history(const TIN* qkv, TCS* history, int T,
+                                  int channels, int conv_dim) {
+  const int channel = blockIdx.x * blockDim.x + threadIdx.x;
+  if (channel >= channels) return;
+  TCS* dst = history + (size_t)channel * 3;
+#pragma unroll
+  for (int i = 0; i < 3; ++i) {
+    const int source = T - 3 + i;
+    if (source < 0) {
+      dst[i] = dst[source + 3];
+    } else {
+      st(&dst[i], ld(qkv[(size_t)source * conv_dim + channel]));
+    }
+  }
+}
+
 template <class TIN, class TCS>
 int launch(void* S, const void* qkv, void* conv_state, const void* conv_w,
            const void* conv_b, const void* a, const void* b, const void* A_log,
@@ -202,6 +216,13 @@ int launch(void* S, const void* qkv, void* conv_state, const void* conv_w,
         (const TIN*)conv_b, (const TIN*)a, (const TIN*)b, (const float*)A_log,
         (const float*)dt_bias, (TIN*)y, T, HV, key_dim, scale);
   }
+  const hipError_t scan_error = hipGetLastError();
+  if (scan_error != hipSuccess) return (int)scan_error;
+  constexpr int block_size = 256;
+  const int channels = 2 * key_dim;
+  commit_qk_history<TIN, TCS><<<(channels + block_size - 1) / block_size,
+                                 block_size, 0, st>>>(
+      (const TIN*)qkv, (TCS*)conv_state, T, channels, conv_dim);
   return (int)hipGetLastError();
 }
 
