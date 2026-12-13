@@ -580,3 +580,16 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 
 - Optional HC diagnostics are local-only, atomic and throttled to one snapshot per second. The capture/compile guard and disabled path passed isolated verification.
 - TP2 startup pins one configuration snapshot per launch. q4ctl file edits and graph epochs are staged until restart. Verified isolated rank imports across file mutation, CLI CPU checks, and a live TP2 restart on 8101. Both QSA and single-token GDN dispatch remained active. Serial token hashes matched, with 20.518 tok/s in this validation run. Artifacts: q4tmp/opt_20261213_1335/gdn_history/.
+
+## 2026-12-13 BF16 MoE Top-8 repair
+
+- Isolate a versioned Top-8 expert ABI for TP2. Compare broadcast input, gate/up split, BF16 SwiGLU and FP32 router weighting to the framework. Evidence: q4tmp/opt_20261213_1335/moe_top8/.
+- User reprioritized: preserve the isolated MoE prototype as an experiment, stop implementation work, and use the framework route for numerical records.
+
+## 2026-12-13 RCCL A/B and GDN shared-input linear projection
+- ProcessGroupNCCL graph recapture A/B used the live Torch/RCCL path, with 83 BF16 4 KiB AllReduce calls, 36 KiB and 8-byte AllReduce, and vocabulary AllGather. Default and repeat were 14.797/14.855 us per 4 KiB call. Ring+LL 15.508, Tree+LL 14.843, Ring+Simple 26.771, LL with one channel 16.778 us. All elementwise comparisons passed. Tree+LL regressed 36 KiB and LL/one channel regressed AllGather. Keep default runtime communication settings.
+- Historical 12 s trace union: device idle 34.43%/20.77% across TP0/TP1. The profile accumulated kernel time is not a measured communication-only speedup budget. No live throughput gain claimed from the configuration sweep.
+- GDN projection experiment gathers QKVZ (6144 rows) and BA (32 rows) with the same 2048-wide input on each rank. Eight-layer graph microbench: 83.467 to 55.202 us per layer at one token; 84.125 to 56.020 us at four tokens. Exactly matched 3,952,640 synthetic BF16 elements. Live TP2 validation in progress. Artifacts: q4tmp/opt_20261213_1335/rccl_ab/.
+- Grouped the historical trace by HIP API 263 (hipGraphLaunch). Each of 199 complete decode replays had 443 linear_kernel events and 81 Generic_4 events per rank; generic payload size was not recorded in the RCCLOPS table. Median replay spans were 38.055/41.342 ms, with near-zero median gaps between recorded GPU operations inside a replay. The 20.77% idle sample is a whole-window statistic, not a measured graph-internal idle budget.
+- The packed GDN pair reached actual TP2 graph capture at 52.94 GiB model residency per rank. Serial and 128-token long-context hashes remained exact, but median was 20.482 vs 20.518 tok/s and long-context TPOT was 48.709 vs 48.836 ms. Its two installed files were restored byte-for-byte. No model projection or RCCL settings change is enabled.
+- Restored baseline concurrency gate: greedy seed 123 at concurrency 2/3/4, three rounds, 24 generated tokens per case. 19/27 matched serial; eight diverged, with all four serial post-checks exact. Divergence seen at all three requested concurrency levels. Example: prompt 2 changed at token 11 from 96718 to 111728 and the top candidate log probabilities reordered. Root cause remains unassigned; MTP stays disabled. Raw evidence: rccl_ab/concurrency.log.
