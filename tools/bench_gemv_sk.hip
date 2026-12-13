@@ -87,14 +87,15 @@ struct Ctx {
   void* S;
   int K, N;
   int which;  // 0=new 1=old
+  int Mv;
 };
 
 static void run_once(Ctx* c) {
   if (c->which == 0) {
-    int rc = q4_gemv_bf16_nt_splitk(c->A, c->W, c->C, c->S, 1, c->K, c->N, 0);
+    int rc = q4_gemv_bf16_nt_splitk(c->A, c->W, c->C, c->S, c->Mv, c->K, c->N, 0);
     if (rc != 0) printf("  [ERR] new rc=%d\n", rc);
   } else {
-    benchold::launch(c->A, c->W, c->C, 1, c->K, c->N, 0);
+    benchold::launch(c->A, c->W, c->C, c->Mv, c->K, c->N, 0);
   }
 }
 
@@ -135,7 +136,7 @@ int main() {
     const size_t nW = (size_t)N * K;
     uint16_t *dA, *dW, *dC1, *dC2;
     float* dScratch;
-    hipMalloc(&dA, sizeof(uint16_t) * K);
+    hipMalloc(&dA, sizeof(uint16_t) * (size_t)16 * K);
     hipMalloc(&dW, sizeof(uint16_t) * nW);
     hipMalloc(&dC1, sizeof(uint16_t) * N);
     hipMalloc(&dC2, sizeof(uint16_t) * N);
@@ -148,11 +149,11 @@ int main() {
     }
     hipMalloc(&dScratch, sizeof(float) * (size_t)16 * N);
 
-    fill(dA, K, 11u);
+    fill(dA, (size_t)16 * K, 11u);
     fill(dW, nW, 22u);
 
-    Ctx cn{dA, dW, dC1, dScratch, K, N, 0};
-    Ctx co{dA, dW, dC2, nullptr, K, N, 1};
+    Ctx cn{dA, dW, dC1, dScratch, K, N, 0, 1};
+    Ctx co{dA, dW, dC2, nullptr, K, N, 1, 1};
 
     run_once(&cn);
     run_once(&co);
@@ -218,7 +219,29 @@ int main() {
     }
     printf("\n");
 
-    // 冷权重：8 份不同 W 轮换，总量超过 L2，逼近生产「每层各读一次」的形态
+    // M 扫描：并发 decode（num_tokens=2/3/4）走的就是这些模板
+    printf("        M sweep(us/GBs/reldiff):");
+    for (int mv = 1; mv <= 4; mv *= 2) {
+      Ctx cm{dA, dW, dC1, dScratch, K, N, 0, mv};
+      Ctx c2{dA, dW, dC2, nullptr, K, N, 1, mv};
+      run_once(&cm);
+      run_once(&c2);
+      hipDeviceSynchronize();
+      hipMemcpy(h1, dC1, sizeof(uint16_t) * N, hipMemcpyDeviceToHost);
+      hipMemcpy(h2, dC2, sizeof(uint16_t) * N, hipMemcpyDeviceToHost);
+      double md = 1e-30, mdif = 0.0;
+      for (int j = 0; j < N; ++j) {
+        double v1 = bf2f(h1[j]), v2 = bf2f(h2[j]);
+        if (fabs(v2) > md) md = fabs(v2);
+        if (fabs(v1 - v2) > mdif) mdif = fabs(v1 - v2);
+      }
+      double bm = ((double)mv * K + (double)nW + (double)mv * N) * 2.0;
+      double tm = time_ms(&cm, 20, iters);
+      printf("  M%d=%.1f/%.0f/%.1e", mv, tm * 1e3, bm / (tm * 1e-3) / 1e9,
+             mdif / md);
+    }
+    printf("\n");
+
     if (bytes <= 40.0 * 1024 * 1024) {
       const int NC = 8;
       uint16_t* dWc[8];
@@ -260,3 +283,4 @@ int main() {
   }
   return 0;
 }
+
