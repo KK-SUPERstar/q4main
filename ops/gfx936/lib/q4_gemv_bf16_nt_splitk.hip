@@ -43,10 +43,10 @@ union V8 {
 };
 
 // 一个 warp 负责一列 n 与全部 M 行；lane 沿 K 跨步，16 B 一次装载。
-template <int MCAP>
+template <int MCAP, bool DIRECT = false>
 __global__ void gemv_nt_splitk_mk(const uint16_t* __restrict__ A,
                                   const uint16_t* __restrict__ W,
-                                  float* __restrict__ P, int M, int K, int N,
+                                  float* __restrict__ P, uint16_t* __restrict__ C, int M, int K, int N,
                                   int kper) {
   const int warp = threadIdx.x >> 5;
   const int lane = threadIdx.x & 31;
@@ -106,7 +106,16 @@ __global__ void gemv_nt_splitk_mk(const uint16_t* __restrict__ A,
       float v = acc[m][0] + acc[m][1];
 #pragma unroll
       for (int off = 16; off > 0; off >>= 1) v += __shfl_down(v, off, 32);
-      if (lane == 0) P[((size_t)z * M + m) * N + n] = v;
+      if (lane == 0) {
+        if constexpr (DIRECT) {
+          // Preserve the S=1 reducer's zero-add and BF16 RNE conversion.
+          float reduced = 0.f;
+          reduced += v;
+          C[(size_t)m * N + n] = from_f(reduced);
+        } else {
+          P[((size_t)z * M + m) * N + n] = v;
+        }
+      }
     }
   }
 }
@@ -148,11 +157,18 @@ inline int real_split(int K, int s) {
 }
 
 template <int MCAP>
-inline void launch_mcap(const void* A, const void* W, float* P, int M, int K,
+inline void launch_mcap(const void* A, const void* W, float* P, void* C, int M, int K,
                         int N, int kper, int rs, hipStream_t st) {
   dim3 grid((unsigned)((N + 7) / 8), 1, (unsigned)rs);
-  hipLaunchKernelGGL((gemv_nt_splitk_mk<MCAP>), grid, dim3(256), 0, st,
-                     (const uint16_t*)A, (const uint16_t*)W, P, M, K, N, kper);
+  if (rs == 1) {
+    hipLaunchKernelGGL((gemv_nt_splitk_mk<MCAP, true>), grid, dim3(256), 0, st,
+                       (const uint16_t*)A, (const uint16_t*)W, P,
+                       (uint16_t*)C, M, K, N, kper);
+  } else {
+    hipLaunchKernelGGL((gemv_nt_splitk_mk<MCAP, false>), grid, dim3(256), 0, st,
+                       (const uint16_t*)A, (const uint16_t*)W, P,
+                       (uint16_t*)C, M, K, N, kper);
+  }
 }
 
 inline int run(const void* A, const void* W, void* C, void* scratch, int M,
@@ -161,14 +177,14 @@ inline int run(const void* A, const void* W, void* C, void* scratch, int M,
   const int kper = kper_for(K, s);
   float* P = (float*)scratch;
 
-  if (M <= 1) launch_mcap<1>(A, W, P, M, K, N, kper, rs, st);
-  else if (M <= 2) launch_mcap<2>(A, W, P, M, K, N, kper, rs, st);
-  else if (M <= 4) launch_mcap<4>(A, W, P, M, K, N, kper, rs, st);
-  else if (M <= 8) launch_mcap<8>(A, W, P, M, K, N, kper, rs, st);
-  else launch_mcap<16>(A, W, P, M, K, N, kper, rs, st);
+  if (M <= 1) launch_mcap<1>(A, W, P, C, M, K, N, kper, rs, st);
+  else if (M <= 2) launch_mcap<2>(A, W, P, C, M, K, N, kper, rs, st);
+  else if (M <= 4) launch_mcap<4>(A, W, P, C, M, K, N, kper, rs, st);
+  else if (M <= 8) launch_mcap<8>(A, W, P, C, M, K, N, kper, rs, st);
+  else launch_mcap<16>(A, W, P, C, M, K, N, kper, rs, st);
 
   hipError_t e = hipGetLastError();
-  if (e != hipSuccess) return (int)e;
+  if (e != hipSuccess || rs == 1) return (int)e;
 
   const int threads = 256;
   dim3 rgrid((unsigned)((N + threads - 1) / threads));
