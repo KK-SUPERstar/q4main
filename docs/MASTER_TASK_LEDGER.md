@@ -575,3 +575,8 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 
 - Repair all Q/K channels and remove cross-block history races in the experimental HIP kernel. Verify actual GPU outputs and history before accepting the source. Artifacts: q4tmp/opt_20261213_1335/gdn_history/.
 - gfx936 standalone regression passed for 1, 2, 3 and 5-token launches, Q/K-to-V ratios 1 and 2, BF16/FP32 history, plus 4 consecutive graph replays. All Q/K and V history channels matched after every replay. Reproduce with acceptance/math/verify_gdn_history_gfx936.py LIBRARY. The live GDN recurrence still uses the native device-slot path.
+
+## 2026-12-13 HC tracing and TP2 graph control
+
+- Optional HC diagnostics are local-only, atomic and throttled to one snapshot per second. The capture/compile guard and disabled path passed isolated verification.
+- TP2 startup pins one configuration snapshot per launch. q4ctl file edits and graph epochs are staged until restart. Verified isolated rank imports across file mutation, CLI CPU checks, and a live TP2 restart on 8101. Both QSA and single-token GDN dispatch remained active. Serial token hashes matched, with 20.518 tok/s in this validation run. Artifacts: q4tmp/opt_20261213_1335/gdn_history/.

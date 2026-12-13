@@ -5,7 +5,7 @@
   q4ctl timing <op> <on|off>     # 开启/关闭计时
   q4ctl stats [op]               # 读取统计（op 省略=全部）
   q4ctl stats-clear              # 清空统计
-  q4ctl graph-invalidate         # Graph 失效（epoch+1，按需重新捕获）
+  q4ctl graph-invalidate         # prepare a new graph epoch for the next launch
   q4ctl status                   # 查看当前状态
 
 安全：仅本地文件控制面（原子写），无代码执行接口；
@@ -50,11 +50,11 @@ def cmd_switch(op: str, val: str) -> int:
         print("unknown op:", op, "available:", SWITCH_OPS)
         return 2
     on = val in ("on", "1", "true", "True")
-    data = _read()
+    data = _read(live=True)
     data.setdefault("switches", {})[op] = on
     data["version"] = data.get("version", 1) + 1
     _atomic_write(data)
-    print(f"switch {op} = {'ON' if on else 'OFF'} (生效：下一请求边界)")
+    print(f"switch {op} = {'ON' if on else 'OFF'} (staged; restart TP2 graph service to apply)")
     return 0
 
 
@@ -63,25 +63,25 @@ def cmd_timing(op: str, val: str) -> int:
         print("unknown op:", op, "available:", TIMING_OPS)
         return 2
     on = val in ("on", "1", "true", "True")
-    data = _read()
+    data = _read(live=True)
     data.setdefault("timing", {})[op] = on
     data["version"] = data.get("version", 1) + 1
     _atomic_write(data)
-    print(f"timing {op} = {'ON' if on else 'OFF'}")
+    print(f"timing {op} = {'ON' if on else 'OFF'} (staged; restart TP2 graph service to apply)")
     return 0
 
 
 def cmd_graph_invalidate() -> int:
-    data = _read()
+    data = _read(live=True)
     data["graph_epoch"] = int(data.get("graph_epoch", 0)) + 1
     data["version"] = data.get("version", 1) + 1
     _atomic_write(data)
-    print(f"graph invalidated: epoch={data['graph_epoch']}（Graph 路径按需重新捕获）")
+    print(f"graph epoch={data['graph_epoch']} staged; restart TP2 graph service to apply")
     return 0
 
 
 def cmd_status() -> int:
-    data = _read()
+    data = _read(live=True)
     print(json.dumps(data, indent=1, ensure_ascii=False))
     return 0
 

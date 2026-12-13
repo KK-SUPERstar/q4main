@@ -22,7 +22,10 @@ Typical usage inside a transformer decoder layer::
     )
 """
 
+import json
 import os
+import tempfile
+import time
 
 import torch
 from torch import nn
@@ -59,6 +62,7 @@ except Exception as _e:  # 加载失败时禁用融合路径，并记录真实�
     _HC_IMPORT_ERR = "%s: %s" % (type(_e).__name__, _e)
 
 _HC_TRACE_ENABLED = os.environ.get("Q4_HC_TRACE", "0") == "1"
+_HC_TRACE_NEXT_FLUSH = 0.0
 _HC_TRACE = {
     "calls": 0,
     "fused_ok": 0,
@@ -116,25 +120,36 @@ def _hc_gate_mix_guarded(x: torch.Tensor, gate: torch.Tensor, hc_count: int) -> 
 
 
 def _hc_trace_flush():
-    """把调用计数 + 库解析状态写到 /tmp/q4_hc_trace_<pid>.json（真机取证用）。
-    仅显式设置 Q4_HC_TRACE=1 时用于诊断。"""
-    import json as _json
-    import os as _os
+    """Publish diagnostic counters locally at most once per second."""
+    global _HC_TRACE_NEXT_FLUSH
     if not _HC_TRACE_ENABLED or torch.compiler.is_compiling():
         return
+    now = time.monotonic()
+    if now < _HC_TRACE_NEXT_FLUSH:
+        return
+    _HC_TRACE_NEXT_FLUSH = now + 1.0
+    tmp_path = None
     try:
-        rec = dict(_HC_TRACE)
-        rec["status"] = hc_status()
-        for _d in ("/tmp/q4_hc_trace_%s.json" % _os.getpid(),
-                   "/public/home/ac9nhstknb/qwen4_vllm/q4_hc_trace_%s.json" % _os.getpid()):
-            try:
-                with open(_d, "w") as _f:
-                    _f.write(_json.dumps(rec, ensure_ascii=False, indent=1, default=str))
-            except Exception:
-                pass
-    except Exception:
+        if torch.cuda.is_current_stream_capturing():
+            return
+        path = f"/tmp/q4_hc_trace_{os.getpid()}.json"
+        record = dict(_HC_TRACE, status=hc_status())
+        with tempfile.NamedTemporaryFile(
+            mode="w", dir="/tmp", prefix=".q4_hc_trace_", encoding="utf-8", delete=False
+        ) as stream:
+            tmp_path = stream.name
+            json.dump(record, stream, ensure_ascii=False, default=str)
+        os.replace(tmp_path, path)
+        tmp_path = None
+    except (OSError, RuntimeError):
+        # Diagnostics must not interrupt a model forward.
         pass
-
+    finally:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
 
 def hc_status():
     import os as _os
