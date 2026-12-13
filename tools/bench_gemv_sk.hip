@@ -117,6 +117,7 @@ static double time_ms(Ctx* c, int warm, int iters) {
 }
 
 int main() {
+  bool m_invariance_failed = false;
   struct { int N, K; } shapes[] = {
       {2048, 2048}, {4096, 2048}, {512, 2048}, {256, 2048},
       {2048, 512},  {124160, 2048}};
@@ -252,8 +253,10 @@ int main() {
       run_once(&c4);
       hipDeviceSynchronize();
       hipMemcpy(h2, dC1, sizeof(uint16_t) * N, hipMemcpyDeviceToHost);
+      const bool m_invariant = memcmp(h1, h2, sizeof(uint16_t) * N) == 0;
       printf("        M-invariance(row0, M1 vs M4): %s\n",
-             memcmp(h1, h2, sizeof(uint16_t) * N) == 0 ? "ok" : "DIV");
+             m_invariant ? "ok" : "DIV");
+      m_invariance_failed |= !m_invariant;
     }
 
     if (bytes <= 40.0 * 1024 * 1024) {
@@ -295,6 +298,6 @@ int main() {
     hipFree(dC2);
     hipFree(dScratch);
   }
-  return 0;
+  return m_invariance_failed ? 1 : 0;
 }
 
