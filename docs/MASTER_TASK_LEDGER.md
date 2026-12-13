@@ -565,3 +565,8 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 - Live TP2 acceptance passed via the AMD FlagOS fallback. The initial NVIDIA compatibility hook never activated and was reverted. Both AMD workers dispatched 2112-column, 512-block selection during graph capture.
 - Exact synthetic indices for ties, empty rows and negative infinity. At 2112 columns and one row, isolated graph replay improved from 202.37 to 130.55 us. API median improved from 19.594 to 19.827 tok/s with six exact serial output hashes. For a 2304-token prompt plus 128 generated tokens, hashes matched and TPOT improved from 51.524 to 49.640 ms. The preexisting batch-vs-serial difference persists. Evidence: q4tmp/opt_20261213_1335/qsa_topk_amd/.
 - GDN gated RMSNorm isolated replay improved from 26.16 to 2.14 us for one token, but batches of 4 and 16 differed in 3 BF16 elements each. This candidate stays experimental. Evidence: q4tmp/opt_20261213_1335/qsa_topk/bench_gdn_norm.log.
+
+## 2026-12-13 GDN gated RMSNorm decode
+
+- Study launched from b20035c. Match the live sigmoid gate, FlagGems mean and reciprocal-square-root semantics, and BF16 output before considering TP2 activation. Evidence: q4tmp/opt_20261213_1335/gdn_norm_exact/.
+- Accepted the single-token gfx936 fused sigmoid gated RMSNorm. The production entry matched 1,048,576 BF16 elements in the strided gate smoke test and measured 25.435 to 2.127 us per graph replay. TP2 median 19.827 to 20.22 tok/s, six serial SHA matches. Long context TPOT 49.64 to 48.836 ms with exact output. The existing kernel remains the batch and layout fallback. Q4_GDN_SIGMOID_NORM=0 disables the fast path.
