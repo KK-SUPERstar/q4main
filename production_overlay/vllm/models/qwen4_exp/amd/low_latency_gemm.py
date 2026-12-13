@@ -88,7 +88,9 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
             and weight is not None and x.device.type == "cuda"
             and x.dtype == torch.bfloat16 and weight.dtype == torch.bfloat16
             and x.ndim >= 2 and weight.ndim == 2
-            and 1 <= x.numel() // x.shape[-1] <= 16
+            and x.numel() // x.shape[-1] >= 1
+            and (x.numel() // x.shape[-1] <= 16
+                 or os.getenv("Q4_GEMV_SPLITK_PREFILL", "0") == "1")
             and x.shape[-1] == weight.shape[1]
             and x.is_contiguous() and weight.is_contiguous()
         ):
@@ -97,10 +99,18 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
             m = int(x.numel() // k)
             out = torch.empty((*x.shape[:-1], n), dtype=x.dtype, device=x.device)
             stream = ctypes.c_void_p(torch.cuda.current_stream(x.device).cuda_stream)
-            rc = _load_library().q4_gemv_bf16_nt_splitk(
-                x.data_ptr(), weight.data_ptr(), out.data_ptr(),
-                self._scratch.data_ptr(), m, k, n, stream,
-            )
+            # Keep per-row arithmetic identical across prefill and decode.
+            # Reuse resident scratch sequentially on the current stream.
+            rc = 0
+            for row_start in range(0, m, 16):
+                rc = _load_library().q4_gemv_bf16_nt_splitk(
+                    x.data_ptr() + row_start * k * x.element_size(),
+                    weight.data_ptr(),
+                    out.data_ptr() + row_start * n * out.element_size(),
+                    self._scratch.data_ptr(), min(16, m-row_start), k, n, stream,
+                )
+                if rc != 0:
+                    break
             if rc == 0:
                 _DISPATCHED += 1
                 return out
