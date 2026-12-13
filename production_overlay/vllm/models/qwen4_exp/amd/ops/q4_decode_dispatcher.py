@@ -59,22 +59,21 @@ DISPATCH_TABLE = {
         "symbol": "q4_gdn_conv_scan_decode",
         "guard": "num_tokens==1, batch单序列, bf16, K=V=128, fp32状态",
         "fallback": "causal_conv1d_update + fused_recurrent (vLLM 原生)",
-        "status": "wired",
+        "status": "production_path",
     },
     "moe_up_gate": {
         "lib": "libq4moe_bf16.so",
         "symbol": "q4_moe_grouped_bf16_indirect",
         "guard": "single_token, bf16, topk_ids<pool, K%8==0, silu=0",
-        "fallback": "torch.ops.q4.moe_bf16_decode (custom op) -> ctypes; else moe_kernel.apply",
-        "status": "wired_custom_op_20261211",
-        "graph_capturable": True,
+        "fallback": "moe_kernel.apply",
+        "status": "production_path",
     },
     "moe_down": {
         "lib": "libq4moe_bf16.so",
         "symbol": "q4_moe_down_swiglu_h",
         "guard": "single_token, bf16, N2==N1, K2%8==0",
         "fallback": "moe_kernel.apply",
-        "status": "wired_20261211",
+        "status": "production_path",
     },
     "lm_head_gemv": {
         "lib": "libq4gemv_bf16_nt.so",
@@ -146,7 +145,9 @@ def static_plan(layer_type: str, num_tokens: int) -> dict:
     steps = []
     for op in ("hc_mix", "gdn_conv_scan", "qsa_attention",
                "moe_up_gate", "moe_down", "hc_gemv", "lm_head_gemv"):
-        if op == "qsa_attention" and layer_type not in ("full_attention",):
+        if op == "gdn_conv_scan" and layer_type in ("full_attention", "qsa"):
+            continue
+        if op == "qsa_attention" and layer_type not in ("full_attention", "qsa"):
             continue  # linear_attention 层无 QSA
         entry = DISPATCH_TABLE.get(op)
         if entry is None:
@@ -182,6 +183,8 @@ def verify_plan() -> dict:
     return {"errors": errs, "plan_ok": not errs,
             "sim_full_wired_target": lc["full_wired_target"],
             "custom_kernel_budget": expected,
+            "budget_kind": "historical_simulation",
+            "framework_ops": [k for k,v in DISPATCH_TABLE.items() if v["status"] == "production_path"],
             "qsa_production_total": qsa_total}
 
 

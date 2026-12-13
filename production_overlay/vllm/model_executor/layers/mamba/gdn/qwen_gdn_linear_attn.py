@@ -84,23 +84,6 @@ if GDN_AITER_TRITON_AVAILABLE:
         fused_rearrange_sigmoid_gated_delta_rule as gdn_aiter_fused_rearrange_sigmoid_gated_delta_rule,  # noqa: E501
     )
 
-# Q4_GDN_FUSED_DISPATCH — GDN conv+scan 融合接线（单 token decode）。失败/关闭时无副作用。
-_Q4_GDN_FUSED = None
-_Q4_GDN_FUSED_TRIED = False
-
-
-def _q4_gdn_fused_fn():
-    global _Q4_GDN_FUSED, _Q4_GDN_FUSED_TRIED
-    if _Q4_GDN_FUSED_TRIED:
-        return _Q4_GDN_FUSED
-    _Q4_GDN_FUSED_TRIED = True
-    try:
-        from vllm.models.qwen4_exp.amd.ops.gdn_fused import gdn_conv_scan_decode
-
-        _Q4_GDN_FUSED = gdn_conv_scan_decode
-    except Exception:
-        _Q4_GDN_FUSED = None
-    return _Q4_GDN_FUSED
 
 logger = init_logger(__name__)
 
@@ -1771,31 +1754,8 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
         conv_weights = self.conv1d.weight.view(
             self.conv1d.weight.size(0), self.conv1d.weight.size(2)
         )
-        # Q4_GDN_FUSED_DISPATCH: 融合 conv1d+scan（单 token）；False 时保底走下面两条发射
-        _q4_fn = _q4_gdn_fused_fn()
-        if _q4_fn is not None and num_actual_tokens == 1:
-            _q4_idx = getattr(attn_metadata, "_q4_gdn_state_idx", None)
-            if _q4_idx is None:
-                _q4_idx = int(non_spec_state_indices_tensor[0])
-                try:
-                    attn_metadata._q4_gdn_state_idx = _q4_idx
-                except Exception:
-                    pass
-            if _q4_fn(
-                mixed_qkv=mixed_qkv,
-                conv_state=conv_state,
-                conv_w=conv_weights,
-                conv_b=self.conv1d.bias,
-                a=a,
-                b=b,
-                A_log=self.A_log,
-                dt_bias=self.dt_bias,
-                ssm_state=ssm_state,
-                out=core_attn_out[:num_actual_tokens],
-                state_index=_q4_idx,
-                scale=self.head_k_dim**-0.5,
-            ):
-                return
+        # Keep slot selection on device. A host integer synchronizes during
+        # capture and freezes the wrong state address across graph replays.
         mixed_qkv_non_spec = causal_conv1d_update(
             mixed_qkv,
             conv_state,

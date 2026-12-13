@@ -22,6 +22,8 @@ Typical usage inside a transformer decoder layer::
     )
 """
 
+import os
+
 import torch
 from torch import nn
 
@@ -56,11 +58,13 @@ except Exception as _e:  # 加载失败时禁用融合路径，并记录真实�
     hc_decode_fused = None
     _HC_IMPORT_ERR = "%s: %s" % (type(_e).__name__, _e)
 
+_HC_TRACE_ENABLED = os.environ.get("Q4_HC_TRACE", "0") == "1"
 _HC_TRACE = {
     "calls": 0,
     "fused_ok": 0,
     "fused_none": 0,
     "module_none": 0,
+    "unsupported_shape": 0,
     "gate_mix_ref": 0,
     "gate_mix_reject": 0,
 }
@@ -113,10 +117,10 @@ def _hc_gate_mix_guarded(x: torch.Tensor, gate: torch.Tensor, hc_count: int) -> 
 
 def _hc_trace_flush():
     """把调用计数 + 库解析状态写到 /tmp/q4_hc_trace_<pid>.json（真机取证用）。
-    decode 0.78s/token，每 token 写 ~300B 到 /tmp 开销可忽略；Q4_HC_TRACE=0 时关闭。"""
+    仅显式设置 Q4_HC_TRACE=1 时用于诊断。"""
     import json as _json
     import os as _os
-    if _os.environ.get("Q4_HC_TRACE", "1") == "0":
+    if not _HC_TRACE_ENABLED or torch.compiler.is_compiling():
         return
     try:
         rec = dict(_HC_TRACE)
@@ -178,6 +182,11 @@ class GatedResidual(nn.Module):
         self.hc_count = config.hc_count
         self.hidden_size = config.hidden_size
         self.use_combine = use_combine
+        # The installed up kernel only covers 4 x 512. Decide before down:
+        # a rejected up path otherwise records a discarded GEMV in every graph.
+        self._hc_supported = (
+            self.hc_count == 4 and self.hidden_size == 512 and self.lora_rank == 256
+        )
 
         norm_size = (
             self.hyper_hidden_size if config.hc_per_branch_norm else config.hidden_size
@@ -238,8 +247,9 @@ class GatedResidual(nn.Module):
             self.hc_count,
         )
 
-        _HC_TRACE["calls"] += 1
-        if hc_decode_fused is not None:
+        if _HC_TRACE_ENABLED:
+            _HC_TRACE["calls"] += 1
+        if self._hc_supported and hc_decode_fused is not None:
             fused = hc_decode_fused(
                 xn,
                 (self.input_mix_weight_down_block_inject.weight
@@ -250,13 +260,15 @@ class GatedResidual(nn.Module):
                 self.use_combine,
             )
             if fused is not None:
-                _HC_TRACE["fused_ok"] += 1
+                if _HC_TRACE_ENABLED:
+                    _HC_TRACE["fused_ok"] += 1
                 block_input, injection = fused
                 _hc_trace_flush()
                 return hidden_states, block_input, injection
-            _HC_TRACE["fused_none"] += 1
-        else:
-            _HC_TRACE["module_none"] += 1
+            if _HC_TRACE_ENABLED:
+                _HC_TRACE["fused_none"] += 1
+        elif _HC_TRACE_ENABLED:
+            _HC_TRACE["module_none" if self._hc_supported else "unsupported_shape"] += 1
 
         if self.use_combine:
             # produce injection logits for combine
@@ -295,7 +307,7 @@ class GatedResidual(nn.Module):
             self.hc_count,
         )
 
-        if hc_decode_fused is not None:
+        if self._hc_supported and hc_decode_fused is not None:
             fused = hc_decode_fused(
                 xn,
                 (self.input_mix_weight_down_block_inject.weight

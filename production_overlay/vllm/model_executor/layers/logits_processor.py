@@ -174,6 +174,9 @@ class LogitsProcessor(PluggableLayer):
                 and _w.dim() == 2
                 and _w.dtype == torch.bfloat16
                 and _w.shape[1] == hidden_states.shape[1]
+                # gfx936 Qwen4 TP2: native BF16 projection measured 0.62 ms
+                # versus 3.40 ms for the overlapping-tile NT kernel.
+                and _w.shape != (124160, 2048)
             ):
                 _o = _q4_gv(hidden_states, _w, bias=embedding_bias)
                 if _o is not None:
