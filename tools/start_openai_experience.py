@@ -33,7 +33,7 @@ def main():
     if not metadata.exists():
         import shutil
         shutil.copy2(Path(compat).parent/"config.json",metadata)
-    launch=launch.rstrip()+" --tokenizer "+compat+" --chat-template "+compat+"/chat_template.jinja\n"
+    launch=launch.rstrip()+" --tokenizer "+compat+" --chat-template "+compat+"/chat_template.jinja --enable-auto-tool-choice --tool-call-parser qwen3_xml\n"
     (D/"serve_backend.sh").write_text(launch)
     env=os.environ.copy();env["VLLM_API_KEY"]=config["api_key"];env["PYTHONUNBUFFERED"]="1"
     procs=[]

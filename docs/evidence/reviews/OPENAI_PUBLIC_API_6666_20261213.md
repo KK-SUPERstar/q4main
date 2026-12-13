@@ -9,7 +9,7 @@ The public HTTPS endpoint serves an authenticated OpenAI-compatible text-chat AP
 - Served model name: qwen4
 - Internal public-service port: 6666
 - Loopback model backend: 127.0.0.1:8101
-- APIServer PID: 3208; gateway PID: 719.
+- APIServer PID: 8205; gateway PID: 719.
 
 ## Runtime
 
@@ -59,3 +59,11 @@ nohup python3 tools/start_openai_experience.py > /root/private_data/q4tmp/openai
 The launcher preserves the API key across restarts and refuses duplicate occupied ports. Notebook public mapping may change after a platform restart; the browser page computes its Base URL from its actual external address.
 
 Evidence: /root/private_data/q4tmp/openai_experience_6666/verification.json, verification.log, tokenizer_check.log, backend.log, gateway.log, read_ahead.log and read_ahead_chat.log. The rejected initial chat-template startup is retained as backend_no_chat_template.log. The Windows public stream receipt is public_api_stream_receipt.json in the local workspace.
+
+## Automatic tool calling follow-up
+
+The client reported HTTP 400 for tool_choice=auto because the initial launcher did not enable automatic tools. The launcher now adds --enable-auto-tool-choice --tool-call-parser qwen3_xml. This existing parser matches the XML function/parameter syntax in the supplied Qwen4 compatibility template; the model remains Qwen4. No tools or tool_choice parameters were removed from client requests.
+
+A CPU-only fixture confirmed multiply(a=6,b=7), preserving integer types. The actual public HTTPS integration then returned a multiply tool call, accepted the client-produced result 42 in a tool message, and answered 42. A separate streaming request emitted multiply(a=8,b=9) across four tool-call delta events, ended with finish_reason=tool_calls and DONE. A plain-chat regression replied OK. The post-restart internal gateway chat and SSE checks also passed.
+
+Evidence: q4tmp/openai_experience_6666/tool_parser_preflight.json and public_tool_receipt.json. The local reproducible client is verify_qwen4_tools.py. A later independent client request still returned HTTP 400; the original auto-tool failure is fixed, and updated client error details were requested to classify any separate parameter issue.
