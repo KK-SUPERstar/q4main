@@ -1,13 +1,8 @@
 """q4runtime.state — Qwen4 Runtime Hot Switching 状态面。
 
-设计（用户技术路线）：
-- 复用 Dispatcher 现有 switch_enabled()/stats 机制，不重造调度
-- 控制面：本地控制文件（原子写：tmp+rename），TP2 双 Rank 共享文件系统
-  在请求边界自然对齐（两 Rank 同一文件，同步读）
-- 运行时读取：switch_enabled() 每次调用 stat 控制文件（cheap），
-  mtime 变化才重载——零侵入热切换
-- Graph 变更：graph_epoch 计数器+1，Graph 路径按需重新捕获
-- 权重常驻：仅状态切换，不重启 Worker/不重载权重
+TP2 graph serving can pin a launch snapshot through Q4_RUNTIME_SNAPSHOT_JSON.
+File changes are staged for the next launch. The epoch is a control-file
+revision and does not invalidate an existing graph.
 
 控制文件 schema（JSON，原子写）：
 {
@@ -23,6 +18,20 @@ import json
 import os
 import threading
 
+
+def _launch_snapshot():
+    raw = os.environ.get("Q4_RUNTIME_SNAPSHOT_JSON")
+    if raw is None:
+        return None
+    try:
+        value = json.loads(raw)
+    except ValueError:
+        value = None
+    return value if isinstance(value, dict) else {}
+
+
+_LAUNCH_SNAPSHOT = _launch_snapshot()
+
 _DEFAULT_CTRL = os.environ.get(
     "Q4_RUNTIME_CTRL",
     "/public/home/ac9nhstknb/q4tmp/q4ctl.state",
@@ -36,10 +45,15 @@ def ctrl_path() -> str:
     return os.environ.get("Q4_RUNTIME_CTRL", _DEFAULT_CTRL)
 
 
-def _read() -> dict:
+def _read(*, live: bool = False) -> dict:
     """读取控制文件（mtime 缓存——stat 廉价，未变不重载）。"""
+    if not live and _LAUNCH_SNAPSHOT is not None:
+        return _LAUNCH_SNAPSHOT
     p = ctrl_path()
     try:
+        import torch
+        if torch.compiler.is_compiling():
+            raise OSError("compile-guard")  # Q4-COMPILE-GUARD: no stat during AOT
         mtime = os.path.getmtime(p)
     except OSError:
         return {"switches": {}, "timing": {}, "graph_epoch": 0, "version": 1}
