@@ -80,6 +80,6 @@ packaging/scripts/stop.sh
 | 4 | 服务可起可停 | `health.sh` 返回 200；`stop.sh` 30 s 内退出 |
 | 5 | 单序列基线复现 | 48-token sha 稳定，tok/s ≈ 20.5 |
 
-## 6. 已知限制（必须写进 release note）
+## 6. 并发一致性状态
 
-并发一致性未闭环：GDN packed recurrent 与 generic recurrent 的 FP32 state 口径不一致（除 `sqrt` vs 乘 `rsqrt`、warp 1 vs 4），同输入单步最大差 7.45e-9，累积到 BF16 输出翻转。混合 prefill/decode 批下第 3 token 可复现分叉。v0.1 按单序列交付。
+`6e10500` 已对齐 GDN 两条 recurrent 的 state 口径（`inplace_final_state=True`、`ssm_state_indices` 全量）与 prefill GEMV 算术（`Q4_GEMV_SPLITK_PREFILL=1`）。**整链回归尚未执行**：27 样本并发一致性、混合 prefill/decode 第 3 token 翻转都需复测。回归通过前，v0.1 按单序列交付（`--max-num-seqs 1`，27/27 一致，20.62 tok/s）。
