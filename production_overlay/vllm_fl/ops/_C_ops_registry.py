@@ -133,6 +133,12 @@ def _top_k_per_row_decode_impl(
     k = min(topK, ncols)
     if k <= 0:
         return
+    # Q4_QSA_DECODE_TOPK
+    if next_n == 1 and os.environ.get("Q4_QSA_DECODE_TOPK") == "1":
+        from vllm.models.qwen4_exp.amd.ops.qsa_topk_amd import qsa_select_blocks
+
+        if qsa_select_blocks(logits, seq_lens, indices, topK):
+            return
     row_len = seq_lens.to(torch.long).unsqueeze(1)
     cols = torch.arange(ncols, device=logits.device)
     mask = cols.unsqueeze(0) < row_len

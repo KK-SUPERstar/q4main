@@ -558,3 +558,10 @@ MTP 路径（verify 内 C2 生效，Δd=0.988 ms）：k=4,a=0.7 → 13.691 ms �
 ## 2026-12-13 13:35 TP2 逐级优化
 - OPT1 GDN 设备索引基线、OPT2 HC 预判与诊断、OPT3 MoE 安全分派及真机差分。进行中，基线 cd88f66，证据 q4tmp/opt_20261213_1335。
 - OPT1–3 已接入并完成阶段实机验证，采用原生 GDN / MoE、HC 预判、原生分片词表投影和仅解码整图。512 token 实测 19.502 tok/s，跨批次差异、100 tok/s 目标与完整数值验收仍待处理，详见 TP2_DECODE_20261213.md。
+
+## 2026-12-13 TP2 QSA decode TopK
+
+- QSA block selection experiment on 2fc644f. Isolated gfx936 graph replay and exact index comparisons passed for widths 64-2048 and row counts 1 and 4. Trial and evidence: q4tmp/opt_20261213_1335/qsa_topk/. Live TP2 acceptance pending.
+- Live TP2 acceptance passed via the AMD FlagOS fallback. The initial NVIDIA compatibility hook never activated and was reverted. Both AMD workers dispatched 2112-column, 512-block selection during graph capture.
+- Exact synthetic indices for ties, empty rows and negative infinity. At 2112 columns and one row, isolated graph replay improved from 202.37 to 130.55 us. API median improved from 19.594 to 19.827 tok/s with six exact serial output hashes. For a 2304-token prompt plus 128 generated tokens, hashes matched and TPOT improved from 51.524 to 49.640 ms. The preexisting batch-vs-serial difference persists. Evidence: q4tmp/opt_20261213_1335/qsa_topk_amd/.
+- GDN gated RMSNorm isolated replay improved from 26.16 to 2.14 us for one token, but batches of 4 and 16 differed in 3 BF16 elements each. This candidate stays experimental. Evidence: q4tmp/opt_20261213_1335/qsa_topk/bench_gdn_norm.log.
