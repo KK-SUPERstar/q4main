@@ -54,7 +54,6 @@ from vllm.third_party.flash_linear_attention.ops import (
 )
 from vllm.third_party.flash_linear_attention.ops import (
     fused_post_conv_prep,
-    fused_recurrent_gated_delta_rule_packed_decode,
     fused_sigmoid_gating_delta_rule_update,
 )
 from vllm.third_party.flash_linear_attention.ops.chunk import l2norm_fwd
@@ -1740,7 +1739,7 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
         core_attn_out: torch.Tensor,
         attn_metadata: GDNAttentionMetadata,
     ):
-        """Core attention computation with a packed non-spec decode fast path."""
+        """Core attention computation with a device-indexed decode fast path."""
         non_spec_state_indices_tensor = attn_metadata.non_spec_state_indices_tensor  # noqa: E501
         self_kv_cache = self.kv_cache
         # conv_state must be (..., dim, width-1) for the conv kernels.
@@ -1771,19 +1770,27 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
             conv_state_indices=non_spec_state_indices_tensor[:num_actual_tokens],  # type: ignore[index]
             validate_data=False,
         )
-        out_buf = core_attn_out[:num_actual_tokens].unsqueeze(1)
-        fused_recurrent_gated_delta_rule_packed_decode(
-            mixed_qkv=mixed_qkv_non_spec,
+        # Use the same recurrent arithmetic for standalone decode, mixed
+        # prefill/decode and speculative verification. Persistent FP32 state
+        # must not depend on which batch shape selected the execution path.
+        query, key, value = self.rearrange_mixed_qkv(mixed_qkv_non_spec)
+        recurrent_out, _ = fused_sigmoid_gating_delta_rule_update(
+            A_log=self.A_log,
             a=a,
             b=b,
-            A_log=self.A_log,
             dt_bias=self.dt_bias,
-            scale=self.head_k_dim**-0.5,
+            q=query,
+            k=key,
+            v=value,
             initial_state=ssm_state,
-            out=out_buf,
-            ssm_state_indices=non_spec_state_indices_tensor[:num_actual_tokens],  # type: ignore[index]
+            inplace_final_state=True,
+            cu_seqlens=attn_metadata.non_spec_query_start_loc[
+                : attn_metadata.num_decodes + 1
+            ],
+            ssm_state_indices=non_spec_state_indices_tensor,
             use_qk_l2norm_in_kernel=True,
         )
+        core_attn_out[:num_actual_tokens] = recurrent_out.squeeze(0)
         return
 
     def _forward_core_decode_spec_fused_norm(
