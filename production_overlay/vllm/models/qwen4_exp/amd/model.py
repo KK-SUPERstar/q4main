@@ -635,7 +635,7 @@ class Qwen4ExpForCausalLM(
             self.model.make_empty_intermediate_tensors
         )
         self.set_moe_parameters(self.model.layers)
-        enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype)
+        enable_qwen4_exp_low_latency_gemm(self, self.model_config.dtype, tag="target")
         # Q4_DISPATCHER_BOOT_CHECK: 启动即校验发射计划（R01 DAG 转化产物的生产消费点）。
         # Q4_HC_BOOT_CHECK: HC 融合路径是否真正可用（禁用/导入失败必须显式可见，禁静默）。
         # 输出通道（真机实证）：
