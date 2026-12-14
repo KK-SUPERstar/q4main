@@ -85,7 +85,12 @@ def main() -> int:
                 if os.path.isdir(_pyc_dir):
                     for _c in list(os.listdir(_pyc_dir)):
                         if _c.startswith(_stem + ".") and _c.endswith(".pyc"):
-                            os.remove(os.path.join(_pyc_dir, _c))
+                            # 容器/超算上 __pycache__ 可能由 root 创建，删不掉
+                            # 时不算安装失败：源码已按 mtime 触发重编译。
+                            try:
+                                os.remove(os.path.join(_pyc_dir, _c))
+                            except PermissionError:
+                                pass
 
     # 原生内核库随同一安装动作落到 vllm/models/qwen4_exp/amd/lib/，
     # 使"安装态"自包含（此前生产代码从研发仓库 release/ 取 .so，属安装态不一致）。
