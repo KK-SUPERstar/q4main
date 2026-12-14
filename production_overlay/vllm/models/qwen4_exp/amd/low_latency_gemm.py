@@ -13,6 +13,7 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+import weakref
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,10 @@ _DISPATCHED_FUSED = 0
 _FALLBACKS = 0
 _STATS_PATH = os.getenv("Q4_GEMV_STATS_FILE", "")
 _STATS_CALLS = 0
+# R14：安装作用域从「进程」改为「模型实例」。target 与 draft 各自安装，
+# 已安装的实例幂等跳过，已包装的 Linear 不会被二次包装。
+_INSTALLED_MODULES: "weakref.WeakSet" = weakref.WeakSet()
+_INSTALLED_BY_TAG: dict[str, int] = {}
 
 
 def _stats_maybe_export():
@@ -181,30 +186,51 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         return super().apply(layer, x, bias)
 
 
-def enable_qwen4_exp_low_latency_gemm(module: nn.Module, dtype: torch.dtype) -> None:
-    """Install the split-K GEMV method when explicitly enabled for gfx936."""
+def enable_qwen4_exp_low_latency_gemm(
+    module: nn.Module, dtype: torch.dtype, tag: str = "model"
+) -> None:
+    """Install the split-K GEMV method when explicitly enabled for gfx936.
+
+    R14：按模型实例安装。同一进程内 target 与 draft 是两个不同的模块树，
+    必须各自安装；重复调用同一实例直接返回（幂等）。
+    """
     global _ENABLED, _INSTALLED
-    if _ENABLED or dtype != torch.bfloat16 or os.getenv("Q4_GEMV_SPLITK", "0") != "1":
+    if dtype != torch.bfloat16 or os.getenv("Q4_GEMV_SPLITK", "0") != "1":
         return
+    try:
+        if module in _INSTALLED_MODULES:
+            print(f"[Q4_SPLITK] skip tag={tag} (already installed)", flush=True)
+            return
+    except TypeError:  # 不可弱引用的模块：退化为不去重
+        pass
     try:
         _load_library()
     except OSError as exc:
         print(f"[Q4_SPLITK] disabled: library load failed: {exc}", flush=True)
         return
+    newly = 0
     for child in module.modules():
         if (
             isinstance(child, LinearBase)
             and type(child.quant_method) is UnquantizedLinearMethod
         ):
             child.quant_method = _SplitKGemvLinearMethod(child.quant_method)
-            _INSTALLED += 1
+            newly += 1
+    try:
+        _INSTALLED_MODULES.add(module)
+    except TypeError:
+        pass
+    _INSTALLED += newly
+    _INSTALLED_BY_TAG[tag] = _INSTALLED_BY_TAG.get(tag, 0) + newly
     _ENABLED = True
-    print(f"[Q4_SPLITK] enabled; wrapped_linear_methods={_INSTALLED} "
+    print(f"[Q4_SPLITK] installed tag={tag} newly_wrapped={newly} "
+          f"total={_INSTALLED} by_tag={_INSTALLED_BY_TAG} "
           f"fused={_FUSED_AVAILABLE}", flush=True)
 
 
 def q4_splitk_stats() -> dict[str, int | bool]:
     return {"enabled": _ENABLED, "wrapped": _INSTALLED,
+            "by_tag": dict(_INSTALLED_BY_TAG),
             "fused_available": _FUSED_AVAILABLE,
             "dispatched": _DISPATCHED, "dispatched_fused": _DISPATCHED_FUSED,
             "fallbacks": _FALLBACKS}
