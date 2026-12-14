@@ -11,6 +11,7 @@ Q4_GEMV_SPLITK_SO 可显式指定库路径。
 from __future__ import annotations
 
 import ctypes
+import json
 import os
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,20 @@ _INSTALLED = 0
 _DISPATCHED = 0
 _DISPATCHED_FUSED = 0
 _FALLBACKS = 0
+_STATS_PATH = os.getenv("Q4_GEMV_STATS_FILE", "")
+_STATS_CALLS = 0
+
+
+def _stats_maybe_export():
+    global _STATS_CALLS
+    _STATS_CALLS += 1
+    if _STATS_PATH and _STATS_CALLS % 512 == 0:
+        try:
+            with open(_STATS_PATH, "w") as f:
+                json.dump({"dispatched": _DISPATCHED, "fused": _DISPATCHED_FUSED,
+                           "fallbacks": _FALLBACKS, "calls": _STATS_CALLS}, f)
+        except OSError:
+            pass
 
 
 def _load_library():
@@ -116,6 +131,7 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         bias: torch.Tensor | None = None,
     ) -> torch.Tensor:
         global _DISPATCHED, _DISPATCHED_FUSED, _FALLBACKS
+        _stats_maybe_export()
         weight = getattr(layer, "weight", None)
         if (
             self._enabled and self._scratch is not None and bias is None
