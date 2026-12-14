@@ -79,8 +79,6 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         self._gemm_impl = original._gemm_impl
         self._scratch = None
         self._counter = None
-        self._a_pad = None
-        self._out_pad = None
         self._split = 0
         self._enabled = False
 
@@ -108,13 +106,6 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         # R09：融合核末块判定计数器（设备端 1×uint32，初值 0，核内自复位）。
         if _FUSED_AVAILABLE:
             self._counter = torch.zeros(1, dtype=torch.int32, device=weight.device)
-        # R12：解码期固定行桶缓冲。核内模板按 rows 分桶（<=1/2/4/8/else16），
-        # 若直接传真实 M，批组成一变累加顺序就变 → 逐位结果随并发改变。
-        if os.getenv("Q4_GEMV_MBUCKET", "0") == "1":
-            self._a_pad = torch.zeros(
-                (16, int(weight.shape[1])), dtype=weight.dtype, device=weight.device)
-            self._out_pad = torch.empty(
-                (16, int(weight.shape[0])), dtype=weight.dtype, device=weight.device)
         self._split = split.value
         self._enabled = True
 
@@ -147,30 +138,6 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
                          and os.getenv("Q4_GEMV_SPLITK_FUSED", "0") != "0")
             # Keep per-row arithmetic identical across prefill and decode.
             # Reuse resident scratch sequentially on the current stream.
-            if (m <= 16 and self._a_pad is not None
-                    and os.getenv("Q4_GEMV_MBUCKET", "0") == "1"):
-                bucket = int(self._a_pad.shape[0])
-                self._a_pad[:m].copy_(x.reshape(m, k))
-                if use_fused:
-                    rc = _load_library().q4_gemv_bf16_nt_splitk_fused(
-                        self._a_pad.data_ptr(), weight.data_ptr(),
-                        self._out_pad.data_ptr(),
-                        self._scratch.data_ptr(), self._counter.data_ptr(),
-                        bucket, k, n, stream,
-                    )
-                    if rc == 0:
-                        _DISPATCHED_FUSED += 1
-                else:
-                    rc = _load_library().q4_gemv_bf16_nt_splitk(
-                        self._a_pad.data_ptr(), weight.data_ptr(),
-                        self._out_pad.data_ptr(),
-                        self._scratch.data_ptr(), bucket, k, n, stream,
-                    )
-                if rc == 0:
-                    _DISPATCHED += 1
-                    return self._out_pad[:m].view(*x.shape[:-1], n)
-                _FALLBACKS += 1
-                return super().apply(layer, x, bias)
             rc = 0
             for row_start in range(0, m, 16):
                 rows = min(16, m - row_start)
