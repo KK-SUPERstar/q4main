@@ -55,7 +55,12 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
                      const TIN* __restrict__ conv_b, const TIN* __restrict__ a,
                      const TIN* __restrict__ b, const float* __restrict__ A_log,
                      const float* __restrict__ dt_bias, TIN* __restrict__ y, int T,
-                     int HV, int key_dim, float scale) {
+                     int HV, int key_dim, float scale, const int* __restrict__ slot_index,
+                     int conv_slot_stride, int ssm_slot_stride, int num_slots) {
+  const int slot = slot_index ? slot_index[0] : 0;
+  if (slot < 0 || slot >= num_slots) return;
+  S += (size_t)slot * ssm_slot_stride;
+  conv_state += (size_t)slot * conv_slot_stride;
   const int h = blockIdx.x;     // v head
   const int tid = threadIdx.x;  // 0..511
   const int row = tid >> 2;     // v 行 0..127
@@ -182,7 +187,12 @@ void gdn_conv_scan_k(float* __restrict__ S, const TIN* __restrict__ qkv,
 // has finished, in the same stream. V history already has one writer.
 template <class TIN, class TCS>
 __global__ void commit_qk_history(const TIN* qkv, TCS* history, int T,
-                                  int channels, int conv_dim) {
+                                  int channels, int conv_dim,
+                                  const int* __restrict__ slot_index,
+                                  int conv_slot_stride, int num_slots) {
+  const int slot = slot_index ? slot_index[0] : 0;
+  if (slot < 0 || slot >= num_slots) return;
+  history += (size_t)slot * conv_slot_stride;
   const int channel = blockIdx.x * blockDim.x + threadIdx.x;
   if (channel >= channels) return;
   TCS* dst = history + (size_t)channel * 3;
@@ -201,7 +211,8 @@ template <class TIN, class TCS>
 int launch(void* S, const void* qkv, void* conv_state, const void* conv_w,
            const void* conv_b, const void* a, const void* b, const void* A_log,
            const void* dt_bias, void* y, int T, int HV, int Hk, int conv_dim, float scale,
-           hipStream_t st) {
+           hipStream_t st, const int* slot_index = nullptr, int conv_slot_stride = 0,
+           int ssm_slot_stride = 0, int num_slots = 1) {
   const int key_dim = Hk * 128;
   const int vpk = HV / Hk;
   dim3 grid((unsigned)HV), blk(128 * NSEG);
@@ -209,12 +220,14 @@ int launch(void* S, const void* qkv, void* conv_state, const void* conv_w,
     gdn_conv_scan_k<TIN, TCS, 2><<<grid, blk, 0, st>>>(
         (float*)S, (const TIN*)qkv, (TCS*)conv_state, (const TIN*)conv_w,
         (const TIN*)conv_b, (const TIN*)a, (const TIN*)b, (const float*)A_log,
-        (const float*)dt_bias, (TIN*)y, T, HV, key_dim, scale);
+        (const float*)dt_bias, (TIN*)y, T, HV, key_dim, scale,
+        slot_index, conv_slot_stride, ssm_slot_stride, num_slots);
   } else {
     gdn_conv_scan_k<TIN, TCS, 1><<<grid, blk, 0, st>>>(
         (float*)S, (const TIN*)qkv, (TCS*)conv_state, (const TIN*)conv_w,
         (const TIN*)conv_b, (const TIN*)a, (const TIN*)b, (const float*)A_log,
-        (const float*)dt_bias, (TIN*)y, T, HV, key_dim, scale);
+        (const float*)dt_bias, (TIN*)y, T, HV, key_dim, scale,
+        slot_index, conv_slot_stride, ssm_slot_stride, num_slots);
   }
   const hipError_t scan_error = hipGetLastError();
   if (scan_error != hipSuccess) return (int)scan_error;
@@ -222,7 +235,8 @@ int launch(void* S, const void* qkv, void* conv_state, const void* conv_w,
   const int channels = 2 * key_dim;
   commit_qk_history<TIN, TCS><<<(channels + block_size - 1) / block_size,
                                  block_size, 0, st>>>(
-      (const TIN*)qkv, (TCS*)conv_state, T, channels, conv_dim);
+      (const TIN*)qkv, (TCS*)conv_state, T, channels, conv_dim,
+      slot_index, conv_slot_stride, num_slots);
   return (int)hipGetLastError();
 }
 
@@ -261,6 +275,24 @@ int q4_gdn_conv_scan_bf(void* S, const void* qkv, void* conv_state, const void* 
   return q4gdncs::launch<hip_bfloat16, float>(S, qkv, conv_state, conv_w, conv_b, a, b,
                                                 A_log, dt_bias, y, T, HV, Hk, conv_dim,
                                                 scale, st);
+}
+
+// Device-resident slot selection for graph capture/replay. Strides are in elements.
+// Invalid slots leave all states/output untouched; caller must provide a valid index.
+int q4_gdn_conv_scan_indexed_bf(void* S, const void* qkv, void* conv_state,
+                                const void* conv_w, const void* conv_b,
+                                const void* a, const void* b, const void* A_log,
+                                const void* dt_bias, void* y, const int* slot_index,
+                                int conv_slot_stride, int ssm_slot_stride, int num_slots,
+                                int T, int HV, int Hk, int head_dim, int conv_dim,
+                                float scale, hipStream_t st) {
+  const int rc = q4_gdn_cs_check(HV, Hk, head_dim, conv_dim, T);
+  if (rc) return rc;
+  if (!slot_index || conv_slot_stride < conv_dim * 3 ||
+      ssm_slot_stride < HV * 128 * 128 || num_slots < 1) return -4;
+  return q4gdncs::launch<hip_bfloat16, float>(S, qkv, conv_state, conv_w, conv_b,
+      a, b, A_log, dt_bias, y, T, HV, Hk, conv_dim, scale, st, slot_index,
+      conv_slot_stride, ssm_slot_stride, num_slots);
 }
 
 // 全 fp32（CPU 差分 / 单测）

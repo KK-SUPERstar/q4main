@@ -1,68 +1,73 @@
 {
  "up_gate_indirect": {
   "quant_floor": {
-   "linf": 0.002654
+   "linf": 0.002859
   },
   "order_inv": {
    "perm_invariance": true,
-   "linf": 2.5312499999999997e+30
+   "linf": 0.0
   }
  },
  "down_swiglu_h": {
   "quant_floor": {
-   "linf": 0.004988
+   "linf": 0.004031
   },
   "order_inv": {
    "perm_invariance": true,
-   "linf": 5.60546875e+29
+   "linf": 0.0
   }
+ },
+ "distinct_gate_up": {
+  "corrected": 11.6875,
+  "old_formula": 5.848468629040039,
+  "separated": true
  },
  "boundary_N_not_mult": {
   "quant_floor": {
-   "linf": 0.003585
+   "linf": 0.003889
   },
   "order_inv": {
    "perm_invariance": true,
    "linf": 0.0
   },
   "eid_sample": [
-   40,
-   126,
-   94,
-   31
+   15,
+   13,
+   10,
+   6
   ]
  },
  "boundary_M8": {
   "quant_floor": {
-   "linf": 0.003117
+   "linf": 0.003205
   },
   "order_inv": {
    "perm_invariance": true,
-   "linf": 2.8671874999999996e+30
+   "linf": 0.0
   },
   "eid_sample": [
-   217,
-   223,
-   25,
-   54
+   11,
+   11,
+   0,
+   5
   ]
  },
  "boundary_K_min": {
   "quant_floor": {
-   "linf": 0.004468
+   "linf": 0.002303
   },
   "order_inv": {
    "perm_invariance": true,
    "linf": 0.0
   },
   "eid_sample": [
-   13,
-   3
+   5,
+   5
   ]
  },
  "boundary_eid_extremes": {
   "quant_floor": {
-   "linf": 0.002945
+   "linf": 0.003798
   },
   "order_inv": {
    "perm_invariance": true,
@@ -70,9 +75,9 @@
   },
   "eid_sample": [
    0,
-   63,
+   15,
    0,
-   63
+   15
   ]
  },
  "ALL_PASS": true
