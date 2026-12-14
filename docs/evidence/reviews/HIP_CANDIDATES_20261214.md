@@ -22,4 +22,16 @@ Open-source contract checks: vLLM's MoE API exposes routing, gate/up/down and sh
 - HC real `[1,256]×[256,8192]` CPU reference produces `[1,2048]`; 352/2048 BF16 output elements differed when the old FP32-gate shortcut was substituted, confirming the intermediate rounding is load-bearing.
 - Corrected MoE CPU reference passed broadcast input, distinct gate/up, expert permutation and boundary cases. Gate=1/up=2 gave 11.6875 versus old formula 5.8485 in the eight-term example.
 
-The CPU tests validate model equations and source contracts, not compiled GPU arithmetic or end-to-end equivalence. No candidate speedup is claimed. Next hardware gate is isolated component differential with real TP2 weights and graph replay, followed by serial MTP token identity and median/p95 TPOT on a separate service launch.
+The CPU tests validate model equations and source contracts, not compiled GPU arithmetic or end-to-end equivalence. No candidate speedup is claimed.
+
+## Hardware component verification (2026-12-14)
+
+Both gfx936 cards became available after the CPU phase. The three rebuilt candidate libraries in `/root/private_data/q4tmp/hip_candidates_20261214/repro/` were tested in isolation; no release library was replaced. `tools/verify_hip_candidates_gpu.py` contains the synthetic component and graph replay checks.
+
+| Candidate | GPU result | Acceptance scope |
+| --- | --- | --- |
+| HC | At real `HC=4`, hidden 2048, rank 256: `M=1` down and up/mix matched BF16 exactly; `M=2` down differed in 1/544 elements by `2.38e-7`, up/mix matched exactly. Captured graph replay matched candidate eager output. | Component only; full-model token identity and throughput remain open. |
+| MoE | 8 distinct routed expert IDs; W13 `[16,1024,2048]`, W2 `[16,2048,512]`. Up differed in 1 BF16 element (max `4.88e-4`), down in 7 (max `9.77e-4`); captured graph replay was stable. | Component arithmetic is close, not bitwise equal; routing/shared expert and full-model acceptance remain open. |
+| GDN | Existing `verify_gdn_history_gfx936.py` passed BF16/FP32/FP32 combinations and full Q/K and V history writes. New indexed ABI captured once and replayed slots `1→0→1`, with exact history and state error at most `1.19e-7`; invalid slot `-1` changed no output or state. | Device slot semantics verified synthetically; production model still calls native conv/recurrent. |
+
+The HC opt-in full-model service is loading model weights from NFS on port 8101. Its results must be recorded separately from these component tests. The comparison script `tools/measure_hc_candidate.py` reads the saved MTP1 baseline, records six prompts and two repeats in a new output directory, and fails on the first token difference.
