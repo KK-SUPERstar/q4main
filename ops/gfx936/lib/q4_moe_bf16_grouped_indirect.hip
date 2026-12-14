@@ -1,17 +1,16 @@
 // q4_moe_bf16_grouped_indirect.hip — R06 生产接线增强：expert-id 间接索引 + SwiGLU 单输入 down
 //
 // 背景（生产接线数学建模，2026-12-11 接管轮）：
-//   生产 MoE 权重布局 w13 [E_pool, N1, K]、w2 [E_pool, N2, K2]（E_pool=本地专家数，
-//   TP2 下 ≈128），每 token 路由 topk_ids [E=8]（本地专家 id）。
+//   生产 MoE 权重布局 w13 [E_pool, N1, K]、w2 [E_pool, N2, K2]，
+//   N1=2*K2, N2=K；每 token 路由 topk_ids [E=8]（本地专家 id）。
 //   旧 grouped 内核要求 W/X/Y 按 topk 顺序物理重排（gather），重排要么
 //   1.28 GiB/step 额外权重拷贝流量（不可接受，Roofline 否决），要么专家循环。
 //   本文件用 expert_ids[e] 在内核内做间接索引：权重零拷贝，每 expert 一次 CTA。
 //
 // 数学等价性（与直接 grouped 版逐位同构）：
-//   y[e,m,n] = Σ_k W[expert_ids[e], n, k]·x[e,m,k]     （bf16→fp32，fp32 累加，RNE 存储）
-//   down:    Y[e,m,n] = Σ_k silu(h[e,m,k])·h[e,m,k]·W2[expert_ids[e], n, k]
-//     （生产语义 bf16(G⊙U) 中间舍入；本变体在寄存器内 fp32 消费，与已验收
-//      down_premult 同数值类，差分容差同 2.5e-3）
+//   H[e,m,n] = Σ_k W13[expert_ids[e], n, k]·x[m,k]
+//   down: Y[e,m,n] = Σ_k bf16(silu(H[e,m,k])·H[e,m,K2+k])·W2[eid,n,k]
+//   W13 的前/后 K2 行分别为 gate/up；中间乘积保留生产 BF16 RNE。
 //
 // 发射预算（单 token decode M=1，每层 MoE）：
 //   up_gate: 1 次（silu=0 纯 GEMM，h=gate+up 拼接）→ down: 1 次（内部 SwiGLU）
@@ -42,7 +41,7 @@ __device__ __forceinline__ uint16_t from_f(float f) {
 namespace q4moei {
 
 // 间接索引 grouped GEMM：CTA (e, row-block) 经 expert_ids[e] 定位权重。
-// expert_ids: [E] uint32；pool 边界由 host wrapper 校验后传入（越界写 0）。
+// expert_ids: [E] uint32；越界 id 在设备端安全写 0，不读越界权重。
 template <int M, int ROWS, bool SILU>
 __global__ void moe_grouped_bf16_indirect_k(const uint16_t* __restrict__ W,
                                             const uint16_t* __restrict__ X,
@@ -68,8 +67,8 @@ __global__ void moe_grouped_bf16_indirect_k(const uint16_t* __restrict__ W,
   if (row < N && eid < (uint32_t)pool) {
     const uint4* __restrict__ wr =
         reinterpret_cast<const uint4*>(W) + ((size_t)eid * N + row) * nvec;
-    const uint4* __restrict__ xr =
-        reinterpret_cast<const uint4*>(X) + (size_t)e * M * nvec;
+    // One token batch is broadcast to all routed experts.
+    const uint4* __restrict__ xr = reinterpret_cast<const uint4*>(X);
     for (int i = sub; i < nvec; i += TPR) {
       const uint4 w = wr[i];
       const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w);
@@ -98,9 +97,13 @@ __global__ void moe_grouped_bf16_indirect_k(const uint16_t* __restrict__ W,
     for (int m = 0; m < M; ++m) red[rr][sub >> 5][m] = acc[m];
   }
   __syncthreads();
-  if (sub == 0 && row < N && eid < (uint32_t)pool) {
+  if (sub == 0 && row < N) {
 #pragma unroll
     for (int m = 0; m < M; ++m) {
+      if (eid >= (uint32_t)pool) {
+        Y[((size_t)e * M + m) * N + row] = 0;
+        continue;
+      }
       float s = red[rr][0][m];
 #pragma unroll
       for (int w = 1; w < WPR; ++w) s += red[rr][w][m];
@@ -110,7 +113,7 @@ __global__ void moe_grouped_bf16_indirect_k(const uint16_t* __restrict__ W,
   }
 }
 
-// down 单输入变体：h 直接消费寄存器内 SwiGLU 乘积 silu(h)·h，无需 G/U 中间张量。
+// H [E,M,2*K] contains separate gate/up halves. Consume BF16 SwiGLU in registers.
 template <int M, int ROWS>
 __global__ void moe_down_swiglu_h_k(const uint16_t* __restrict__ H,
                                     const uint16_t* __restrict__ W,
@@ -137,19 +140,22 @@ __global__ void moe_down_swiglu_h_k(const uint16_t* __restrict__ H,
     const uint4* __restrict__ wr =
         reinterpret_cast<const uint4*>(W) + ((size_t)eid * N + row) * nvec;
     const uint4* __restrict__ hr =
-        reinterpret_cast<const uint4*>(H) + (size_t)e * M * nvec;
+        reinterpret_cast<const uint4*>(H) + (size_t)e * M * (2 * nvec);
     for (int i = sub; i < nvec; i += TPR) {
       const uint4 w = wr[i];
       const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w);
 #pragma unroll
       for (int m = 0; m < M; ++m) {
-        const uint4 hv = hr[(size_t)m * nvec + i];
-        const uint16_t* hp = reinterpret_cast<const uint16_t*>(&hv);
+        const uint4 gv = hr[(size_t)m * (2 * nvec) + i];
+        const uint4 uv = hr[(size_t)m * (2 * nvec) + nvec + i];
+        const uint16_t* gp = reinterpret_cast<const uint16_t*>(&gv);
+        const uint16_t* up = reinterpret_cast<const uint16_t*>(&uv);
         float a = 0.f;
 #pragma unroll
         for (int j = 0; j < 8; ++j) {
-          const float h = q4bf::to_f(hp[j]);
-          const float gu = h / (1.f + __expf(-h)) * h;  // silu(h)·h
+          const float g = q4bf::to_f(gp[j]);
+          const float u = q4bf::to_f(up[j]);
+          const float gu = q4bf::to_f(q4bf::from_f(g / (1.f + __expf(-g)) * u));
           a = fmaf(gu, q4bf::to_f(wp[j]), a);
         }
         acc[m] += a;
@@ -169,9 +175,13 @@ __global__ void moe_down_swiglu_h_k(const uint16_t* __restrict__ H,
     for (int m = 0; m < M; ++m) red[rr][sub >> 5][m] = acc[m];
   }
   __syncthreads();
-  if (sub == 0 && row < N && eid < (uint32_t)pool) {
+  if (sub == 0 && row < N) {
 #pragma unroll
     for (int m = 0; m < M; ++m) {
+      if (eid >= (uint32_t)pool) {
+        Y[((size_t)e * M + m) * N + row] = 0;
+        continue;
+      }
       float s = red[rr][0][m];
 #pragma unroll
       for (int w = 1; w < WPR; ++w) s += red[rr][w][m];
@@ -244,6 +254,8 @@ int launch_down_swiglu_h(const void* H, const void* W, void* Y,
 }  // namespace q4moei
 
 extern "C" {
+
+int q4_moe_candidate_abi_version() { return 2; }
 
 // 间接索引版：W/X/Y 为本地专家池分组布局；expert_ids [E] uint32 本地专家 id。
 int q4_moe_grouped_bf16_indirect(const void* W, const void* X, void* Y,

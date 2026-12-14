@@ -34,11 +34,15 @@ def _lr_note(name, reason):
 
 
 _LIB = None
+_LIB_TRIED = False
 _TP_CACHE = {}
 
 
 def _load():
-    global _LIB
+    global _LIB, _LIB_TRIED
+    if _LIB_TRIED:
+        return _LIB
+    _LIB_TRIED = True
     if _LIB is None:
         from . import _libresolve as _lr
         _lib = None
@@ -47,6 +51,14 @@ def _load():
                 continue
             try:
                 _lib = ctypes.CDLL(so)
+                version = getattr(_lib, "q4_hc_candidate_abi_version", None)
+                if version is None:
+                    _lr.note_fail("libq4hc_gemv.so", f"{_src}:candidate_abi_missing")
+                    continue
+                version.restype = ctypes.c_int
+                if version() != 2:
+                    _lr.note_fail("libq4hc_gemv.so", f"{_src}:candidate_abi_mismatch")
+                    continue
             except OSError as _e:
                 _lr.note_fail("libq4hc_gemv.so", f"{_src}:{type(_e).__name__}")
                 continue
@@ -135,16 +147,18 @@ def hc_down_inject_silu(xn, w_down, hc, lora_rank, use_combine):
 
 
 def hc_up_gate_mix(lora, w_up, xn, hc):
-    """[M,256]x[256,2048] -> σ 加权 xn -> [M,512]（up+sigmoid+gate_mix 三合一）。"""
+    """[M,256]x[256,8192] -> σ 加权 xn -> [M,2048]。"""
     if not _enabled() or lora.dtype != torch.bfloat16 or lora.dim() != 2:
         _lr_note("libq4hc_gemv.so", "guard_up_pre:enabled=%s,dtype=%s,dim=%s" % (_enabled(), lora.dtype, lora.dim()))
         return None
     M, K = lora.shape
-    if not lora.is_cuda or M > 16 or K != 256 or w_up.shape[0] != K:
-        _lr_note("libq4hc_gemv.so", "guard_up_shape:is_cuda=%s,M=%s,K=%s,W0=%s" % (lora.is_cuda, M, K, w_up.shape[0]))
+    if (not lora.is_cuda or M > 16 or K != 256 or w_up.ndim != 2
+            or w_up.shape[1] != K or xn.ndim != 2 or xn.shape != (M, w_up.shape[0])):
+        _lr_note("libq4hc_gemv.so", "guard_up_shape:is_cuda=%s,M=%s,K=%s,W=%s,X=%s" %
+                 (lora.is_cuda, M, K, tuple(w_up.shape), tuple(xn.shape)))
         return None
-    hd = w_up.shape[1] // hc
-    if hc != 4 or hd != 512:
+    hd = w_up.shape[0] // hc
+    if hc != 4 or hd != 2048:
         _lr_note("libq4hc_gemv.so", "guard_up_hc:hc=%s,hd=%s" % (hc, hd))
         return None
     lib = _load()

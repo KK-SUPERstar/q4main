@@ -90,14 +90,19 @@ _SIG = (
     ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_float,
     ctypes.c_void_p,
 )
+_SIG_INDEXED = (
+    *([ctypes.c_void_p] * 11),  # state/output pointers and device slot pointer
+    *([ctypes.c_int] * 8),      # 3 slot bounds/strides + 5 geometry values
+    ctypes.c_float, ctypes.c_void_p,
+)
 
 
-def _resolve(lib, tag: str):
+def _resolve(lib, tag: str, indexed: bool = False):
     fn = getattr(lib, tag, None)
     if fn is None:
         return None
     fn.restype = ctypes.c_int
-    fn.argtypes = list(_SIG)
+    fn.argtypes = list(_SIG_INDEXED if indexed else _SIG)
     return fn
 
 
@@ -113,7 +118,7 @@ def gdn_conv_scan_decode(
     dt_bias: torch.Tensor,
     ssm_state: torch.Tensor,
     out: torch.Tensor,
-    state_index: int,
+    state_index: int | torch.Tensor,
     scale: float,
 ) -> bool:
     """单 token decode 的 conv+scan 融合。True=已下发融合内核；False=调用方走生产路径。"""
@@ -141,7 +146,12 @@ def gdn_conv_scan_decode(
             return _fail("conv_state_layout")
         if conv_state.shape[1] != conv_dim or conv_state.shape[2] != 3:
             return _fail("conv_state_shape")
-        if state_index < 0 or state_index >= conv_state.shape[0]:
+        indexed = isinstance(state_index, torch.Tensor)
+        if indexed:
+            if (not state_index.is_cuda or state_index.dtype != torch.int32
+                    or state_index.numel() != 1 or not state_index.is_contiguous()):
+                return _fail("device_slot_idx")
+        elif state_index < 0 or state_index >= conv_state.shape[0]:
             return _fail("conv_state_idx")
 
         if ssm_state.dim() != 4 or not ssm_state.is_contiguous():
@@ -150,7 +160,7 @@ def gdn_conv_scan_decode(
             return _fail("ssm_shape")
         if ssm_state.dtype != torch.float32:
             return _fail("ssm_dtype")
-        if state_index >= ssm_state.shape[0]:
+        if not indexed and state_index >= ssm_state.shape[0]:
             return _fail("ssm_idx")
 
         if conv_w.dim() != 2 or conv_w.shape[0] != conv_dim or conv_w.shape[1] != 4:
@@ -181,34 +191,30 @@ def gdn_conv_scan_decode(
             tag = "q4_gdn_conv_scan_ff"
         if tag is None:
             return _fail("dtype_combo")
-        fn = _resolve(lib, tag)
+        if indexed and tag != "q4_gdn_conv_scan_bf":
+            return _fail("indexed_dtype_combo")
+        fn = _resolve(lib, "q4_gdn_conv_scan_indexed_bf" if indexed else tag,
+                      indexed=indexed)
         if fn is None:
             return _fail("symbol_missing")
         if conv_w.dtype != mixed_qkv.dtype or (conv_b is not None and conv_b.dtype != mixed_qkv.dtype):
             return _fail("conv_dtype")
 
-        cs = conv_state[state_index]
-        ss = ssm_state[state_index]
         stream = torch.cuda.current_stream().cuda_stream
-        rc = fn(
-            ss.data_ptr(),
-            mixed_qkv.data_ptr(),
-            cs.data_ptr(),
-            conv_w.data_ptr(),
-            conv_b.data_ptr() if conv_b is not None else None,
-            a.data_ptr(),
-            b.data_ptr(),
-            A_log.data_ptr(),
-            dt_bias.data_ptr(),
-            out.data_ptr(),
-            1,
-            int(HV),
-            int(Hk),
-            _HEAD_K_DIM,
-            int(conv_dim),
-            float(scale),
-            ctypes.c_void_p(stream),
-        )
+        args = (mixed_qkv.data_ptr(), conv_w.data_ptr(),
+                conv_b.data_ptr() if conv_b is not None else None,
+                a.data_ptr(), b.data_ptr(), A_log.data_ptr(),
+                dt_bias.data_ptr(), out.data_ptr())
+        geometry = (1, int(HV), int(Hk), _HEAD_K_DIM, int(conv_dim),
+                    float(scale), ctypes.c_void_p(stream))
+        if indexed:
+            rc = fn(ssm_state.data_ptr(), args[0], conv_state.data_ptr(),
+                    *args[1:], state_index.data_ptr(),
+                    int(conv_state.stride(0)), int(ssm_state.stride(0)),
+                    min(conv_state.shape[0], ssm_state.shape[0]), *geometry)
+        else:
+            rc = fn(ssm_state[state_index].data_ptr(), args[0],
+                    conv_state[state_index].data_ptr(), *args[1:], *geometry)
         if rc != 0:
             return _fail(f"kernel_rc_{rc}")
         _STATS["dispatched"] += 1

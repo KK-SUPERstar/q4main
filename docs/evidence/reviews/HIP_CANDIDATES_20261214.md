@@ -1,0 +1,25 @@
+# HC / MoE / GDN HIP candidate repair (CPU phase)
+
+2026-12-14, `main@c2795d7` before edits. `/dev/kfd` absent; no GPU inference or throughput data from this round. The validated BF16 TP2 + FP32 GDN state + single-user MTP production path remains the acceptance baseline. New candidates are **not enabled or installed as release libraries**.
+
+## Source contracts and repair
+
+| Candidate | Existing mathematical asset | Corrected gap | Remaining production gate |
+| --- | --- | --- | --- |
+| HC down/up/mix | `acceptance/math/test_hc_gemv.py`, HC shape guard and BF16 RNE helper | Real HC is 4×2048 and up weight `[8192,256]`; old kernel assumed 4×512 and skipped BF16 down/gate rounding. New up kernel tiles 128 outputs/CTA and rounds Linear outputs before SiLU/sigmoid. ABI version 2 rejects the old `.so`. | Graph-safe transposed-weight prewarm, actual GPU output and token parity, full-chain throughput A/B. Prior prototype was 12.8% slower and diverged. Opt-in `Q4_HC_HIP_CANDIDATE=1` still requires ABI-2 library. |
+| MoE grouped indirect | `acceptance/math/test_moe_bf16_indirect_cpu.py`, expert bounds proof | Old CPU test and HIP down used `silu(h)·h`; real SwiGLU uses distinct gate/up halves and a BF16 intermediate. New kernel broadcasts `[M,K]` input to experts and safely zeros invalid-ID output. Wrapper enforces `N1=2*K2`, `N2=K`, Top-8 and keeps route weights FP32. ABI version 2 rejects the old `.so`. CPU test now includes gate=1/up=2 counterexample. | Current model uses monolithic routing; no candidate routing/shared-expert wiring. Need route, shared expert, padding, output rounding and target-logit comparisons before any production dispatch. |
+| GDN conv+scan | `acceptance/math/verify_gdn_history_gfx936.py`, repaired Q/K full-history writes | New `q4_gdn_conv_scan_indexed_bf` accepts persistent int32 device slot index and per-slot strides; both scan and Q/K commit use the same slot read on device. Existing ABI preserved. Python wrapper no longer reads GPU scalar in indexed branch. | Current production uses native conv+recurrent for arithmetic consistency; candidate is not called. Need indexed graph replay across changing slots, FP32 state and MTP rollback equivalence, then full-chain A/B. |
+
+Open-source contract checks: vLLM's MoE API exposes routing, gate/up/down and shared experts separately (https://docs.vllm.ai/en/latest/api/vllm/model_executor/layers/fused_moe/). Modular MAX GDN passes mutable device slot IDs into convolution and recurrence (https://github.com/modular/modular/blob/main/max/python/max/pipelines/architectures/qwen3_5/layers/gated_deltanet.py). Halo's Qwen4 HC discussion explicitly distinguishes fused FP32 math from upstream BF16 intermediate rounding (https://github.com/whitecircle/halo/blob/main/agent-docs/optimization/hyper-connection-kernels.md). These are design cross-checks, not performance evidence for gfx936.
+
+## Offline verification
+
+- `hipcc --offload-arch=gfx936 -O3 -std=c++17 -x hip -fsyntax-only` passed for all three candidate source files.
+- `hipcc --offload-arch=gfx936 -O3 -std=c++17 -fPIC -shared` produced three isolated candidate libraries in `/root/private_data/q4tmp/hip_candidates_20261214/`; no release or installed library was replaced. `nm -D` showed the existing exports plus `q4_gdn_conv_scan_indexed_bf`.
+- `tools/build_hip_candidates.sh` passed shell preflight and rebuilt all three opt-in library names into `/root/private_data/q4tmp/hip_candidates_20261214/repro/`, without replacing production libraries. HC/MoE loaders require candidate ABI version 2, so old libraries cannot be used accidentally with the new Python shapes.
+- Python `py_compile` passed for modified overlays and CPU reference.
+- Repository `tools/preflight.py py` passed for the CPU reference. Its standalone import smoke could not import the overlay modules outside their package, and the bare Python environment could not load the GPU backend (`librocm_smi64.so.2`); all modified overlays passed `py_compile` and installed/source byte checks instead. Ruff is unavailable on this no-card notebook.
+- HC real `[1,256]×[256,8192]` CPU reference produces `[1,2048]`; 352/2048 BF16 output elements differed when the old FP32-gate shortcut was substituted, confirming the intermediate rounding is load-bearing.
+- Corrected MoE CPU reference passed broadcast input, distinct gate/up, expert permutation and boundary cases. Gate=1/up=2 gave 11.6875 versus old formula 5.8485 in the eight-term example.
+
+The CPU tests validate model equations and source contracts, not compiled GPU arithmetic or end-to-end equivalence. No candidate speedup is claimed. Next hardware gate is isolated component differential with real TP2 weights and graph replay, followed by serial MTP token identity and median/p95 TPOT on a separate service launch.

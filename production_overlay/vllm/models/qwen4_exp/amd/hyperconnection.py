@@ -197,10 +197,12 @@ class GatedResidual(nn.Module):
         self.hc_count = config.hc_count
         self.hidden_size = config.hidden_size
         self.use_combine = use_combine
-        # The installed up kernel only covers 4 x 512. Decide before down:
-        # a rejected up path otherwise records a discarded GEMV in every graph.
+        # Candidate requires explicit opt-in until real model GPU parity and
+        # throughput pass. Decide before down to avoid discarded work.
         self._hc_supported = (
-            self.hc_count == 4 and self.hidden_size == 512 and self.lora_rank == 256
+            os.environ.get("Q4_HC_HIP_CANDIDATE") == "1"
+            and self.hc_count == 4 and self.hidden_size == 2048
+            and self.lora_rank == 256
         )
 
         norm_size = (

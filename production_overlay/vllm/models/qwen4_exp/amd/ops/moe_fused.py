@@ -1,12 +1,12 @@
 """moe_fused — R06 BF16 MoE decode 快路径接线层（gfx936 自定义内核）。
 
 对应内核：ops/gfx936/lib/q4_moe_bf16_grouped_indirect.hip
-  q4_moe_grouped_bf16_indirect  up_gate：h[e,m,n] = Σ_k W1[eid,n,k]·x[e,m,k]（silu=0）
-  q4_moe_down_swiglu_h          down：Y[e,m,n] = Σ_k silu(h)·h·W2[eid,n,k]（寄存器内 SwiGLU）
+  q4_moe_grouped_bf16_indirect  up_gate：h[e,m,n] = Σ_k W13[eid,n,k]·x[m,k]（输入广播）
+  q4_moe_down_swiglu_h          down：Y[e,m,n] = Σ_k bf16(silu(gate)·up)·W2[eid,n,k]
 
 数学口径（与 acceptance/math/test_moe_bf16_indirect_cpu.py 一致）：
   bf16 输入 RNE 还原 fp32、fp32 累加、bf16 RNE 存储；差分容差 2.5e-3（累加顺序差异）。
-  生产语义 bf16(G⊙U) 中间舍入：内核少一次舍入，方向为更精确（已验收 down_premult 同口径）。
+  生产语义 bf16(G⊙U) 中间舍入：候选内核显式执行该次舍入。
 
 发射预算（单 token decode，每层 MoE）：up_gate 1 次 + down 1 次 = 2 次自定义发射
 （旧路径 4 GEMM + 2 elementwise = 6 次）。combine（topk_weights 加权求和）在
@@ -60,6 +60,14 @@ def _load():
             continue
         try:
             lib = ctypes.CDLL(p)
+            version = getattr(lib, "q4_moe_candidate_abi_version", None)
+            if version is None:
+                _STATS["last_reason"] = f"candidate_abi_missing:{p}"
+                continue
+            version.restype = ctypes.c_int
+            if version() != 2:
+                _STATS["last_reason"] = f"candidate_abi_mismatch:{p}"
+                continue
             _libresolve.note('libq4moe_bf16.so', _src, p)
             lib.q4_moe_grouped_bf16_indirect.restype = ctypes.c_int
             lib.q4_moe_grouped_bf16_indirect.argtypes = [
@@ -92,11 +100,11 @@ def _stream(x):
 def moe_bf16_decode(x, topk_ids, topk_weights, w13, w2):
     """单 token BF16 MoE decode：返回 combine 后的 [N_hidden] bf16；前提不满足返回 None。
 
-    x:            [1, K] bf16（hidden_states，单 token）
-    topk_ids:     [E] int32/int64（本地专家 id，< pool）
+    x:            [1, K] bf16（广播给全部路由专家）
+    topk_ids:     [E] 或 [1,E] int32/int64（本地专家 id，< pool）
     topk_weights: [E] bf16/fp32 路由权重
     w13:          [pool, N1, K] bf16（gate+up 拼接，列并行）
-    w2:           [pool, N2, K2] bf16（down，行并行）
+    w2:           [pool, N2, K2] bf16（down，N1=2*K2，N2=K）
     """
     _STATS["calls"] += 1
     lib = _load()
@@ -126,7 +134,7 @@ def moe_bf16_decode(x, topk_ids, topk_weights, w13, w2):
             return None
         pool, n1, k = w13.shape
         pool2, n2, k2 = w2.shape
-        if pool != pool2 or k != k or k % 8 != 0 or k2 % 8 != 0:
+        if pool != pool2 or k % 8 != 0 or k2 % 8 != 0:
             _STATS["last_reason"] = "shape_mismatch"
             _STATS["fallback"] += 1
             return None
@@ -134,25 +142,25 @@ def moe_bf16_decode(x, topk_ids, topk_weights, w13, w2):
             _STATS["last_reason"] = "k_vs_x"
             _STATS["fallback"] += 1
             return None
-        if w2.shape[1] != n1:
-            _STATS["last_reason"] = "n2_vs_n1"
+        if n1 != 2 * k2 or n2 != k:
+            _STATS["last_reason"] = "gate_up_down_shape"
             _STATS["fallback"] += 1
             return None
-        ids = topk_ids.to(torch.int32).contiguous()
-        E = ids.shape[0]
-        if E < 1 or E > 8:
+        if topk_ids.ndim not in (1, 2) or (topk_ids.ndim == 2 and topk_ids.shape[0] != 1):
+            _STATS["last_reason"] = "ids_shape"
+            _STATS["fallback"] += 1
+            return None
+        ids = topk_ids.reshape(-1).to(torch.int32).contiguous()
+        E = ids.numel()
+        if E != 8:
             _STATS["last_reason"] = "E_range"
             _STATS["fallback"] += 1
             return None
-        if int(ids.max()) >= pool or int(ids.min()) < 0:
-            _STATS["last_reason"] = "eid_range"
-            _STATS["fallback"] += 1
-            return None
-        w = topk_weights.to(x.dtype).contiguous()
-        if w.shape[0] != E:
+        if topk_weights.ndim not in (1, 2) or topk_weights.numel() != E:
             _STATS["last_reason"] = "w_len"
             _STATS["fallback"] += 1
             return None
+        w = topk_weights.reshape(-1).to(torch.float32).contiguous()
 
         h = torch.empty((E, 1, n1), dtype=torch.bfloat16, device=x.device)
         y = torch.empty((E, 1, n2), dtype=torch.bfloat16, device=x.device)
