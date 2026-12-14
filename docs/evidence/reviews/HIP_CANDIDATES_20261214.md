@@ -34,4 +34,17 @@ Both gfx936 cards became available after the CPU phase. The three rebuilt candid
 | MoE | 8 distinct routed expert IDs; W13 `[16,1024,2048]`, W2 `[16,2048,512]`. Up differed in 1 BF16 element (max `4.88e-4`), down in 7 (max `9.77e-4`); captured graph replay was stable. | Component arithmetic is close, not bitwise equal; routing/shared expert and full-model acceptance remain open. |
 | GDN | Existing `verify_gdn_history_gfx936.py` passed BF16/FP32/FP32 combinations and full Q/K and V history writes. New indexed ABI captured once and replayed slots `1→0→1`, with exact history and state error at most `1.19e-7`; invalid slot `-1` changed no output or state. | Device slot semantics verified synthetically; production model still calls native conv/recurrent. |
 
-The HC opt-in full-model service is loading model weights from NFS on port 8101. Its results must be recorded separately from these component tests. The comparison script `tools/measure_hc_candidate.py` reads the saved MTP1 baseline, records six prompts and two repeats in a new output directory, and fails on the first token difference.
+## HC full-model gate (rejected)
+
+The HC opt-in service loaded the isolated ABI-2 library in both TP workers, captured the model graphs, and returned health 200. `tools/measure_hc_candidate.py` compared six prompts and two repeated 256-token prompts with the saved same-launcher MTP1 baseline (`seed=123`, greedy, `ignore_eos`). Output: `/root/private_data/q4tmp/hip_candidates_20261214/live_hc/measurements.json`.
+
+| Metric | Saved MTP1 baseline | HC candidate |
+| --- | ---: | ---: |
+| Median of six prompt rates | 48.098 tok/s | 10.604 tok/s |
+| Four 256-token rates | 49.429 / 48.007 / 49.119 / 48.092 tok/s | 10.653 / 10.639 / 10.628 / 10.623 tok/s |
+| First token mismatch across eight cases | — | positions 2, 91, 4, 2, 91, 2, 91, 2 |
+| Two repeated outputs | exact | exact |
+
+The same-day standard-path rerun on the same machine and port returned 46.863 tok/s median, 8/8 token arrays identical to the saved reference, and exact repeated outputs. It did not map the candidate library in TP0. Its result is `/root/private_data/q4tmp/hip_candidates_20261214/live_baseline/measurements.json`; health was 200 after the run. Against this rerun, the candidate is 77.4% slower (10.604 versus 46.863 tok/s) and 8/8 prompts diverge. This candidate fails both token identity and speed gates and remains disabled by default.
+
+The HIP launch geometry identifies a concrete bottleneck: `hc_gemv_kernel` assigns 256 columns per CTA, so the real `M=1,N=272,K=8192` down projection launches only two CTAs and serially traverses K in each. The up/mix kernel launches 16 CTAs for `M=1,HC_DIM=2048`. This is an architectural diagnosis from source and throughput, not a measured per-kernel attribution. A K-split/tiled redesign must first beat the existing projection in an isolated graph microbenchmark and then pass the same full-model token gate. The component checks do not establish full-model equivalence, as this run demonstrates.
