@@ -21,7 +21,7 @@ from q4runtime import envcheck, hwcheck  # noqa: E402
 
 
 def default_spec() -> envcheck.EnvSpec:
-    home = Path(os.environ.get("Q4HOME", "/public/home/ac9nhstknb"))
+    home = Path(os.environ.get("Q4HOME", "/public/home/scnlt6gwid"))
     venv = home / "qwen4_vllm" / "venv310"
     site = venv / "lib" / "python3.10" / "site-packages"
     py = os.environ.get("Q4PY") or sys.executable

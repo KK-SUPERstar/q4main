@@ -3,7 +3,7 @@
 # usage:  source activate_q4env.sh
 # then:   $Q4PY -c "import torch, vllm"
 
-export Q4HOME=/public/home/ac9nhstknb
+export Q4HOME=/public/home/scnlt6gwid
 export Q4DTK=/public/software/compiler/dtk-26.04
 export Q4PY=$Q4HOME/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10
 export Q4VENV=$Q4HOME/qwen4_vllm/venv310

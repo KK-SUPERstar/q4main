@@ -8,7 +8,7 @@
 # /public/software/compiler/ on the cluster login nodes, so the location is
 # probed instead of assumed. An explicit Q4DTK always wins.
 
-export Q4HOME=${Q4HOME:-/public/home/ac9nhstknb}
+export Q4HOME=${Q4HOME:-/public/home/scnlt6gwid}
 
 if [ -z "${Q4DTK:-}" ]; then
   for _c in /opt/dtk \

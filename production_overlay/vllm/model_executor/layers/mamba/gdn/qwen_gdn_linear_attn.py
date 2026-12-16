@@ -84,6 +84,29 @@ if GDN_AITER_TRITON_AVAILABLE:
     )
 
 
+
+# Q4_GDN_FUSED_DISPATCH (R17 恢复) — GDN conv+scan 融合。门控 Q4_GDN_FUSED=1，
+# 未开/失败一律无副作用回退生产两段路径。
+_Q4_GDN_FUSED = None
+_Q4_GDN_FUSED_TRIED = False
+
+
+def _q4_gdn_fused_fn():
+    global _Q4_GDN_FUSED, _Q4_GDN_FUSED_TRIED
+    if _Q4_GDN_FUSED_TRIED:
+        return _Q4_GDN_FUSED
+    _Q4_GDN_FUSED_TRIED = True
+    try:
+        import os as _os
+        if _os.environ.get("Q4_GDN_FUSED", "0") != "1":
+            _Q4_GDN_FUSED = None
+            return _Q4_GDN_FUSED
+        from vllm.models.qwen4_exp.amd.ops.gdn_fused import gdn_conv_scan_decode
+        _Q4_GDN_FUSED = gdn_conv_scan_decode
+    except Exception:
+        _Q4_GDN_FUSED = None
+    return _Q4_GDN_FUSED
+
 logger = init_logger(__name__)
 
 MAX_FUSED_GDN_MTP_TOKENS = 8
@@ -1759,6 +1782,26 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
         conv_weights = self.conv1d.weight.view(
             self.conv1d.weight.size(0), self.conv1d.weight.size(2)
         )
+        # Q4_GDN_FUSED_DISPATCH (R17): conv1d+scan 融合（单 token）。
+        # state_index 走设备端槽位张量（R15 修复：host int 会破坏 graph replay 地址冻结）。
+        # False/未开启保底走下面两段发射。
+        _q4_fn = _q4_gdn_fused_fn()
+        if _q4_fn is not None and num_actual_tokens == 1:
+            if _q4_fn(
+                mixed_qkv=mixed_qkv,
+                conv_state=conv_state,
+                conv_w=conv_weights,
+                conv_b=self.conv1d.bias,
+                a=a,
+                b=b,
+                A_log=self.A_log,
+                dt_bias=self.dt_bias,
+                ssm_state=ssm_state,
+                out=core_attn_out[:num_actual_tokens],
+                state_index=non_spec_state_indices_tensor[:1],
+                scale=self.head_k_dim**-0.5,
+            ):
+                return
         # Keep slot selection on device. A host integer synchronizes during
         # capture and freezes the wrong state address across graph replays.
         mixed_qkv_non_spec = causal_conv1d_update(

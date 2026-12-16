@@ -34,7 +34,7 @@ _LAUNCH_SNAPSHOT = _launch_snapshot()
 
 _DEFAULT_CTRL = os.environ.get(
     "Q4_RUNTIME_CTRL",
-    "/public/home/ac9nhstknb/q4tmp/q4ctl.state",
+    "/public/home/scnlt6gwid/q4tmp/q4ctl.state",
 )
 
 _LOCK = threading.Lock()

@@ -54,3 +54,14 @@ def test_prod_config_libs_exist_and_hash():
         p = os.path.join(REPO, "release/lib_gfx936", fn)
         assert os.path.exists(p), fn
         assert sha(p) == ent["sha256"], fn
+
+
+def test_prod_config_libs_gfx928_exist_and_hash():
+    """gfx928 架构算子集同样必须真实存在且哈希与登记一致（真机为 gfx928）。"""
+    cfg = json.load(open(CFG))
+    libs = cfg["native_libs_gfx928"]["libs"]
+    assert len(libs) >= 10
+    for fn, ent in libs.items():
+        p = os.path.join(REPO, "release/lib_gfx928", fn)
+        assert os.path.exists(p), fn
+        assert sha(p) == ent["sha256"], fn

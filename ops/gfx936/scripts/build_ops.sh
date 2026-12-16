@@ -4,7 +4,7 @@
 set -e
 
 TARGET="${1:-gfx936}"
-OUT="${2:-/public/home/ac9nhstknb/q4main/release/lib_${TARGET}}"
+OUT="${2:-/public/home/scnlt6gwid/q4main/release/lib_${TARGET}}"
 
 DTK=""
 for c in /public/software/compiler/dtk-26.04 \
@@ -19,7 +19,7 @@ set +eu
 . "$DTK/env.sh" >/dev/null 2>&1 || true
 set -e
 
-SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib
+SRC=/public/home/scnlt6gwid/qwen4_vllm/ops/gfx906/lib
 cd "$SRC"
 mkdir -p "$OUT"
 

@@ -16,7 +16,7 @@ import os
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CANDIDATES = [
     os.path.join(REPO, "production_overlay/vllm/models/qwen4_exp/__init__.py"),
-    "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/"
+    "/public/home/scnlt6gwid/qwen4_vllm/venv310/lib/python3.10/site-packages/"
     "vllm/models/qwen4_exp/__init__.py",
 ]
 

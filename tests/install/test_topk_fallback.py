@@ -19,7 +19,7 @@ REGISTRY = os.path.join(
     REPO, "production_overlay/vllm_fl/ops/_C_ops_registry.py"
 )
 SCHEMA_SP = (
-    "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/"
+    "/public/home/scnlt6gwid/qwen4_vllm/venv310/lib/python3.10/"
     "site-packages/vllm_fl/ops/_C_ops_schemas.py"
 )
 

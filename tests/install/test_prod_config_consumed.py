@@ -14,7 +14,7 @@ import subprocess
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CFG_DIR = os.path.join(REPO, "release/prod_config")
-PY = "/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10"
+PY = "/public/home/scnlt6gwid/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10"
 
 
 def _load():

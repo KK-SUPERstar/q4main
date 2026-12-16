@@ -34,7 +34,7 @@ def _candidate_paths():
     env = os.environ.get("Q4_GDN_LIB")
     if env:
         yield env
-    yield "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4gdncs.so"
+    yield "/public/home/scnlt6gwid/q4main/release/lib_gfx936/libq4gdncs.so"
     here = os.path.dirname(os.path.abspath(__file__))
     for up in range(3, 8):
         root = os.path.abspath(os.path.join(here, *([".."] * up)))

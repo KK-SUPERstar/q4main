@@ -5,7 +5,7 @@
 set -e
 
 TARGET="${1:-gfx936}"
-OUT="${2:-/public/home/ac9nhstknb/q4main/release/lib_${TARGET}}"
+OUT="${2:-/public/home/scnlt6gwid/q4main/release/lib_${TARGET}}"
 
 DTK=""
 for c in /public/software/compiler/dtk-26.04 \
@@ -19,7 +19,7 @@ set +eu
 . "$DTK/env.sh" >/dev/null 2>&1 || true
 set -e
 
-SRC=/public/home/ac9nhstknb/q4main/ops/gfx906/src/lib
+SRC=/public/home/scnlt6gwid/q4main/ops/gfx906/src/lib
 cd "$SRC"
 mkdir -p "$OUT"
 
@@ -50,7 +50,7 @@ build_one q4moe_api.hip  libq4moe.so  || rc=1
 build_one q4gdn_api.hip  libq4gdn.so  || rc=1
 if [ "$TARGET" = "gfx936" ]; then
   # gfx936 专属：基础 + 间接索引增强同库编译（源在 ops/gfx936/lib/）
-  G936=/public/home/ac9nhstknb/q4main/ops/gfx936/lib
+  G936=/public/home/scnlt6gwid/q4main/ops/gfx936/lib
   if hipcc $ARCH -O3 -std=c++17 -fPIC -shared -I"$G936" \
       -o "$OUT/libq4moe_bf16.so" \
       "$G936/q4_moe_bf16_grouped.hip" "$G936/q4_moe_bf16_grouped_indirect.hip" \

@@ -1,7 +1,7 @@
 """R14 P0-1 第二步：给 SP 侧 model.py / mtp.py 的调用点加 tag。"""
 import pathlib
 
-SP = pathlib.Path("/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd")
+SP = pathlib.Path("/public/home/scnlt6gwid/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd")
 
 JOBS = [
     (SP / "model.py",

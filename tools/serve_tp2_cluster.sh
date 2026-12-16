@@ -4,8 +4,8 @@
 #  - PYTHONPATH prefixed with q4main/tools/cluster_shim (llguidance needs GLIBC_2.30,
 #    cluster nodes are 2.28; shim disables structured output only)
 set -eu
-source /public/home/ac9nhstknb/q4main/tools/activate_q4env.sh >/dev/null 2>&1
-export PYTHONPATH=/public/home/ac9nhstknb/q4main/tools/cluster_shim:$PYTHONPATH
+source /public/home/scnlt6gwid/q4main/tools/activate_q4env.sh >/dev/null 2>&1
+export PYTHONPATH=/public/home/scnlt6gwid/q4main/tools/cluster_shim:$PYTHONPATH
 export VLLM_COMPUTE_NANS_IN_LOGITS="${VLLM_COMPUTE_NANS_IN_LOGITS:-0}"
 export Q4_QSA_DECODE_TOPK="${Q4_QSA_DECODE_TOPK:-1}"
 export Q4_GDN_SIGMOID_NORM="${Q4_GDN_SIGMOID_NORM:-1}"
@@ -35,9 +35,9 @@ else
 fi
 q4_async_args=()
 if [[ "${Q4_ASYNC_SCHED:-1}" == "1" ]]; then q4_async_args=(--async-scheduling); fi
-cd /public/home/ac9nhstknb/qwen4_vllm
+cd /public/home/scnlt6gwid/qwen4_vllm
 export VLLM_WORKER_MULTIPROC_METHOD=spawn VLLM_FL_HYGON_GRAPH=1
-export Q4_RUNTIME_CTRL="${Q4_RUNTIME_CTRL:-/public/home/ac9nhstknb/q4tmp/q4ctl.state}"
+export Q4_RUNTIME_CTRL="${Q4_RUNTIME_CTRL:-/public/home/scnlt6gwid/q4tmp/q4ctl.state}"
 Q4_RUNTIME_SNAPSHOT_JSON='{}'
 [[ -f "$Q4_RUNTIME_CTRL" ]] && Q4_RUNTIME_SNAPSHOT_JSON=$(<"$Q4_RUNTIME_CTRL")
 export Q4_RUNTIME_SNAPSHOT_JSON

@@ -36,7 +36,7 @@ def sha(p: str) -> str:
 
 def git_sha(repo: str) -> str:
     try:
-        return subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
                               capture_output=True, text=True, timeout=30).stdout.strip()
     except Exception:
         return "unknown"
@@ -47,6 +47,8 @@ def main() -> int:
     ap.add_argument("--repo", required=True)
     ap.add_argument("--target", required=True, help="目标 site-packages 目录")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--lib-src", default="release/lib_gfx936",
+                    help="原生库来源目录（相对 repo；gfx928 用 release/lib_gfx928）")
     a = ap.parse_args()
     if not os.path.isdir(os.path.join(a.target, "vllm")):
         print("目标下没有 vllm 包:", a.target)
@@ -94,7 +96,7 @@ def main() -> int:
 
     # 原生内核库随同一安装动作落到 vllm/models/qwen4_exp/amd/lib/，
     # 使"安装态"自包含（此前生产代码从研发仓库 release/ 取 .so，属安装态不一致）。
-    lib_src = os.path.join(a.repo, "release", "lib_gfx936")
+    lib_src = os.path.join(a.repo, a.lib_src)
     lib_dst = os.path.join(a.target, "vllm", "models", "qwen4_exp", "amd", "lib")
     lib_rows = []
     if os.path.isdir(lib_src):

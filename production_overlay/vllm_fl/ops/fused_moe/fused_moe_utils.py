@@ -1,0 +1,704 @@
+from typing import Any
+
+import torch
+
+import vllm.envs as envs
+import vllm.model_executor.layers.fused_moe.modular_kernel as mk
+from vllm._aiter_ops import rocm_aiter_ops
+from vllm.logger import init_logger
+from vllm.model_executor.layers.fused_moe.activation import MoEActivation
+from vllm.model_executor.layers.fused_moe.config import (
+    FusedMoEConfig,
+)
+from vllm.model_executor.layers.fused_moe.experts.triton_moe import TritonExperts
+from vllm.model_executor.layers.fused_moe.fused_moe import try_get_optimal_moe_config
+from vllm.model_executor.layers.fused_moe.oracle.unquantized import (
+    UnquantizedMoeBackend,
+    _trtllm_bf16_lora_supported,
+    backend_to_kernel_cls,
+    map_unquantized_backend,
+)
+from vllm.model_executor.layers.fused_moe.utils import (
+    _resize_cache,
+    moe_kernel_quantize_input,
+)
+import os
+try:
+    from vllm.model_executor.layers.quantization.utils.flashinfer_utils import (
+        FlashinferMoeBackend,
+    )
+except ImportError:
+    # vLLM 0.28 API compatibility (NOT MetaX-specific): >= 0.28 removed this
+    # enum (backend enums moved into fused_moe/oracle/* per quantisation
+    # type); the import is a plain version shim that keeps the module
+    # importable on any backend.  The shim class is only reached when a user
+    # explicitly sets VLLM_FLASHINFER_MOE_BACKEND, a path that is never taken
+    # on non-NVIDIA platforms.
+    class FlashinferMoeBackend:  # type: ignore[no-redef]
+        CUTLASS = "cutlass"
+        TENSORRT_LLM = "trtllm"
+
+        def __init__(self, value):
+            self.value = str(value).strip().lower()
+
+        def __eq__(self, other):
+            o = str(getattr(other, "value", other)).strip().lower()
+            return self.value == o or o in self.value
+
+        def __hash__(self):
+            return hash(self.value)
+
+        def __str__(self):
+            return self.value
+from vllm.platforms import current_platform
+from vllm.triton_utils import tl, triton
+
+from vllm_fl.dispatch import CachedOp, call_op, resolve_op
+from vllm_fl.ops.fused_moe.activation import apply_moe_activation
+from vllm_fl.utils import get_oot_blacklist, use_flaggems
+
+_moe_align_block_size = CachedOp("moe_align_block_size")
+_invoke_fused_moe_triton_kernel = CachedOp("invoke_fused_moe_triton_kernel")
+_moe_sum = CachedOp("moe_sum")
+
+logger = init_logger(__name__)
+
+
+def _should_use_fl_triton_experts() -> bool:
+    """Return whether the FL FlagGems MoE backend is enabled by policy."""
+    return (
+        (current_platform.is_cuda() or current_platform.is_out_of_tree())
+        and not current_platform.is_cpu()
+        and use_flaggems()
+        and "fused_moe" not in (get_oot_blacklist() or [])
+    )
+
+
+def _get_priority_backends(moe_config: FusedMoEConfig) -> list[UnquantizedMoeBackend]:
+    """
+    Get available backends in priority order based on platform and config.
+
+    This function can be extended to become more complex as needed.
+    """
+
+    def _move_to_back(
+        backends: list[UnquantizedMoeBackend],
+        backend: UnquantizedMoeBackend,
+    ) -> None:
+        backends.append(backends.pop(backends.index(backend)))
+
+    if current_platform.is_rocm():
+        _AVAILABLE_BACKENDS = [
+            UnquantizedMoeBackend.AITER,
+            UnquantizedMoeBackend.TRITON,
+            UnquantizedMoeBackend.BATCHED_TRITON,
+        ]
+    elif current_platform.is_cuda():
+        _AVAILABLE_BACKENDS = [
+            UnquantizedMoeBackend.FLASHINFER_TRTLLM,
+            UnquantizedMoeBackend.FLASHINFER_CUTLASS,
+            UnquantizedMoeBackend.TRITON,
+            UnquantizedMoeBackend.BATCHED_TRITON,
+        ]
+
+        # Match the v0.28.0 oracle: FlashInfer unquantized kernels are slower
+        # than Triton on Hopper.
+        if current_platform.is_device_capability_family(90):
+            _move_to_back(_AVAILABLE_BACKENDS, UnquantizedMoeBackend.FLASHINFER_TRTLLM)
+            _move_to_back(_AVAILABLE_BACKENDS, UnquantizedMoeBackend.FLASHINFER_CUTLASS)
+
+        # HACK: Qwen3.5 has crash with FLASHINFER_CUTLASS BF16 if DEP.
+        # Updating the oracle querying logic is out of the scope of this
+        # PR. Need to fix the kernel or update structure in follow up.
+        if moe_config.moe_parallel_config.dp_size > 1:
+            _move_to_back(_AVAILABLE_BACKENDS, UnquantizedMoeBackend.FLASHINFER_CUTLASS)
+
+        if moe_config.activation == MoEActivation.SWIGLUOAI:
+            _move_to_back(_AVAILABLE_BACKENDS, UnquantizedMoeBackend.FLASHINFER_TRTLLM)
+            _move_to_back(_AVAILABLE_BACKENDS, UnquantizedMoeBackend.FLASHINFER_CUTLASS)
+
+    elif current_platform.is_xpu():
+        _AVAILABLE_BACKENDS = [UnquantizedMoeBackend.XPU]
+    elif current_platform.is_cpu():
+        _AVAILABLE_BACKENDS = [UnquantizedMoeBackend.CPU]
+    elif getattr(current_platform, "vendor_name", "") in ("iluvatar", "hygon"):
+        # TODO(corex): remove when PlatformFL is_cuda()/is_cuda_alike() is
+        # true. CoreX reports device_type=cuda but is_cuda()=False, so
+        # VLLM_FL_PREFER=vendor / USE_FLAGGEMS=0 hit UnboundLocalError here.
+        # Hygon DCUs report is_cuda()=False as well, so they hit the same
+        # UnboundLocalError whenever FlagGems is disabled.
+        _AVAILABLE_BACKENDS = [
+            UnquantizedMoeBackend.TRITON,
+            UnquantizedMoeBackend.BATCHED_TRITON,
+        ]
+    return _AVAILABLE_BACKENDS
+
+
+## Adopt from select_unquantized_moe_backend
+def select_unquantized_moe_backend_oot(
+    moe_config: FusedMoEConfig,
+) -> tuple[UnquantizedMoeBackend, type[mk.FusedMoEExperts] | None]:
+    """
+    Select the primary Unquantized MoE backend.
+    Note: Shape-specific fallbacks may still occur at runtime.
+    """
+
+    if current_platform.is_tpu():
+        return UnquantizedMoeBackend.TPU, None
+
+    if current_platform.device_type == "npu":
+        parallel = moe_config.moe_parallel_config
+        if (
+            moe_config.is_lora_enabled
+            or parallel.use_ep
+            or parallel.dp_size != 1
+            or parallel.use_batched_activation_format
+        ):
+            raise NotImplementedError(
+                "Ascend grouped MoE currently requires non-EP, DP1 without LoRA"
+            )
+        if moe_config.moe_backend not in ("auto", "triton"):
+            raise NotImplementedError("Unsupported explicit Ascend MoE backend")
+        return UnquantizedMoeBackend.TRITON, TritonExpertsFL
+
+    # Accelerator OOT platforms use the FL Triton experts when FlagGems is
+    # enabled. CPU must continue into the v0.28 architecture-aware oracle.
+    if _should_use_fl_triton_experts():
+        return UnquantizedMoeBackend.TRITON, TritonExpertsFL
+
+    if moe_config.is_lora_enabled:
+        if _trtllm_bf16_lora_supported(moe_config):
+            from vllm.model_executor.layers.fused_moe.experts.trtllm_lora_moe import (
+                TrtLlmBf16LoRAExperts,
+            )
+
+            logger.info_once(
+                "Using TrtLlmBf16LoRAExperts Unquantized MoE LoRA backend "
+                "(TrtLlmBf16LoRAExperts)."
+            )
+            return UnquantizedMoeBackend.FLASHINFER_TRTLLM, TrtLlmBf16LoRAExperts
+        logger.info_once("Using TRITON Unquantized MoE LoRA backend")
+        return UnquantizedMoeBackend.TRITON, backend_to_kernel_cls(
+            UnquantizedMoeBackend.TRITON
+        )[0]
+
+    # NOTE: the kernels are selected in the following order.
+    AVAILABLE_BACKENDS = _get_priority_backends(moe_config)
+
+    # NOTE(rob): We need to peak into the P/F selection to determine
+    # if we are using the batched or standard expert format, which
+    # if not ideal. Once we unify TP + DP/EP, we can select P/F first.
+    activation_format = (
+        mk.FusedMoEActivationFormat.BatchedExperts
+        if moe_config.moe_parallel_config.use_batched_activation_format
+        or moe_config.moe_backend == "batched_triton"
+        else mk.FusedMoEActivationFormat.Standard
+    )
+
+    def _make_log_backend(backend: UnquantizedMoeBackend) -> str:
+        available_strs = [b.value for b in AVAILABLE_BACKENDS]
+        return (
+            f"Using {backend.value} Unquantized MoE backend out "
+            f"of potential backends: {available_strs}."
+        )
+
+    def _make_log_unsupported(
+        backend: UnquantizedMoeBackend, reason: str | None
+    ) -> str:
+        if reason:
+            return (
+                f"Unquantized MoE backend {backend.value} does not support the "
+                f"deployment configuration since {reason}."
+            )
+        return (
+            f"Unquantized MoE backend '{backend.value}' does not support the "
+            "deployment configuration."
+        )
+
+    def _return_or_raise(
+        backend: UnquantizedMoeBackend,
+        config: FusedMoEConfig,
+        activation_format: mk.FusedMoEActivationFormat,
+    ) -> tuple[UnquantizedMoeBackend, type[mk.FusedMoEExperts] | None]:
+        reason = None
+        for k_cls in backend_to_kernel_cls(backend):
+            supported, reason = k_cls.is_supported_config(
+                k_cls, config, None, None, activation_format
+            )
+            if supported:
+                logger.info_once(_make_log_backend(backend))
+                return backend, k_cls
+        raise ValueError(_make_log_unsupported(backend, reason))
+
+    runner_backend = moe_config.moe_backend
+    if runner_backend not in ("auto", "humming"):
+        requested_backend = map_unquantized_backend(runner_backend)
+        if (
+            activation_format == mk.FusedMoEActivationFormat.BatchedExperts
+            and requested_backend == UnquantizedMoeBackend.TRITON
+        ):
+            requested_backend = UnquantizedMoeBackend.BATCHED_TRITON
+
+        return _return_or_raise(requested_backend, moe_config, activation_format)
+
+    # Handle explicit AITER FP8 configuration.
+    if envs.is_set("VLLM_ROCM_USE_AITER") or envs.is_set("VLLM_ROCM_USE_AITER_MOE"):
+        skip_aiter_moe = (
+            not envs.VLLM_ROCM_USE_AITER
+            or not envs.VLLM_ROCM_USE_AITER_MOE
+            or rocm_aiter_ops.is_rdna_aiter_enabled()
+        )
+        if skip_aiter_moe:
+            if UnquantizedMoeBackend.AITER in AVAILABLE_BACKENDS:
+                AVAILABLE_BACKENDS.remove(UnquantizedMoeBackend.AITER)
+        else:
+            backend = UnquantizedMoeBackend.AITER
+            return _return_or_raise(backend, moe_config, activation_format)
+
+    for backend in AVAILABLE_BACKENDS:
+        for k_cls in backend_to_kernel_cls(backend):
+            supported, reason = k_cls.is_supported_config(
+                k_cls, moe_config, None, None, activation_format
+            )
+            if supported:
+                logger.info_once(_make_log_backend(backend))
+                return backend, k_cls
+
+            logger.debug_once(_make_log_unsupported(backend, reason))
+
+    raise NotImplementedError(
+        "No Unquantized MoE backend supports the deployment configuration."
+    )
+
+
+def _prepare_expert_assignment(
+    topk_ids: torch.Tensor,
+    config: dict[str, Any],
+    num_tokens: int,
+    top_k_num: int,
+    global_num_experts: int,
+    expert_map: torch.Tensor | None,
+    *,
+    use_int8_w8a16: bool = False,
+    use_int4_w4a16: bool = False,
+    block_shape: list[int] | None = None,
+    ignore_invalid_experts: bool = False,
+) -> tuple[torch.Tensor | None, torch.Tensor, torch.Tensor]:
+    """Prepare expert assignments for the aligned and low-latency Triton paths."""
+    # SPARSITY_FACTOR is a heuristic margin ensuring tokens_in_chunk * top_k
+    # activates only a small fraction of total experts
+    # Skips moe_align_block_size and activates the `sorted_token_ids is None`
+    # path of the fused_moe_kernel kernel
+    naive_block_assignment = (
+        expert_map is None
+        and num_tokens * top_k_num * 4 <= global_num_experts
+        and not (
+            (use_int8_w8a16 or use_int4_w4a16)
+            and block_shape is not None
+            and block_shape[1] > 0
+        )
+    )
+
+    if naive_block_assignment:
+        return (
+            None,
+            topk_ids.view(-1),
+            torch.full(
+                (1,),
+                topk_ids.numel() * config["BLOCK_SIZE_M"],
+                dtype=torch.int32,
+                device=topk_ids.device,
+            ),
+        )
+
+    return _moe_align_block_size(
+        topk_ids,
+        config["BLOCK_SIZE_M"],
+        global_num_experts,
+        expert_map,
+        ignore_invalid_experts=ignore_invalid_experts,
+    )
+
+
+class TritonExpertsFL(TritonExperts):
+    def workspace_shapes(
+        self,
+        M,
+        N,
+        K,
+        topk,
+        global_num_experts,
+        local_num_experts,
+        expert_tokens_meta,
+        activation,
+    ):
+        workspace13, workspace2, output = super().workspace_shapes(
+            M,
+            N,
+            K,
+            topk,
+            global_num_experts,
+            local_num_experts,
+            expert_tokens_meta,
+            activation,
+        )
+        if current_platform.device_type == "npu":
+            # Reserve prefill capacity before capture fixes workspace
+            # addresses and locks the shared workspace against growth.
+            max_tokens = max(M, self.moe_config.max_num_tokens)
+            workspace13 = (max_tokens, *workspace13[1:])
+            workspace2 = (max_tokens, *workspace2[1:])
+        return workspace13, workspace2, output
+
+    def apply(
+        self,
+        output: torch.Tensor,
+        hidden_states: torch.Tensor,
+        w1: torch.Tensor,
+        w2: torch.Tensor,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        activation: MoEActivation,
+        global_num_experts: int,
+        expert_map: torch.Tensor | None,
+        a1q_scale: torch.Tensor | None,
+        a2_scale: torch.Tensor | None,
+        workspace13: torch.Tensor,
+        workspace2: torch.Tensor,
+        expert_tokens_meta: mk.ExpertTokensMetadata | None,
+        apply_router_weight_on_input: bool,
+    ):
+        # ---- Q4_MOE_MODULAR_DISPATCH (R22): self-developed HIP MoE fast path ----
+        # Hooks the real modular path (this class is the one selected in
+        # production logs: "Using TritonExpertsFL MoE backend"). Guard failures,
+        # exceptions and LoRA runs fall through to the untouched generic path.
+        if getattr(self, "_lora_context", None) is None:
+            try:
+                from vllm.models.qwen4_exp.amd.ops.moe_modular import (
+                    moe_modular_attempt,
+                )
+                _q4m = moe_modular_attempt(
+                    hidden=hidden_states,
+                    w1=w1,
+                    w2=w2,
+                    topk_weights=topk_weights,
+                    topk_ids=topk_ids,
+                    activation=activation,
+                    global_num_experts=global_num_experts,
+                    expert_map=expert_map,
+                    apply_router_weight_on_input=apply_router_weight_on_input,
+                    quant_config=self.quant_config,
+                    extra_quant=bool(
+                        getattr(self.quant_config, "use_fp8_w8a8", False)
+                        or getattr(self.quant_config, "use_int8_w8a8", False)
+                        or getattr(self.quant_config, "use_int8_w8a16", False)
+                        or getattr(self.quant_config, "use_int4_w4a16", False)
+                    ),
+                    bias_or_scale=(
+                        getattr(self, "w1_bias", None) is not None
+                        or getattr(self, "w2_bias", None) is not None
+                        or getattr(self, "w1_scale", None) is not None
+                        or getattr(self, "w2_scale", None) is not None
+                    ),
+                    clamp_limit=getattr(
+                        getattr(self, "activation_config", None),
+                        "clamp_limit",
+                        None,
+                    ),
+                    expert_tokens_meta=expert_tokens_meta,
+                )
+                if _q4m is not None:
+                    output.copy_(_q4m)
+                    return
+            except Exception:
+                pass
+        # ---- end Q4_MOE_MODULAR_DISPATCH ----
+        if (
+            hidden_states.device.type == "npu"
+            and self._lora_context is None
+            and self.quant_config.quant_dtype is None
+            and self.quant_config.weight_quant_dtype is None
+        ):
+            # v0.28 modular experts bypass the legacy fused_experts_impl patch.
+            # Generic Triton MoE kernels are not usable on Ascend 910C.
+            output.copy_(
+                call_op(
+                    "grouped_moe_experts",
+                    hidden_states,
+                    w1,
+                    w2,
+                    topk_weights,
+                    topk_ids,
+                    activation=activation.value,
+                    expert_map=expert_map,
+                    apply_router_weight_on_input=apply_router_weight_on_input,
+                    w1_bias=self.w1_bias,
+                    w2_bias=self.w2_bias,
+                    clamp_limit=self.activation_config.clamp_limit,
+                )
+            )
+            return
+
+        # vLLM 0.24 routes unquantized MoE through this modular Experts API.
+        # Reuse the Kunlunxin implementation migrated from the known-good
+        # plugin instead of entering the generic Triton two-GEMM pipeline.
+        if (
+            self._lora_context is None
+            and getattr(current_platform, "vendor_name", None) == "kunlunxin"
+        ):
+            # Resolve directly so unsupported arguments propagate the original
+            # provider error without disabling it for later valid requests.
+            fused_experts = resolve_op("fused_experts")
+            output.copy_(
+                fused_experts(
+                    hidden_states,
+                    w1,
+                    w2,
+                    topk_weights,
+                    topk_ids,
+                    inplace=False,
+                    activation=activation.value,
+                    apply_router_weight_on_input=apply_router_weight_on_input,
+                    use_fp8_w8a8=self.quant_config.use_fp8_w8a8,
+                    use_int8_w8a8=self.quant_config.use_int8_w8a8,
+                    use_int8_w8a16=self.quant_config.use_int8_w8a16,
+                    use_int4_w4a16=self.quant_config.use_int4_w4a16,
+                    per_channel_quant=self.per_act_token_quant,
+                    global_num_experts=global_num_experts,
+                    expert_map=expert_map,
+                    w1_scale=self.w1_scale,
+                    w2_scale=self.w2_scale,
+                    a1_scale=a1q_scale,
+                    a2_scale=a2_scale,
+                    block_shape=self.block_shape,
+                    w1_bias=self.w1_bias,
+                    w2_bias=self.w2_bias,
+                )
+            )
+            return
+
+        # Fast path (no LoRA, NVIDIA only): single fused FlagGems call.
+        if self._lora_context is None and current_platform.is_cuda():
+            from flaggems_vllm import fused_experts_impl
+
+            output.copy_(
+                fused_experts_impl(
+                    hidden_states,
+                    w1,
+                    w2,
+                    topk_weights,
+                    topk_ids,
+                    inplace=False,
+                    activation=activation.value,
+                    apply_router_weight_on_input=apply_router_weight_on_input,
+                    use_fp8_w8a8=self.quant_config.use_fp8_w8a8,
+                    use_int8_w8a8=self.quant_config.use_int8_w8a8,
+                    use_int8_w8a16=self.quant_config.use_int8_w8a16,
+                    use_int4_w4a16=self.quant_config.use_int4_w4a16,
+                    per_channel_quant=self.per_act_token_quant,
+                    global_num_experts=global_num_experts,
+                    expert_map=expert_map,
+                    w1_scale=self.w1_scale,
+                    w2_scale=self.w2_scale,
+                    a1_scale=a1q_scale,
+                    a2_scale=a2_scale,
+                    block_shape=self.block_shape,
+                    w1_bias=self.w1_bias,
+                    w2_bias=self.w2_bias,
+                )
+            )
+            return
+
+        # LoRA path: step-by-step pipeline (call_op dispatch) so LoRA
+        # adapters can be injected between GEMM1/activation/GEMM2.
+        # Check constraints.
+        if self.quant_config.use_int4_w4a16:
+            assert hidden_states.size(-1) // 2 == w1.size(2), "Hidden size mismatch"
+        else:
+            assert hidden_states.size(-1) == w1.size(2), (
+                f"Hidden size mismatch {hidden_states.size(-1)} != {w1.size(2)}"
+            )
+
+        assert hidden_states.is_contiguous(), "Hidden_states must be contiguous"
+        assert hidden_states.dim() == 2
+        assert w1.stride(-1) == 1, "Stride of last dimension must be 1"
+        assert w2.stride(-1) == 1, "Stride of last dimension must be 1"
+        assert hidden_states.dtype in [
+            torch.float32,
+            torch.float16,
+            torch.bfloat16,
+            torch.float8_e4m3fn,
+            torch.float8_e4m3fnuz,
+            torch.int8,
+        ]
+
+        E, num_tokens, N, K, top_k_num = self.moe_problem_size(
+            hidden_states, w1, w2, topk_ids
+        )
+
+        if global_num_experts == -1:
+            global_num_experts = E
+
+        config = try_get_optimal_moe_config(
+            w1.size(),
+            w2.size(),
+            top_k_num,
+            self.quant_config.config_name(hidden_states.dtype),
+            num_tokens,
+            block_shape=self.block_shape,
+        )
+
+        if hidden_states.dtype == torch.bfloat16:
+            compute_type = tl.bfloat16
+        elif hidden_states.dtype == torch.float16:
+            compute_type = tl.float16
+        elif hidden_states.dtype == torch.float32:
+            compute_type = tl.float32
+        elif (
+            hidden_states.dtype == torch.float8_e4m3fn
+            or hidden_states.dtype == torch.float8_e4m3fnuz
+            or hidden_states.dtype == torch.int8
+        ):
+            compute_type = tl.bfloat16
+        else:
+            raise ValueError(f"Unsupported compute_type: {hidden_states.dtype}")
+
+        # Note that the output tensor might be in workspace1
+        intermediate_cache1 = _resize_cache(workspace2, (num_tokens, top_k_num, N))
+        cache2_dim = self.adjust_N_for_activation(N, activation)
+        intermediate_cache2 = _resize_cache(
+            workspace13, (num_tokens * top_k_num, cache2_dim)
+        )
+        intermediate_cache3 = _resize_cache(workspace2, (num_tokens, top_k_num, K))
+
+        sorted_token_ids, expert_ids, num_tokens_post_padded = (
+            _prepare_expert_assignment(
+                topk_ids,
+                config,
+                num_tokens,
+                top_k_num,
+                global_num_experts,
+                expert_map,
+                use_int8_w8a16=self.quant_config.use_int8_w8a16,
+                use_int4_w4a16=self.quant_config.use_int4_w4a16,
+                block_shape=self.block_shape,
+            )
+        )
+
+        _invoke_fused_moe_triton_kernel(
+            hidden_states,
+            w1,
+            intermediate_cache1,
+            a1q_scale,
+            self.w1_scale,
+            None,  # topk_weights
+            sorted_token_ids,
+            expert_ids,
+            num_tokens_post_padded,
+            False,  # mul_routed_weights
+            top_k_num,
+            config,
+            compute_type=compute_type,
+            use_fp8_w8a8=self.quant_config.use_fp8_w8a8,
+            use_int8_w8a8=self.quant_config.use_int8_w8a8,
+            use_int8_w8a16=self.quant_config.use_int8_w8a16,
+            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+            per_channel_quant=self.per_act_token_quant,
+            block_shape=self.block_shape,
+            B_bias=self.w1_bias,
+        )
+
+        # LoRA w13: applied to intermediate_cache1 before activation, using
+        # hidden_states as the lora_a input.  moe_lora_align_block_size is
+        # called once here and results reused for the w2 LoRA below.
+        sorted_token_ids_lora = None
+        expert_ids_lora = None
+        num_tokens_post_padded_lora = None
+        token_lora_mapping = None
+        lora_context = self._lora_context
+        if lora_context is not None:
+            (
+                sorted_token_ids_lora,
+                expert_ids_lora,
+                num_tokens_post_padded_lora,
+                token_lora_mapping,
+            ) = self.apply_w13_lora(
+                lora_context,
+                y=intermediate_cache1,
+                x=hidden_states,
+                topk_ids=topk_ids,
+                topk_weights=topk_weights,
+                expert_map=expert_map,
+                w1=w1,
+                w2=w2,
+                num_tokens=num_tokens,
+                top_k_num=top_k_num,
+            )
+
+        apply_moe_activation(
+            activation,
+            intermediate_cache2,
+            intermediate_cache1.view(-1, N),
+            activation_config=self.activation_config,
+            topk_ids=topk_ids,
+            expert_map=expert_map,
+        )
+
+        a2q_scale: torch.Tensor | None = None
+
+        qintermediate_cache2, a2q_scale = moe_kernel_quantize_input(
+            intermediate_cache2,
+            a2_scale,
+            self.quant_dtype,
+            self.per_act_token_quant,
+            self.block_shape,
+            quantization_emulation=self.quantization_emulation,
+        )
+
+        _invoke_fused_moe_triton_kernel(
+            qintermediate_cache2,
+            w2,
+            intermediate_cache3,
+            a2q_scale,
+            self.w2_scale,
+            topk_weights,
+            sorted_token_ids,
+            expert_ids,
+            num_tokens_post_padded,
+            not apply_router_weight_on_input,
+            1,
+            config,
+            compute_type=compute_type,
+            use_fp8_w8a8=self.quant_config.use_fp8_w8a8,
+            use_int8_w8a8=self.quant_config.use_int8_w8a8,
+            use_int8_w8a16=self.quant_config.use_int8_w8a16,
+            use_int4_w4a16=self.quant_config.use_int4_w4a16,
+            per_channel_quant=self.per_act_token_quant,
+            block_shape=self.block_shape,
+            B_bias=self.w2_bias,
+        )
+
+        # LoRA w2: applied to intermediate_cache3 before moe_sum, using the
+        # unquantized intermediate_cache2 as the lora_a input.  Reuses the
+        # sorted_token_ids_lora computed above.
+        if lora_context is not None:
+            self.apply_w2_lora(
+                lora_context,
+                y=intermediate_cache3,
+                x=intermediate_cache2,
+                topk_weights=topk_weights,
+                sorted_token_ids_lora=sorted_token_ids_lora,
+                expert_ids_lora=expert_ids_lora,
+                num_tokens_post_padded_lora=num_tokens_post_padded_lora,
+                token_lora_mapping=token_lora_mapping,
+                num_tokens=num_tokens,
+                w1=w1,
+                w2=w2,
+                top_k_num=top_k_num,
+            )
+
+        # separate function is required for MoE + LoRA
+        self.moe_sum(intermediate_cache3, output)
+
+    def moe_sum(self, input: torch.Tensor, output: torch.Tensor) -> None:
+        _moe_sum(input, output)

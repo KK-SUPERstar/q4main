@@ -6,7 +6,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 Q4_PY="${Q4_PY:-}"
-Q4_MODEL="${Q4_MODEL:-/public/home/ac9nhstknb/qwen4_vllm/model_qwen4_exp}"
+Q4_MODEL="${Q4_MODEL:-/public/home/scnlt6gwid/qwen4_vllm/model_qwen4_exp}"
 Q4_PORT="${Q4_PORT:-8100}"
 Q4_PY_SP="${Q4_PY_SP:-$(dirname "$Q4_PY")/../lib/python3.10/site-packages}"
 Q4_PROD_CONFIG="${Q4_PROD_CONFIG:-$REPO_DIR/release/prod_config/qwen4_bw_bf16_tp2.json}"
