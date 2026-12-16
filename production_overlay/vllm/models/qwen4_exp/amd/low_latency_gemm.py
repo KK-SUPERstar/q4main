@@ -8,7 +8,7 @@ split-K 分段 + 固定顺序归约，消除独立 splitk_reduce_mk 发射（443
 
 R25：默认优先走按输出列分组并行归约的 fused_cg（每组独立 counter，组内末块
 只归约本组列）；旧 fused 全局单 counter 路径保留，Q4_GEMV_SPLITK_CG=0 可退回。
-开关：Q4_GEMV_SPLITK=1 总开关；Q4_GEMV_SPLITK_FUSED=0 可关融合退回两核；
+开关：Q4_GEMV_SPLITK=1 总开关；Q4_GEMV_SPLITK_FUSED 默认 1（R25），设为 0 可关融合退回两核；
 Q4_GEMV_SPLITK_CG=0 可退回原全局 counter 融合核；Q4_GEMV_SPLITK_SO 可显式指定库路径。
 """
 from __future__ import annotations
@@ -60,7 +60,7 @@ def _load_library():
     if _LIB is not None:
         return _LIB
     base = Path(__file__).resolve().parent / "lib"
-    fused_on = os.getenv("Q4_GEMV_SPLITK_FUSED", "0") != "0"
+    fused_on = os.getenv("Q4_GEMV_SPLITK_FUSED", "1") != "0"
     candidates = []
     override = os.getenv("Q4_GEMV_SPLITK_SO")
     if override:
@@ -174,7 +174,7 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
             out = torch.empty((*x.shape[:-1], n), dtype=x.dtype, device=x.device)
             stream = ctypes.c_void_p(torch.cuda.current_stream(x.device).cuda_stream)
             use_fused = (_FUSED_AVAILABLE and self._counter is not None
-                         and os.getenv("Q4_GEMV_SPLITK_FUSED", "0") != "0")
+                         and os.getenv("Q4_GEMV_SPLITK_FUSED", "1") != "0")
             use_cg = (use_fused and _CG_AVAILABLE and self._counters is not None
                       and os.getenv("Q4_GEMV_SPLITK_CG", "1") != "0")
             # Keep per-row arithmetic identical across prefill and decode.
