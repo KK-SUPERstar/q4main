@@ -5,8 +5,11 @@ R09（① reduce 融合）：默认加载融合库 libq4gemv_nt_splitk_fused.so�
 split-K 分段 + 固定顺序归约，消除独立 splitk_reduce_mk 发射（443 次/token）。
 融合核与原两核路径逐位等价（相位1 同核算术 + 末块 z=0..S-1 固定顺序归约）。
 任何失败一律回退原 split-K 或 vLLM GEMM，语义不回退冲突。
+
+R25：默认优先走按输出列分组并行归约的 fused_cg（每组独立 counter，组内末块
+只归约本组列）；旧 fused 全局单 counter 路径保留，Q4_GEMV_SPLITK_CG=0 可退回。
 开关：Q4_GEMV_SPLITK=1 总开关；Q4_GEMV_SPLITK_FUSED=0 可关融合退回两核；
-Q4_GEMV_SPLITK_SO 可显式指定库路径。
+Q4_GEMV_SPLITK_CG=0 可退回原全局 counter 融合核；Q4_GEMV_SPLITK_SO 可显式指定库路径。
 """
 from __future__ import annotations
 
@@ -26,9 +29,11 @@ import vllm.envs as envs
 _LIB: Any = None
 _ENABLED = False
 _FUSED_AVAILABLE = False
+_CG_AVAILABLE = False
 _INSTALLED = 0
 _DISPATCHED = 0
 _DISPATCHED_FUSED = 0
+_DISPATCHED_FUSED_CG = 0
 _FALLBACKS = 0
 _STATS_PATH = os.getenv("Q4_GEMV_STATS_FILE", "")
 _STATS_CALLS = 0
@@ -51,7 +56,7 @@ def _stats_maybe_export():
 
 
 def _load_library():
-    global _LIB, _FUSED_AVAILABLE
+    global _LIB, _FUSED_AVAILABLE, _CG_AVAILABLE
     if _LIB is not None:
         return _LIB
     base = Path(__file__).resolve().parent / "lib"
@@ -87,6 +92,13 @@ def _load_library():
         ]
         lib.q4_gemv_bf16_nt_splitk_fused.restype = ctypes.c_int
         _FUSED_AVAILABLE = True
+    if hasattr(lib, "q4_gemv_bf16_nt_splitk_fused_cg"):
+        lib.q4_gemv_bf16_nt_splitk_fused_cg.argtypes = [
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+            ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_void_p,
+        ]
+        lib.q4_gemv_bf16_nt_splitk_fused_cg.restype = ctypes.c_int
+        _CG_AVAILABLE = True
     _LIB = lib
     return lib
 
@@ -99,6 +111,7 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         self._gemm_impl = original._gemm_impl
         self._scratch = None
         self._counter = None
+        self._counters = None
         self._split = 0
         self._enabled = False
 
@@ -126,6 +139,11 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         # R09：融合核末块判定计数器（设备端 1×uint32，初值 0，核内自复位）。
         if _FUSED_AVAILABLE:
             self._counter = torch.zeros(1, dtype=torch.int32, device=weight.device)
+        if _CG_AVAILABLE:
+            # R25 候选A：每个输出列组(8列)一个 uint32 counter，核内自复位。
+            self._counters = torch.zeros(
+                (weight.shape[0] + 7) // 8, dtype=torch.int32, device=weight.device,
+            )
         self._split = split.value
         self._enabled = True
 
@@ -135,7 +153,7 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
         x: torch.Tensor,
         bias: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        global _DISPATCHED, _DISPATCHED_FUSED, _FALLBACKS
+        global _DISPATCHED, _DISPATCHED_FUSED, _DISPATCHED_FUSED_CG, _FALLBACKS
         _stats_maybe_export()
         weight = getattr(layer, "weight", None)
         if (
@@ -157,6 +175,8 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
             stream = ctypes.c_void_p(torch.cuda.current_stream(x.device).cuda_stream)
             use_fused = (_FUSED_AVAILABLE and self._counter is not None
                          and os.getenv("Q4_GEMV_SPLITK_FUSED", "0") != "0")
+            use_cg = (use_fused and _CG_AVAILABLE and self._counters is not None
+                      and os.getenv("Q4_GEMV_SPLITK_CG", "1") != "0")
             # Keep per-row arithmetic identical across prefill and decode.
             # Reuse resident scratch sequentially on the current stream.
             rc = 0
@@ -164,7 +184,16 @@ class _SplitKGemvLinearMethod(UnquantizedLinearMethod):
                 rows = min(16, m - row_start)
                 a_ptr = x.data_ptr() + row_start * k * x.element_size()
                 c_ptr = out.data_ptr() + row_start * n * out.element_size()
-                if use_fused:
+                if use_cg:
+                    rc = _load_library().q4_gemv_bf16_nt_splitk_fused_cg(
+                        a_ptr, weight.data_ptr(), c_ptr,
+                        self._scratch.data_ptr(), self._counters.data_ptr(),
+                        rows, k, n, stream,
+                    )
+                    if rc == 0:
+                        _DISPATCHED_FUSED += 1
+                        _DISPATCHED_FUSED_CG += 1
+                elif use_fused:
                     rc = _load_library().q4_gemv_bf16_nt_splitk_fused(
                         a_ptr, weight.data_ptr(), c_ptr,
                         self._scratch.data_ptr(), self._counter.data_ptr(),
@@ -233,4 +262,5 @@ def q4_splitk_stats() -> dict[str, int | bool]:
             "by_tag": dict(_INSTALLED_BY_TAG),
             "fused_available": _FUSED_AVAILABLE,
             "dispatched": _DISPATCHED, "dispatched_fused": _DISPATCHED_FUSED,
+            "dispatched_fused_cg": _DISPATCHED_FUSED_CG,
             "fallbacks": _FALLBACKS}
