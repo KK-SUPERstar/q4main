@@ -6,6 +6,7 @@ picks the smallest power-of-two argsort tile that still covers every visible
 column for that row, so short-context sorts run on 512/1024/2048 lanes instead
 of always sorting 4096 lanes.  The original kernel is kept as the fallback
 (rollback switch: Q4_QSA_SHORT_TOPK=0, or k > 512 / width >= 4096).
+R32: adaptive num_warps defaults to 8 (Q4_QSA_SHORT_TOPK_WARPS override).
 """
 
 from functools import lru_cache
@@ -99,10 +100,15 @@ def qsa_select_blocks(logits, visible, output, k):
 
     _record_shape(rows, width, k)
     if k <= 512 and os.getenv("Q4_QSA_SHORT_TOPK", "1") != "0":
+        # R32: num_warps=4 was fastest only for the <=1024-lane branches.
+        # On gfx936 width=2112: 2048-lane branch w8 55.5us vs w4 76.4us;
+        # >2048 branch w8 139.3us vs w4 173.6us (old w16 fallback 132.4us).
+        warps = int(os.getenv("Q4_QSA_SHORT_TOPK_WARPS", "8"))
+        warps = max(1, min(32, warps))
         select_blocks_adaptive[(rows,)](
             logits, visible, output, width, k,
             logits.stride(0), k,
-            num_warps=4,
+            num_warps=warps,
         )
     else:
         select_blocks[(rows,)](
