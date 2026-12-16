@@ -66,7 +66,7 @@ nohup venv310/bin/vllm serve model_qwen4_exp --trust-remote-code \
   --max-model-len 8192 --gpu-memory-utilization 0.92 --max-num-seqs 64 \
   --engram-config '{"cpu_offload": false}' > gX_serve.log 2>&1 &
 # 2. 等待 startup complete（~8-10 分钟含 capture）
-# 3. perf: venv310/bin/python /public/home/ac9nhstknb/q4tmp/ttft_test.py
+# 3. perf: venv310/bin/python /public/home/scnlt6gwid/q4tmp/ttft_test.py
 ```
 
 ## 六、状态

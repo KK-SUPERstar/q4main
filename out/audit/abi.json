@@ -1,7 +1,7 @@
 [
   {
     "path": "release/lib_gfx936/libq4moe_bf16.so",
-    "realpath": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe_bf16.so",
+    "realpath": "/public/home/scnlt6gwid/q4main/release/lib_gfx936/libq4moe_bf16.so",
     "needed": [
       "libpthread.so.0",
       "libm.so.6",

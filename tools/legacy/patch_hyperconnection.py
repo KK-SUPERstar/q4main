@@ -5,10 +5,10 @@
 import shutil
 import sys
 
-VENV = ("/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/"
+VENV = ("/public/home/scnlt6gwid/qwen4_vllm/venv310/lib/python3.10/"
         "site-packages/vllm/models/qwen4_exp/amd")
 TARGET = VENV + "/hyperconnection.py"
-OVERLAY = ("/public/home/ac9nhstknb/q4main/production_overlay/"
+OVERLAY = ("/public/home/scnlt6gwid/q4main/production_overlay/"
            "vllm/models/qwen4_exp/amd")
 MARK = "hc_decode_fused"
 

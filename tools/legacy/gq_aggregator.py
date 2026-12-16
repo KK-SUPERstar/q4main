@@ -11,7 +11,7 @@ import json
 import subprocess
 from pathlib import Path
 
-REPO = Path("/public/home/ac9nhstknb/q4main")
+REPO = Path("/public/home/scnlt6gwid/q4main")
 LAYERS = ("math", "interface", "state", "fault", "e2e")
 
 

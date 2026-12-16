@@ -1,7 +1,7 @@
-prefix=/public/home/ac9nhstknb/q4main/libs/glog1
-exec_prefix=/public/home/ac9nhstknb/q4main/libs/glog1/bin
-libdir=/public/home/ac9nhstknb/q4main/libs/glog1/lib64
-includedir=/public/home/ac9nhstknb/q4main/libs/glog1/include
+prefix=/public/home/scnlt6gwid/q4main/libs/glog1
+exec_prefix=/public/home/scnlt6gwid/q4main/libs/glog1/bin
+libdir=/public/home/scnlt6gwid/q4main/libs/glog1/lib64
+includedir=/public/home/scnlt6gwid/q4main/libs/glog1/include
 
 Name: libglog
 Description: Google Log (glog) C++ logging framework

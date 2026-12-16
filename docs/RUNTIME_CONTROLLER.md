@@ -60,9 +60,9 @@ HW: no GPU visible on this node (CPU-only)
 ## Usage
 
 ```bash
-source /public/home/ac9nhstknb/q4main/tools/activate_q4env.sh
-$Q4PY /public/home/ac9nhstknb/q4main/tools/q4ctl.py doctor   # full report
-$Q4PY /public/home/ac9nhstknb/q4main/tools/q4ctl.py check    # CI gate, non-zero on block
+source /public/home/scnlt6gwid/q4main/tools/activate_q4env.sh
+$Q4PY /public/home/scnlt6gwid/q4main/tools/q4ctl.py doctor   # full report
+$Q4PY /public/home/scnlt6gwid/q4main/tools/q4ctl.py check    # CI gate, non-zero on block
 ```
 
 ## Known defect found during audit

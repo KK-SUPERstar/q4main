@@ -19,7 +19,7 @@ time bash -c 'ls -l <sp>/vllm | wc -l' # 期望 < 2 s
 
 超过阈值 → 先做 local-stage 缓存预热（缓存必须可重建、启动器负责），
 **不得**把 venv/权重随意复制到 `/root` 这类关机即丢的位置，也不得把证据写进本地盘。
-证据目录固定：`/public/home/ac9nhstknb/q4tmp/EVIDENCE_<date>/`。
+证据目录固定：`/public/home/scnlt6gwid/q4tmp/EVIDENCE_<date>/`。
 
 1. `git_sha=` 记录（应与 FREEZE_MANIFEST 一致）
 2. `module load apps/apptainer/1.3.4` + `apptainer exec` 容器启动

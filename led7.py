@@ -1,5 +1,5 @@
 import re
-p="/public/home/ac9nhstknb/q4main/acceptance/perfsim/b13_search.py"
+p="/public/home/scnlt6gwid/q4main/acceptance/perfsim/b13_search.py"
 s=open(p).read()
 old='''    if moe_impl == "T1_dumma":
         t_moe = t_moe / sm.T1_OCCUPANCY_DISCOUNT'''
@@ -13,7 +13,7 @@ assert old in s, "anchor not found"
 s=s.replace(old,new)
 open(p,"w").write(s)
 
-p2="/public/home/ac9nhstknb/q4main/docs/MASTER_TASK_LEDGER.md"
+p2="/public/home/scnlt6gwid/q4main/docs/MASTER_TASK_LEDGER.md"
 add = """
 ## N. 2026-12-11 第七段（R06 BF16 MoE Grouped GEMM + 通用 Decode GEMV）
 

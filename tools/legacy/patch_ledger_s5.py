@@ -3,7 +3,7 @@
 import shutil
 from pathlib import Path
 
-p = Path("/public/home/ac9nhstknb/q4main/docs/MASTER_TASK_LEDGER.md")
+p = Path("/public/home/scnlt6gwid/q4main/docs/MASTER_TASK_LEDGER.md")
 s = p.read_text()
 if "S.5 SwiGLU 去中间舍入" in s:
     print("skip")
@@ -25,7 +25,7 @@ else:
     p.write_text(s)
     print("appended")
 
-for d in ("/tmp", "/public/home/ac9nhstknb", "/public/home/ac9nhstknb/q4main"):
+for d in ("/tmp", "/public/home/scnlt6gwid", "/public/home/scnlt6gwid/q4main"):
     try:
         t, u, f = shutil.disk_usage(d)
         print(f"{d}: total={t/2**30:.1f}G used={u/2**30:.1f}G free={f/2**30:.1f}G")

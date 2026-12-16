@@ -44,8 +44,8 @@ def main() -> None:
                 rel = os.path.join("vllm/models/qwen4_exp/amd/lib", n)
                 so[rel] = sha(os.path.join(LIB, n))
     head = subprocess.run(
-        ["git", "-C", REPO, "rev-parse", "HEAD"],
-        capture_output=True, text=True, check=True,
+        ["git", "rev-parse", "HEAD"],
+        cwd=REPO, capture_output=True, text=True, timeout=30,
     ).stdout.strip()
     doc = {"head": head, "py": py, "so": so,
            "counts": {"py": len(py), "so": len(so)}}

@@ -6,7 +6,7 @@
 ## 1. 环境指纹检查 —— 通过
 
 ```bash
-cd /public/home/ac9nhstknb/q4main && bash tools/sandbox_fingerprint.sh
+cd /public/home/scnlt6gwid/q4main && bash tools/sandbox_fingerprint.sh
 ```
 - 返回码 `0`；输出 `written docs/ABI_SANDBOX_FINGERPRINT.txt`（指纹重生成，内容随交接提交）。
 - 关联：`docs/ABI_FREEZE.md`（Apptainer + 固定 libstdc++ + DTK 26.04 + aillvm clang-18）。
