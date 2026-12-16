@@ -17,7 +17,7 @@ import re
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-VENV_SP = "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages"
+VENV_SP = "/public/home/scnlt6gwid/qwen4_vllm/venv310/lib/python3.10/site-packages"
 
 
 def grep(pats, path):

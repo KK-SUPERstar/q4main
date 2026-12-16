@@ -14,8 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path("/public/home/ac9nhstknb/q4main")
-Q4PY = "/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10"
+REPO = Path("/public/home/scnlt6gwid/q4main")
+Q4PY = "/public/home/scnlt6gwid/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10"
 
 # GQ → 资产映射（复用已有验证资产）
 GQ_ASSETS = {

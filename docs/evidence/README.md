@@ -1,6 +1,6 @@
 # 历史证据索引
 
-来源仓：`/public/home/ac9nhstknb/qwen4_vllm`，HEAD `05dcde6`（05dcde6f9180）
+来源仓：`/public/home/scnlt6gwid/qwen4_vllm`，HEAD `05dcde6`（05dcde6f9180）
 生成时间：2026-12-11T08:04:04+0800
 
 每个文件逐字节复制并双向校验 SHA256；来源 Commit 是最后一次改动该文件的提交。

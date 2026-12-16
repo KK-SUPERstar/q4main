@@ -23,8 +23,8 @@ import subprocess
 import sys
 import time
 
-SRC_REPO = "/public/home/ac9nhstknb/qwen4_vllm"
-DST_ROOT = "/public/home/ac9nhstknb/q4main/docs/evidence"
+SRC_REPO = "/public/home/scnlt6gwid/qwen4_vllm"
+DST_ROOT = "/public/home/scnlt6gwid/q4main/docs/evidence"
 
 # category -> files, relative to SRC_REPO. Curated: these are the documents that
 # carry conclusions the current work still depends on.

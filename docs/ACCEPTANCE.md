@@ -3,7 +3,7 @@
 一旦分配到 gfx936 双卡，**只需要一条命令**，不需要临时拼命令：
 
 ```bash
-cd /public/home/ac9nhstknb/q4main
+cd /public/home/scnlt6gwid/q4main
 ./acceptance/run_acceptance.sh
 ```
 

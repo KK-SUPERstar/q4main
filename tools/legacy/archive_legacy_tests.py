@@ -25,10 +25,10 @@ import shutil
 import sys
 import time
 
-REPO = "/public/home/ac9nhstknb/q4main"
+REPO = "/public/home/scnlt6gwid/q4main"
 LEGACY = os.path.join(REPO, "acceptance/g0g9/tests_rootlegacy_0121")
 CHECKS = os.path.join(REPO, "acceptance/g0g9/checks")
-ARCHIVE_ROOT = "/public/home/ac9nhstknb/archive"
+ARCHIVE_ROOT = "/public/home/scnlt6gwid/archive"
 DEST_DOCS = os.path.join(REPO, "docs/evidence/legacy-tests")
 
 

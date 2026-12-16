@@ -10,7 +10,7 @@ llguidance 需 GLIBC_2.30，固定 libstdc++ 补不了 glibc）。
 | 组件 | 取值 | 校验 |
 |---|---|---|
 | 容器镜像 | `/public/software/VersionHub/af3/ai4s-af3_dtk25042.sif` | sha256 `d21b3eaabba4883812f99e68e8d448c605fee3c146580e632830f1d33ae76bc2`，md5 `0a9152b1bf45f56f59190eaab0e13e97`，4,809,699,328 B |
-| 容器运行方式 | Apptainer 1.3.4；sandbox `/public/home/ac9nhstknb/q4sandbox`（17 GB，已解包，复用） | 计算节点逐条 `apptainer exec <sif>` 解包实测 9 min/次，不可行 |
+| 容器运行方式 | Apptainer 1.3.4；sandbox `/public/home/scnlt6gwid/q4sandbox`（17 GB，已解包，复用） | 计算节点逐条 `apptainer exec <sif>` 解包实测 9 min/次，不可行 |
 | 容器内 glibc | Ubuntu GLIBC 2.35-0ubuntu3.8 | `ldd --version` |
 | 容器内 libstdc++ | 6.0.30（GLIBCXX ≤ 3.4.30，**不含** 3.4.32） | `/usr/lib/x86_64-linux-gnu/libstdc++.so.6` |
 | 固定 libstdc++ | `libs/gcc13/libstdc++.so.6.0.32` | sha256 `6f727fd953fbd5de42548ce807bc84b5de24e756e9297411b92ec5a977249861` |

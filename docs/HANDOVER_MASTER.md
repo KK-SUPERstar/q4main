@@ -150,7 +150,7 @@ CP-SAT 与 SimPy 约束是否同源、MTP 接受率定义/有效 token/验证成
 
 ## 8. 环境与工程资产（恢复步骤）
 
-- 主仓 `/public/home/ac9nhstknb/q4main`（main 单分支）；旧仓 `/public/home/ac9nhstknb/qwen4_vllm`（只读，
+- 主仓 `/public/home/scnlt6gwid/q4main`（main 单分支）；旧仓 `/public/home/scnlt6gwid/qwen4_vllm`（只读，
   生产 venv 在其 `venv310/`）；权重 `qwen4_vllm/model_qwen4_exp`（33 分片）。
 - 激活：`source tools/activate_q4env.sh` → `Q4DTK=/public/software/compiler/dtk-26.04`、
   `Q4PY=~/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10`；数学工具再加 `activate_q4math.sh`。

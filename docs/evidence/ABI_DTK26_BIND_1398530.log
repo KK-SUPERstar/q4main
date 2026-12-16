@@ -23,7 +23,7 @@ build_ops rc=0
   libq4gdn.so             48384 B  arch=[gfx936 ]
   libq4gemv.so            28640 B  arch=[gfx936 ]
   libq4moe.so             56288 B  arch=[gfx936 ]
-BUILD_OK dtk=/public/software/compiler/dtk-26.04 target=gfx936 out=/public/home/ac9nhstknb/q4main/release/lib_gfx936
+BUILD_OK dtk=/public/software/compiler/dtk-26.04 target=gfx936 out=/public/home/scnlt6gwid/q4main/release/lib_gfx936
 0
 ===== VERDICT =====
 VERDICT: A12_BIND_DONE build_rc=0

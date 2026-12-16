@@ -2,7 +2,7 @@
 # 离线编译证据：只用 DTK 自带 clang-18 做 -fsyntax-only，不需要 GPU。
 # 目的是证明 decode_graph.hpp 在真机头文件下语义与 API 均成立（不是仿真）。
 set -uo pipefail
-cd /public/home/ac9nhstknb/q4main
+cd /public/home/scnlt6gwid/q4main
 DTK=/public/software/compiler/dtk-26.04
 CXX=$DTK/aillvm/bin/clang-18
 INC="-I$DTK/hip/include -I$DTK/include -Iops/gfx936/include"

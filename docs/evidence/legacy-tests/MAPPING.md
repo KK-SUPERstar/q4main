@@ -1,6 +1,6 @@
 # 遗留测试归档与覆盖映射
 
-归档位置：`/public/home/ac9nhstknb/archive/legacy-tests-0121-20261211`（工作树外，逐字节复制，SHA256 已核对）
+归档位置：`/public/home/scnlt6gwid/archive/legacy-tests-0121-20261211`（工作树外，逐字节复制，SHA256 已核对）
 生成时间：2026-12-11 08:07
 
 `checks/` 声称取代遗留目录，本表逐函数核对这个声称是否成立。

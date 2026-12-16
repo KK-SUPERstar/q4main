@@ -131,7 +131,7 @@ launch 4.152 | 权重 3.1376 | elementwise 0.300 | other 0.330
 - **A-05b 重大发现（待处置）** sandbox 内 `/opt/dtk` 实际解析到
   `dtk-25.04.2-beta-bugfix-0921-ubuntu20.04/hip/lib/libgalaxyhip.so`
   （`cafce39a…`），而编译侧用宿主 dtk-26.04 clang-18（`d18b8d0e…`）。
-  全部 sbatch 只 `--bind /public/home/ac9nhstknb`，**没有把 26.04 绑进容器**。
+  全部 sbatch 只 `--bind /public/home/scnlt6gwid`，**没有把 26.04 绑进容器**。
   即 HSACO 用 26.04 编、运行时走 25.04.2-beta 的 galaxy 运行库，是真实 ABI 风险。
   两种处置待定：① `--bind <dtk26.04>:/opt/dtk` 覆盖；② 重建 26.04 sandbox。
   定案前 ABI_FREEZE 只能声称“编译 ABI 已冻结”，运行 ABI 未闭环。
