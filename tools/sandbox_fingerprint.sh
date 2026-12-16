@@ -2,9 +2,9 @@
 # ABI 冻结的第二半：只固定 SIF 不够，sandbox 是可变目录，必须固定其内容指纹。
 # 输出 docs/ABI_SANDBOX_FINGERPRINT.txt，与 ABI_FREEZE.md 一起作为运行前置。
 set -uo pipefail
-SB=${1:-/public/home/ac9nhstknb/q4sandbox}
+SB=${1:-/public/home/scnlt6gwid/q4sandbox}
 OUT=${2:-docs/ABI_SANDBOX_FINGERPRINT.txt}
-cd /public/home/ac9nhstknb/q4main
+cd /public/home/scnlt6gwid/q4main
 {
   echo "# sandbox fingerprint $(date -Iseconds)"
   echo "sandbox=$SB"

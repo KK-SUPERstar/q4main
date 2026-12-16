@@ -57,8 +57,8 @@ def should_use_fused(num_tokens: int, dtype: str, contiguous: bool, lib_ok: bool
     """纯判定函数（不依赖 torch），用于单元测试与调用方自检。"""
     if not lib_ok:
         return False, "lib_unavailable"
-    if num_tokens != 1:
-        return False, f"num_tokens={num_tokens}(only 1)"
+    if not (1 <= num_tokens <= 8):
+        return False, f"num_tokens={num_tokens}(only 1..8)"
     if dtype != _BF16:
         return False, f"dtype={dtype}(only bf16)"
     if not contiguous:
@@ -141,12 +141,12 @@ def moe_monolithic_guard(layer, x, router_logits, fused_fn_ok: bool) -> tuple:
     """纯判定（不依赖 torch，CPU 可测）：返回 (ok, reason)。"""
     if not fused_fn_ok:
         return False, "fused_lib_unavailable"
-    if getattr(x, "dim", lambda: -1)() != 2 or tuple(x.shape)[0] != 1:
-        return False, f"x_shape={tuple(x.shape)}(only [1,H])"
+    if getattr(x, "dim", lambda: -1)() != 2 or not (1 <= tuple(x.shape)[0] <= 8):
+        return False, f"x_shape={tuple(x.shape)}(only [1..8,H])"
     if str(getattr(x, "dtype", "")).replace("torch.", "") != "bfloat16":
         return False, f"dtype={getattr(x, 'dtype', '')}"
-    if getattr(router_logits, "dim", lambda: -1)() != 2 or tuple(router_logits.shape)[0] != 1:
-        return False, "router_logits_not_[1,E]"
+    if getattr(router_logits, "dim", lambda: -1)() != 2 or tuple(router_logits.shape)[0] != tuple(x.shape)[0]:
+        return False, "router_logits_rows_mismatch"
     if getattr(layer, "w13_weight", None) is None or getattr(layer, "w2_weight", None) is None:
         return False, "weight_missing"
     for attr, val in (
@@ -164,6 +164,15 @@ def moe_monolithic_guard(layer, x, router_logits, fused_fn_ok: bool) -> tuple:
     em = getattr(layer, "expert_map", None)
     if em is not None and not (hasattr(em, "numel") and em.numel() == 0):
         return False, "expert_map_nonempty"
+    # R16: 本快路径 combine 为 softmax(top-k)+renorm 口径；sigmoid/sqrtsoftplus 或
+    # 未 renorm 路由与之不等价，显式拒绝。
+    _mc = getattr(layer, "moe_config", None)
+    _sf = getattr(_mc, "scoring_func", None)
+    if _sf is not None and _sf != "softmax":
+        return False, f"scoring_func={_sf}"
+    _rn = getattr(_mc, "renormalize", None)
+    if _rn is not None and _rn is not True:
+        return False, f"renormalize={_rn}"
     # 融合共享专家：1 = 融合行在最后一行（需拆分）；0 = 未融合（全是 routed）
     nfse = getattr(layer, "num_fused_shared_experts", 0)
     if nfse not in (0, 1):
@@ -188,12 +197,10 @@ def moe_monolithic_attempt(layer, x, router_logits, fused_op, top_k: int = MONO_
         _n_routed = layer.w13_weight.shape[0] - _n_shared  # 融合时最后一行才是共享专家
         _w13_r = layer.w13_weight[:_n_routed]
         _w2_r = layer.w2_weight[:_n_routed]
-        _logits = router_logits[0]
-        _k = min(top_k, _logits.shape[0])
-        _vals, _ids = torch.topk(_logits, _k)
+        _k = min(int(top_k), int(router_logits.shape[1]))
+        # R16: per-token top-k (dim=-1)ï¼ä¸çäº§ softmax+renorm åå£å¾
+        _vals, _ids = torch.topk(router_logits, _k, dim=-1)  # [M,_k]
         _w = torch.softmax(_vals, dim=-1).to(torch.bfloat16)
-        _ids = _ids.unsqueeze(0)
-        _w = _w.unsqueeze(0)
         routed = fused_op(x=x, topk_ids=_ids, topk_weights=_w, w13=_w13_r, w2=_w2_r)
         if routed is None:
             _STATS["fallback"] += 1
@@ -211,8 +218,8 @@ def moe_monolithic_attempt(layer, x, router_logits, fused_op, top_k: int = MONO_
         _u = torch.nn.functional.linear(x, _w13_s[:, _inter:, :].squeeze(0))
         _h = (torch.nn.functional.silu(_g.float()) * _u.float())
         shared = torch.nn.functional.linear(
-            _h.to(torch.bfloat16), _w2_s.squeeze(0).t()
-        ).to(torch.bfloat16)
+            _h.to(torch.bfloat16), _w2_s.squeeze(0)
+        ).to(torch.bfloat16)  # R16: w2=[pool,hidden,inter]ï¼F.linear weight [out,in]ï¼æ§ .t() ä¼å¨é¦æ¬¡çæ¥å¥æ¶å°ºå¯¸æ¥éé»é»åé
         _STATS["dispatched"] += 1
         _STATS["last_reason"] = "mono:ok"
         return combine_shared_routed(routed, shared)

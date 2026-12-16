@@ -20,12 +20,12 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path("/public/home/ac9nhstknb/q4main")
+REPO = Path("/public/home/scnlt6gwid/q4main")
 HYPCON = Path("/root/private_data/qwen4_vllm/venv310/lib/python3.10/site-packages/"
               "vllm/models/qwen4_exp/nvidia/hyperconnection.py")
 PATCH_TOOL = REPO / "tools/apply_cutlass_fix.py"
-SERVE_LOG = Path("/public/home/ac9nhstknb/q4tmp/serve_runner.log")
-START_SH = Path("/public/home/ac9nhstknb/q4tmp/start_runner.sh")
+SERVE_LOG = Path("/public/home/scnlt6gwid/q4tmp/serve_runner.log")
+START_SH = Path("/public/home/scnlt6gwid/q4tmp/start_runner.sh")
 
 
 def phase0_check_anchor() -> dict:
@@ -59,13 +59,13 @@ def phase2_start_serve() -> dict:
     script = """#!/bin/bash
 source /opt/dtk/env.sh 2>/dev/null
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
-cd /public/home/ac9nhstknb/qwen4_vllm
+cd /public/home/scnlt6gwid/qwen4_vllm
 nohup venv310/bin/vllm serve model_qwen4_exp \
   --trust-remote-code --served-model-name qwen4 --port 8100 \
   --tensor-parallel-size 2 --dtype bfloat16 --max-model-len 8192 \
   --gpu-memory-utilization 0.92 --enforce-eager \
   --engram-config '{"cpu_offload": false}' \
-  > /public/home/ac9nhstknb/q4tmp/serve_runner.log 2>&1 &
+  > /public/home/scnlt6gwid/q4tmp/serve_runner.log 2>&1 &
 echo "serve_pid=$!"
 """
     START_SH.write_text(script)

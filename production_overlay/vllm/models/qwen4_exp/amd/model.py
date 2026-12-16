@@ -680,7 +680,7 @@ class Qwen4ExpForCausalLM(
                       "hc_count": getattr(config, "hc_count", None),
                       "hc_lowrank": getattr(config, "hc_lowrank", None)})
         for _d in ("/tmp/q4_boot_check_%s.json" % _os.getpid(),
-                   "/public/home/ac9nhstknb/qwen4_vllm/q4_boot_check_%s.json" % _os.getpid()):
+                   "/public/home/scnlt6gwid/qwen4_vllm/q4_boot_check_%s.json" % _os.getpid()):
             try:
                 with open(_d, "w") as _f:
                     _f.write(_json.dumps(_boot, ensure_ascii=False, indent=1, default=str))

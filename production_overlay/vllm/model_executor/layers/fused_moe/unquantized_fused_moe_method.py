@@ -41,6 +41,24 @@ if TYPE_CHECKING:
 
 logger = init_logger(__name__)
 
+# Q4_MOE_FUSED_DISPATCH â BF16 MoE decode å¿«è·¯å¾ï¼R16 monolithic æ¥çº¿ï¼ãå¤±è´¥/å³é­æ¶æ å¯ä½ç¨ã
+_Q4_MOE_FUSED = None
+_Q4_MOE_FUSED_TRIED = False
+
+
+def _q4_moe_fused_fn():
+    global _Q4_MOE_FUSED, _Q4_MOE_FUSED_TRIED
+    if _Q4_MOE_FUSED_TRIED:
+        return _Q4_MOE_FUSED
+    _Q4_MOE_FUSED_TRIED = True
+    try:
+        from vllm.models.qwen4_exp.amd.ops.moe_fused import moe_bf16_decode
+        _Q4_MOE_FUSED = moe_bf16_decode
+    except Exception:
+        _Q4_MOE_FUSED = None
+    return _Q4_MOE_FUSED
+
+
 
 
 
@@ -355,6 +373,19 @@ class UnquantizedFusedMoEMethod(FusedMoEMethodBase, CustomOp):
         assert self.moe_kernel is not None
         # Use the selected framework backend for packed gate/up and shared
         # experts. The legacy single-input kernel does not implement SwiGLU.
+        # Q4_MOE_FUSED_DISPATCHï¼R16ï¼ï¼ä¸æ»¡è¶³åææ¶ moe_monolithic_attempt è¿å Noneï¼æ å¯ä½ç¨åé
+        try:
+            _q4_fn = _q4_moe_fused_fn()
+            if _q4_fn is not None:
+                from vllm.models.qwen4_exp.amd.ops.moe_shared import (
+                    moe_monolithic_attempt)
+                _q4_out = moe_monolithic_attempt(
+                    layer, x, router_logits, _q4_fn,
+                    top_k=int(getattr(layer, "top_k", 4)))
+                if _q4_out is not None:
+                    return _q4_out
+        except Exception:
+            pass
         return self.moe_kernel.apply_monolithic(
             x,
             layer.w13_weight,
