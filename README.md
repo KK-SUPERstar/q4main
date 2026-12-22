@@ -40,6 +40,27 @@
 | gemp1 | 109.93 | GDN `core_attn_out` zeros→empty，消 30 个 per-layer fill |
 | hcfg1 | 111.32 | lm_head 直调 Triton（563→419 µs）+ draft GEMV split-K |
 
+### NUMA 绑核与 TP rank 偏斜（runI：64.86 → 67.13 tok/s）
+
+TP2 下两个 rank 每步都要在 all-gather 处对齐，实际步长由慢的那个 rank 决定。把 host/GPU 时间线分开看，看到的是"互相掩盖"：TP0 host 侧准备慢，TP1 的 device 就在空等，只看整步耗时会误判成两边均衡。根因是进程默认核集横跨两个 NUMA node（128 核分两组，HCU0 属 node0、HCU1 属 node1），host 侧输入准备与 `pin_memory` 拷贝大量跨 node 访问。
+
+| 项 | 绑核前 | 绑核后 |
+|---|---:|---:|
+| attn_build（TP0） | 17.20 ms | **9.55 ms** |
+| attn_build（TP1） | 13.43 ms | **7.47 ms** |
+| 两 rank 单步偏斜 | 3.77 ms | **2.08 ms** |
+| decode tok/s | 64.86 | **67.13**（+3.5%，同口径 A/B） |
+
+做法（`tools/cluster_shim/q4_runtime_numa.py`，已内化为 runtime 能力、默认开）：
+
+- 在 `WorkerProc.__init__`（GPU context / 权重加载 / KV cache 分配之前）按 `local_rank` 读该卡 PCI 设备的 `numa_node`，再从节点实际 CPU 列表与当前 cgroup cpuset 取交集，不硬编码核号；
+- 每个 rank 只绑本卡所属 node 的核，并对该 node 做内存策略绑定（membind），使两 rank 对称、不再抢同一批核，host 侧拷贝不再跨 node 往返；
+- 与 vLLM 自带 `--numa-bind` 兼容：若进程已被 numactl 绑好，只做 `compat-verify` 校验并记录，绝不二次绑定或叠加；
+- 纯系统调优，不改变数值计算顺序，因此不可能影响 token 一致性；`Q4_RUNTIME_NUMA=0` 可一键关闭做干净 A/B，`DRYRUN=1` 只打印计划不落实；
+- 等价性已核：能力内化进 runtime 后与手写 numactl 启动的 runK 对照，同 seed 逐 token 一致、重复一致。
+
+证据：`evidence/20261220/README.md`（模块表与收益）、`tools/cluster_shim/q4_runtime_numa.py`、`evidence/20261220/results/` 对应 ledger 轮次。
+
 ### 关键单点与已否决项
 
 - lm_head（N=124160, K=2048, M≤3）直调 Triton，tile `BM16/BN32/BK256/warps4/stages1`：**563 → 419 µs**，与 flag_gems linear 逐位 `neq=0`。
