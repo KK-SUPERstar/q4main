@@ -1,0 +1,21 @@
+{
+  "vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py": "ab8cc57e6634321413b4a37ef9e3b9aafe510519ec87c8e136c4ff0b90fbda82",
+  "vllm/models/qwen4_exp/amd/indexer_qsa.py": "e055d90ff4c55099d27bc73cf7702f3777d1b8fdcaa3bc862fb61b0a7efc0872",
+  "vllm/models/qwen4_exp/amd/qsa.py": "b4c12ad7b7d4489d20205e3a19a436fe2d93c0cc083fe55c498321b0e9d53282",
+  "vllm/models/qwen4_exp/amd/model.py": "a0bf6fe3fa797efe1f288ffb70226efa0d65389bf98439ea1e35c6604f843ef4",
+  "vllm/models/qwen4_exp/amd/hyperconnection.py": "fb08832d38efa7fce165367fdb7d3c252194d54bb90a6d2de6b2a00c7cbb5104",
+  "vllm/models/qwen4_exp/amd/low_latency_gemm.py": "583d1ea53d751a95c0aa18adb0d4920124941c5969762e52f2d2cb9a68bc1996",
+  "vllm/v1/worker/gpu/async_utils.py": "28d1df325737987ac9b50e0deec38003cff57023d6950fd987ce08b60dd36a22",
+  "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "0b8dd63656be9bcfa5d0d922a5c9914fe002d448e769afecafb828e74643e182",
+  "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": "32c68ebb18d705c986d2224867d2172bb9b5bfe64e6510b173dd9df3ee174e17",
+  "vllm/models/qwen4_exp/amd/ops/qsa.py": "660389cb67e8dc4f1e5ea31711c19da11c0efe35479d675b0bd92c87f7808840",
+  "vllm/models/qwen4_exp/amd/mtp.py": "794aacc97914087f280c6a87ec3558eb0b5f9bf33b1ca9b3741d0b5ac632371f",
+  "vllm/v1/worker/gpu/model_runner.py": "e0c90acf9bbe5c2adde644a7c9a0ccf5b4d845a7fff26eaa51f492a8b2a5ea3f",
+  "vllm/v1/executor/multiproc_executor.py": "bd5f3c5be71799c131e62f5681fd01ba62f26c3479167936c1e152f8876f7680",
+  "vllm/v1/worker/gpu/block_table.py": "ff5e3cc15dcd3e13aaa42db60d21f630935f40d49c378be5c1df86b6d26318ad",
+  "q4_step_ledger.py": "556658bdddee48298afae9761cfe1af16e206505de2b1135917fb58e41fbc607",
+  "single100_ops.py": "71cbe2eb439463b47e732d34708c85aa844d0ca618ba55251f982bb97b94c350",
+  "single100_output.py": "7c38f0e108ae2294f9cde8a650e9adfc27dda8c7c84822915010f292b833347d",
+  "single100_greedy.py": "271156cb781b86bae469e011154d822885d3a7a99edc5d63359b58cea81b3d33",
+  "single100_schedule.py": "bf55a876616539a921c81f8dc64da9b38727cbb54c944b822e0e1b6b215dff3e"
+}
