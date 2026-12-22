@@ -1,0 +1,9 @@
+{
+  "bundle": "q4-release",
+  "built_at": "2026-12-20T09:00:00+08:00",
+  "model_dir_ref": "q4home/qwen4_vllm/model_qwen4_exp",
+  "dtk_expected": "/opt/dtk (26.04)",
+  "port_default": 8117,
+  "runtime": "Python 3.10.22 / torch 2.10.0 / vLLM 0.32.0",
+  "perf_baseline": "single-user BF16 TP2 MTP K=2: greedy 111 tok/s, sampling 110 tok/s"
+}
