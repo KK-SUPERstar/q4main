@@ -11,7 +11,7 @@
 
 ## Preservation
 
-- Local full archive (repo + frozen l5/l15 libs + reports + profiling evidence): `q4mono_handoff_full_20261225.tar.gz`, SHA256 `4b6ef5d3cc50d0a7a10e6e801fd9e40ee84d2cc16489b8e1cbb1e6e469a8fd95`
+- Local full archive (repo + frozen l5/l15 libs + reports + profiling evidence): `q4mono_handoff_full_20261225.tar.gz`, SHA256 `454c62f28d4cba464d05a51d149db2c00b0f543170a988a5ad8f05465fb6cafb`
 - CDN tar.gz: https://aka.doubaocdn.com/s/KUS8Mq0CnX
 - CDN SHA256: https://aka.doubaocdn.com/s/UUVn2H4VrA
 - Full git bundle / bare remote on zzeshell: `ssh://heiban@zzeshell.scnet.cn:65032/public/home/heiban/q4mono.git` (branch `master`, tags `exp-mono-*`); working copy `/public/home/heiban/q4mono`
