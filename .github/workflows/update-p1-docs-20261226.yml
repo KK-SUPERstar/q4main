@@ -1,0 +1,134 @@
+name: update-p1-docs-20261226
+on:
+  push:
+    branches: [chore/q4-p1-doc-20261226]
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Append P1 status sections
+        run: |
+          set -euo pipefail
+          git config user.name 'q4main-docs-bot'
+          git config user.email 'q4main-docs-bot@users.noreply.github.com'
+
+          cat > /tmp/p1_readme.md <<'EOF'
+
+## 13. P1 GDN Strided 非连续 q/k/v/a 直读（2026-12-25 真机验证，2026-12-26 状态补记）
+
+<!-- P1_GDN_STRIDED_STATUS_20261226 -->
+
+### 13.1 状态结论
+
+**EXPERIMENTAL（有效小样本性能进展，尚未达到生产集成/全部门禁）**。
+
+P1 方向被确认有效：在严格单并发、BF16、TP2、MTP K=2、n=256 口径下，GDN strided 路径取得可复现的小样本收益，且有效运行的 `reference_exact` 与 `repeat_exact` 均通过。但跨请求隔离、profiler copy/kernel 归因、长上下文/混合 batch、MTP 接受率和 Host P0 + GDN + Mono L15 集成仍未完成，因此不标记为最终 PASS，也不继续在该局部 kernel 上堆叠微调版本。
+
+### 13.2 来源与提交
+
+- 父分支/基线：`q4/tp2-single100-host-opt` P0 tip `b5793547d0037f582bf682a2482361cfb4d32222`。
+- P1 远端分支：`q4/tp2-single100-gdn-strided`。
+- 发布提交：
+  - `0019aee1d25a3a5e7d90e01175c0dbbaa38a9593`：新增 strided kernel。
+  - `92524d8ad47304c9c269583ca0e4ac70d9559567`：q4acc 注入 patch、README 与等价测试。
+  - `4f8cbfb9dc2acd2919637379e609f2257c48bf25`：P1 报告。
+  - `2deb0a680015d1fd58a880d1dbcd39e854dff0a7`：A/B summary 与校验清单。
+  - `da29bc83b17a4a56ceab3a6257a8176fdfd6b424`：干净克隆 SHA 清单修正。
+- 完整生产快照：`release_snapshots/20261225/q4acc/`、`release_snapshots/20261225/cluster_shim/` 与 `evidence/20261225_p1_gdn_strided/full_snapshot/`；强制归档提交 tip `a52628976ad43bc7c0f67572733db7b1ff01bca8`。
+- 关联 q4mono 冻结基线：`exp-mono-l15`=`4824363656cd3b1253b0e85791dc629edabcbae4`、`exp-mono-exact-l5`=`276f04df90fd455e77a40191a0b2e2ee53a85fae`。本实验只包含 P0 shim + q4acc/Triton 生产路径，**不包含 q4mono L15 `.so`**，不是 Host+Mono 集成验证。
+
+### 13.3 修改内容与技术原理
+
+- 新增 `tools/q4acc/q4_gdn_strided.py`：在 GDN decode 路径直接按非连续 stride 读取 q/k/v/a，减少为连续布局而插入的 copy/concat 中间 kernel 与中间张量搬运。
+- 修改 `tools/q4acc/adapt_single100.py` 与 `tools/q4acc/stage_single100.py`：从固定 SHA 的 site-packages 源复制后注入单100适配与 `Q4_GDN_STRIDED` 开关；早期误改的 production overlay 文件已恢复。
+- 测试：`tests/q4acc/test_gdn_strided_equiv.py` 覆盖合成 H/HV 形状（16/16、8/16、16/32）输出与 state 等价。
+- 设计预期（尚未由 profiler 定量证实）：30 层 GDN、每层减少约 6 个拷贝/拼接 kernel，合计约 180 次 kernel 执行，潜在 GPU 回收约 0.9 ms/step；该数字是设计估算，不能写成实测归因。
+
+### 13.4 环境与运行开关
+
+- 2× HCU/gfx936，DTK 26.04，Python 3.10.22，PyTorch 2.10.0+hyp，vLLM 0.32.0+flagos；BF16，TP2，MTP K=2，`max_num_seqs=1`，FULL_DECODE_ONLY / capture sizes `[1,2,3]`，单并发。
+- GDN 相关环境：`VLLM_GDN_DECODE_KERNEL=triton`、`Q4_GDN_SIGMOID_NORM=1`、`Q4_GDN_SPEC3=0`、`Q4_GDN_EMPTY=1`；实验开关 `Q4_GDN_STRIDED=1/0`。
+- P0 开关同时保留：`Q4_META_FAST=1 Q4_INPUT_FAST=1 Q4_LEDGER_RECORD=0`。
+
+### 13.5 真实性能结果
+
+有效 on→off→反向 on 重启 A/B（n=256，单并发，decode TPS/TPOT）：
+
+| 条件 | Run | 两次结果 | 均值 |
+| --- | --- | --- | --- |
+| Strided ON（修复后） | `single100.pUTsUh3m` | 114.502 / 8.733 ms；114.461 / 8.737 ms | ON 合计均值约 **114.593 TPS / 8.727 ms** |
+| Strided OFF | `single100.qi58qMuy` | 111.332 / 8.982 ms；111.275 / 8.987 ms | OFF 均值约 **111.304 TPS / 8.985 ms** |
+| 反向 ON | `single100.76AZbNAg` | 114.720 / 8.717 ms；114.688 / 8.719 ms | 用于确认方向可复现 |
+
+按上述小样本均值：TPS 约 **+2.96%**，TPOT 约 **−2.87%**，每 token 约节省 **0.258 ms**。若按 MTP 平均每步 2.125 个有效 token 且 Host/GPU 可重叠估算，约对应 **0.55 ms/step**；这是换算估计，不是 profiler 实测 step GPU 收益，也不能与 P0、Mono L15 或其他重叠收益直接相加。
+
+`performance_pass=false` 是脚本绝对 e2e/128-token 窗口阈值未通过，不是 token exact 失败；不得将该字段误报为正确性 FAIL。
+
+### 13.6 正确性与失败实验
+
+- 有效 ON/OFF/反向 ON 运行：`reference_exact=true`、`repeat_exact=true`。
+- 合成 kernel 等价：H/HV=`16/16`、`8/16`、`16/32` 的输出差与 state 差均为 0。
+- 失败并排除：
+  - `single100.LZSuKy7V`：精简 kernel 后 launch 仍传 `IS_KDA=False`，FULL Graph capture 因参数不匹配失败。
+  - `single100.4K9yqHnx`：循环误写为 `for _ in range(0, T)`，state index 一直停在初始 slot；n=256 `reference_exact=false`、`repeat_exact=false`，首差 `[34,6,4,16]`。该次表面 **142.452 TPS 被明确判定为无效性能，禁止作为收益引用**。
+- 跨请求隔离、abort/slot 复用、交错请求、多并发、prefill/普通 decode/混合 batch、长上下文、MTP 接受率和长期稳定性：**未验证，状态 UNKNOWN/PENDING**。
+
+### 13.7 构建、测试与回滚
+
+- 等价测试：`python -m pytest tests/q4acc/test_gdn_strided_equiv.py`（需在具备 Triton/GDN 运行依赖的环境执行）。
+- 生产部署由 `tools/q4acc/stage_single100.py` 与 `adapt_single100.py` 完成；启停使用 `/root/q4-release/stop.sh`、`/root/q4-release/start.sh`，健康检查 `http://127.0.0.1:8117/health`。
+- 运行期回滚：设置 `Q4_GDN_STRIDED=0` 并重启；恢复 `adapt_single100.py.bak_strided_20261225_224813` 与 `stage_single100.py.bak_strided_20261225_224813`，或 revert P1 五个提交。
+- 部署文件 SHA256：`q4_gdn_strided.py`=`409824a66a43a17640a4fbd53a44678c59a35bb97de2bbd2d4e0334c76e8a7ed`；`adapt_single100.py`=`bf9151934a592c01af030beb219378505a79f9b6887381cae00796b4f6cea10b`；`stage_single100.py`=`615f2175df87ad6ff8874ce95376580eaf7810a5e170e1cf9154ca0c654f73ed`。
+
+### 13.8 下一步门禁
+
+1. 优先补跨请求隔离、abort/slot 复用与交错请求测试，防止再次出现 state 写到错误 slot。
+2. 用生产 profiler 核对 copy/concat kernel 实际减少数量、新增 strided load/LDS/计算开销和 step GPU 变化。
+3. 建立 Host P0 + GDN Strided + Mono L15 集成分支，单独测量组合收益；不得假设各线收益线性叠加。
+4. GDN 局部微调冻结；后续重心转向 GDN→HC 中间张量零拷贝、kernel boundary 消除和 Mono 整层编排。
+
+### 13.9 Source Provenance 增量
+
+`q4_gdn_strided.py` 是面向本项目生产调用路径的独立 Triton 实现，语义参考固定版本 vLLM GDN 层与 flash-linear-attention `fused_sigmoid_gating.py`；vLLM 包版本为 `0.32.0+flagos`，精确上游 commit 为 `UNKNOWN`。未声称逐行复制上游代码；完整归属与许可证要求见 main `docs/UPSTREAM_PROVENANCE.md`。
+EOF
+
+          cat > /tmp/p1_index.md <<'EOF'
+
+## 6. P1 GDN Strided 增量索引（2026-12-26 补记）
+
+| 分支 | 基线/提交 | 方向 | 实测结果 | 正确性 | 状态与推荐 |
+| --- | --- | --- | --- | --- | --- |
+| `q4/tp2-single100-gdn-strided` | 父基线 `b5793547d0037f582bf682a2482361cfb4d32222`；发布 tip `da29bc83b17a4a56ceab3a6257a8176fdfd6b424`；完整证据归档 tip `a52628976ad43bc7c0f67572733db7b1ff01bca8` | GDN 非连续 q/k/v/a 直读，消除 copy/concat 中间 kernel | 小样本 ON 均值 114.593 TPS / 8.727 ms，OFF 111.304 / 8.985 ms；约 +2.96% TPS、−2.87% TPOT；0.55 ms/step 仅为按 2.125 有效 token/步的换算估计 | 有效 on/off/反向 on 的 reference/repeat exact 均 PASS；合成等价 PASS；跨请求隔离和 profiler 归因未完成 | **EXPERIMENTAL**：方向有效，先补隔离/profiler/Host+GDN+L15 集成，不继续局部微调，不直接替代生产稳定基线 |
+
+失败证据保留：`single100.4K9yqHnx` 因 state 循环索引错误导致 `reference_exact=false`，其 142.452 TPS 为无效数据；`single100.LZSuKy7V` 因 FULL Graph launch 参数不匹配启动失败。完整源码、原始 JSON、失败日志、SHA256 与回滚文件位于该分支 `release_snapshots/20261225/` 和 `evidence/20261225_p1_gdn_strided/full_snapshot/`，根 README 见 §13。
+
+集成分支 `Host P0 + GDN Strided + Mono L15` 尚未建立；当前 GDN 分支不含 q4mono L15 `.so`，因此不能标记为集成完成。
+EOF
+
+          append_doc() {
+            branch="$1"; path="$2"; add="$3"; marker="$4"
+            safe="$(printf '%s-%s' "$branch" "$path" | sha256sum | cut -c1-16)"
+            git fetch origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+            git worktree add --detach "wt-$safe" "origin/$branch"
+            cd "wt-$safe"
+            mkdir -p "$(dirname "$path")"
+            if grep -q "$marker" "$path"; then
+              echo "marker exists in $branch:$path"
+            else
+              cat "$add" >> "$path"
+              git add -- "$path"
+              git commit -m "docs(p1): record GDN strided EXPERIMENTAL evidence" -m "Preserve valid A/B, failed state-index experiment, rollback and pending integration gates. [skip ci]"
+              git push origin "HEAD:refs/heads/$branch"
+            fi
+            cd "$GITHUB_WORKSPACE"
+            git worktree remove --force "wt-$safe"
+          }
+
+          append_doc "q4/tp2-single100-gdn-strided" "BRANCH_README.md" /tmp/p1_readme.md "P1_GDN_STRIDED_STATUS_20261226"
+          append_doc "main" "docs/BRANCH_INDEX.md" /tmp/p1_index.md "P1 GDN Strided 增量索引（2026-12-26）"
