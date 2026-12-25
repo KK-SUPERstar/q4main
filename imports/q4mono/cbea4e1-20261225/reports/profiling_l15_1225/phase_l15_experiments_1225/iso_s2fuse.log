@@ -1,0 +1,6 @@
+rc 0 ro (3, 8192) 2.984375 out (3, 2048) 0.0673828125 inj (3, 4) finite True
+router_ids_match True ids_mismatch 0 wt_max_abs 0.0003123283386230469 wt_exact 0.0
+vs_torch ref: max_abs 0.000244140625 exact_frac 0.62744140625 mean_abs 2.036057412624359e-05 max_ulp_bf16_approx 49.28475570678711
+repeat_ro True repeat_out True repeat_inj True
+alias_records 10 ptr_x 140379377801728
+kernel_us_M3 161.2
