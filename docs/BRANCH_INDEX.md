@@ -1,0 +1,78 @@
+# Q4main 分支与版本索引（文档审计）
+
+审计日期：2026-12-25（Asia/Shanghai）。审计对象：`KK-SUPERstar/q4main` 全部分支与冻结标签。审计过程中未修改算法源码、未重写 Git 历史、未删除分支。
+
+## 1. 分支总览
+
+| 分支 | tip commit | 父分支 / merge-base | 独有提交/差异 | 优化方向 | 关键性能 | 正确性 | 最终状态 | 推荐 |
+|---|---|---|---|---|---|---|---|---|
+| `main` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | 根分支 | 含 `47b77ee` R37 host-opt 入库及 `be4c869` 合并 | 宿侧 NUMA、host/head/GDN 快路径、copy 黑名单 | 111.472 tok/s / TPOT 8.971 ms | reference_exact/repeat_exact PASS；跨请求隔离未单列 | **PASS** | 生产稳定基线 |
+| `q4/tp2-single100-host-opt` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | main；tip 与 main 相同 | 无差异（已通过 `be4c869` 合并进 main） | 同 main 的 2026-12-20 host-opt 线 | 同 main：111.472 tok/s / 8.971 ms | 同 main | **PASS** | 已合并，保留作来源记录；新开发使用 main |
+| `q4/tp2-runtime-numa-runK` | `7549d023f89eead2d44311b0e74cdbacecd004f1` | main；merge-base `2cd2c1071f02b08d55f921f5541ec0800832fa6e` | +5 commits（NUMA runtime 内化、runL 快路径、文档、provenance、许可证） | 把 NUMA 绑核/membind 内化到 WorkerProc runtime；runL 试图压缩 GDN metadata host 开销 | runK 66.236/65.503/67.05 tok/s；TPOT 15.098/15.267/14.914 ms；runI 67.131 | runK 4/4 exact vs 冻结参考；runL `reference_exact=false`、`repeat_exact=false`，首差 token [3,4,3,3] | **PASS（默认 runK） / FAIL（runL 实验）** | 归档为实验分支；runL 禁止开启 |
+| `q4/mono-l15` | `3f1c2449b09927216221df277012a79468c50735` | main；父提交 `96a2ff4f685164b2d0eec3c80f86f727181e9095` | +7 commits（handoff、L15 gfx936 HC/GDN/MoE/Shared 源码、构建脚本、清单） | gfx936 BF16 Monokernel 第二核（HC MLP→MoE/Shared 融合）；L15 优化 exact routed `du_mma` | L15 111.577 tok/s / TPOT 8.962 ms；base1220 100.909；exact_l5 105.630 | 328 dumps DONE diff_files 0；6/6 token gate 0 logprob diff；reference_exact/repeat_exact true；跨请求隔离 PASS | **PASS**（`performance_pass=false` 仅绝对 e2e 阈值） | 下一版本候选；先补齐生产接线/测试/报告入库 |
+| `q4/mono-l15` 对照实验 | q4mono `exp-mono-prod-117tok` | 源 q4mono commit `0365a5ed...`（父 `07ec1f1...`） | 错误 token 路径实验库 | 追求 117 tok/s | 117.476 tok/s / TPOT 8.512 ms | `reference_exact=false` 首差 45/10/3/45；`repeat_exact=true` | **FAIL** | 仅作实验成绩，禁止交付/合并 |
+
+说明：`q4/tp2-single100-host-opt` 与 main tip 完全相同，`git diff main...branch` 为空；因此其 `BRANCH_README.md` 与 main 共享同一套基线数据。`q4/tp2-runtime-numa-runK` 未以 Git merge 进入 main，其 NUMA runtime 能力后来在 main 的 R37 (`47b77ee`) 中独立入库并验证等价。
+
+## 2. 冻结标签与版本索引
+
+### 2.1 q4main 标签
+
+截至 2026-12-25，`KK-SUPERstar/q4main` 的 `list_tags` 为空：**q4main 当前没有 Git tags**。所有冻结标签实际保存在本地/zzeshell `q4mono` 仓库；`q4main` 分支通过提交 SHA、文件 SHA256 与 `monokernel/evidence/` 清单建立对应关系。
+
+### 2.2 q4mono 冻结标签（真实来源）
+
+| 标签 | 指向 commit | 类型 | 验证结果（有证据时） | 状态 |
+|---|---|---|---|---|
+| `exp-mono-exact-l0` | `41c2ad3dbfaa9424a094180bcd36fb303e5f0fb9` | 轻量 tag | 仅有提交说明（du_mma exact FlagGems 语义、router splitK CG/topk/shared）；未找到独立性能/正确性报告 | UNKNOWN（历史冻结，保留） |
+| `exp-mono-exact-l2` | `22ce0b6f8e44905adb0207429fa29ce4050a0c8c` | 轻量 tag | 提交说明：HC up splitK-CG + BF16 gate rounding；MoE S2 down du_mma；未找到独立报告 | UNKNOWN（历史冻结，保留） |
+| `exp-mono-exact-l5` | annotated tag `dae73741139618dc420a818b7fb0d50f9ab8d6fd` → commit `276f04df90fd455e77a40191a0b2e2ee53a85fae` | 注释 tag | 328 dumps EXACT；6/6 token gate；跨请求隔离 PASS；reference/repeat exact true；105.630 tok/s / 9.467 ms；冻结库 SHA256 `17119e10f1781ead882a70ac9dd23f98021aca20ed276099f43ab5a33591fc32` | **PASS（冻结正确性回退基线）** |
+| `exp-mono-l15` | `4824363656cd3b1253b0e85791dc629edabcbae4` | 轻量 tag | 111.577 tok/s / 8.962 ms；328 dumps EXACT；6/6 token gate；跨请求隔离 PASS；库 SHA256 `5883654cc5a2347da9aa67591052837f054fe86550e912132ec9ff739cf9d216` | **PASS（当前最佳正确性通过版本）** |
+| `exp-mono-prod-117tok` | `0365a5ed34027bb8d22bb4c33caa7bd9afc3e30f`（父 `07ec1f1deca890095ae09bea6cdcdd1b05a0d462`） | 轻量 tag | 117.476 tok/s / 8.512 ms；`reference_exact=false`（首差 45/10/3/45）；`repeat_exact=true` | **FAIL（实验成绩，禁止交付）** |
+
+审计更正：旧 handoff 文本把 `exp-mono-prod-117tok` 写成 `07ec1f1`；实际 tag `refs/tags/exp-mono-prod-117tok` 指向冻结提交 `0365a5ed...`，`07ec1f1` 是其父实验代码提交。`exp-mono-exact-l5` 是唯一 annotated tag；其余为轻量 tag。
+
+### 2.3 其他冻结参考
+
+| 参考 | 值/位置 | 状态 |
+|---|---|---|
+| main 历史 Greedy 基线 `final1.json` | 111.472 tok/s / TPOT 8.971 ms，`evidence/20261220/results/final1.json` | PASS（正确性通过，唯一合法历史最高中位数） |
+| release-20261220 包 | `q4-release-20261220.tar.xz` SHA256 `196d3c8af980f4effe17f3d5769117729294e8bc0c456e9d87ed96ffca5ef80d` | 稳定发布件 |
+| exact_l5 冻结证据包 | `Q4_monokernel_exact_l5_evidence_1225.tar.gz` SHA256 `67f7e1c87803b0cab21b7b278f0ebaae32680c8d9df341fb15c5f22ca48580c9` | PASS 证据 |
+| l15 冻结证据包 | `Q4_monokernel_exact_l15_evidence_1225.tar.gz` SHA256 `22e8492bce1da9acef07e155439eaca12219e1f550cb502cabbf3fdd75c2f387` | PASS 证据 |
+| 本地完整归档 | `q4mono_handoff_full_20261225.tar.gz` SHA256 `454c62f28d4cba464d05a51d149db2c00b0f543170a988a5ad8f05465fb6cafb` | 备份 |
+
+## 3. 失败实验与证伪依据（保留，避免重复）
+
+| 实验/候选 | 结果 | 证据 |
+|---|---|---|
+| MonoKernel 117.476 tok/s 快速路由 | `reference_exact=false` 首差 45/10/3/45；117.476 tok/s / TPOT 8.512 | `exp-mono-prod-117tok`、exact_l5 报告 §4.1；禁止作为交付/基线 |
+| runL GDN 单请求 metadata 快路径（`q4_attn_fast.py`, `Q4_ATTN_FAST=1`） | `reference_exact=false`、`repeat_exact=false`，首差 token [3,4,3,3]；46.371 tok/s / TPOT 21.565 ms；接受长度 2.25→约 1.36–1.52 | `q4/tp2-runtime-numa-runK:docs/host-opt/2026-12-18-runtime-numa-runK-attnfast-runL.md`；默认关闭，根因未完全定位 |
+| QSA 短上下文直通 | `reference_exact=false` | main README / `evidence/20261220` |
+| HC HIP 候选 | `reference_exact=false` 且 47 tps | main README / `evidence/20261220` |
+| 追加点算子 copy 黑名单 | 107.112 tok/s，无收益 | main README / `evidence/20261220` |
+| `NCCL_PROTO=LL/ALGO=Ring` | 110.699 tok/s，无收益 | main README / `evidence/20261220` |
+| 自写 Triton argmax | 166 µs vs `torch.max` 65 µs | main README / `evidence/20261220` |
+| MTP K=1 / K=3 | 75.495 / 103.197 tok/s，均劣于 K=2 111.472 | main README / `evidence/20261220` |
+| MoE tile 其他配置 | 均 ≤ 默认 849.6 µs，diffmax=0 | main README / `evidence/20261220` |
+| runJ `Q4_THREADS_PER_WORKER=16` | 66.231 tok/s，无净收益，线程仍 96–99 | `q4/tp2-runtime-numa-runK` 文档 §2 |
+| 历史 `next_v9`/四开关复现 | `reference_exact=false` 首差 [91,6,5,91]，实测 114.240 tok/s（未复现 135.442）；`Q4_FUSED_B=0` 首差变 [160,10,5,160]、120.444 tok/s；`Q4_MOE_B=0` 首差 [57,78,3,57]、105.166 tok/s | `Q4_history_perf_audit_1225.md` §2 |
+| 生产污染树 106.877 tok/s | `reference_exact=false` 首差 [44,22,3,44] | `Q4_history_perf_audit_1225.md` §1–2 |
+| 历史 `moeb_tp2_v1` 154.368 tok/s | `reference_exact=false` 首差 token 40 | `Q4_history_perf_audit_1225.md` §1 |
+| l15 已否决局部候选（l16/l18/l19/l21/l25/l27/l32/l33，及 S2 Phase A 融合、top-k 分散、shared 映射等） | 单层收益 ≤2 µs 或负收益；不进入交付 | `Q4_monokernel_exact_l15_1225.md` §2、`Q4_fullchain_profiling_l15_1225.md` §4 |
+
+## 4. 审计发现与文档约束
+
+1. **分支 README 已统一**：四个分支均新增根目录 `BRANCH_README.md`，均覆盖来源、优化目标、修改内容、环境、性能、正确性、构建运行、已知问题、最终状态、回滚方式十项。
+2. **tag 现状**：q4main 无 tag；冻结 tag 在 q4mono，已在 §2 建索引；未创建/删除/移动任何 tag。
+3. **q4/mono-l15 源码一致性审计**：`mono_layer_split.hip`、`hc_seg.inc`、`moe_seg2_chain.inc` 的 GitHub blob SHA256 与 L15 本地/清单完全一致；`mono_runtime.cuh`（GitHub `2d66a4ef...` vs 本地 `26758e79...`）与 `gdn_seg1_m_chain.inc`（GitHub `a0d49214...` vs 本地 `af018d5d...`）仅差文件末尾 1 个换行（1 byte），`diff` 无任何代码行差异。未修改源码，记录为已知清单偏差，见该分支 `BRANCH_README.md` §8。
+4. **q4/mono-l15 尚未入库项**：当前分支只含 handoff/docs + src + build script + 清单；生产接线 `q4_mono_hybrid.py`/`vllm_weight_alias.py`、测试程序以及完整报告仍在本地 q4mono/证据包，需后续按原任务补齐。
+5. **性能口径不得混用**：所有数据均来自真实测试证据；失败实验保留在 §3，不能因吞吐高而升级为基线；`tps_median` 与 `performance_pass` 分离说明。
+
+## 5. 推荐使用顺序
+
+1. 生产稳定：`main`（111.472 tok/s，双门禁通过）。
+2. 下一候选：`q4/mono-l15`（111.577 tok/s，双门禁 + 跨请求隔离通过；先补生产接线/测试/报告）。
+3. 回退正确性：`q4mono` tag `exp-mono-exact-l5`（105.630 tok/s，冻结库 SHA256 `17119e10...`）。
+4. 历史参考：`q4/tp2-runtime-numa-runK`（runK NUMA 默认能力；runL 禁开）、`q4/tp2-single100-host-opt`（已合并）。
+5. 禁止：117.476 tok/s 实验路径作为交付；`Q4_ATTN_FAST=1` 在修复并通过完整门禁前启用。
