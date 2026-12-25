@@ -37,6 +37,13 @@ if os.environ.get("Q4_HOST_FAST") == "1" or os.environ.get("Q4_EMB_FULL") == "1"
     except Exception:
         pass
 
+if os.environ.get("Q4_META_FAST", "1") != "0":
+    try:
+        import q4_meta_fast as _q4mf
+        _q4mf.install()
+    except Exception:
+        pass
+
 if os.environ.get("Q4_HEAD_FAST") == "1":
     try:
         import q4_head_fast as _q4hd
