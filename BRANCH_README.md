@@ -82,3 +82,31 @@
 - 回退到 base1220：停止 8118 实验服务，恢复 8117 稳定服务（断连前已确认 health=200；`restore_base_workspace.sh`/`restore_base.sh` 在证据包/工作区）。
 - 代码回退：`q4/mono-l15` 回到父提交 `96a2ff4f685164b2d0eec3c80f86f727181e9095`；L15 源码锚点 `4824363656cd3b1253b0e85791dc629edabcbae4`，库 SHA256 `5883654cc5a2347da9aa67591052837f054fe86550e912132ec9ff739cf9d216`。
 - 证据归档：`q4mono_handoff_full_20261225.tar.gz` SHA256 `454c62f28d4cba464d05a51d149db2c00b0f543170a988a5ad8f05465fb6cafb`。
+
+## 11. Source Provenance（源码来源与参考实现）
+
+完整审计索引：[docs/UPSTREAM_PROVENANCE.md](https://github.com/KK-SUPERstar/q4main/blob/main/docs/UPSTREAM_PROVENANCE.md)。逐项记录上游公开仓库 URL、版本、commit SHA（未记录者为 `UNKNOWN`）、参考文件/函数、引用类型、相对上游差异、许可证/再分发要求与同步流程；并区分**实际引入代码**与**仅研究过的技术**。
+
+| 模块/目录 | 上游来源 | 版本/commit | 引用类型 | 许可证 |
+|---|---|---|---|---|
+| `production_overlay/vllm/**`（16 个带 vLLM 版权头文件） | vLLM — https://github.com/vllm-project/vllm | `0.32.0+flagos`；上游完整 SHA `UNKNOWN`；部署快照 `qwen4_vllm` 记录 `05dcde6f9180e8d6108e459cb472431d4448988e`（非上游 SHA） | 移植改造（本地覆盖 + `ops/gfx936/patches/`） | Apache-2.0 |
+| `production_overlay/vllm_fl/**`（2 个文件） | vllm-plugin-FL — https://github.com/flagos-ai/vllm-plugin-FL | `0.5.0.dev0+g4856534.d20261125.dtk26.4`；短哈希 `4856534`，完整 SHA `UNKNOWN` | 移植改造 | Apache-2.0（其中 `_C_ops_registry.py` 保留 BAAI 版权头） |
+| `production_overlay/.../qsa_topk_amd.py` | FlagGems — https://github.com/flagos-ai/FlagGems | `5.4.0`；commit `UNKNOWN` | 移植改造（文件头自述；与上游逐行 diff 待核实，置信度 B） | Apache-2.0 |
+| `gdn_sigmoid_norm.py`、`tools/cluster_shim/q4_head_fast.py`、`q4_moe_tune.py`、`q4_host_fast.py` | FlagGems / Triton | FlagGems `5.4.0`；Triton `3.6.0+das185...gb796b1`；FlagTree `0.7.1a1+hcu3.6`；完整 SHA `UNKNOWN` | 运行时依赖 / 语义参考 / 独立实现 | Apache-2.0 / MIT |
+| `ops/gfx936/lib/*.hip`、`production_overlay/.../amd/ops/*` 本地文件 | HIP/ROCm/DTK；GDN 语义参考 vLLM third_party FLA/Mamba | HIP runtime `6.3.26113`；DTK `26.04-rc4`；commit `UNKNOWN` | 独立实现；语义参考 | HIP MIT；DTK 许可 `UNKNOWN`（厂商 SDK，未随仓分发） |
+| `third_party/boltops/**`（1095 文件） | BoltOPs — https://github.com/HYGON-AI/BoltOPs | pinned `8b2a68f5cc28900fdaae729904d3406429989b8f` | 直接引用（只读 vendored；适配器 `runtime/q4runtime/boltops_dispatch.py` 默认关闭） | MIT（随仓附 `LICENSE`） |
+| `vendor/src/msgpack/**`、`libs/msgpack/**` | msgpack-c — https://github.com/msgpack/msgpack-c | `cpp-3.3.0` | 直接引用（conda-forge 解包） | Boost-1.0 |
+| `vendor/src/glog-0.6.0.tar.gz`、`libs/glog1/**` | glog — https://github.com/google/glog | `v0.6.0`（源 tar sha256 `8a83bf98...bad6`） | 直接引用（上游 CMake 构建） | BSD-3-Clause |
+| `libs/gcc13/**` | GCC 13.3.0 / conda-forge libstdcxx | `13.3.0`；recipe `8853ee7c0d15a9a73b35503c384f5894cf38c379` | 直接引用（固定运行时） | GPL-3.0 + GCC Runtime Library Exception 3.1 |
+| 仅研究、**未引入**：FlyDSL、GPUWorks、AITER、CUTLASS/CuteDSL、Halo/Modular MAX、外部 Monokernel 概念 | 见索引第 3 节 | 未安装或 `UNKNOWN` | 仅研究/概念参考，无源码或二进制进入本分支 | FlyDSL Apache-2.0；GPUWorks 仓库页 Apache-2.0；AITER MIT；其余 `UNKNOWN`/未审计 |
+
+`q4/mono-l15` 特有范围（Monokernel）：
+
+| 模块/目录 | 上游来源 | 版本/commit | 引用类型 | 许可证 |
+|---|---|---|---|---|
+| `monokernel/src/mono_runtime.cuh`、`hc_seg.inc`、`gdn_seg1_m_chain.inc`、`moe_seg2_chain.inc`、`mono_layer_split.hip`；`monokernel/build/build_l15.sh` | **未发现可确认的公开上游仓库/commit** | 内部 L15 `4824363656cd3b1253b0e85791dc629edabcbae4`；exact_l5 `276f04df90fd455e77a40191a0b2e2ee53a85fae`（q4mono） | 独立实现 + 语义参考（FlagGems/Triton 生产数值口径）；概念层面参考 persistent/monokernel 编排 | 仓库根无 `LICENSE`；内部代码许可 `UNKNOWN`；不能声称“官方源码移植” |
+
+- 关键函数：`l15_init`/`l15_acquire`/`l15_release`/`l15_barrier_*`/`l15_epoch`（runtime）、`hc_exec`/`hc_t3_*`、`gdn_exec`/`gdn_core_gemv_chain`、`moe_exec`/`moe_core_expert`、`mono_layer_split`。
+- 外部来源：文件内没有上游 URL、第三方版权头、SPDX 或外部命名空间；公开资料中的 AMD vLLM `--monokernel`（FlyDSL）等只作术语/概念背景，与本分支 HIP C++ 源码无拷贝证据。故第 2.8 节将其标为**独立实现、外部来源 UNKNOWN**。
+- 除 `monokernel/**` 外，本分支继承 `main` 的 vLLM、vllm-plugin-FL、FlagGems、Triton/FlagTree、HIP/DTK、BoltOPs、msgpack、glog、GCC 来源关系；`q4main` 的 `third_party/boltops` 等同样存在。`q4/mono-l15` 未引入 FlyDSL、GPUWorks、AITER、CUTLASS/CuteDSL、Halo/Modular 源码。
+- 对外分发前必须解决项目级许可证与 Monokernel 来源标注；回滚/冻结对应关系见本 README 第 10 节与 `docs/BRANCH_INDEX.md`。
