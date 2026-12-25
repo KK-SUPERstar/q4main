@@ -1,0 +1,111 @@
+{
+  "schema": "q4_p0_host_results_summary_v1",
+  "note": "Compact summaries extracted from raw bench JSON; raw files not committed, raw sha256 recorded. All runs share the same frozen 256-token reference except n=128 where reference_exact is null (not verified by that run).",
+  "results": {
+    "baseline_clean_off_256": {
+      "reference_exact": true,
+      "first_difference_1based": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "min_e2e_tps": 87.255,
+      "performance_pass": false,
+      "tag": "baseline_clean_off_256",
+      "n": 256,
+      "tps_median": 110.971,
+      "tpot_mean_median": 9.011,
+      "pertok_p50_worst": 6.409,
+      "pertok_p95_worst": 19.154,
+      "repeat_exact": true
+    },
+    "p0_meta_v2_256": {
+      "reference_exact": true,
+      "first_difference_1based": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "min_e2e_tps": 87.384,
+      "performance_pass": false,
+      "tag": "p0_meta_v2_256",
+      "n": 256,
+      "tps_median": 110.561,
+      "tpot_mean_median": 9.045,
+      "pertok_p50_worst": 6.422,
+      "pertok_p95_worst": 19.086,
+      "repeat_exact": true
+    },
+    "p0_input_256": {
+      "reference_exact": true,
+      "first_difference_1based": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "min_e2e_tps": 83.398,
+      "performance_pass": false,
+      "tag": "p0_input_256",
+      "n": 256,
+      "tps_median": 111.9,
+      "tpot_mean_median": 8.937,
+      "pertok_p50_worst": 6.401,
+      "pertok_p95_worst": 18.985,
+      "repeat_exact": true
+    },
+    "p0_meta_v2_on_128": {
+      "reference_exact": null,
+      "first_difference_1based": null,
+      "min_e2e_tps": 69.693,
+      "performance_pass": false,
+      "tag": "p0_meta_v2_on_128",
+      "n": 128,
+      "tps_median": 112.662,
+      "tpot_mean_median": 8.876,
+      "pertok_p50_worst": 9.387,
+      "pertok_p95_worst": 19.127,
+      "repeat_exact": true
+    },
+    "p0_meta_v2_off_128": {
+      "reference_exact": null,
+      "first_difference_1based": null,
+      "min_e2e_tps": 65.957,
+      "performance_pass": false,
+      "tag": "p0_meta_v2_off_128",
+      "n": 128,
+      "tps_median": 108.79,
+      "tpot_mean_median": 9.192,
+      "pertok_p50_worst": 9.583,
+      "pertok_p95_worst": 21.165,
+      "repeat_exact": true
+    },
+    "p0_full_host_128": {
+      "reference_exact": null,
+      "first_difference_1based": null,
+      "min_e2e_tps": 69.377,
+      "performance_pass": false,
+      "tag": "p0_full_host_128",
+      "n": 128,
+      "tps_median": 112.648,
+      "tpot_mean_median": 8.877,
+      "pertok_p50_worst": 9.339,
+      "pertok_p95_worst": 19.088,
+      "repeat_exact": true
+    }
+  },
+  "raw_sha256": {
+    "baseline_clean_off_256": "f4cd9380d5190e84aa0e102d8ec49d1b7cf831094702d2022d8027c98c169d4c",
+    "p0_meta_v2_256": "587f8fc85f4264119867ee505c682d5b602442b72c625f6c4a343dd9cc57965c",
+    "p0_input_256": "c091e104fdeadf8cb79ab01553da13f901b9ff255601f680e028ff800af2a96f",
+    "p0_meta_v2_on_128": "129941c296cdf1c33b50858a8b7b883af20fbc6e226a1356198f20fdb7350b00",
+    "p0_meta_v2_off_128": "56ef7145069de98c011d3171023064e5bcf58bfe6fdc0a6e2fb65ac2cc48ebfe",
+    "p0_full_host_128": "b6e28ccb12b82fd3347070960cfdfee93296446c3b202e125419d1748b946da5"
+  },
+  "source_sha256": {
+    "tools/cluster_shim/q4_meta_fast.py": "d4a985cd6af613468c83761bb685bf3e2d3cd13bb7ce7f84af5f743446cefcfa",
+    "tools/cluster_shim/q4_input_fast.py": "7b6739407782362beb2e3b330c5dcdcf47bcdb81c79d65946ee470f47c09725e"
+  }
+}
