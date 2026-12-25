@@ -1,0 +1,5 @@
+{"reference_exact": false, "first_difference_1based": [91, 6, 5, 91], "min_e2e_tps": 60.73, "performance_pass": false, "tag": "off_hc_down", "n": 256, "tps_median": 114.759, "tpot_mean_median": 8.714, "pertok_p50_worst": 6.335, "pertok_p95_worst": 18.959, "repeat_exact": true}
+0 {'tps': 119.577, 'tpot_mean_ms': 8.363, 'pertok_p50_ms': 6.287, 'pertok_p95_ms': 18.746, 'pertok_max_ms': 43.249, 'tokens_per_event_mean': 2.383}
+1 {'tps': 102.235, 'tpot_mean_ms': 9.781, 'pertok_p50_ms': 6.335, 'pertok_p95_ms': 18.959, 'pertok_max_ms': 91.273, 'tokens_per_event_mean': 2.107}
+2 {'tps': 114.759, 'tpot_mean_ms': 8.714, 'pertok_p50_ms': 6.274, 'pertok_p95_ms': 18.76, 'pertok_max_ms': 24.647, 'tokens_per_event_mean': 2.198}
+3 {'tps': 126.454, 'tpot_mean_ms': 7.908, 'pertok_p50_ms': 6.272, 'pertok_p95_ms': 18.729, 'pertok_max_ms': 19.004, 'tokens_per_event_mean': 2.429}

@@ -1,0 +1,14 @@
+# Published file SHA256 (q4/tp2-single100-gdn-strided @ 2deb0a6)
+# Generated from a clean GitHub clone after LF-normalized API publish.
+409824a66a43a17640a4fbd53a44678c59a35bb97de2bbd2d4e0334c76e8a7ed  tools/q4acc/q4_gdn_strided.py
+b871a372dc22b171f2e7569f744f7fd0e6c4cb34d36ae1dba9f2ab9d72e2e7a0  tools/q4acc/q4acc_gdn_strided.patch
+3160cf6c4a98f0bb07d07616154517a330fa93299971327f2d05007f3199dd29  tools/q4acc/README.md
+35e4d414dc5c93b8fa658fb4d0d319d72b78f6b59f0290a2706aff6b9fefbec3  tests/q4acc/test_gdn_strided_equiv.py
+59331cc5e96dcf37dfcb84fc74b436d35a730e54870bb01d44f448bbaee586cd  evidence/20261225_p1_gdn_strided/P1_GDN_STRIDED_REPORT.md
+69fabca05cd8782998d947dcc47e141b62e0425fa4e8ba3deae209f1719d58c8  evidence/20261225_p1_gdn_strided/ab_summary.json
+
+# Release-host source snapshots before q4acc injection
+351e15e94bee09e303f787c540db596c5a91de17602ee5471330d8702703e8d4  adapt_single100.py.bak_strided_20261225_224813
+4419e20649ca146c8b3848c885fa0142c8385245ec65b5b726145770103c0447  stage_single100.py.bak_strided_20261225_224813
+
+# Original benchmark JSON hashes are recorded in ab_summary.json groups[].sha256.
