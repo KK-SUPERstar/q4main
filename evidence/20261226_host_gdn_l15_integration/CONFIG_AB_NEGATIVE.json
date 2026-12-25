@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "config": "Host P0 + GDN Strided + Mono L15 MoE hybrid",
+    "tps_median": [127.323, 127.325],
+    "tpot_mean_median_ms": [7.854, 7.854],
+    "reference_exact": true,
+    "repeat_exact": true
+  },
+  "experiments": [
+    {
+      "name": "Q4_TARGET_GREEDY=1",
+      "runs": [
+        {"file": "integration_greedy_on_256_r1.json", "tps_median": 126.289, "tpot_mean_median_ms": 7.918, "reference_exact": true, "repeat_exact": true},
+        {"file": "integration_greedy_on_256_r2.json", "tps_median": 126.315, "tpot_mean_median_ms": 7.917, "reference_exact": true, "repeat_exact": true}
+      ],
+      "decision": "not_enabled",
+      "reason": "Exact but about 0.8% slower than the already-local-argmax production path; no stable gain."
+    },
+    {
+      "name": "NCCL_IB_DISABLE=1",
+      "runs": [
+        {"file": "integration_nccl_noib_256_r1.json", "tps_median": 126.402, "tpot_mean_median_ms": 7.911, "reference_exact": true, "repeat_exact": true},
+        {"file": "integration_nccl_noib_256_r2.json", "tps_median": 127.271, "tpot_mean_median_ms": 7.857, "reference_exact": true, "repeat_exact": true}
+      ],
+      "decision": "not_retained",
+      "reason": "No stable improvement versus default RCCL; first run lower and second within noise. Tail outliers of 44-63 ms were observed in this experiment."
+    }
+  ],
+  "restored_state": {
+    "env_file": "integration_l15.env",
+    "health": "ok",
+    "smoke_file": "smoke32_restore_baseline.json",
+    "smoke_sha256": "216b4ba8b2eac168a8fdacc929d16cba07b380a13b930b50b28df0e1eb4a1153",
+    "note": "Smoke only confirms service restoration; the n=256 A/B/A performance claim remains the pre-experiment 127.32 TPS result."
+  }
+}
