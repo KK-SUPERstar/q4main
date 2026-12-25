@@ -3,18 +3,20 @@
 审计日期：2026-12-25（Asia/Shanghai）。审计对象：`KK-SUPERstar/q4main` 全部分支与冻结标签。审计过程中未修改算法源码、未重写 Git 历史、未删除分支。
 
 > 文档审计提交：main `095f7e8`（BRANCH_README）+ `706b481`（本索引初版）；q4/tp2-single100-host-opt `493894f`；q4/tp2-runtime-numa-runK `685173c`；q4/mono-l15 `27cff10`。下表的 tip commit 是审计时的**代码/性能基线 commit**（不含本次文档提交）。
+>
+> P0 阶段同步（2026-12-25 晚）：`q4/tp2-single100-host-opt` 新增 `3f1290cc`（q4_meta_fast v2）、`b75b31d1`（q4_input_fast）、`177f2cc7`（P0 报告/证据）、`b5793547`（README）；分支代码 tip `b75b31d12dffaabf8fef7b604280b5db466664c0`，文档 tip `b5793547d0037f582bf682a2482361cfb4d32222`。本索引相应补 P0 记录；main 源码未改。
 
 ## 1. 分支总览
 
 | 分支 | 代码基线 commit（审计前 tip） | 父分支 / merge-base | 独有提交/差异 | 优化方向 | 关键性能 | 正确性 | 最终状态 | 推荐 |
 |---|---|---|---|---|---|---|---|---|
 | `main` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | 根分支 | 含 `47b77ee` R37 host-opt 入库及 `be4c869` 合并 | 宿侧 NUMA、host/head/GDN 快路径、copy 黑名单 | 111.472 tok/s / TPOT 8.971 ms | reference_exact/repeat_exact PASS；跨请求隔离未单列 | **PASS** | 生产稳定基线 |
-| `q4/tp2-single100-host-opt` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | main；与 main 相同 | 无差异（已通过 `be4c869` 合并进 main） | 同 main 的 2026-12-20 host-opt 线 | 同 main：111.472 tok/s / 8.971 ms | 同 main | **PASS** | 已合并，保留作来源记录；新开发使用 main |
+| `q4/tp2-single100-host-opt` | `b75b31d12dffaabf8fef7b604280b5db466664c0`（P0 代码 tip；文档 `b5793547`） | main；审计基线 `96a2ff4f...`；P0 父提交 `c2b6d2e2...` | 早期 host-opt 已通过 `be4c869` 合并进 main；P0 新增 4 commits（`3f1290cc`、`b75b31d1`、`177f2cc7`、`b5793547`） | 2026-12-20 host-opt 线 + P0 metadata/input lookahead（单请求 MTP K=2 FULL Graph host 快路径） | P0 n=256：111.900 tok/s / TPOT 8.937 ms；host `exec_host_us` 11.581 ms（历史参考 13.256 ms） | P0 n=256：reference_exact=true、repeat_exact=true；跨请求隔离未单列（UNKNOWN） | **PASS（P0 正确性）/ 性能阶段目标未达** | P0 阶段基线；P1 从其继续，按阶段同步 main |
 | `q4/tp2-runtime-numa-runK` | `7549d023f89eead2d44311b0e74cdbacecd004f1` | main；merge-base `2cd2c1071f02b08d55f921f5541ec0800832fa6e` | +5 commits（NUMA runtime 内化、runL 快路径、文档、provenance、许可证） | 把 NUMA 绑核/membind 内化到 WorkerProc runtime；runL 试图压缩 GDN metadata host 开销 | runK 66.236/65.503/67.05 tok/s；TPOT 15.098/15.267/14.914 ms；runI 67.131 | runK 4/4 exact vs 冻结参考；runL `reference_exact=false`、`repeat_exact=false`，首差 token [3,4,3,3] | **PASS（默认 runK） / FAIL（runL 实验）** | 归档为实验分支；runL 禁止开启 |
 | `q4/mono-l15` | `3f1c2449b09927216221df277012a79468c50735` | main；父提交 `96a2ff4f685164b2d0eec3c80f86f727181e9095` | +7 commits（handoff、L15 gfx936 HC/GDN/MoE/Shared 源码、构建脚本、清单） | gfx936 BF16 Monokernel 第二核（HC MLP→MoE/Shared 融合）；L15 优化 exact routed `du_mma` | L15 111.577 tok/s / TPOT 8.962 ms；base1220 100.909；exact_l5 105.630 | 328 dumps DONE diff_files 0；6/6 token gate 0 logprob diff；reference_exact/repeat_exact true；跨请求隔离 PASS | **PASS**（`performance_pass=false` 仅绝对 e2e 阈值） | 下一版本候选；先补齐生产接线/测试/报告入库 |
 | `q4/mono-l15` 对照实验 | q4mono `exp-mono-prod-117tok` | 源 q4mono commit `0365a5ed...`（父 `07ec1f1...`） | 错误 token 路径实验库 | 追求 117 tok/s | 117.476 tok/s / TPOT 8.512 ms | `reference_exact=false` 首差 45/10/3/45；`repeat_exact=true` | **FAIL** | 仅作实验成绩，禁止交付/合并 |
 
-说明：`q4/tp2-single100-host-opt` 与 main 在审计时 tip 完全相同，`git diff main...branch` 为空；因此其 `BRANCH_README.md` 与 main 共享同一套基线数据。`q4/tp2-runtime-numa-runK` 未以 Git merge 进入 main，其 NUMA runtime 能力后来在 main 的 R37 (`47b77ee`) 中独立入库并验证等价。
+说明：`q4/tp2-single100-host-opt` 在 2026-12-25 早间审计时与 main tip 相同；当晚 P0 阶段新增 `q4_meta_fast.py` / `q4_input_fast.py` 及报告/README（见该分支 `BRANCH_README.md` §12 与 `evidence/20261225_p0_host/`），尚未合并 main，因此与 main 不再相同。`q4/tp2-runtime-numa-runK` 未以 Git merge 进入 main，其 NUMA runtime 能力后来在 main 的 R37 (`47b77ee`) 中独立入库并验证等价。
 
 ## 2. 冻结标签与版本索引
 
@@ -43,6 +45,8 @@
 | exact_l5 冻结证据包 | `Q4_monokernel_exact_l5_evidence_1225.tar.gz` SHA256 `67f7e1c87803b0cab21b7b278f0ebaae32680c8d9df341fb15c5f22ca48580c9` | PASS 证据 |
 | l15 冻结证据包 | `Q4_monokernel_exact_l15_evidence_1225.tar.gz` SHA256 `22e8492bce1da9acef07e155439eaca12219e1f550cb502cabbf3fdd75c2f387` | PASS 证据 |
 | 本地完整归档 | `q4mono_handoff_full_20261225.tar.gz` SHA256 `454c62f28d4cba464d05a51d149db2c00b0f543170a988a5ad8f05465fb6cafb` | 备份 |
+| P0 host 阶段参考（非冻结 tag） | `q4/tp2-single100-host-opt` 代码 `b75b31d12dffaabf8fef7b604280b5db466664c0`，文档 `b5793547d0037f582bf682a2482361cfb4d32222`；`evidence/20261225_p0_host/` | PASS（正确性，n=256 exact/repeat）；111.900 tok/s / 8.937 ms；`exec_host_us` 11.581 ms；host 目标未达，GPU-bound |
+| P0 原始生产 JSON（外部 SHA256 记录） | `baseline_clean_off_256` `f4cd9380...`、`p0_meta_v2_256` `587f8fc8...`、`p0_input_256` `c091e104...`、`p0_full_host_128` `b6e28ccb...`；完整哈希见 `results_summary.json` | 证据索引（原始文件在集群 results/） |
 
 ## 3. 失败实验与证伪依据（保留，避免重复）
 
@@ -70,11 +74,13 @@
 3. **q4/mono-l15 源码一致性审计**：`mono_layer_split.hip`、`hc_seg.inc`、`moe_seg2_chain.inc` 的 GitHub blob SHA256 与 L15 本地/清单完全一致；`mono_runtime.cuh`（GitHub `2d66a4ef...` vs 本地 `26758e79...`）与 `gdn_seg1_m_chain.inc`（GitHub `a0d49214...` vs 本地 `af018d5d...`）仅差文件末尾 1 个换行（1 byte），`diff` 无任何代码行差异。未修改源码，记录为已知清单偏差，见该分支 `BRANCH_README.md` §8。
 4. **q4/mono-l15 尚未入库项**：当前分支只含 handoff/docs + src + build script + 清单；生产接线 `q4_mono_hybrid.py`/`vllm_weight_alias.py`、测试程序以及完整报告仍在本地 q4mono/证据包，需后续按原任务补齐。
 5. **性能口径不得混用**：所有数据均来自真实测试证据；失败实验保留在 §3，不能因吞吐高而升级为基线；`tps_median` 与 `performance_pass` 分离说明。
+6. **P0 阶段结果**：分支已载入真实源码/报告/README/证据摘要（commit `b75b31d1`、`177f2cc7`、`b5793547`）；同进程 `q4_meta_fast` A/B 使 `attn_metadata` 3.800→0.766 ms、`exec_host_us` 12.710→11.986 ms；加 `q4_input_fast` 后 `prepare_inputs` 1.583→0.365 ms、`exec_host_us` 11.581 ms；但 `step_gpu≈19.06 ms` 仍 GPU-bound，`n=256` TPS 111.900（基线 110.971），未达 10.625 ms host 目标与 200 tok/s。
 
 ## 5. 推荐使用顺序
 
 1. 生产稳定：`main`（111.472 tok/s，双门禁通过）。
-2. 下一候选：`q4/mono-l15`（111.577 tok/s，双门禁 + 跨请求隔离通过；先补生产接线/测试/报告）。
-3. 回退正确性：`q4mono` tag `exp-mono-exact-l5`（105.630 tok/s，冻结库 SHA256 `17119e10...`）。
-4. 历史参考：`q4/tp2-runtime-numa-runK`（runK NUMA 默认能力；runL 禁开）、`q4/tp2-single100-host-opt`（已合并）。
-5. 禁止：117.476 tok/s 实验路径作为交付；`Q4_ATTN_FAST=1` 在修复并通过完整门禁前启用。
+2. 当前阶段基线：`q4/tp2-single100-host-opt` P0（正确性双门禁 PASS，111.900 tok/s / 8.937 ms，host `exec_host_us` 11.581 ms；GPU-bound 未达 200 tok/s，按 P1→P2→P3 继续）。
+3. 下一候选：`q4/mono-l15`（111.577 tok/s，双门禁 + 跨请求隔离通过；先补生产接线/测试/报告）。
+4. 回退正确性：`q4mono` tag `exp-mono-exact-l5`（105.630 tok/s，冻结库 SHA256 `17119e10...`）。
+5. 历史参考：`q4/tp2-runtime-numa-runK`（runK NUMA 默认能力；runL 禁开）。
+6. 禁止：117.476 tok/s 实验路径作为交付；`Q4_ATTN_FAST=1` 在修复并通过完整门禁前启用。
