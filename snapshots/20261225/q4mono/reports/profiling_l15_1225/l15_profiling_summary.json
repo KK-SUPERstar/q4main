@@ -1,0 +1,716 @@
+{
+  "source": "l15 BF16 TP2 production FULL_CUDAGRAPH decode, fresh capture 2026-12-25",
+  "clean_bench_reference_l15_r2": {
+    "tps_median": 111.577,
+    "tpot_mean_ms": 8.962,
+    "tokens_per_event_mean": 2.125,
+    "min_e2e_tps": 55.395
+  },
+  "ledger_tp0": {
+    "steady_records": 27,
+    "seq_range": [
+      220,
+      246
+    ],
+    "median": {
+      "step_gpu_ms": 19.043512,
+      "exec_gpu_ms": 15.984633,
+      "target_gpu_ms": 15.825114,
+      "sample_gpu_ms": 3.055519,
+      "head_gpu_ms": 0.48544,
+      "verify_gpu_ms": 0.5368,
+      "propose_gpu_ms": 2.447519,
+      "draft0_gpu_ms": 1.251039,
+      "draft_next_gpu_ms": 1.15472,
+      "commit_gpu_ms": 0.02208,
+      "handoff_gpu_ms": 0.0072,
+      "between_steps_gpu_ms": 0.00752,
+      "exec_host_us": 11106.172,
+      "sample_host_us": 6083.264,
+      "target_host_ms": 4.329886,
+      "prepare_inputs_host_ms": 1.720126,
+      "prepare_attn_host_ms": 0.493112,
+      "preprocess_state_host_ms": 0.238591,
+      "slot_mappings_host_ms": 0.10195,
+      "attn_metadata_host_ms": 3.207362,
+      "attn_build_host_ms": 4.826678,
+      "input_embeds_host_ms": 0.522772,
+      "model_inputs_host_ms": 0.213351,
+      "head_host_ms": 0.497782,
+      "verify_host_ms": 2.592909,
+      "propose_host_ms": 1.876997,
+      "draft0_host_ms": 0.416441,
+      "draft_next_host_ms": 0.384531,
+      "commit_host_ms": 0.367761,
+      "sample_unaccounted_host_ms": 744.003
+    },
+    "p10_p90_step_gpu_ms": [
+      18.986073,
+      19.130713
+    ],
+    "wall_ms_median": 17.438697,
+    "wall_ms_p90": 17.859747,
+    "builder_host_ms_median": {
+      "g0b.GDNAttentionMetadataBuilder_host_ms": 0.383002,
+      "g0s.GDNAttentionMetadataBuilder_host_ms": 0.377562,
+      "g1B.GDNAttentionMetadataBuilder_host_ms": 0.17233,
+      "g2B.GDNAttentionMetadataBuilder_host_ms": 0.164031,
+      "g3b.PleShortConvAttentionMetadataBuilder_host_ms": 0.365242,
+      "g3s.PleShortConvAttentionMetadataBuilder_host_ms": 0.359972,
+      "g4b.QSAMetadataBuilder_host_ms": 0.467472,
+      "g4s.QSAMetadataBuilder_host_ms": 0.463272,
+      "g5b.QSAMetadataBuilder_host_ms": 0.476182,
+      "g5b.Qwen4ExpQSAMetadataBuilder_host_ms": 0.02127,
+      "g5s.QSAMetadataBuilder_host_ms": 0.472141,
+      "g5s.Qwen4ExpQSAMetadataBuilder_host_ms": 0.01809
+    }
+  },
+  "ledger_tp1": {
+    "steady_records": 27,
+    "seq_range": [
+      220,
+      246
+    ],
+    "median": {
+      "step_gpu_ms": 19.046078,
+      "exec_gpu_ms": 15.984799,
+      "target_gpu_ms": 15.837439,
+      "sample_gpu_ms": 3.05776,
+      "head_gpu_ms": 0.48896,
+      "verify_gpu_ms": 0.53712,
+      "propose_gpu_ms": 2.45728,
+      "draft0_gpu_ms": 1.26224,
+      "draft_next_gpu_ms": 1.1568,
+      "commit_gpu_ms": 0.02096,
+      "handoff_gpu_ms": 0.00576,
+      "between_steps_gpu_ms": 0.00688,
+      "exec_host_us": 9789.357,
+      "sample_host_us": 5530.721,
+      "target_host_ms": 4.522537,
+      "prepare_inputs_host_ms": 1.321175,
+      "prepare_attn_host_ms": 0.424771,
+      "preprocess_state_host_ms": 0.237121,
+      "slot_mappings_host_ms": 0.0803,
+      "attn_metadata_host_ms": 2.35379,
+      "attn_build_host_ms": 3.278572,
+      "input_embeds_host_ms": 0.412491,
+      "model_inputs_host_ms": 0.167641,
+      "head_host_ms": 0.447612,
+      "verify_host_ms": 2.300819,
+      "propose_host_ms": 1.723966,
+      "draft0_host_ms": 0.441122,
+      "draft_next_host_ms": 0.402872,
+      "commit_host_ms": 0.372112,
+      "sample_unaccounted_host_ms": 694.901
+    },
+    "p10_p90_step_gpu_ms": [
+      18.98752,
+      19.132957
+    ],
+    "wall_ms_median": 15.516729,
+    "wall_ms_p90": 16.154582,
+    "builder_host_ms_median": {
+      "g0b.GDNAttentionMetadataBuilder_host_ms": 0.198981,
+      "g0s.GDNAttentionMetadataBuilder_host_ms": 0.193311,
+      "g1B.GDNAttentionMetadataBuilder_host_ms": 0.107591,
+      "g2B.GDNAttentionMetadataBuilder_host_ms": 0.09483,
+      "g3b.PleShortConvAttentionMetadataBuilder_host_ms": 0.1914,
+      "g3s.PleShortConvAttentionMetadataBuilder_host_ms": 0.18659,
+      "g4b.QSAMetadataBuilder_host_ms": 0.380522,
+      "g4s.QSAMetadataBuilder_host_ms": 0.376382,
+      "g5b.QSAMetadataBuilder_host_ms": 0.363242,
+      "g5b.Qwen4ExpQSAMetadataBuilder_host_ms": 0.01976,
+      "g5s.QSAMetadataBuilder_host_ms": 0.359122,
+      "g5s.Qwen4ExpQSAMetadataBuilder_host_ms": 0.01639
+    }
+  },
+  "trace_tp0": {
+    "total_events": 1137,
+    "segments": {
+      "prep": {
+        "first_index": 0,
+        "last_index": 37,
+        "events": 38,
+        "kernel_events": 42,
+        "memcpy_events": 16,
+        "busy_ms": 0.2048,
+        "span_ms": 13.9427,
+        "gaps_ms": 13.7379,
+        "by_category_ms": {
+          "DtoD_memcpy": 0.031,
+          "HtoD_memcpy": 0.0904,
+          "Other_MiscPyTorch": 0.0752,
+          "QSA_core": 0.0082
+        },
+        "by_category_calls": {
+          "Other_MiscPyTorch": 20,
+          "HtoD_memcpy": 5,
+          "DtoD_memcpy": 11,
+          "QSA_core": 2
+        }
+      },
+      "target_40_layers": {
+        "first_index": 38,
+        "last_index": 966,
+        "events": 929,
+        "kernel_events": 1084,
+        "memcpy_events": 74,
+        "busy_ms": 16.3271,
+        "span_ms": 16.328,
+        "gaps_ms": 0.0008,
+        "by_category_ms": {
+          "Dense_GEMV": 3.7984,
+          "DtoD_memcpy": 0.4001,
+          "GDN_core": 1.0148,
+          "HC": 0.6573,
+          "MoE_fused": 6.3001,
+          "Other_MiscPyTorch": 1.2828,
+          "QSA_core": 0.9564,
+          "RCCL": 1.9172
+        },
+        "by_category_calls": {
+          "Other_MiscPyTorch": 229,
+          "Dense_GEMV": 203,
+          "HC": 122,
+          "GDN_core": 120,
+          "DtoD_memcpy": 74,
+          "RCCL": 81,
+          "MoE_fused": 40,
+          "QSA_core": 60
+        }
+      },
+      "head_verify": {
+        "first_index": 967,
+        "last_index": 986,
+        "events": 20,
+        "kernel_events": 26,
+        "memcpy_events": 6,
+        "busy_ms": 0.5611,
+        "span_ms": 0.6229,
+        "gaps_ms": 0.0727,
+        "by_category_ms": {
+          "DtoD_memcpy": 0.02,
+          "DtoH_memcpy": 0.0064,
+          "Other_MiscPyTorch": 0.0814,
+          "RCCL": 0.0453,
+          "Target_LM_Head": 0.408
+        },
+        "by_category_calls": {
+          "Other_MiscPyTorch": 12,
+          "Target_LM_Head": 1,
+          "RCCL": 1,
+          "DtoH_memcpy": 2,
+          "DtoD_memcpy": 4
+        }
+      },
+      "draft0": {
+        "first_index": 987,
+        "last_index": 1064,
+        "events": 78,
+        "kernel_events": 116,
+        "memcpy_events": 6,
+        "busy_ms": 1.3254,
+        "span_ms": 1.5933,
+        "gaps_ms": 0.2679,
+        "by_category_ms": {
+          "Dense_GEMV": 0.5523,
+          "Draft_argmax": 0.1722,
+          "DtoD_memcpy": 0.0288,
+          "HC": 0.027,
+          "MoE_fused": 0.1122,
+          "Other_MiscPyTorch": 0.2497,
+          "QSA_core": 0.0962,
+          "RCCL": 0.087
+        },
+        "by_category_calls": {
+          "Other_MiscPyTorch": 44,
+          "DtoD_memcpy": 6,
+          "Dense_GEMV": 10,
+          "RCCL": 4,
+          "HC": 5,
+          "QSA_core": 6,
+          "MoE_fused": 1,
+          "Draft_argmax": 2
+        }
+      },
+      "draft1": {
+        "first_index": 1065,
+        "last_index": 1136,
+        "events": 72,
+        "kernel_events": 112,
+        "memcpy_events": 1,
+        "busy_ms": 1.2327,
+        "span_ms": 1.264,
+        "gaps_ms": 0.0313,
+        "by_category_ms": {
+          "Dense_GEMV": 0.4961,
+          "Draft_argmax": 0.1715,
+          "DtoD_memcpy": 0.0056,
+          "HC": 0.027,
+          "MoE_fused": 0.112,
+          "Other_MiscPyTorch": 0.2336,
+          "QSA_core": 0.1048,
+          "RCCL": 0.0821
+        },
+        "by_category_calls": {
+          "Other_MiscPyTorch": 41,
+          "QSA_core": 8,
+          "Dense_GEMV": 10,
+          "RCCL": 4,
+          "HC": 5,
+          "DtoD_memcpy": 1,
+          "MoE_fused": 1,
+          "Draft_argmax": 2
+        }
+      }
+    },
+    "target_top_ops": [
+      {
+        "name": "hc_moe_kernel(SplitLayerParams, PeerComm, int)",
+        "calls": 40,
+        "total_ms": 6.3001,
+        "mean_us": 157.5,
+        "max_us": 164.16
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_mk<4, true>(unsigned short const*, unsigned short const*, float*, unsigned short*, int, int, int, int)",
+        "calls": 122,
+        "total_ms": 2.8858,
+        "mean_us": 23.65,
+        "max_us": 49.12
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<1024ul>)",
+        "calls": 81,
+        "total_ms": 1.9172,
+        "mean_us": 23.67,
+        "max_us": 25.44
+      },
+      {
+        "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+        "calls": 190,
+        "total_ms": 1.0616,
+        "mean_us": 5.59,
+        "max_us": 7.52
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_fused_cg<4>(unsigned short const*, unsigned short const*, float*, unsigned short*, unsigned int*, int, int, int, int, int)",
+        "calls": 81,
+        "total_ms": 0.9126,
+        "mean_us": 11.27,
+        "max_us": 15.2
+      },
+      {
+        "name": "fused_sigmoid_gating_delta_rule_update_kernel",
+        "calls": 30,
+        "total_ms": 0.5112,
+        "mean_us": 17.04,
+        "max_us": 17.6
+      },
+      {
+        "name": "_qsa_sparse_paged_gqa_splitk_kernel",
+        "calls": 10,
+        "total_ms": 0.4401,
+        "mean_us": 44.02,
+        "max_us": 44.48
+      },
+      {
+        "name": "Memcpy DtoD (Device -> Device)",
+        "calls": 74,
+        "total_ms": 0.4001,
+        "mean_us": 5.41,
+        "max_us": 5.6
+      },
+      {
+        "name": "_hc_silu_kernel",
+        "calls": 41,
+        "total_ms": 0.2235,
+        "mean_us": 5.45,
+        "max_us": 5.6
+      },
+      {
+        "name": "_hc_gate_mix_kernel",
+        "calls": 41,
+        "total_ms": 0.2161,
+        "mean_us": 5.27,
+        "max_us": 5.44
+      },
+      {
+        "name": "_hc_combine_norm_kernel",
+        "calls": 39,
+        "total_ms": 0.2123,
+        "mean_us": 5.44,
+        "max_us": 5.76
+      },
+      {
+        "name": "select_blocks_adaptive",
+        "calls": 10,
+        "total_ms": 0.207,
+        "mean_us": 20.7,
+        "max_us": 21.28
+      },
+      {
+        "name": "_causal_conv1d_update_kernel",
+        "calls": 30,
+        "total_ms": 0.179,
+        "mean_us": 5.97,
+        "max_us": 6.56
+      },
+      {
+        "name": "gated_norm_kernel",
+        "calls": 30,
+        "total_ms": 0.1628,
+        "mean_us": 5.43,
+        "max_us": 5.6
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 1, 128, 1>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+        "calls": 30,
+        "total_ms": 0.1617,
+        "mean_us": 5.39,
+        "max_us": 5.44
+      },
+      {
+        "name": "_qsa_prepare_kernel",
+        "calls": 10,
+        "total_ms": 0.108,
+        "mean_us": 10.8,
+        "max_us": 11.04
+      },
+      {
+        "name": "_qsa_merge_splitk_kernel",
+        "calls": 10,
+        "total_ms": 0.0811,
+        "mean_us": 8.11,
+        "max_us": 8.64
+      },
+      {
+        "name": "_qsa_mqa_paged_kernel",
+        "calls": 10,
+        "total_ms": 0.0656,
+        "mean_us": 6.56,
+        "max_us": 6.88
+      },
+      {
+        "name": "_expand_qsa_indices_kernel",
+        "calls": 10,
+        "total_ms": 0.0545,
+        "mean_us": 5.46,
+        "max_us": 5.6
+      },
+      {
+        "name": "fill_scalar_func_kernel_rank_1",
+        "calls": 10,
+        "total_ms": 0.0544,
+        "mean_us": 5.44,
+        "max_us": 5.6
+      },
+      {
+        "name": "sigmoid_forward_kernel_rank_1",
+        "calls": 10,
+        "total_ms": 0.0541,
+        "mean_us": 5.41,
+        "max_us": 5.6
+      },
+      {
+        "name": "mul_kernel",
+        "calls": 10,
+        "total_ms": 0.0541,
+        "mean_us": 5.41,
+        "max_us": 5.6
+      },
+      {
+        "name": "triton_poi_fused___and_____or___add_bitwise_not_ge_lt_mul_sub_0",
+        "calls": 1,
+        "total_ms": 0.0112,
+        "mean_us": 11.2,
+        "max_us": 11.2
+      },
+      {
+        "name": "_grouped_gemma_rmsnorm_kernel",
+        "calls": 2,
+        "total_ms": 0.0107,
+        "mean_us": 5.36,
+        "max_us": 5.44
+      },
+      {
+        "name": "_ple_gate_kernel",
+        "calls": 1,
+        "total_ms": 0.0088,
+        "mean_us": 8.8,
+        "max_us": 8.8
+      }
+    ],
+    "whole_step_by_category": {
+      "MoE_fused": {
+        "calls": 42,
+        "total_ms": 6.5243,
+        "mean_us": 155.34,
+        "max_us": 164.16
+      },
+      "Dense_GEMV": {
+        "calls": 223,
+        "total_ms": 4.8468,
+        "mean_us": 21.73,
+        "max_us": 404.64
+      },
+      "RCCL": {
+        "calls": 90,
+        "total_ms": 2.1316,
+        "mean_us": 23.68,
+        "max_us": 45.28
+      },
+      "Other_MiscPyTorch": {
+        "calls": 346,
+        "total_ms": 1.9227,
+        "mean_us": 5.56,
+        "max_us": 12.16
+      },
+      "QSA_core": {
+        "calls": 76,
+        "total_ms": 1.1655,
+        "mean_us": 15.34,
+        "max_us": 44.8
+      },
+      "GDN_core": {
+        "calls": 120,
+        "total_ms": 1.0148,
+        "mean_us": 8.46,
+        "max_us": 17.6
+      },
+      "HC": {
+        "calls": 132,
+        "total_ms": 0.7114,
+        "mean_us": 5.39,
+        "max_us": 5.76
+      },
+      "DtoD_memcpy": {
+        "calls": 96,
+        "total_ms": 0.4855,
+        "mean_us": 5.06,
+        "max_us": 5.6
+      },
+      "Target_LM_Head": {
+        "calls": 1,
+        "total_ms": 0.408,
+        "mean_us": 408.0,
+        "max_us": 408.0
+      },
+      "Draft_argmax": {
+        "calls": 4,
+        "total_ms": 0.3437,
+        "mean_us": 85.92,
+        "max_us": 166.72
+      },
+      "HtoD_memcpy": {
+        "calls": 5,
+        "total_ms": 0.0904,
+        "mean_us": 18.09,
+        "max_us": 41.0
+      },
+      "DtoH_memcpy": {
+        "calls": 2,
+        "total_ms": 0.0064,
+        "mean_us": 3.2,
+        "max_us": 3.36
+      }
+    },
+    "target_duration_hist": [
+      {
+        "lo_us": 0,
+        "hi_us": 6,
+        "calls": 492,
+        "total_ms": 2.6785
+      },
+      {
+        "lo_us": 6,
+        "hi_us": 12,
+        "calls": 103,
+        "total_ms": 0.7981
+      },
+      {
+        "lo_us": 12,
+        "hi_us": 30,
+        "calls": 253,
+        "total_ms": 4.9255
+      },
+      {
+        "lo_us": 30,
+        "hi_us": 100,
+        "calls": 41,
+        "total_ms": 1.6248
+      },
+      {
+        "lo_us": 100,
+        "hi_us": null,
+        "calls": 40,
+        "total_ms": 6.3001
+      }
+    ],
+    "target_per_layer": {
+      "layers": 40,
+      "events_per_layer": 23.23,
+      "busy_ms_per_layer": 0.4082,
+      "moe_ms_per_layer": 0.1575,
+      "outside_moe_ms_per_layer": 0.2507
+    }
+  },
+  "trace_tp1_sanity": {
+    "total_events": 1137
+  },
+  "roofline_estimate": {
+    "status": "SUPERSEDED by phase_profiling_20261225; do not cite old 0.48TB/s or 3.85ms"
+  },
+  "budget_200tps": {
+    "current_tps_median": 111.577,
+    "current_step_gpu_ms": 19.043512,
+    "current_host_wall_ms_tp0": 17.439,
+    "required_step_ms_at_E2.125": 10.625,
+    "required_step_ms_at_E2.429": 12.145,
+    "required_step_ms_at_E3.0": 15.0,
+    "gpu_cut_needed_ms_at_E2.125": 8.419,
+    "host_cut_needed_ms_at_E2.125": 6.814
+  },
+  "interpretation_correction": {
+    "note": "hc_moe_kernel 157.5us includes HC MLP + barrier + MoE/Shared, not pure MoE. Earlier 0.48TB/s MoE bandwidth / 3.85ms opportunity was based on attributing whole kernel to MoE and is superseded by this correction. Await single-layer clock64 phase split.",
+    "estimated_phase_split_us": {
+      "hc_mlp": 40.3,
+      "barrier": 6.4,
+      "moe_subsegment": 110.9,
+      "basis": "old clock64 ratio from libq4gdnlayerprof_sh build (hc_mlp 48108 / barrier 7.6k / moe 132408 cycles) scaled to 157.5us; not a fresh PMC measurement"
+    },
+    "moe_bandwidth_tb_per_s": {
+      "actual_traffic_88_1MB": 0.79,
+      "unique_weights_79_7MB": 0.72
+    },
+    "revised_opportunity_ms_per_40layers": {
+      "base": "~4.44",
+      "floor_at_head_bw_actual_traffic": "2.83",
+      "floor_with_m_read_elimination": "2.55",
+      "recoverable": "1.6-1.9"
+    }
+  },
+  "roofline_correction_note": "See interpretation_correction; hc_moe_kernel includes HC MLP + barrier + MoE. Original roofline numbers attributing 157.5us to pure MoE are invalid.",
+  "phase_profiling_20261225": {
+    "source": "read-only clock64 probe build opt_phase_build/libq4layersplit_phase.so; single layer real weights M=3, clean l15 162.3us, cta0 tid0 timeline; ~1327 cycles/us calibration",
+    "hc_mlp_us": 36.5,
+    "hc_barrier_us": 4.7,
+    "peer_disabled_overhead_us": 2.9,
+    "moe_body_us": 118.2,
+    "moe_phases_us": {
+      "router": 4.1,
+      "bar1": 2.6,
+      "topk_bar2": 14.8,
+      "s1_routed": 41.2,
+      "s1_shared": 7.0,
+      "s1_bar": 13.1,
+      "s1b": 2.2,
+      "s2_phaseA": 3.5,
+      "s2_phaseA_bar": 2.7,
+      "s2_phaseB": 26.7
+    },
+    "moe_phases_pct": {
+      "router": 3.5,
+      "bar1": 2.2,
+      "topk_bar2": 12.5,
+      "s1_routed": 34.9,
+      "s1_shared": 5.9,
+      "s1_bar": 11.1,
+      "s1b": 1.9,
+      "s2_phaseA": 3.0,
+      "s2_phaseA_bar": 2.3,
+      "s2_phaseB": 22.6
+    },
+    "streaming_bw_tb_s_est": {
+      "s1_routed": 1.22,
+      "s1_shared": 0.9,
+      "s2_phaseB": 0.94,
+      "lm_head": 1.246
+    },
+    "revised_recoverable_ms_per_40layers": "practical ~0.7-1.5; optimistic upper ~1.8-2.0 (was wrongly 3.85)",
+    "candidate_ab": {
+      "s2fuse_us": 160.8,
+      "s2fuse_out_bitwise_exact": true,
+      "combo_topk_s1map_us": 165.4,
+      "combo_out_bitwise_exact": true,
+      "note": "isolate topk vs s1map next; combo slower"
+    },
+    "phase2_cycles_baseline": {
+      "tk": 17272,
+      "tkbar": 1808,
+      "router": 5244,
+      "bar1": 3600,
+      "topkbar": 19096,
+      "s1r": 54196,
+      "s1s": 9176,
+      "s1bar": 20604,
+      "s1b": 2480,
+      "pA": 4680,
+      "pAbar": 3692,
+      "pB": 35484,
+      "total": 158252
+    },
+    "phase2_cycles_s1map": {
+      "s1s": 128,
+      "s1r": 55444,
+      "s1bar": 26768,
+      "total": 157000,
+      "out_bitwise_exact": true
+    },
+    "single_layer_ab": [
+      {
+        "name": "l15_baseline",
+        "us": [
+          161.4,
+          162.6
+        ],
+        "exact": true
+      },
+      {
+        "name": "s2fuse",
+        "us": [
+          160.8,
+          161.2
+        ],
+        "exact": true,
+        "note": "removes PhaseA+barrier but adds shared down serial in PhaseB; net ~-1.5us"
+      },
+      {
+        "name": "topk_spread_cta",
+        "us": [
+          161.7
+        ],
+        "exact": true,
+        "note": "no gain; single-row topk latency dominates"
+      },
+      {
+        "name": "s1_shared_idle_wave_map",
+        "us": [
+          165.3
+        ],
+        "exact": true,
+        "note": "s1s 9176->128 cycles but s1bar 20604->26768; net slower"
+      },
+      {
+        "name": "topk8_template_unroll",
+        "us": [
+          163.0
+        ],
+        "exact": true
+      },
+      {
+        "name": "topk_rank_count_shared",
+        "us": [
+          237.7
+        ],
+        "exact": true,
+        "note": "much slower"
+      },
+      {
+        "name": "topk_probe",
+        "detail": "softmax+load ~3.0k cycles; selection 8-round shuffle chain ~11k cycles; width32x8 experts also ~11k cycles"
+      }
+    ],
+    "conclusion": "Core S1/S2 streaming is already ~0.9-1.22 TB/s/rank, near lm_head 1.246 TB/s. Remaining MoE inefficiency is serial top-k (14.8us/layer), S1 barrier tail (13.1us), PhaseA+barrier (6.2us), not weight-load bandwidth."
+  }
+}
