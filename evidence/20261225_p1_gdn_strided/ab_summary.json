@@ -1,0 +1,194 @@
+{
+  "experiment": "p1_gdn_strided_mtp_verify",
+  "date": "2026-12-25",
+  "hardware": "2x Hygon gfx936 DCU, TP2",
+  "software": {
+    "python": "3.10.22",
+    "torch": "2.10.0+hyp",
+    "vllm": "0.32.0+flagos",
+    "dtype": "bfloat16",
+    "gdn_state": "float32"
+  },
+  "serving": {
+    "max_model_len": 8192,
+    "max_num_seqs": 1,
+    "cudagraph": "FULL_DECODE_ONLY [1,2,3]",
+    "mtp_K": 2,
+    "async_scheduling": true,
+    "local_argmax": true,
+    "p0_switches": "Q4_META_FAST=1 Q4_INPUT_FAST=1"
+  },
+  "reference": "bench/bench_dist_07.json (SHA256 not copied in this summary; production bench.sh frozen reference)",
+  "aggregate": {
+    "on_tps_median": {
+      "n_runs": 4,
+      "mean": 114.59275,
+      "values": [114.502, 114.461, 114.72, 114.688]
+    },
+    "off_tps_median": {
+      "n_runs": 2,
+      "mean": 111.3035,
+      "values": [111.332, 111.275]
+    },
+    "on_tpot_mean_median": {
+      "n_runs": 4,
+      "mean": 8.7265,
+      "values": [8.733, 8.737, 8.717, 8.719]
+    },
+    "off_tpot_mean_median": {
+      "n_runs": 2,
+      "mean": 8.9845,
+      "values": [8.982, 8.987]
+    },
+    "tps_gain_pct": 2.9552080572488704,
+    "tpot_reduction_pct": 2.8716122210473705
+  },
+  "notes": [
+    "Invalid first strided implementation stored every candidate state to i_t=0; outputs matched during the loop but reference/repeat failed. Its 142.452 TPS is discarded and must not be quoted as a gain.",
+    "The fixed kernel passed synthetic packed-stride vs contiguous FLA output/state equality for H/HV 16/16, 8/16, 16/32 before service restart.",
+    "performance_pass=false reflects bench.sh absolute e2e/window thresholds; reference_exact and repeat_exact are true for all valid on/off runs.",
+    "Kernel-copy/launch reduction and GPU step_ms were not separately profiled in this stage; expected copy elimination is not claimed as measured.",
+    "Cross-request isolation remains UNKNOWN; n=256 reference/repeat is single-concurrency only."
+  ],
+  "branch": "q4/tp2-single100-gdn-strided",
+  "parent_branch": "q4/tp2-single100-host-opt",
+  "parent_sha": "b5793547d0037f582bf682a2482361cfb4d32222",
+  "switch": "Q4_GDN_STRIDED=1 for on; Q4_GDN_STRIDED=0 for off; Q4_META_FAST=1 Q4_INPUT_FAST=1 retained",
+  "benchmark_command": "Q4_PORT=8117 ./bench.sh --verify <tag> 256",
+  "run_dirs": {
+    "on_first": "single100.pUTsUh3m",
+    "off": "single100.qi58qMuy",
+    "on_reverse": "single100.76AZbNAg",
+    "invalid_is_kda_startup": "single100.LZSuKy7V",
+    "invalid_state_index_n256": "single100.4K9yqHnx"
+  },
+  "groups": {
+    "invalid_state_bug": [
+      {
+        "file": "p1_gdn_strided_256.json",
+        "sha256": "8ed1ead93e50af163f6fd551e76216c73144dcb76e1849902fdece64783ef338",
+        "summary": {
+          "reference_exact": false,
+          "first_difference_1based": [34, 6, 4, 16],
+          "min_e2e_tps": 73.81,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_256",
+          "n": 256,
+          "tps_median": 142.452,
+          "tpot_mean_median": 7.02,
+          "pertok_p50_worst": 9.197,
+          "pertok_p95_worst": 18.617,
+          "repeat_exact": false
+        }
+      }
+    ],
+    "on_first": [
+      {
+        "file": "on_fixed/p1_gdn_strided_fixed_256.json",
+        "sha256": "0f1595016f6f62b1b785c08d4f6dc15213c19e100aa51b338c760f332376d0c5",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 68.945,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_fixed_256",
+          "n": 256,
+          "tps_median": 114.502,
+          "tpot_mean_median": 8.733,
+          "pertok_p50_worst": 6.214,
+          "pertok_p95_worst": 18.568,
+          "repeat_exact": true
+        }
+      },
+      {
+        "file": "on_fixed/p1_gdn_strided_fixed_256_r2.json",
+        "sha256": "5b56904d01de3b049d6e01299a88b775fff3a0704748efcb198761c5a4dfbe1e",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 89.545,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_fixed_256_r2",
+          "n": 256,
+          "tps_median": 114.461,
+          "tpot_mean_median": 8.737,
+          "pertok_p50_worst": 6.23,
+          "pertok_p95_worst": 18.568,
+          "repeat_exact": true
+        }
+      }
+    ],
+    "off": [
+      {
+        "file": "off/p1_gdn_strided_off_256.json",
+        "sha256": "13ddfde408788651862bf10bb8ef78ae7828afe6d7729ea7a98431b67d151468",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 66.927,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_off_256",
+          "n": 256,
+          "tps_median": 111.332,
+          "tpot_mean_median": 8.982,
+          "pertok_p50_worst": 6.377,
+          "pertok_p95_worst": 19.061,
+          "repeat_exact": true
+        }
+      },
+      {
+        "file": "off/p1_gdn_strided_off_256_r2.json",
+        "sha256": "023afc793e8c8766328c583f4c85d240ef1ee70be0cefbe242d2d0db8ad67d9b",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 87.152,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_off_256_r2",
+          "n": 256,
+          "tps_median": 111.275,
+          "tpot_mean_median": 8.987,
+          "pertok_p50_worst": 6.389,
+          "pertok_p95_worst": 19.098,
+          "repeat_exact": true
+        }
+      }
+    ],
+    "on_reverse": [
+      {
+        "file": "on_ab2/p1_gdn_strided_on_ab2_256.json",
+        "sha256": "f0d8a5eb1c2b20b6abbec1bbc8d8fad6b0195e9a018dd2ff2057be73bb287e25",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 69.103,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_on_ab2_256",
+          "n": 256,
+          "tps_median": 114.72,
+          "tpot_mean_median": 8.717,
+          "pertok_p50_worst": 6.197,
+          "pertok_p95_worst": 18.526,
+          "repeat_exact": true
+        }
+      },
+      {
+        "file": "on_ab2/p1_gdn_strided_on_ab2_256_r2.json",
+        "sha256": "7d4d6eeca5044e298205f9b941536ed4d44a55f28c302229fb126e10d25c76cb",
+        "summary": {
+          "reference_exact": true,
+          "first_difference_1based": [null, null, null, null],
+          "min_e2e_tps": 89.782,
+          "performance_pass": false,
+          "tag": "p1_gdn_strided_on_ab2_256_r2",
+          "n": 256,
+          "tps_median": 114.688,
+          "tpot_mean_median": 8.719,
+          "pertok_p50_worst": 6.287,
+          "pertok_p95_worst": 18.528,
+          "repeat_exact": true
+        }
+      }
+    ]
+  }
+}
