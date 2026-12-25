@@ -81,3 +81,27 @@ except Exception:
 - 确保 runL 关闭：`Q4_ATTN_FAST=0` / 不设置。
 - 代码回滚：回到 merge-base `2cd2c1071f02b08d55f921f5541ec0800832fa6e` 或 main `96a2ff4f685164b2d0eec3c80f86f727181e9095`；分支 tip `7549d02` 保留实验记录。
 - 冻结参考：`bench_dist_07.json`；无独立动态库产物校验值；未创建/修改 tag。
+
+## 11. Source Provenance（源码来源与参考实现）
+
+完整审计索引：[docs/UPSTREAM_PROVENANCE.md](https://github.com/KK-SUPERstar/q4main/blob/main/docs/UPSTREAM_PROVENANCE.md)。逐项记录上游公开仓库 URL、版本、commit SHA（未记录者为 `UNKNOWN`）、参考文件/函数、引用类型、相对上游差异、许可证/再分发要求与同步流程；并区分**实际引入代码**与**仅研究过的技术**。
+
+| 模块/目录 | 上游来源 | 版本/commit | 引用类型 | 许可证 |
+|---|---|---|---|---|
+| `production_overlay/vllm/**`（16 个带 vLLM 版权头文件） | vLLM — https://github.com/vllm-project/vllm | `0.32.0+flagos`；上游完整 SHA `UNKNOWN`；部署快照 `qwen4_vllm` 记录 `05dcde6f9180e8d6108e459cb472431d4448988e`（非上游 SHA） | 移植改造（本地覆盖 + `ops/gfx936/patches/`） | Apache-2.0 |
+| `production_overlay/vllm_fl/**`（2 个文件） | vllm-plugin-FL — https://github.com/flagos-ai/vllm-plugin-FL | `0.5.0.dev0+g4856534.d20261125.dtk26.4`；短哈希 `4856534`，完整 SHA `UNKNOWN` | 移植改造 | Apache-2.0（其中 `_C_ops_registry.py` 保留 BAAI 版权头） |
+| `production_overlay/.../qsa_topk_amd.py` | FlagGems — https://github.com/flagos-ai/FlagGems | `5.4.0`；commit `UNKNOWN` | 移植改造（文件头自述；与上游逐行 diff 待核实，置信度 B） | Apache-2.0 |
+| `gdn_sigmoid_norm.py`、`tools/cluster_shim/q4_head_fast.py`、`q4_moe_tune.py`、`q4_host_fast.py` | FlagGems / Triton | FlagGems `5.4.0`；Triton `3.6.0+das185...gb796b1`；FlagTree `0.7.1a1+hcu3.6`；完整 SHA `UNKNOWN` | 运行时依赖 / 语义参考 / 独立实现 | Apache-2.0 / MIT |
+| `ops/gfx936/lib/*.hip`、`production_overlay/.../amd/ops/*` 本地文件 | HIP/ROCm/DTK；GDN 语义参考 vLLM third_party FLA/Mamba | HIP runtime `6.3.26113`；DTK `26.04-rc4`；commit `UNKNOWN` | 独立实现；语义参考 | HIP MIT；DTK 许可 `UNKNOWN`（厂商 SDK，未随仓分发） |
+| `third_party/boltops/**`（1095 文件） | BoltOPs — https://github.com/HYGON-AI/BoltOPs | pinned `8b2a68f5cc28900fdaae729904d3406429989b8f` | 直接引用（只读 vendored；适配器 `runtime/q4runtime/boltops_dispatch.py` 默认关闭） | MIT（随仓附 `LICENSE`） |
+| `vendor/src/msgpack/**`、`libs/msgpack/**` | msgpack-c — https://github.com/msgpack/msgpack-c | `cpp-3.3.0` | 直接引用（conda-forge 解包） | Boost-1.0 |
+| `vendor/src/glog-0.6.0.tar.gz`、`libs/glog1/**` | glog — https://github.com/google/glog | `v0.6.0`（源 tar sha256 `8a83bf98...bad6`） | 直接引用（上游 CMake 构建） | BSD-3-Clause |
+| `libs/gcc13/**` | GCC 13.3.0 / conda-forge libstdcxx | `13.3.0`；recipe `8853ee7c0d15a9a73b35503c384f5894cf38c379` | 直接引用（固定运行时） | GPL-3.0 + GCC Runtime Library Exception 3.1 |
+| 仅研究、**未引入**：FlyDSL、GPUWorks、AITER、CUTLASS/CuteDSL、Halo/Modular MAX、外部 Monokernel 概念 | 见索引第 3 节 | 未安装或 `UNKNOWN` | 仅研究/概念参考，无源码或二进制进入本分支 | FlyDSL Apache-2.0；GPUWorks 仓库页 Apache-2.0；AITER MIT；其余 `UNKNOWN`/未审计 |
+
+本分支特有范围：
+
+- 新增的 `tools/cluster_shim/q4_runtime_numa.py` 与 `tools/cluster_shim/provenance/inject_worker_numa.py`、`patch_overlay_log.py` 是**本地独立运行时/取证工具**，不是外部上游源码；`provenance/` 目录名不代表上游 Provenance 代码。
+- 本分支补入的 `libs/gcc13/COPYING3`、`libs/gcc13/COPYING.RUNTIME` 与 `libs/gcc13/README.md` 是 GCC 13.3.0 libstdc++ 的 GPL-3.0 + GCC Runtime Library Exception 3.1 合规材料，来源为 GNU GCC / conda-forge，对应源码与 recipe 链接见 `libs/gcc13/README.md`。
+- 除上述内容外，vLLM、vllm-plugin-FL、FlagGems、Triton/FlagTree、HIP/DTK、BoltOPs、msgpack、glog、GCC 的来源关系与 `main` 相同。
+- 未引入 FlyDSL、GPUWorks、AITER、CUTLASS/CuteDSL、Halo/Modular MAX 或外部 Monokernel 代码；相关项目仅为研究/概念参考（索引第 3 节）。
