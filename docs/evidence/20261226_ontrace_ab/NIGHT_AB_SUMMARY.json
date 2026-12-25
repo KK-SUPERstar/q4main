@@ -1,0 +1,39 @@
+{
+  "generated_cst": "2026-12-26 02:57:00+08:00",
+  "status": "best_restored_not_200",
+  "best_formal_restore": {
+    "tag": "restore_on_256",
+    "n": 256,
+    "tps_median": 127.683,
+    "tpot_mean_median": 7.832,
+    "reference_exact": true,
+    "repeat_exact": true,
+    "min_e2e_tps": 101.75
+  },
+  "instrumented_ab": {
+    "on": {"tag": "trace_on_ledger_256", "n": 256, "tps_median": 126.75, "tpot_mean_median": 7.89, "reference_exact": true, "repeat_exact": true, "min_e2e_tps": 101.179},
+    "off": {"tag": "trace_off_ledger_256", "n": 256, "tps_median": 114.503, "tpot_mean_median": 8.733, "reference_exact": true, "repeat_exact": true, "min_e2e_tps": 87.368}
+  },
+  "steady_gpu_ms_tp0": {
+    "step_gpu_ms": {"on": 16.732315063476562, "off": 18.52495574951172, "off_minus_on": 1.7926406860351562},
+    "target_gpu_ms": {"on": 13.779436111450195, "off": 15.550716876983643, "off_minus_on": 1.7712807655334473},
+    "sample_gpu_ms": {"on": 2.8816789388656616, "off": 2.904559016227722, "off_minus_on": 0.022880077362060547},
+    "exec_gpu_ms": {"on": 13.844316482543945, "off": 15.615676879882812, "off_minus_on": 1.7713603973388672},
+    "propose_gpu_ms": {"on": 2.2773590087890625, "off": 2.3022395372390747, "off_minus_on": 0.024880528450012207},
+    "draft0_gpu_ms": {"on": 1.1612794995307922, "off": 1.1767200231552124, "off_minus_on": 0.015440523624420166},
+    "draft_next_gpu_ms": {"on": 1.0769599676132202, "off": 1.0876795053482056, "off_minus_on": 0.010719537734985352},
+    "verify_gpu_ms": {"on": 0.5387180149555206, "off": 0.5375190079212189, "off_minus_on": -0.0011990070343017578},
+    "head_gpu_ms": {"on": 0.4891194999217987, "off": 0.48736000061035156, "off_minus_on": -0.0017594993114471436}
+  },
+  "host_ms_tp0": {"median": 7.1165445, "p90": 8.132763},
+  "sample_host_ms_tp0": {"median": 6.1892885, "p90": 6.486192},
+  "cross_request": {
+    "ok": true,
+    "isolation": {"a_token_ids_equal": true, "a_text_equal": true, "a_logprobs_equal": true, "a_runs": ["A1", "A2_after_B", "A3_after_C", "A4_after_abort", "A5_after_short_B"], "logprob_max_abs_diff": 0.0},
+    "abort": {"ms": 613.0322506651282, "status": 200, "client_error": null}
+  },
+  "env_sha256": "0bd69ff5ace0122eaa177114bb30da9fdec077c26b144d2d518e2314d476765d",
+  "production_library_sha256": "bc6c5f27dd56b788fac139693896621dd57e8b202df45e92b374d75aa1c8f660",
+  "mono_hybrid_py_sha256": "a017c50009fe042d4bb6d9be3adf4943b9673dc36846a3bcc00465208c74bdf2",
+  "model_py_sha256": "1b8ef8e12b0af670a3be7480b9e27647b3c01c6a5717c6feac7b330addbad1bc"
+}
