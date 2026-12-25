@@ -1,0 +1,366 @@
+{
+  "tp0": {
+    "trace_sha256": "c499b9f6f5943d11ee6b26fee80cbb46a8a318cecedf5d05f6fbb5b462d99f24",
+    "gpu_event_sum_ms": 17.457904,
+    "trace_span_ms": 26.32568359375,
+    "categories_ms": {
+      "hc_moe_fused": {
+        "count": 42,
+        "ms": 5.968
+      },
+      "dense_splitk_gemv": {
+        "count": 223,
+        "ms": 4.4934
+      },
+      "rccl": {
+        "count": 90,
+        "ms": 2.0001
+      },
+      "qsa": {
+        "count": 76,
+        "ms": 1.0508
+      },
+      "elementwise_copy": {
+        "count": 186,
+        "ms": 0.927
+      },
+      "head_argmax": {
+        "count": 5,
+        "ms": 0.7157
+      },
+      "hc_small": {
+        "count": 132,
+        "ms": 0.6584
+      },
+      "gdn_strided": {
+        "count": 30,
+        "ms": 0.4609
+      },
+      "memcpy_d2d": {
+        "count": 93,
+        "ms": 0.4447
+      },
+      "other_gpu": {
+        "count": 69,
+        "ms": 0.3715
+      },
+      "gdn_native": {
+        "count": 60,
+        "ms": 0.311
+      },
+      "memcpy_h2d": {
+        "count": 4,
+        "ms": 0.0565
+      }
+    },
+    "top_names": [
+      {
+        "name": "hc_moe_kernel(SplitLayerParams, PeerComm, int)",
+        "count": 42,
+        "ms": 5.968
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_mk<N, true>(unsigned short const*, unsigned short const*, float*, unsigned short*, int, int, int, int)",
+        "count": 132,
+        "ms": 3.5493
+      },
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<1024ul>)",
+        "count": 89,
+        "ms": 1.957
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_fused_cg<N>(unsigned short const*, unsigned short const*, float*, unsigned short*, unsigned int*, int, int, int, int, int)",
+        "count": 91,
+        "ms": 0.9441
+      },
+      {
+        "name": "void at::native::elementwise_kernel_manual_unroll<N, N, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#N}::operator()() ",
+        "count": 108,
+        "ms": 0.5521
+      },
+      {
+        "name": "_qsa_sparse_paged_gqa_splitk_kernel",
+        "count": 12,
+        "ms": 0.4621
+      },
+      {
+        "name": "q4_fused_sigmoid_gating_strided_kernel",
+        "count": 30,
+        "ms": 0.4609
+      },
+      {
+        "name": "Memcpy DtoD (Device -> Device)",
+        "count": 93,
+        "ms": 0.4447
+      },
+      {
+        "name": "_q4_head_lin_kernel",
+        "count": 1,
+        "ms": 0.4141
+      },
+      {
+        "name": "max_kernel",
+        "count": 2,
+        "ms": 0.2917
+      },
+      {
+        "name": "_hc_silu_kernel",
+        "count": 45,
+        "ms": 0.2249
+      },
+      {
+        "name": "select_blocks_adaptive",
+        "count": 12,
+        "ms": 0.2235
+      },
+      {
+        "name": "_hc_gate_mix_kernel",
+        "count": 45,
+        "ms": 0.2201
+      },
+      {
+        "name": "_hc_combine_norm_kernel",
+        "count": 41,
+        "ms": 0.2084
+      },
+      {
+        "name": "_causal_conv1d_update_kernel",
+        "count": 30,
+        "ms": 0.1601
+      },
+      {
+        "name": "gated_norm_kernel",
+        "count": 30,
+        "ms": 0.1509
+      },
+      {
+        "name": "_qsa_prepare_kernel",
+        "count": 12,
+        "ms": 0.1168
+      },
+      {
+        "name": "_qsa_merge_splitk_kernel",
+        "count": 12,
+        "ms": 0.0945
+      },
+      {
+        "name": "fill_scalar_func_kernel_rank_1",
+        "count": 19,
+        "ms": 0.0792
+      },
+      {
+        "name": "_qsa_mqa_paged_kernel",
+        "count": 12,
+        "ms": 0.0757
+      },
+      {
+        "name": "sigmoid_forward_kernel_rank_1",
+        "count": 12,
+        "ms": 0.0609
+      },
+      {
+        "name": "mul_kernel",
+        "count": 12,
+        "ms": 0.0608
+      },
+      {
+        "name": "_expand_qsa_indices_kernel",
+        "count": 12,
+        "ms": 0.0605
+      },
+      {
+        "name": "Memcpy HtoD (Host -> Device)",
+        "count": 4,
+        "ms": 0.0565
+      },
+      {
+        "name": "add_func_tensor_scalar_kernel_rank_1",
+        "count": 11,
+        "ms": 0.0545
+      }
+    ]
+  },
+  "tp1": {
+    "trace_sha256": "6d5a563a38c2960d055840c48c3d9e973d9de35ad22599e9e247e6f1206ea2cb",
+    "gpu_event_sum_ms": 23.877783,
+    "trace_span_ms": 31.479580078125,
+    "categories_ms": {
+      "rccl": {
+        "count": 90,
+        "ms": 8.4356
+      },
+      "hc_moe_fused": {
+        "count": 42,
+        "ms": 5.9801
+      },
+      "dense_splitk_gemv": {
+        "count": 223,
+        "ms": 4.5025
+      },
+      "qsa": {
+        "count": 76,
+        "ms": 1.0548
+      },
+      "elementwise_copy": {
+        "count": 186,
+        "ms": 0.9301
+      },
+      "head_argmax": {
+        "count": 5,
+        "ms": 0.7152
+      },
+      "hc_small": {
+        "count": 132,
+        "ms": 0.6626
+      },
+      "memcpy_d2d": {
+        "count": 93,
+        "ms": 0.4508
+      },
+      "gdn_strided": {
+        "count": 30,
+        "ms": 0.4091
+      },
+      "other_gpu": {
+        "count": 69,
+        "ms": 0.374
+      },
+      "gdn_native": {
+        "count": 60,
+        "ms": 0.3102
+      },
+      "memcpy_h2d": {
+        "count": 4,
+        "ms": 0.0529
+      }
+    },
+    "top_names": [
+      {
+        "name": "ncclDevKernel_Generic_4(ncclDevKernelArgsStorage<1024ul>)",
+        "count": 89,
+        "ms": 8.3932
+      },
+      {
+        "name": "hc_moe_kernel(SplitLayerParams, PeerComm, int)",
+        "count": 42,
+        "ms": 5.9801
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_mk<N, true>(unsigned short const*, unsigned short const*, float*, unsigned short*, int, int, int, int)",
+        "count": 132,
+        "ms": 3.5583
+      },
+      {
+        "name": "void q4gemvsk::gemv_nt_splitk_fused_cg<N>(unsigned short const*, unsigned short const*, float*, unsigned short*, unsigned int*, int, int, int, int, int)",
+        "count": 91,
+        "ms": 0.9442
+      },
+      {
+        "name": "void at::native::elementwise_kernel_manual_unroll<N, N, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#N}::operator()() ",
+        "count": 108,
+        "ms": 0.5541
+      },
+      {
+        "name": "_qsa_sparse_paged_gqa_splitk_kernel",
+        "count": 12,
+        "ms": 0.4593
+      },
+      {
+        "name": "Memcpy DtoD (Device -> Device)",
+        "count": 93,
+        "ms": 0.4508
+      },
+      {
+        "name": "_q4_head_lin_kernel",
+        "count": 1,
+        "ms": 0.4149
+      },
+      {
+        "name": "q4_fused_sigmoid_gating_strided_kernel",
+        "count": 30,
+        "ms": 0.4091
+      },
+      {
+        "name": "max_kernel",
+        "count": 2,
+        "ms": 0.2901
+      },
+      {
+        "name": "select_blocks_adaptive",
+        "count": 12,
+        "ms": 0.232
+      },
+      {
+        "name": "_hc_silu_kernel",
+        "count": 45,
+        "ms": 0.2278
+      },
+      {
+        "name": "_hc_gate_mix_kernel",
+        "count": 45,
+        "ms": 0.2217
+      },
+      {
+        "name": "_hc_combine_norm_kernel",
+        "count": 41,
+        "ms": 0.208
+      },
+      {
+        "name": "_causal_conv1d_update_kernel",
+        "count": 30,
+        "ms": 0.1572
+      },
+      {
+        "name": "gated_norm_kernel",
+        "count": 30,
+        "ms": 0.1529
+      },
+      {
+        "name": "_qsa_prepare_kernel",
+        "count": 12,
+        "ms": 0.1163
+      },
+      {
+        "name": "_qsa_merge_splitk_kernel",
+        "count": 12,
+        "ms": 0.0925
+      },
+      {
+        "name": "fill_scalar_func_kernel_rank_1",
+        "count": 19,
+        "ms": 0.0792
+      },
+      {
+        "name": "_qsa_mqa_paged_kernel",
+        "count": 12,
+        "ms": 0.0758
+      },
+      {
+        "name": "sigmoid_forward_kernel_rank_1",
+        "count": 12,
+        "ms": 0.0613
+      },
+      {
+        "name": "_expand_qsa_indices_kernel",
+        "count": 12,
+        "ms": 0.0609
+      },
+      {
+        "name": "mul_kernel",
+        "count": 12,
+        "ms": 0.0606
+      },
+      {
+        "name": "add_func_tensor_scalar_kernel_rank_1",
+        "count": 11,
+        "ms": 0.0544
+      },
+      {
+        "name": "Memcpy HtoD (Host -> Device)",
+        "count": 4,
+        "ms": 0.0529
+      }
+    ]
+  }
+}
