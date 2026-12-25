@@ -1,0 +1,17 @@
+{
+  "on_r1_tps": 127.323,
+  "off_tps": 115.043,
+  "on_r2_tps": 127.325,
+  "on_r1_tpot_ms": 7.854,
+  "off_tpot_ms": 8.692,
+  "on_r2_tpot_ms": 7.854,
+  "tps_gain_vs_off_pct": 10.67513886112148,
+  "tpot_reduction_vs_off_pct": 9.641049240681088,
+  "reference_exact_all": true,
+  "repeat_exact_all": true,
+  "cross_request_ok": true,
+  "cross_request_logprob_max_abs_diff": 0.0,
+  "rebuilt_library_sha256": "bc6c5f27dd56b788fac139693896621dd57e8b202df45e92b374d75aa1c8f660",
+  "source_moe_seg2_chain_sha256": "41914792ba28903fb574b97c39325b7105237cc0f810cf933d07e4aa0f5a13ea",
+  "note": "A/B/A restart sequence on same P0+GDN overlay; rebuilt L15 library is source/toolchain reconstruction, not byte-identical frozen artifact."
+}
