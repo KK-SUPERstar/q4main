@@ -1,0 +1,10 @@
+import os, torch, torch.distributed as dist
+rank=int(os.environ['RANK']); os.environ.setdefault('MASTER_ADDR','127.0.0.1'); os.environ.setdefault('MASTER_PORT','29595')
+dist.init_process_group('nccl',rank=rank,world_size=2); torch.cuda.set_device(rank); dev=torch.device(f'cuda:{rank}')
+t=torch.ones(6144,dtype=torch.bfloat16,device=dev)
+for _ in range(10): dist.all_reduce(t); torch.cuda.synchronize()
+dist.barrier(); e0=torch.cuda.Event(True); e1=torch.cuda.Event(True); e0.record()
+for _ in range(100): dist.all_reduce(t)
+e1.record(); torch.cuda.synchronize()
+if rank==0: print('rccl_us_per_allreduce', e0.elapsed_time(e1)*1000/100)
+dist.barrier(); dist.destroy_process_group()
