@@ -2,17 +2,19 @@
 
 审计日期：2026-12-25（Asia/Shanghai）。审计对象：`KK-SUPERstar/q4main` 全部分支与冻结标签。审计过程中未修改算法源码、未重写 Git 历史、未删除分支。
 
+> 文档审计提交：main `095f7e8`（BRANCH_README）+ `706b481`（本索引初版）；q4/tp2-single100-host-opt `493894f`；q4/tp2-runtime-numa-runK `685173c`；q4/mono-l15 `27cff10`。下表的 tip commit 是审计时的**代码/性能基线 commit**（不含本次文档提交）。
+
 ## 1. 分支总览
 
-| 分支 | tip commit | 父分支 / merge-base | 独有提交/差异 | 优化方向 | 关键性能 | 正确性 | 最终状态 | 推荐 |
+| 分支 | 代码基线 commit（审计前 tip） | 父分支 / merge-base | 独有提交/差异 | 优化方向 | 关键性能 | 正确性 | 最终状态 | 推荐 |
 |---|---|---|---|---|---|---|---|---|
 | `main` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | 根分支 | 含 `47b77ee` R37 host-opt 入库及 `be4c869` 合并 | 宿侧 NUMA、host/head/GDN 快路径、copy 黑名单 | 111.472 tok/s / TPOT 8.971 ms | reference_exact/repeat_exact PASS；跨请求隔离未单列 | **PASS** | 生产稳定基线 |
-| `q4/tp2-single100-host-opt` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | main；tip 与 main 相同 | 无差异（已通过 `be4c869` 合并进 main） | 同 main 的 2026-12-20 host-opt 线 | 同 main：111.472 tok/s / 8.971 ms | 同 main | **PASS** | 已合并，保留作来源记录；新开发使用 main |
+| `q4/tp2-single100-host-opt` | `96a2ff4f685164b2d0eec3c80f86f727181e9095` | main；与 main 相同 | 无差异（已通过 `be4c869` 合并进 main） | 同 main 的 2026-12-20 host-opt 线 | 同 main：111.472 tok/s / 8.971 ms | 同 main | **PASS** | 已合并，保留作来源记录；新开发使用 main |
 | `q4/tp2-runtime-numa-runK` | `7549d023f89eead2d44311b0e74cdbacecd004f1` | main；merge-base `2cd2c1071f02b08d55f921f5541ec0800832fa6e` | +5 commits（NUMA runtime 内化、runL 快路径、文档、provenance、许可证） | 把 NUMA 绑核/membind 内化到 WorkerProc runtime；runL 试图压缩 GDN metadata host 开销 | runK 66.236/65.503/67.05 tok/s；TPOT 15.098/15.267/14.914 ms；runI 67.131 | runK 4/4 exact vs 冻结参考；runL `reference_exact=false`、`repeat_exact=false`，首差 token [3,4,3,3] | **PASS（默认 runK） / FAIL（runL 实验）** | 归档为实验分支；runL 禁止开启 |
 | `q4/mono-l15` | `3f1c2449b09927216221df277012a79468c50735` | main；父提交 `96a2ff4f685164b2d0eec3c80f86f727181e9095` | +7 commits（handoff、L15 gfx936 HC/GDN/MoE/Shared 源码、构建脚本、清单） | gfx936 BF16 Monokernel 第二核（HC MLP→MoE/Shared 融合）；L15 优化 exact routed `du_mma` | L15 111.577 tok/s / TPOT 8.962 ms；base1220 100.909；exact_l5 105.630 | 328 dumps DONE diff_files 0；6/6 token gate 0 logprob diff；reference_exact/repeat_exact true；跨请求隔离 PASS | **PASS**（`performance_pass=false` 仅绝对 e2e 阈值） | 下一版本候选；先补齐生产接线/测试/报告入库 |
 | `q4/mono-l15` 对照实验 | q4mono `exp-mono-prod-117tok` | 源 q4mono commit `0365a5ed...`（父 `07ec1f1...`） | 错误 token 路径实验库 | 追求 117 tok/s | 117.476 tok/s / TPOT 8.512 ms | `reference_exact=false` 首差 45/10/3/45；`repeat_exact=true` | **FAIL** | 仅作实验成绩，禁止交付/合并 |
 
-说明：`q4/tp2-single100-host-opt` 与 main tip 完全相同，`git diff main...branch` 为空；因此其 `BRANCH_README.md` 与 main 共享同一套基线数据。`q4/tp2-runtime-numa-runK` 未以 Git merge 进入 main，其 NUMA runtime 能力后来在 main 的 R37 (`47b77ee`) 中独立入库并验证等价。
+说明：`q4/tp2-single100-host-opt` 与 main 在审计时 tip 完全相同，`git diff main...branch` 为空；因此其 `BRANCH_README.md` 与 main 共享同一套基线数据。`q4/tp2-runtime-numa-runK` 未以 Git merge 进入 main，其 NUMA runtime 能力后来在 main 的 R37 (`47b77ee`) 中独立入库并验证等价。
 
 ## 2. 冻结标签与版本索引
 
