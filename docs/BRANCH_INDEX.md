@@ -84,3 +84,13 @@
 4. 回退正确性：`q4mono` tag `exp-mono-exact-l5`（105.630 tok/s，冻结库 SHA256 `17119e10...`）。
 5. 历史参考：`q4/tp2-runtime-numa-runK`（runK NUMA 默认能力；runL 禁开）。
 6. 禁止：117.476 tok/s 实验路径作为交付；`Q4_ATTN_FAST=1` 在修复并通过完整门禁前启用。
+
+## 6. P1 GDN Strided 增量索引（2026-12-26 补记）
+
+| 分支 | 基线/提交 | 方向 | 实测结果 | 正确性 | 状态与推荐 |
+| --- | --- | --- | --- | --- | --- |
+| `q4/tp2-single100-gdn-strided` | 父基线 `b5793547d0037f582bf682a2482361cfb4d32222`；发布 tip `da29bc83b17a4a56ceab3a6257a8176fdfd6b424`；完整证据归档 tip `a52628976ad43bc7c0f67572733db7b1ff01bca8` | GDN 非连续 q/k/v/a 直读，减少 copy/concat 中间 kernel | 小样本 ON 均值 114.593 TPS / 8.727 ms，OFF 111.304 / 8.985 ms；约 +2.96% TPS、−2.87% TPOT；0.55 ms/step 为按 2.125 有效 token/步的换算估计 | 有效 on/off/反向 on 的 reference/repeat exact 均 PASS；合成等价 PASS；跨请求隔离和 profiler 归因未完成 | **EXPERIMENTAL**：方向有效，先补隔离/profiler/Host+GDN+L15 集成；不继续局部微调，不替代生产稳定基线 |
+
+失败证据保留：`single100.4K9yqHnx` 因 state 循环索引错误导致 `reference_exact=false`，其 142.452 TPS 为无效数据；`single100.LZSuKy7V` 因 FULL Graph launch 参数不匹配启动失败。完整源码、原始 JSON、失败日志、SHA256 与回滚文件位于该分支 `release_snapshots/20261225/`、`evidence/20261225_p1_gdn_strided/full_snapshot/`，根 README 见 §13。
+
+Host P0 + GDN Strided + Mono L15 集成分支尚未建立；当前 GDN 分支不含 q4mono L15 `.so`，不能标记为集成完成。
