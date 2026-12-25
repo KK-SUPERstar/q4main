@@ -1,0 +1,7 @@
+stopping pid=80533 pgid=80533
+stopped
+generated /root/q4-release/runs/serve_generated.sh host=0.0.0.0 root=/root/q4-release/app chat=True
+started pid=82582
+log:  /root/q4-release/runs/server.log
+wait: curl -sS http://127.0.0.1:8117/health
+started_at=2026-12-26T02:49:56+08:00
