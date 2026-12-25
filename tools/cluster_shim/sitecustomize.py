@@ -44,6 +44,13 @@ if os.environ.get("Q4_META_FAST", "1") != "0":
     except Exception:
         pass
 
+if os.environ.get("Q4_INPUT_FAST", "1") != "0":
+    try:
+        import q4_input_fast as _q4if
+        _q4if.install()
+    except Exception:
+        pass
+
 if os.environ.get("Q4_HEAD_FAST") == "1":
     try:
         import q4_head_fast as _q4hd
