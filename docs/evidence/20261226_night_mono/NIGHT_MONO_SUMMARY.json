@@ -1,0 +1,72 @@
+{
+  "date_cst": "2026-12-26",
+  "target_tps": 200,
+  "target_reached": false,
+  "baseline": {
+    "branch_line": "host_p0+gdn_strided+mono_l15_rebuild_moe_hybrid",
+    "n256_r1": {
+      "tps_median": 127.434,
+      "tpot_mean_median": 7.847,
+      "reference_exact": true,
+      "repeat_exact": true
+    },
+    "n256_r2": {
+      "tps_median": 127.433,
+      "tpot_mean_median": 7.847,
+      "reference_exact": true,
+      "repeat_exact": true
+    }
+  },
+  "diagnostic_n128": {
+    "summary": {
+      "reference_exact": false,
+      "first_difference_1based": [
+        129,
+        129,
+        129,
+        129
+      ],
+      "min_e2e_tps": 84.631,
+      "performance_pass": false,
+      "tag": "night_mono_on_128_r1",
+      "n": 128,
+      "tps_median": 129.009,
+      "tpot_mean_median": 7.751,
+      "pertok_p50_worst": 8.254,
+      "pertok_p95_worst": 16.763,
+      "repeat_exact": true
+    },
+    "reference_length": 256,
+    "candidate_length": 128,
+    "interpretation": "reference_exact=false at token 129 is truncation/length mismatch; repeat_exact=true; not a first-128 numerical divergence."
+  },
+  "trace_attribution_file": "CURRENT_TRACE_ATTRIBUTION.json",
+  "trace_warning": "single profiled step; event sums include concurrent streams and NCCL wait spinning; not critical path.",
+  "production_wiring": {
+    "mono_segments_active": [
+      "moe"
+    ],
+    "hybrid_moe_includes": [
+      "mlp_hc_combine_mix",
+      "routed_moe",
+      "shared_expert",
+      "python_dist_all_reduce"
+    ],
+    "gdn_qsa_hc_native_chain_status": "isolated chain tests only; production token/state/MTP/graph-slot validation incomplete",
+    "gdn_fused_status": "single-token non-spec path only; not enabled for M=3 verify"
+  },
+  "next_candidates": [
+    "same-version mono on/off trace alignment and TP0/TP1 NCCL skew attribution",
+    "GDN/QSA to HC MLP boundary copy/workspace elimination with MTP rollback and cross-request gates",
+    "HC/MoE phase overlap without changing BF16 accumulation order",
+    "MTP draft GEMV+argmax epilogue fusion",
+    "bounded RCCL overlap experiment only after wait attribution"
+  ],
+  "hashes": {
+    "night_mono_on_256_baseline_r1.json": "6550e79661b58f124688f2901b113a1684362bd5fa141b83ed276f427a8b5bfd",
+    "night_mono_on_256_baseline_r2.json": "704ec2f445c99639753f8a14d786907d6a645982d2fc92ac80a9872fbe342743",
+    "night_mono_on_128_r1.json": "dbd9b87d17c053cdfe5e4d73cf14b042a053421758084ba51f64fc2b86ae2c22",
+    "CURRENT_TRACE_ATTRIBUTION.json": "9351d1678a66e3b083a9e3ac1b2e91a211fb10acdf6e247ff1487aa3831db3f4",
+    "NIGHT_MONO_STATUS.md": "ebab76c9c8a3cc3172e9a23c0578923d6a48f15225c9e3a220c37d6d0786de83"
+  }
+}
