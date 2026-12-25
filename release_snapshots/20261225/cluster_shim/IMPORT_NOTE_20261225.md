@@ -4,8 +4,8 @@ This directory is an immutable production/research snapshot imported from the q4
 
 - Source payload SHA-256: `59cb03e5164ed383322f3889868d86cd35f9e7d4322ffdbb6a5d044babb7102e`
 - Import manifest: [IMPORT_MANIFEST.json](./IMPORT_MANIFEST.json)
-- GitHub Actions run: `51812358246`
-- Run URL: https://github.com/KK-SUPERstar/q4main/actions/runs/51812358246
+- GitHub Actions run: `51812965718`
+- Run URL: https://github.com/KK-SUPERstar/q4main/actions/runs/51812965718
 - Privacy: personal SSH endpoint identifiers and connection secrets were scanned/redacted before publication. Model weights, site-packages, Triton caches, private keys and askpass material are intentionally excluded.
 
 Original q4mono Git identities preserved in the manifest:
