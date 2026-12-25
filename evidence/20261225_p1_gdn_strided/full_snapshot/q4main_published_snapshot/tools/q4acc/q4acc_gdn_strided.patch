@@ -1,0 +1,148 @@
+--- a/app/tools/q4acc/adapt_single100.py
++++ b/app/tools/q4acc/adapt_single100.py
+@@ -100,8 +100,18 @@
+         return once(s, " = hidden_states[last_token_indices]",
+                     " = hidden_states if compact else hidden_states[last_token_indices]")
+     if path == GDN:
+-        s = once(s, "import torch\n", "import torch\nfrom single100_ops import GDN as _q4_spec3, spec3 as _q4_scan\n")
+-        return once(s, "        # 1.1: Process the multi-query part", """        # Only one unpadded K=2 verification. Keep native mixed-batch handling.
++        s = once(
++            s,
++            "import torch\n",
++            "import torch\n"
++            "from single100_ops import GDN as _q4_spec3, spec3 as _q4_scan\n"
++            "from q4_gdn_strided import (\n"
++            "    prepare_spec_views as _q4_gdn_strided_prepare,\n"
++            "    fused_sigmoid_gating_delta_rule_update_strided"
++            " as _q4_gdn_strided_update,\n"
++            ")\n",
++        )
++        s = once(s, "        # 1.1: Process the multi-query part", """        # Only one unpadded K=2 verification. Keep native mixed-batch handling.
+         if (_q4_spec3 and spec_sequence_masks is not None
+                 and attn_metadata.num_prefills == 0 and attn_metadata.num_decodes == 0
+                 and attn_metadata.num_spec_decodes == 1 and num_actual_tokens == 3
+@@ -113,6 +123,96 @@
+             return
+ 
+         # 1.1: Process the multi-query part""")
++        s = once(
++            s,
++            "        query_spec, key_spec, value_spec = "
++            "self.rearrange_mixed_qkv(mixed_qkv_spec)\n",
++            """        q4_strided_qkv = _q4_gdn_strided_prepare(
++            layer=self,
++            mixed_qkv=mixed_qkv_spec,
++            a=a_spec,
++            b=b_spec,
++            initial_state=ssm_state,
++            attn_metadata=attn_metadata,
++            cu_seqlens=spec_query_start_loc[
++                : attn_metadata.num_spec_decodes + 1
++            ],
++            state_indices=spec_state_indices_tensor,
++            num_accepted_tokens=num_accepted_tokens,
++        ) if spec_sequence_masks is not None else None
++        if q4_strided_qkv is not None:
++            query_spec, key_spec, value_spec = q4_strided_qkv
++        else:
++            query_spec, key_spec, value_spec = self.rearrange_mixed_qkv(
++                mixed_qkv_spec
++            )
++""",
++        )
++        old_spec_call = """        if spec_sequence_masks is not None:
++            core_attn_out_spec, last_recurrent_state = (
++                fused_sigmoid_gating_delta_rule_update(
++                    A_log=self.A_log,
++                    a=a_spec,
++                    b=b_spec,
++                    dt_bias=self.dt_bias,
++                    q=query_spec,
++                    k=key_spec,
++                    v=value_spec,
++                    initial_state=ssm_state,
++                    inplace_final_state=True,
++                    cu_seqlens=spec_query_start_loc[  # type: ignore[index]
++                        : attn_metadata.num_spec_decodes
++                        + 1  # type: ignore[attr-defined]
++                    ],
++                    ssm_state_indices=spec_state_indices_tensor,
++                    num_accepted_tokens=num_accepted_tokens,
++                    use_qk_l2norm_in_kernel=True,
++                )
++            )
++"""
++        new_spec_call = """        if spec_sequence_masks is not None:
++            if q4_strided_qkv is not None:
++                core_attn_out_spec, last_recurrent_state = _q4_gdn_strided_update(
++                    A_log=self.A_log,
++                    a=a_spec,
++                    b=b_spec,
++                    dt_bias=self.dt_bias,
++                    q=query_spec,
++                    k=key_spec,
++                    v=value_spec,
++                    initial_state=ssm_state,
++                    inplace_final_state=True,
++                    cu_seqlens=spec_query_start_loc[  # type: ignore[index]
++                        : attn_metadata.num_spec_decodes
++                        + 1  # type: ignore[attr-defined]
++                    ],
++                    ssm_state_indices=spec_state_indices_tensor,
++                    num_accepted_tokens=num_accepted_tokens,
++                    use_qk_l2norm_in_kernel=True,
++                )
++            else:
++                core_attn_out_spec, last_recurrent_state = (
++                    fused_sigmoid_gating_delta_rule_update(
++                        A_log=self.A_log,
++                        a=a_spec,
++                        b=b_spec,
++                        dt_bias=self.dt_bias,
++                        q=query_spec,
++                        k=key_spec,
++                        v=value_spec,
++                        initial_state=ssm_state,
++                        inplace_final_state=True,
++                        cu_seqlens=spec_query_start_loc[  # type: ignore[index]
++                            : attn_metadata.num_spec_decodes
++                            + 1  # type: ignore[attr-defined]
++                        ],
++                        ssm_state_indices=spec_state_indices_tensor,
++                        num_accepted_tokens=num_accepted_tokens,
++                        use_qk_l2norm_in_kernel=True,
++                    )
++                )
++"""
++        return once(s, old_spec_call, new_spec_call)
+     if path == REJECT:
+         s = once(s, "    max_block_idx = tl.argmax(local_max, axis=0)", """    # Constrain the returned index before the following unmasked load.
+     max_block_idx = tl.minimum(tl.maximum(tl.argmax(local_max, axis=0), 0),
+--- a/app/tools/q4acc/stage_single100.py
++++ b/app/tools/q4acc/stage_single100.py
+@@ -94,9 +94,23 @@
+ 
+     populate("vllm")
+     shutil.copyfile(HERE / "bootstrap/q4_step_ledger.py", dest / "q4_step_ledger.py")
+-    for name in ("single100_ops.py", "single100_output.py", "single100_greedy.py", "single100_schedule.py"):
++    for name in (
++        "single100_ops.py",
++        "single100_output.py",
++        "single100_greedy.py",
++        "single100_schedule.py",
++        "q4_gdn_strided.py",
++    ):
+         shutil.copyfile(HERE / name, dest / name)
+-    paths = [*pins, "q4_step_ledger.py", "single100_ops.py", "single100_output.py", "single100_greedy.py", "single100_schedule.py"]
++    paths = [
++        *pins,
++        "q4_step_ledger.py",
++        "single100_ops.py",
++        "single100_output.py",
++        "single100_greedy.py",
++        "single100_schedule.py",
++        "q4_gdn_strided.py",
++    ]
+     for path in paths:
+         compile((dest / path).read_bytes(), path, "exec")
+     manifest = {key: sha(dest / key) for key in paths}
