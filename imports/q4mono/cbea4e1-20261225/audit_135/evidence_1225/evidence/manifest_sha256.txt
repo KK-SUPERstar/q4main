@@ -1,0 +1,15 @@
+196d3c8af980f4effe17f3d5769117729294e8bc0c456e9d87ed96ffca5ef80d  /public/home/libaibai2/q4-release-dist/q4-release-20261220.tar.xz
+7fe396738a28ae94cbe8cab0038d243dac2450084e9cccfee4b693c45cd1fc12  /public/home/libaibai2/q4prep/bench_mb/libq4moeb.so
+e39e21c6aa109c6aefe79be7377e94eeba5b5c308341b26b96253404e0e65eeb  /public/home/libaibai2/q4prep/bench_mb/libq4gv5.so
+72dbd3da3689f87bd28a760fcf7421089845d4359ec2b1ebfbfed315a1be2a4e  /public/home/libaibai2/q4prep/bench_mb/libq4fusedb.so
+79ae9032470065f75d0dad75799f705b03f7dd3d2e70da6e630dbb255a0eed42  /public/home/libaibai2/q4-release-dist/q4-release/app/tools/q4acc/stage_single100.py
+0ad3c7f56efe5453e7a674c278783e4a86a252ab3f909f3b588c10754cba071e  /public/home/libaibai2/q4-release-dist/q4-release/app/production_overlay/vllm/models/qwen4_exp/amd/ops/hc_fused.py
+204c1f2c144bb9993e82371306f3f55528c3aa1577ea73f02671b8e141a00258  /public/home/libaibai2/q4ablation/base1220/app/production_overlay/vllm/models/qwen4_exp/amd/ops/hc_fused.py
+204c1f2c144bb9993e82371306f3f55528c3aa1577ea73f02671b8e141a00258  /public/home/libaibai2/q4ablation/exp_v9/app/production_overlay/vllm/models/qwen4_exp/amd/ops/hc_fused.py
+c22a33533dc8525b56810882a3bed867c6eb1d58c4859bb9266be5fa3038e40e  /public/home/libaibai2/q4ablation/exp_v9/q4home/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd/low_latency_gemm.py
+41bf73412221e311190d4afffee1143157eb19b1a653920b3bdf4a2cbfcd4c5b  /public/home/libaibai2/q4ablation/exp_v9/q4home/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd/ops/moe_modular.py
+7fe396738a28ae94cbe8cab0038d243dac2450084e9cccfee4b693c45cd1fc12  /public/home/libaibai2/q4ablation/exp_v9/q4home/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd/ops/libq4moeb.so
+e39e21c6aa109c6aefe79be7377e94eeba5b5c308341b26b96253404e0e65eeb  /public/home/libaibai2/q4ablation/exp_v9/q4home/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp/amd/lib/libq4gv5.so
+72dbd3da3689f87bd28a760fcf7421089845d4359ec2b1ebfbfed315a1be2a4e  /public/home/libaibai2/q4ablation/exp_v9/app/tools/cluster_shim/libq4fusedb.so
+d007eb37cf17652d9a7654108b4c7870d0fee8f0551ba5c7bf7e4d91ba3dc7bb  /public/home/libaibai2/q4ablation/exp_v9/app/tools/cluster_shim/q4_gdn_fast.py
+79ae9032470065f75d0dad75799f705b03f7dd3d2e70da6e630dbb255a0eed42  /public/home/libaibai2/q4ablation/exp_v9/app/tools/q4acc/stage_single100.py

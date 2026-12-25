@@ -1,0 +1,29 @@
+=== Fri Dec 25 02:08:01 AM CST 2026 START off_hc_down ===
+{"reference_exact": false, "first_difference_1based": [91, 6, 5, 91], "min_e2e_tps": 60.73, "performance_pass": false, "tag": "off_hc_down", "n": 256, "tps_median": 114.759, "tpot_mean_median": 8.714, "pertok_p50_worst": 6.335, "pertok_p95_worst": 18.959, "repeat_exact": true}
+0 {'tps': 119.577, 'tpot_mean_ms': 8.363, 'pertok_p50_ms': 6.287, 'pertok_p95_ms': 18.746, 'pertok_max_ms': 43.249, 'tokens_per_event_mean': 2.383}
+1 {'tps': 102.235, 'tpot_mean_ms': 9.781, 'pertok_p50_ms': 6.335, 'pertok_p95_ms': 18.959, 'pertok_max_ms': 91.273, 'tokens_per_event_mean': 2.107}
+2 {'tps': 114.759, 'tpot_mean_ms': 8.714, 'pertok_p50_ms': 6.274, 'pertok_p95_ms': 18.76, 'pertok_max_ms': 24.647, 'tokens_per_event_mean': 2.198}
+3 {'tps': 126.454, 'tpot_mean_ms': 7.908, 'pertok_p50_ms': 6.272, 'pertok_p95_ms': 18.729, 'pertok_max_ms': 19.004, 'tokens_per_event_mean': 2.429}
+=== Fri Dec 25 02:13:35 AM CST 2026 END off_hc_down ===
+=== Fri Dec 25 02:13:46 AM CST 2026 START off_fused_b ===
+{"reference_exact": false, "first_difference_1based": [160, 10, 5, 160], "min_e2e_tps": 56.646, "performance_pass": false, "tag": "off_fused_b", "n": 256, "tps_median": 120.444, "tpot_mean_median": 8.303, "pertok_p50_worst": 6.492, "pertok_p95_worst": 19.141, "repeat_exact": true}
+0 {'tps': 120.444, 'tpot_mean_ms': 8.303, 'pertok_p50_ms': 6.336, 'pertok_p95_ms': 18.914, 'pertok_max_ms': 57.149, 'tokens_per_event_mean': 2.476}
+1 {'tps': 126.15, 'tpot_mean_ms': 7.927, 'pertok_p50_ms': 6.33, 'pertok_p95_ms': 18.927, 'pertok_max_ms': 24.38, 'tokens_per_event_mean': 2.406}
+2 {'tps': 113.727, 'tpot_mean_ms': 8.793, 'pertok_p50_ms': 6.492, 'pertok_p95_ms': 19.141, 'pertok_max_ms': 24.46, 'tokens_per_event_mean': 2.198}
+3 {'tps': 129.829, 'tpot_mean_ms': 7.702, 'pertok_p50_ms': 6.331, 'pertok_p95_ms': 10.636, 'pertok_max_ms': 18.973, 'tokens_per_event_mean': 2.476}
+=== Fri Dec 25 02:19:07 AM CST 2026 END off_fused_b ===
+=== Fri Dec 25 02:19:18 AM CST 2026 START off_moe_b ===
+{"reference_exact": false, "first_difference_1based": [57, 78, 3, 57], "min_e2e_tps": 59.86, "performance_pass": false, "tag": "off_moe_b", "n": 256, "tps_median": 105.166, "tpot_mean_median": 9.509, "pertok_p50_worst": 10.459, "pertok_p95_worst": 21.044, "repeat_exact": true}
+0 {'tps': 106.774, 'tpot_mean_ms': 9.366, 'pertok_p50_ms': 7.022, 'pertok_p95_ms': 20.987, 'pertok_max_ms': 48.691, 'tokens_per_event_mean': 2.383}
+1 {'tps': 94.461, 'tpot_mean_ms': 10.586, 'pertok_p50_ms': 10.459, 'pertok_p95_ms': 21.044, 'pertok_max_ms': 25.994, 'tokens_per_event_mean': 1.992}
+2 {'tps': 105.166, 'tpot_mean_ms': 9.509, 'pertok_p50_ms': 7.015, 'pertok_p95_ms': 20.994, 'pertok_max_ms': 21.247, 'tokens_per_event_mean': 2.237}
+3 {'tps': 112.465, 'tpot_mean_ms': 8.892, 'pertok_p50_ms': 7.019, 'pertok_p95_ms': 20.988, 'pertok_max_ms': 24.982, 'tokens_per_event_mean': 2.429}
+=== Fri Dec 25 02:24:49 AM CST 2026 END off_moe_b ===
+=== Fri Dec 25 02:25:00 AM CST 2026 START off_gemv_v5 ===
+{"reference_exact": false, "first_difference_1based": [91, 6, 5, 91], "min_e2e_tps": 60.076, "performance_pass": false, "tag": "off_gemv_v5", "n": 256, "tps_median": 111.539, "tpot_mean_median": 8.965, "pertok_p50_worst": 6.299, "pertok_p95_worst": 18.829, "repeat_exact": true}
+0 {'tps': 119.09, 'tpot_mean_ms': 8.397, 'pertok_p50_ms': 6.293, 'pertok_p95_ms': 18.821, 'pertok_max_ms': 45.098, 'tokens_per_event_mean': 2.429}
+1 {'tps': 111.539, 'tpot_mean_ms': 8.965, 'pertok_p50_ms': 6.293, 'pertok_p95_ms': 18.829, 'pertok_max_ms': 24.217, 'tokens_per_event_mean': 2.143}
+2 {'tps': 106.872, 'tpot_mean_ms': 9.357, 'pertok_p50_ms': 6.299, 'pertok_p95_ms': 18.807, 'pertok_max_ms': 60.568, 'tokens_per_event_mean': 2.198}
+3 {'tps': 126.283, 'tpot_mean_ms': 7.919, 'pertok_p50_ms': 6.286, 'pertok_p95_ms': 18.802, 'pertok_max_ms': 19.201, 'tokens_per_event_mean': 2.383}
+=== Fri Dec 25 02:30:00 AM CST 2026 END off_gemv_v5 ===
+ALL_DONE Fri Dec 25 02:30:11 AM CST 2026
