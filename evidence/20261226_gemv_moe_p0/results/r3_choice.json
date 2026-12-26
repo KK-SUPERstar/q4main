@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so",
+  "mode": 4,
+  "table": null,
+  "table_all": "8192,272,8:2;256,8192,1:4;2048,6144,1:2;2048,64,8:1;2048,2048,1:2;2048,4608,1:2;2048,640,4:2",
+  "baseline_200_ms": 3.3066,
+  "proj_m4_ms": 2.5858,
+  "proj_table_ms": 2.5848,
+  "delta_m4_ms": 0.7208,
+  "delta_table_ms": 0.7218,
+  "per_shape": {
+    "attn_hc_down": {
+      "best_mode": 2,
+      "best_us": 9.804,
+      "m4_us": 9.816,
+      "m0_us": 12.65,
+      "K": 8192,
+      "N": 272,
+      "rs": 8
+    },
+    "attn_hc_up": {
+      "best_mode": 4,
+      "best_us": 10.712,
+      "m4_us": 10.712,
+      "m0_us": 12.0,
+      "K": 256,
+      "N": 8192,
+      "rs": 1
+    },
+    "gdn_qkvz": {
+      "best_mode": 2,
+      "best_us": 26.428,
+      "m4_us": 26.436,
+      "m0_us": 34.472,
+      "K": 2048,
+      "N": 6144,
+      "rs": 1
+    },
+    "gdn_ba": {
+      "best_mode": 1,
+      "best_us": 4.988,
+      "m4_us": 4.988,
+      "m0_us": 6.376,
+      "K": 2048,
+      "N": 64,
+      "rs": 8
+    },
+    "attn_out_proj": {
+      "best_mode": 2,
+      "best_us": 13.228,
+      "m4_us": 13.234,
+      "m0_us": 18.986,
+      "K": 2048,
+      "N": 2048,
+      "rs": 1
+    },
+    "qsa_qkv": {
+      "best_mode": 2,
+      "best_us": 21.842,
+      "m4_us": 21.85,
+      "m0_us": 24.484,
+      "K": 2048,
+      "N": 4608,
+      "rs": 1
+    },
+    "qsa_index_qk": {
+      "best_mode": 2,
+      "best_us": 7.412,
+      "m4_us": 7.412,
+      "m0_us": 9.084,
+      "K": 2048,
+      "N": 640,
+      "rs": 4
+    }
+  },
+  "moe_phase_profile": {
+    "ok": false,
+    "wall_kernel_us_median": 156.88,
+    "span_ticks_median": -4294967300.0,
+    "ticks_per_us": 100.0,
+    "phases_us": {
+      "seg0_1": -42949672.98,
+      "seg1_2": 0.0,
+      "seg2_3": 0.0,
+      "seg3_4": 0.0,
+      "seg4_5": -0.01,
+      "seg5_6": 0.01,
+      "seg6_7": 0.0,
+      "seg7_8": -0.02
+    },
+    "raw_first_row": [
+      4294967299,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1
+    ]
+  },
+  "reasons": [
+    "fixed mode4 chosen: m4 2.5858 vs table 2.5848",
+    "moe phase profile issue: {'ok': False, 'wall_kernel_us_median': 156.88, 'span_ticks_median': -4294967300.0, 'ticks_per_us': 100.0, 'phases_us': {'seg0_1': -42949672.98, 'seg1_2': 0.0, 'seg2_3': 0.0, 'seg3_4': 0.0, 'seg4_5': -0.01, 'seg5_6': 0.01, 'seg6_7': 0.0, 'seg7_8': -0.02}, 'raw_first_row': [4294967299, 1, 1, 1, 1, 0, 1, 1, -1]}"
+  ]
+}
