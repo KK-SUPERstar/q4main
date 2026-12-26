@@ -20,8 +20,8 @@
 
 仓库部分脚本保留了原研发机器上的绝对路径，外部用户**必须先检查再启动**：
 
-- `tools/serve_tp2_decode.sh` 内部硬编码：`cd /data/models/qwen4_vllm`、使用 `venv310/bin/python venv310/bin/vllm serve model_qwen4_exp ...`，默认监听端口 **`--port 8101`**，且仓库版脚本 `Q4_MTP_TOKENS` 默认取 `1`（K=1）。
-- **2026-12-26 正式生产快照**（127.683 TPS 基线所在实例）实际运行目录为 `/opt/q4-release`、服务端口 **`8117`**、MTP **K=2**，其启动环境来自生产快照而非未修改的仓库默认脚本。
+- `tools/serve_tp2_decode.sh` 内部硬编码：纭紪鐮?`cd <绉佹湁鏁版嵁鏍圭洰褰?/qwen4_vllm`锛堝叿浣撴寕杞藉墠缂€瑙佽剼鏈師鏂囷級、使用 `venv310/bin/python venv310/bin/vllm serve model_qwen4_exp ...`，默认监听端口 **`--port 8101`**，且仓库版脚本 `Q4_MTP_TOKENS` 默认取 `1`（K=1）。
+- **2026-12-26 正式生产快照**（127.683 TPS 基线所在实例）实际运行目录为 `/root/q4-release`、服务端口 **`8117`**、MTP **K=2**，其启动环境来自生产快照而非未修改的仓库默认脚本。
 - 因此外部部署有两种稳妥方式：
   1. **按基线快照包部署（推荐，最接近 127.683 TPS 口径）**：将基线运行包解到目标目录，按其 `app/` 与适配启动脚本核对 `ROOT`/端口/权重路径后启动（脚本参考 `packaging/README.md` 与 `packaging/MANIFEST.md`）。
   2. **按仓库源码方式部署**：创建与硬件匹配的 venv，应用 `production_overlay/` 覆盖文件与 `ops/gfx936/patches/`（或安装带覆盖补丁的 vLLM 包），把模型目录放到可访问路径，并按本地路径修改 `tools/serve_tp2_decode.sh` 的 `cd` 目录、Python/vllm 路径与 `--port`。如需对齐生产 K=2 配置，按快照配置设置 `num_speculative_tokens=2`（注意仓库脚本的 `case` 分支仅放行 `0/1`，修改 MTP K 需同步调整参数构造并做 reference 门禁验证）。
@@ -33,7 +33,7 @@
 hy-smi --showmeminfo vram || rocm-smi --showmeminfo vram
 
 # 2) 检查 DTK 环境
-source /opt/dtk-26.04/env.sh 2>/dev/null || source /public/software/compiler/dtk-26.04/env.sh
+source /opt/dtk-26.04/env.sh 2>/dev/null || source /opt/dtk-26.04/env.sh
 python3 -c "import torch, vllm; print(torch.__version__, torch.cuda.is_available(), vllm.__version__)"
 # 在 venv310 环境中执行则使用 venv310/bin/python；预期 vllm==0.32.0 系，2 卡可见
 

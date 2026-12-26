@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-26T13:47:20.465723+00:00",
+  "source_repository": "KK-SUPERstar/q4main-private (private R&D main)",
+  "private_source_commit": "9385de472757d049d8e8e83f09f5a881d8759fed",
+  "public_repository": "https://github.com/KK-SUPERstar/q4main.git",
+  "public_branch": "main",
+  "public_base_commit": "1d8f322c5af942263022483b492ce24c90fec5bc",
+  "release_version": "docs-governance-20261226.1",
+  "reviewer": "KK-SUPERstar",
+  "correctness_gate_summary": {
+    "reference_exact": true,
+    "repeat_exact": true
+  },
+  "managed_paths": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.en.md",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BENCHMARK.md",
+    "docs/FEATURE_MATRIX.md",
+    "docs/KNOWN_LIMITATIONS.md",
+    "docs/OPEN_CORE_POLICY.md",
+    "docs/QUICKSTART.md",
+    "docs/README.md",
+    "docs/ROADMAP.md",
+    "packaging/MANIFEST.md",
+    "packaging/README.md",
+    "packaging/RELEASE_NOTES.md"
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "9a3a575488a813c32862b9bc90ad337b57c6d09ba1a64e4b81a84c9bfd018134",
+      "size_bytes": 5210
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "size_bytes": 11324
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "515de5cdfee286656ecac6296eeb69d479ec0810fb73e3ce77786350e8325a0a",
+      "size_bytes": 1675
+    },
+    {
+      "path": "README.en.md",
+      "sha256": "ce45ddf05cbc3e154d0a95a7c1119065b5627c78233fc0d27133d750434fee1f",
+      "size_bytes": 6341
+    },
+    {
+      "path": "README.md",
+      "sha256": "ac2ad9ee20272685cd0ec9c1de870b5ea573b23778404188a3c0e9182c112599",
+      "size_bytes": 14338
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "2e8824a1d9daf2e43b4234314d07445e9a68b9761de7a103dbac92e8a5c82d98",
+      "size_bytes": 8723
+    },
+    {
+      "path": "docs/BENCHMARK.md",
+      "sha256": "ccc51266a3d41f7bebb5f6b67a32707c49207c039e1fd2f18642851ea4e[REDACTED_PORT]",
+      "size_bytes": 13777
+    },
+    {
+      "path": "docs/FEATURE_MATRIX.md",
+      "sha256": "7e32837994a38331f64e07b53c674ff4b2e52c1f545ed1bfc2e316242dfdef2a",
+      "size_bytes": 7496
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "sha256": "278b87da2386d6e27f622eac8c7b94103aa8a47a53856dbdb7b487d8d8d73184",
+      "size_bytes": 7409
+    },
+    {
+      "path": "docs/OPEN_CORE_POLICY.md",
+      "sha256": "e3807a386905873798a832f741c07e399931bcc9b343c94335c11b0048fa5ef9",
+      "size_bytes": 3107
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "sha256": "dd7634870f0ebf73ccf5674c8b36e7e46f95d237f319f589b7346b7192068d84",
+      "size_bytes": 8046
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "7b922209d2e6d58035c490ec9c4805bb534f8e1a869c357b50511419b73ea311",
+      "size_bytes": 16468
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "4c73a45d6e2a71df35d0b3e1189cff53ef7d874f901f860af6af783f07c26b24",
+      "size_bytes": 5261
+    },
+    {
+      "path": "packaging/MANIFEST.md",
+      "sha256": "682ec16c5d7635f8ad3aee1eb88d0e5e6466354fa0a788d745d6288e6d969f03",
+      "size_bytes": 4328
+    },
+    {
+      "path": "packaging/README.md",
+      "sha256": "b5424f7dbe88adb0c591c8f8a9e83155c526486d9c53e7cb98ace15750d871c0",
+      "size_bytes": 2178
+    },
+    {
+      "path": "packaging/RELEASE_NOTES.md",
+      "sha256": "dc6b5f527b86fe6b1257725eec5109af446c65420be137202a731f83ada2493b",
+      "size_bytes": 7007
+    }
+  ]
+}

@@ -35,7 +35,7 @@
 
 - **模型权重不在仓库**（105.84 GiB，33 个 safetensors），权重 SHA 校验需自行执行。
 - **编译出的 `.so` 二进制不入 git**（`.gitignore` 忽略部分构建与证据路径）：仓库记录源码和 `release/install_manifest_head.json` 中的预期 SHA256，外部用户需用 DTK 26.04 编译或从受信基线快照包获取。注意 GEMV `mode=4` 实测所用 `libgemv_opt_r3.so`（SHA256 `e19cc237...`）需由集成分支 `runtime/gemv_opt/` 源码编译。
-- **部分脚本路径硬编码**：`tools/serve_tp2_decode.sh` 绑定 `/data/models/qwen4_vllm`、`venv310` 和默认端口 8101（MTP 默认 K=1），与 12-26 生产快照（端口 8117、MTP K=2）不同，跨机部署必须调整（详见 [QUICKSTART.md](QUICKSTART.md) 第 2 节）。
+- **部分脚本路径硬编码**：`tools/serve_tp2_decode.sh` 绑定 私有数据根目录下的 qwen4_vllm 目录（具体绝对前缀见脚本内 cd 行）、`venv310` 和默认端口 8101（MTP 默认 K=1），与 12-26 生产快照（端口 8117、MTP K=2）不同，跨机部署必须调整（详见 [QUICKSTART.md](QUICKSTART.md) 第 2 节）。
 - **压测脚本未在 `main` tip 默认路径中**：`bench_tpot_dist.py` 原只出现在 `q4/tp2-single100-gdn-strided` 分支的 `release_snapshots/20261225/q4acc/` 路径下；现已在集成分支 `evidence/20261226_gemv_moe_p0/scripts/` 提供同内容快照供审查复现。
 - **Git 提交 SHA 双轨留痕**：早期容器无外网 git 凭据时通过 OAuth 文件 API 推送的提交（如分支 tip 曾出现的 `9eb0c6b5`）产生的是 GitHub 新 SHA，原始本地提交为 `9cd0683`（映射见 `GIT_PROVENANCE.json`）。Tag `v0.1.0-rc.1` 与文档更新后的新提交均为原生 `git push`，保留原始 SHA；本仓库不重写历史。
 - **上游来源部分 SHA 为 UNKNOWN**：见 [UPSTREAM_PROVENANCE.md](UPSTREAM_PROVENANCE.md)，部分依赖只记录了版本字符串（如 vLLM `0.32.0+flagos`），不能当作完整上游 commit 已精确锁定。

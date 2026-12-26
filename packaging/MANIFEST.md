@@ -11,7 +11,7 @@
 | Linux 用户态 | `~/.q4py/cpython-3.10.22`（仓外，需打进镜像） | — |
 | Python 依赖 | `release/venv310_freeze.txt` 重建 | `vendor/wheels/SHA256SUMS`（17 wheel） |
 | PyTorch / vLLM / FlagOS | 同上 venv | 同上 |
-| 海光适配层 / HIP | DTK 26.04（`/public/software/compiler/dtk-26.04`，仓外挂载或打包） | `docs/ABI_SANDBOX_FINGERPRINT.txt` |
+| 海光适配层 / HIP | DTK 26.04（`/opt/dtk-26.04`，仓外挂载或打包） | `docs/ABI_SANDBOX_FINGERPRINT.txt` |
 | ABI 隔离库 | `libs/gcc13`、`libs/glog1` | 各自 `SHA256SUMS` |
 | 自研内核源码 | `ops/gfx936/lib/*.hip`（8 个） | 入库 |
 | 自研内核二进制 | `release/lib_gfx936/`（仓外，`release/` 已 gitignore） | `release/install_manifest_head.json` 的 `so` 段 |
@@ -59,10 +59,10 @@ git -C ~/q4main status --porcelain
 cd ~/q4main && python3 tools/audit/regen_manifest.py
 
 # 3) 编译内核
-cd ~/q4main && source /public/software/compiler/dtk-26.04/env.sh && tools/build_ops.sh gfx936
+cd ~/q4main && source /opt/dtk-26.04/env.sh && tools/build_ops.sh gfx936
 
 # 4) 生成权重校验
-packaging/checksums/gen_weights_sha256.sh /root/private_data/model_qwen4_exp
+packaging/checksums/gen_weights_sha256.sh /data/models/model_qwen4_exp
 
 # 5) 起停与健康
 packaging/scripts/start.sh
