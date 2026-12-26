@@ -1,0 +1,31 @@
+--- /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/src/vllm/models/qwen4_exp/amd/hyperconnection.py	2026-12-26 03:51:17.000000000 +0800
++++ /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/candidates/patched/hyperconnection.py	2026-12-26 04:53:10.804614000 +0800
+@@ -266,6 +266,28 @@
+         activated = (_q4_hc_down(xn, proj) if _Q4_HC_DOWN and self.hc_count == 4
+                      and self.lora_rank == 256 else None)
+         down = proj(xn) if activated is None else activated
++        # Q4_HC_INJ_PACK candidate (default 0 keeps original split + hc_silu).
++        # Fuses hc_silu(lora) and packing the raw bf16 injection columns into
++        # one contiguous [M, 4] buffer; HybridMoE.run then skips its
++        # stride-272 .contiguous() copy.  Mutually exclusive/overlapping with
++        # Q4_HC_SILU_EPI (which also returns a contiguous injection buffer).
++        if (
++            self.use_combine
++            and activated is None
++            and os.environ.get("Q4_HC_INJ_PACK", "0") == "1"
++            and self.hc_count == 4
++            and self.lora_rank == 256
++            and down.dtype == torch.bfloat16
++            and down.dim() == 2
++            and down.stride(1) == 1
++            and down.shape[1] >= self.lora_rank + self.hc_count
++        ):
++            from .ops.hc_inj_pack import hc_silu_pack_injection
++
++            lora, injection = hc_silu_pack_injection(
++                down, self.lora_rank, self.hc_count
++            )
++            return lora, injection
+         injection = None
+         if self.use_combine:
+             sizes = [self.lora_rank, self.hc_count, self.pad_size]

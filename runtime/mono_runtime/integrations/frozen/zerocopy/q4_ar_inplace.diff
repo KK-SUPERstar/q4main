@@ -1,0 +1,58 @@
+--- /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/src/vllm/model_executor/layers/linear.py	2026-12-09 18:13:30.000000000 +0800
++++ /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/candidates/patched/linear.py	2026-12-26 04:53:19.597944000 +0800
+@@ -1778,7 +1778,54 @@
+         output_parallel = self.quant_method.apply(self, input_parallel, bias_)
+ 
+         if self.reduce_results and self.tp_size > 1:
+-            output = tensor_model_parallel_all_reduce(output_parallel)
++            output = None
++            # Q4_AR_INPLACE candidate (default 0 keeps original out-of-place
++            # all-reduce).  output_parallel is a fresh tensor from
++            # quant_method.apply and is not used after this point, so under
++            # the default torch.distributed path (no active custom backend)
++            # reducing it in-place removes the 12KB D2D clone kernel that
++            # CudaCommunicator.all_reduce currently performs on every
++            # RowParallelLinear TP all-reduce.
++            import os as _os
++
++            if (
++                _os.environ.get("Q4_AR_INPLACE", "0") == "1"
++                and output_parallel.is_contiguous()
++            ):
++                try:
++                    from vllm.distributed.parallel_state import get_tp_group
++
++                    _tp = get_tp_group()
++                    _dc = getattr(_tp, "device_communicator", None)
++                    _comms = [
++                        getattr(_dc, name, None)
++                        for name in (
++                            "ca_comm",
++                            "qr_comm",
++                            "fi_ar_comm",
++                            "fi_pcie_ipc_ar_comm",
++                            "aiter_ar_comm",
++                            "symm_mem_comm",
++                            "pynccl_comm",
++                        )
++                    ]
++                    _active_alt = any(
++                        c is not None and not bool(getattr(c, "disabled", False))
++                        for c in _comms
++                    )
++                    if (
++                        _dc is not None
++                        and not _active_alt
++                        and torch.distributed.is_initialized()
++                    ):
++                        torch.distributed.all_reduce(
++                            output_parallel, group=_tp.device_group
++                        )
++                        output = output_parallel
++                except Exception:
++                    output = None
++            if output is None:
++                output = tensor_model_parallel_all_reduce(output_parallel)
+         else:
+             output = output_parallel
+ 

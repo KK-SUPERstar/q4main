@@ -1,0 +1,35 @@
+--- /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/src/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py	2026-12-26 03:51:17.000000000 +0800
++++ /home/user/Doubao/chats/38458947902360322/q4_zerocopy_20261226/candidates/patched/qwen_gdn_linear_attn.py	2026-12-26 04:54:48.688130000 +0800
+@@ -2059,10 +2059,30 @@
+                 attn_metadata=attn_metadata,
+             )
+             return
++        # Q4_GDN_AB_STRIDED candidate (default 0 keeps the original copies).
++        # Only the strict single-request K=2 verify(3 token) path can consume
++        # the stride-32 b/a views directly through prepare_spec_views ->
++        # q4_fused_sigmoid_gating_strided_kernel; every other shape keeps the
++        # original contiguous copies as fallback.
++        q4_ab_strided = (
++            os.environ.get("Q4_GDN_AB_STRIDED", "0") == "1"
++            and os.environ.get("Q4_GDN_STRIDED", "0") == "1"
++            and attn_metadata.num_prefills == 0
++            and attn_metadata.num_decodes == 0
++            and attn_metadata.num_spec_decodes == 1
++            and attn_metadata.spec_sequence_masks is not None
++            and attn_metadata.num_accepted_tokens is not None
++            and attn_metadata.num_actual_tokens == 3
++            and not getattr(self, "gqa_interleaved_layout", False)
++            and a.dim() == 2
++            and b.dim() == 2
++            and a.shape[0] == 3
++            and b.shape[0] == 3
++        )
+         self._forward_core(
+             mixed_qkv=mixed_qkv,
+-            b=b.contiguous(),
+-            a=a.contiguous(),
++            b=b if q4_ab_strided else b.contiguous(),
++            a=a if q4_ab_strided else a.contiguous(),
+             core_attn_out=core_attn_out,
+         )
+         num_actual_tokens = attn_metadata.num_actual_tokens
