@@ -1,0 +1,61 @@
+diff --git aa/moe_base/hc_seg.inc bb/moe_c2_hc/hc_seg.inc
+index ee32b05..156d86d 100644
+--- aa/moe_base/hc_seg.inc
++++ bb/moe_c2_hc/hc_seg.inc
+@@ -132,6 +132,7 @@ __device__ __forceinline__ void hc_seg_body_t(const Params& p, int cta, int tid)
+     float a0[MT], a1[MT];
+ #pragma unroll
+     for (int m = 0; m < MT; ++m) { a0[m] = 0.f; a1[m] = 0.f; }
++#pragma unroll
+     for (int i = lane; i < vecN; i += 32) {
+       const int kk = k0 + (i << 3);
+       uint4 w4 = *reinterpret_cast<const uint4*>(w + kk);
+@@ -194,14 +195,16 @@ __device__ __forceinline__ void hc_seg_body_t(const Params& p, int cta, int tid)
+ #pragma unroll
+       for (int i = 0; i < 8; ++i) lf[m][i] = to_f(lp[i]);
+     }
+-    float sum[MT];
+-#pragma unroll
+-    for (int m = 0; m < MT; ++m) sum[m] = 0.f;
++    uint4 w4s[HC];
+ #pragma unroll
+     for (int s = 0; s < HC; ++s) {
+-      uint4 w4 = *reinterpret_cast<const uint4*>(
++      w4s[s] = *reinterpret_cast<const uint4*>(
+           p.w_up + (size_t)(s * HIDDEN + s2_j) * LORA + kbase);
+-      const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w4);
++    }
++    float vr[HC][MT];
++#pragma unroll
++    for (int s = 0; s < HC; ++s) {
++      const uint16_t* wp = reinterpret_cast<const uint16_t*>(&w4s[s]);
+ #pragma unroll
+       for (int m = 0; m < MT; ++m) {
+         float a0 = 0.f, a1 = 0.f;
+@@ -213,14 +216,20 @@ __device__ __forceinline__ void hc_seg_body_t(const Params& p, int cta, int tid)
+         float v = a0 + a1;
+ #pragma unroll
+         for (int off = 16; off > 0; off >>= 1) v += __shfl_down(v, off, 32);
+-        if (s2_lane == 0) {
++        vr[s][m] = v;
++      }
++    }
++    float sum[MT];
++#pragma unroll
++    for (int m = 0; m < MT; ++m) sum[m] = 0.f;
++#pragma unroll
++    for (int s = 0; s < HC; ++s) {
++      if (s2_lane == 0) {
++#pragma unroll
++        for (int m = 0; m < MT; ++m) {
+           float acc0 = 0.f;
+-          acc0 = __fadd_rn(acc0, v);
++          acc0 = __fadd_rn(acc0, vr[s][m]);
+           const float gbf = to_f(from_f(acc0));
+-          // dcc ignores the file-scope fp contract(off) pragma and fuses this
+-          // mul+add into FMA.  Keep default fast FMA for all hot loops, but
+-          // force this one product to materialize before the IEEE add so it
+-          // matches production Triton hc_gate_mix at BF16 rounding midpoints.
+           float term = __fmul_rn(sigmoid(gbf),
+               to_f(p.xn[(size_t)m * HC_DIM + s * HIDDEN + s2_j]));
+           asm volatile("" : "+v"(term));
