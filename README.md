@@ -2,6 +2,53 @@
 
 面向海光 DCU 的 BF16 TP2 推理研发工程，覆盖 vLLM/FlagOS 生产调用链、HIP 算子、运行时控制、图捕获、数值验证、性能建模与部署验收。不是模型权重仓库，也不是通用开箱即用推理镜像。
 
+## 最新发布与验收状态（2026-12-26，优先阅读）
+
+> 本节为 2026-12-26 收尾口径；下方「实测结果（2026-12-20）」为历史基线记录，保留用于追溯。
+
+### 1. 正式基线与 200 TPS 目标
+
+- **当前正式对外生产基线：127.683 TPS（TPOT 7.832 ms/token）**，配置为 BF16、TP2、MTP K=2。200 TPS（5.000 ms/token）目标**尚未达成**：仍需吞吐提升 **56.64%** 或 TPOT 降低 **2.832 ms**。
+- 本节所述 Mono Runtime v1 为**集成候选**，不是正式生产稳定版；局部 Graph/算子实测净收益不能直接等同于完整生产 Step 收益。
+
+### 2. Mono Runtime v1 预发布 `v0.1.0-rc.1`（Pre-release）
+
+- **Git Tag**：[`v0.1.0-rc.1`](https://github.com/KK-SUPERstar/q4main/tree/v0.1.0-rc.1)（原生 annotated tag 对象 `a1ef5270`，指向原始提交 `99dd54bc`）。
+- **Pre-release**：https://github.com/KK-SUPERstar/q4main/releases/tag/v0.1.0-rc.1 （已勾选 Pre-release，非 Draft、非稳定版），附件 `q4_mono_runtime_v1_20261226.tar.gz`（351,596 B，SHA256 `f178ff69b867ad942a11facf4519960e10fb14344030c6890fe66b749dcd04f2`）。
+- **已验证能力**：第一代独立 Mono Runtime 源码、构建脚本与发布包；双卡 40 层连续执行、多 Graph 切换、100 步通信压力测试；独立 Runtime Graph 回放（40 层 Mono Runtime Graph 实测 **0.7775 ms**）；真实权重零拷贝绑定、Host All-Reduce、vLLM 生产桥接与真实完整模型 Layer 执行入口接入。
+- **未完成与默认关闭项**：
+  - 完整模型生产统一验收与端到端稳定收益尚未转正；不能将 40 层 Graph 0.7775 ms 当作生产已回收收益。
+  - **Host AR 通信异常处理**：Guard 见 [HOSTAR_GUARD.md](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/runtime/mono_runtime/HOSTAR_GUARD.md)（`Q4_MONO_COMM_GUARD=1` 开启，默认关闭）。核心原则：超时/错误后由守护线程置毒通信器、全 Rank 共享错误状态并 fail-closed，**严禁单个 Rank 擅自切回 RCCL** 导致另一 Rank 继续空等；Host AR 两轮实测存在波动，收益未认定稳定。
+  - **QSA HC Prep 跨模块融合**：已证明净收益很小，保持默认关闭，不再投入微调。
+- **源码路径与 Git 溯源说明**：
+  - 完整 Mono Runtime v1 包（`runtime.py`、`graph.py`、`comm.py`、`accept_tp2.py` 等）位于 tag `v0.1.0-rc.1`（提交 `99dd54bc`）的 `runtime/mono_runtime/` 目录及上述 Pre-release 附件。
+  - 集成分支 `q4/mono-runtime-v1-production-integration-20261226` 远端部分提交（如 tip `9eb0c6b5`）是早期容器无外网 git 凭据时经 OAuth 文件 API 同步的文件快照，与本地原始提交 `9cd0683` / 前置 `d2f0d43` 的文件 SHA256 映射见 [GIT_PROVENANCE.json](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0/GIT_PROVENANCE.json)。该 JSON 中“tag 未推送”字段为当时快照状态；此后 `v0.1.0-rc.1` 已通过原生 `git push` 推送，原始 SHA 完整保留。编译出的 `.so` 二进制不入 git，按构建脚本从源码编译。
+
+### 3. 最新全模型候选：P0 Dense GEMV `mode=4`（尚未并入默认生产）
+
+来源：[evidence/20261226_gemv_moe_p0/REPORT.md](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0/REPORT.md)（窗口 5，2026-12-26 19:07:47 前完成并恢复基线；口径 256 tokens、BF16、TP2、MTP K=2、`--strict`）。
+
+| 测试 | tps_median | TPOT mean (ms) | reference_exact / repeat_exact | performance_pass |
+|---|---:|---:|---|---|
+| A1 冻结基线 | 127.381 | 7.850 | true / true | true |
+| B1 候选 `mode=4` | **132.179** | 7.565 | true / true | true |
+| B2 候选 `mode=4` | **132.148** | 7.567 | true / true | true |
+| A2 恢复基线复测 | 127.377 | 7.851 | true / true | true |
+
+- 候选相对恢复基线净收益约 **+4.77 ~ +4.80 TPS（约 +3.76%）**，TPOT 净降约 **0.285 ms**；同事件数 decode wall 净减 63–77 ms/次，非 MTP 接受率差异所致。
+- 精度与安全门禁全过：4 行逐位精确、`gate_sweep ok=true`、跨请求隔离与 abort/slot 复用通过；`libgemv_opt_r3.so` 命中条件 `M<=4` 且受支持 `rs`，其他形状回落原生产内核，不改变 split/累加顺序。
+- 临时启用（不改生产 `.so` 文件）：`Q4_GEMV_SPLITK_SO=<libgemv_opt_r3.so 路径>`、`Q4_GEMV_OPT_MODE=4`、`Q4_GEMV_SPLITK_FUSED=1`、`Q4_GEMV_SPLITK_CG=1`；构建：`runtime/gemv_opt/build_gemv_opt.sh`（`hipcc -O3 --offload-arch=gfx936 -shared -fPIC -std=c++17`）。**当前仍属候选留档，正式基线维持 127.683 TPS。**
+
+### 4. Target 耗时账本与下一阶段优先级
+
+- **Target 性能分布（Host AR 候选最新 Trace，14.11 ms/event）**：MoE Fused **5.54 ms（39.3%）**、Dense GEMV **3.48 ms（24.7%**，约 209 次调用、均约 16.65 µs/次）、HC/memcpy/其他 1.87 ms（13.3%）、QSA+GDN 1.59 ms（11.3%）、RCCL 0.94 ms（6.7%）、Host AR 0.69 ms（4.9%，波动未定性）。MoE 与 Dense GEMV 合计 **9.02 ms（63.9%）**。
+- **MoE Fused 消融死路记录**：打散 `uint4` 合并访存换取少 shuffle 的方案使 M=3 从约 148.6 µs/层退化至约 182 µs/层，严禁再走此路；唯一微正的小融合净收益过小未入全模型。
+- **后续优先顺序（停止横向扩展零散开关）**：
+  1. **P0 Dense GEMV**：按 shape/M/频率精确 Dispatch，优先推进已通过门禁的 `mode=4` 并入统一生产验收。
+  2. **P0 MoE Fused**：优化小 M 合并访存效率（保持 warp 内 `uint4` 合并读，跨行重排放到 LDS），先实测真实有效 HBM 带宽距离天花板的空间。
+  3. **P1**：Attention 与 MLP 统一通信执行链；HC/GDN/QSA 跨模块融合（以全模型净收益为准）；MTP 接受率与草稿执行效率。
+  4. **发布门禁**：统一做完整模型故障注入（含 Host AR 超时多 Rank 同步 fail-closed）、动态 INV、隔离门禁与稳定 A/B/A，不再分别验收单个小开关。
+
 ## 项目目标与边界
 
 - 主目标：gfx936 双卡、单请求生成 ≥100 tok/s（2026-12-20 实测 111.472 tok/s，见下节）；挑战 200 tok/s（目标而非承诺）。
