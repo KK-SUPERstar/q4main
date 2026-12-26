@@ -1,0 +1,75 @@
+{
+  "choice": {
+    "mode": 4,
+    "table": null,
+    "proj_m4_ms": 2.5858,
+    "proj_table_ms": 2.5848,
+    "delta_m4_ms": 0.7208,
+    "delta_table_ms": 0.7218
+  },
+  "B1": {
+    "tps_median": 132.179,
+    "tpot_mean_median": 7.565,
+    "reference_exact": true,
+    "repeat_exact": true,
+    "performance_pass": true,
+    "pertok_p50_worst": 5.412,
+    "pertok_p95_worst": 16.075,
+    "min_e2e_tps": 105.02,
+    "tps_rows": [
+      150.602,
+      132.179,
+      125.193,
+      150.987
+    ],
+    "events_rows": [
+      106,
+      121,
+      128,
+      106
+    ],
+    "decode_wall_ms_rows": [
+      1693.21,
+      1929.2,
+      2036.85,
+      1688.89
+    ]
+  },
+  "B2": {
+    "tps_median": 132.148,
+    "tpot_mean_median": 7.567,
+    "reference_exact": true,
+    "repeat_exact": true,
+    "performance_pass": true,
+    "pertok_p50_worst": 5.423,
+    "pertok_p95_worst": 16.092,
+    "min_e2e_tps": 104.866,
+    "tps_rows": [
+      150.976,
+      132.148,
+      125.174,
+      151.071
+    ],
+    "events_rows": [
+      106,
+      121,
+      128,
+      106
+    ],
+    "decode_wall_ms_rows": [
+      1689.01,
+      1929.66,
+      2037.17,
+      1687.95
+    ]
+  },
+  "gate_sweep": {
+    "ok": true,
+    "repeat_exact": true,
+    "repeat_ref_exact": true,
+    "all_prefix_exact": true,
+    "error": null
+  },
+  "xreq_ok": true,
+  "maps_evidence_present": true
+}

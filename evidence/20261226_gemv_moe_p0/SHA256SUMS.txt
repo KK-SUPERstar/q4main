@@ -1,0 +1,3 @@
+e19cc237cf0081aab2a7f88d6591ab9f4fa08897ba223e9d310afd08a0c702c4  libgemv_opt_r3.so (tested binary, not committed; rebuild via runtime/gemv_opt/build_gemv_opt.sh)
+d8ff09cc7c783d2d84a56eb944fc6e655160db68c166a84d893347edfff7dce5  runtime/gemv_opt/gemv_opt.hip
+6d4a73881644f06608e5b8789e45b2eb4cff20f2ec6418b76fc1e74f288bd1cd  runtime/gemv_opt/gemv_opt_r3.hip
