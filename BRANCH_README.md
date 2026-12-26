@@ -1,11 +1,13 @@
 # BRANCH_README — main
 
+> **【2026-12-26 历史快照声明】** 本文件记录的是 **2026-12-25** 审计时点以 `main`（`111.472 tok/s` 时期）为基准的分支说明，**111.472 TPS 已不是当前正式生产基线，当前正式基线为 127.683 TPS**（BF16/TP2）。文中“无 Git tags”仅反映 2026-12-25 时点状态：自 2026-12-26 起已发布 tag [`v0.1.0-rc.1`](https://github.com/KK-SUPERstar/q4main/tree/v0.1.0-rc.1) 与 Pre-release。最新指标与口径以根目录 [README.md](README.md) 和 [docs/BENCHMARK.md](docs/BENCHMARK.md) 为准。
+
 ## 1. 来源
 
 - 父分支：无（q4main 主分支/稳定基线）。
 - 当前 tip：`96a2ff4f685164b2d0eec3c80f86f727181e9095`。
 - 性能基线来源：`47b77ee86374598792b5eff192092d89a751388d`（R37 宿侧/内核优化入库），经 `be4c8699b837ecb8136b11c9ec96be566b52b322` 合并 `q4/tp2-single100-host-opt` 后进入 main；随后 `215729d`、`b6af7a8` 补齐 README 实测口径。
-- 关联标签：q4main 当前无 Git tags（2026-12-25 `list_tags` 为空）；冻结版本标签保存在本地 q4mono 历史，索引见 `docs/BRANCH_INDEX.md`。
+- 关联标签：q4main 当前无 Git tags（2026-12-25 `list_tags` 为空）；冻结版本标签保存在本地 q4mono 历史，索引见 `docs/BRANCH_INDEX.md`。 **【2026-12-26 更正】：该状态已过时，现已存在 tag `v0.1.0-rc.1`（Pre-release，原始提交 `99dd54bc`），详见 [CHANGELOG.md](CHANGELOG.md)。**
 
 ## 2. 优化目标
 
@@ -68,7 +70,7 @@
 - 代码回滚：`git checkout 96a2ff4f685164b2d0eec3c80f86f727181e9095`（或性能基线提交 `47b77ee86374598792b5eff192092d89a751388d`）。
 - 运行时开关：`Q4_RUNTIME_NUMA=0` 关闭 NUMA 注入；各 shim 独立 env 开关可关闭（见 `tools/cluster_shim/README.md` / `evidence/20261220/README.md`）。
 - 稳定发布件：`q4-release-20261220.tar.xz` SHA256 `196d3c8af980f4effe17f3d5769117729294e8bc0c456e9d87ed96ffca5ef80d`；结果锚点 `evidence/20261220/results/final1.json`。
-- q4main 无冻结 tags；冻结版本索引见 `docs/BRANCH_INDEX.md`。
+- q4main 无冻结 tags；冻结版本索引见 `docs/BRANCH_INDEX.md`。 **【2026-12-26 更正】：现已存在 `v0.1.0-rc.1` 标签，当前正式基线为 127.683 TPS。**
 
 ## 11. Source Provenance（源码来源与参考实现）
 

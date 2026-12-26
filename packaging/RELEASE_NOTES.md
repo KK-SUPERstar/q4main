@@ -1,4 +1,46 @@
-# Qwen4 v0.1 发布说明
+# Qwen4 发布说明（Release Notes）
+
+> 当前有效发布说明（更新于 2026-12-26）。页面底部 `<details>` 中保留了早期 `20.5 tok/s` 的 v0.1 原始发布说明作为历史快照，**它不是当前版本的交付指标**。
+
+## 当前正式生产基线（非 GitHub Release 标签，生产运行快照）
+
+- 模型与精度：Qwen4-35B-A3B，BF16 权重（105.84 GiB，33 个 safetensors）+ FP32 GDN 状态（不依赖 INT8/FP8 量化）。
+- 硬件与框架：2× 海光 HCU gfx936（各 65,520 MiB），TP2，DTK 26.04（HIP 6.3.26113），Python 3.10.22，PyTorch 2.10.0，vLLM `0.32.0+flagos`。
+- **性能基线：127.683 TPS（TPOT 7.832 ms/token，decode-only 不含 TTFT，单并发，MTP K=2，`n=256` Greedy）**。200 TPS 目标尚未达成。
+- OpenAI 兼容接口：`/v1/completions`、`/v1/chat/completions`、`/v1/models`、`/health`。
+- 默认安全约束：`--max-num-seqs 1`（严格逐位 token 一致性要求）；Mono Runtime 与未转正实验开关全部默认关闭。
+- 部署快速入门与路径注意事项：见 [docs/QUICKSTART.md](../docs/QUICKSTART.md)。
+
+## Mono Runtime v1 预发布（`v0.1.0-rc.1`，GitHub Pre-release）
+
+- **Tag**：`v0.1.0-rc.1` — annotated tag `a1ef5270cd11884ac8279d02e15281ed4ee397eb` → 原始提交 `99dd54bc9f0079c7a70581287d1fa6613a9fa098`。
+- **Release 页面**：https://github.com/KK-SUPERstar/q4main/releases/tag/v0.1.0-rc.1 （明确标记 **Pre-release**，非 Draft，非生产稳定版）。
+- **附件**：`q4_mono_runtime_v1_20261226.tar.gz`（351,596 字节，SHA256 `f178ff69b867ad942a11facf4519960e10fb14344030c6890fe66b749dcd04f2`）。这是 Mono Runtime 运行时覆盖包（含 34 个源文件、构建脚本与验收工具），**不含模型权重和完整 vLLM 环境**。
+- **独立 40 层 Runtime 验收**：30 GDN + 10 QSA、BF16、TP2 连续执行、多 Graph 切换、100 步 lockstep 压力通过；Host AR 与 RCCL 输出逐位一致（`neq=0`）。
+  - **40 层 Graph：RCCL 12.46 ms/step → Host AR 11.68 ms/step，净回收约 0.78 ms/step（实测 0.7775 ms）**。
+  - 注意：0.78 ms 是**节省的时间差**，不是 40 层执行总耗时，也不能直接当成完整生产 Step 的端到端收益。
+- **Tag 后分支候选补充（未包含在该 tag 包内）**：
+  - Host AR 超时守护（`hostar_guard.py` / `HOSTAR_GUARD.md`，在集成分支上）：全 Rank 共享错误状态并 fail-closed，禁止单 Rank 超时后擅自切回 RCCL。默认关闭（`Q4_MONO_COMM_GUARD=0`）。
+  - Dense GEMV `mode=4` 无损候选：全模型 A/B/A **132.179 / 132.148 TPS**（同窗基线 127.381 / 127.377），精度与隔离门禁全过，作为候选留档，**未并入默认生产**（源码与复现见集成分支 `runtime/gemv_opt/` 与 `evidence/20261226_gemv_moe_p0/`）。
+
+## 默认开关与回滚
+
+- 默认关闭的关键开关：`Q4_MONO_RUNTIME=0`、`Q4_MONO_LAYER_ENTRY=0`、`Q4_FUSE_QSA_HC_PREP=0`、`Q4_DISPATCH_M3=0`、`Q4_HEAD_ARGMAX_FUSED=0`、`Q4_MTP_DRAFT_WHOLE=0`、`Q4_MONO_COMM_GUARD=0`。
+- 回滚原则：移除或置 0 上述候选 env 后，两个 TP Rank **整组停启**；若替换过 `.so` 或覆盖 `.py` 文件，按 `release/install_manifest_head.json` 及发布前 SHA256 清单恢复。
+- 完整开关矩阵、冲突与已证伪清单见 [docs/FEATURE_MATRIX.md](../docs/FEATURE_MATRIX.md)。
+
+## 当前已知限制摘要
+
+- 严格逐位一致性依赖单并发准入；多请求并发 near-tie 翻转回归未获解除认证。
+- 长上下文（超出当前 `max_model_len=8192` 验证负载）未做正式基线承诺；单路 decode TPS 不代表并发总吞吐。
+- 完整清单见 [docs/KNOWN_LIMITATIONS.md](../docs/KNOWN_LIMITATIONS.md)。
+
+---
+
+<details>
+<summary><strong>历史附录：早期 v0.1 发布说明（约 20.5 TPS，48-token 旧基准，仅作历史快照，点击展开）</strong></summary>
+
+以下原文完整保留自早期 v0.1 发布说明，其中的交付速度、发布范围和“未验证”状态均为当时历史时点记录，**不代表当前交付标准**。
 
 ## 交付能力
 
@@ -44,3 +86,6 @@
 性能：tools/verify_decode_tp2.py           # 期望 ~20.5 tok/s
 串行一致性：tools/verify_gdn_recurrent_consistency.py
 ```
+
+
+</details>

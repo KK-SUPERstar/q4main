@@ -1,5 +1,7 @@
 # Q4main 分支与版本索引（文档审计）
 
+> **【2026-12-26 时点更新说明】** 本索引为 **2026-12-25** 全分支文档审计快照（其中 `main` 的 `111.472 tok/s` 与下表各分支状态均为该审计时点记录，**111.472 已非当前生产基线**）。自 2026-12-26 起：① `q4main` 已发布 tag `v0.1.0-rc.1`（Pre-release）与 Mono Runtime 发布包，下文“没有 Git tags”已过时；② 当前正式基线为 **127.683 TPS**，集成分支为 `q4/mono-runtime-v1-production-integration-20261226`，另有已验证候选 GEMV `mode=4`（132.179 / 132.148 TPS，未默认开启）。最新口径请阅读根 [README.md](../README.md)、[BENCHMARK.md](BENCHMARK.md) 与 [CHANGELOG.md](../CHANGELOG.md)。
+
 审计日期：2026-12-25（Asia/Shanghai）。审计对象：`KK-SUPERstar/q4main` 全部分支与冻结标签。审计过程中未修改算法源码、未重写 Git 历史、未删除分支。
 
 > 文档审计提交：main `095f7e8`（BRANCH_README）+ `706b481`（本索引初版）；q4/tp2-single100-host-opt `493894f`；q4/tp2-runtime-numa-runK `685173c`；q4/mono-l15 `27cff10`。下表的 tip commit 是审计时的**代码/性能基线 commit**（不含本次文档提交）。
@@ -22,7 +24,7 @@
 
 ### 2.1 q4main 标签
 
-截至 2026-12-25，`KK-SUPERstar/q4main` 的 `list_tags` 为空：**q4main 当前没有 Git tags**。所有冻结标签实际保存在本地/[REDACTED_HOST] `q4mono` 仓库；`q4main` 分支通过提交 SHA、文件 SHA256 与 `monokernel/evidence/` 清单建立对应关系。
+截至 2026-12-25，`KK-SUPERstar/q4main` 的 `list_tags` 为空：**q4main 当前没有 Git tags**。所有冻结标签实际保存在本地/[REDACTED_HOST] `q4mono` 仓库；`q4main` 分支通过提交 SHA、文件 SHA256 与 `monokernel/evidence/` 清单建立对应关系。 **【2026-12-26 更新】：此状态已变更——现已发布 tag `v0.1.0-rc.1`（annotated tag `a1ef5270` → `99dd54bc`），见 [CHANGELOG.md](../CHANGELOG.md)。**
 
 ### 2.2 q4mono 冻结标签（真实来源）
 
