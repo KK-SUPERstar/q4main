@@ -1,7 +1,3 @@
-> **【PRIVATE R&D MAIN REPOSITORY — 私有研发主仓，严禁公开镜像】**
-> 本仓库是 Q4 项目的唯一研发主仓与知识库，包含未脱敏内部原件（`private_archive/`）、未公开实验分支、NFS/运行包未入库源码归档与 Agent 内部交接文档。
-> 请勿将本仓分支直接 push 到 `KK-SUPERstar/q4main`。对外发布只能按 [`docs/OPEN_CORE_WORKFLOW.md`](docs/OPEN_CORE_WORKFLOW.md) 经 `tools/publish_public.py` 白名单门禁单向发布。仓库权限请保持 **Private**。
-
 # Qwen4-35B-A3B · 海光 DCU（gfx936）推理优化引擎（q4main）
 
 面向海光 DCU（gfx936）的 Qwen4-35B-A3B BF16 TP2 推理工程，覆盖 vLLM / FlagOS 生产调用链适配、自研 HIP 算子（MoE / GEMV / HC / GDN / QSA / Head）、运行时控制、图捕获（FULL Graph）、MTP 投机解码、正确性门禁与独立运行时 **Mono Runtime**。

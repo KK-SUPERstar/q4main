@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-26T13:47:20.465723+00:00",
+  "generated_at_utc": "2026-12-26T14:32:39.571854+00:00",
   "source_repository": "KK-SUPERstar/q4main-private (private R&D main)",
-  "private_source_commit": "9385de472757d049d8e8e83f09f5a881d8759fed",
+  "private_source_commit": "8d9207202526dc33c1ceb0096a9fd04fc0151cb1",
   "public_repository": "https://github.com/KK-SUPERstar/q4main.git",
   "public_branch": "main",
-  "public_base_commit": "1d8f322c5af942263022483b492ce24c90fec5bc",
-  "release_version": "docs-governance-20261226.1",
+  "public_base_commit": "076b5968a733888efd88df0a090522d420169e57",
+  "release_version": "docs-governance-20261226.2",
   "reviewer": "KK-SUPERstar",
   "correctness_gate_summary": {
     "reference_exact": true,
@@ -53,8 +53,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "ac2ad9ee20272685cd0ec9c1de870b5ea573b23778404188a3c0e9182c112599",
-      "size_bytes": 14338
+      "sha256": "043265fc81d339e023c7f95d4f9687ef226e87241dde47d14c8970f847ccbe13",
+      "size_bytes": 13808
     },
     {
       "path": "docs/ARCHITECTURE.md",
