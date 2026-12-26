@@ -17,7 +17,7 @@
 Updated 2026-12-10 23:30 CST. Based on freeze-20261210-gfx936-runtime (1f1216f).
 
 ## Checkpoint
-- repo: /public/home/scnlt6gwid/qwen4_vllm, branch main
+- repo: /hpc/home/__HPC_USER__/qwen4_vllm, branch main
 - HEAD: 05dcde6 feat(gfx936): reproducible CPU-side op build + venv activation
 - tag: gfx936-cpu-build-v1
 - previous tags untouched (freeze-20261210-gfx936-runtime etc.)

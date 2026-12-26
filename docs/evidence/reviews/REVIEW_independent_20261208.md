@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B / 海光 BW1000 适配项目 独立技术审查报告
 
-- 审查对象：`/root/private_data/qwen4_vllm`（主机 `[REDACTED_INSTANCE]��-25243`，2×BW1000 gfx936，DTK 26.04，venv310）
+- 审查对象：`/data/models/qwen4_vllm`（主机 `[REDACTED_INSTANCE]��-25243`，2×BW1000 gfx936，DTK 26.04，venv310）
 - 审查时点：2026-12-08 14:30–14:47（CST），审查窗口内有一次在跑的完整模型启动（run38）被完整观测到结局
 - 审查性质：**严格只读**。未改动任何源码/配置/Git/系统环境，未安装依赖，未启动或停止服务，未跑 GPU 任务；仅执行 `ls / cat / grep / git log / git show / git diff / md5sum / readelf / ps / hy-smi` 等只读命令
 - 证据口径：本报告所有结论只引用源码行号、原始日志行号、Git 对象、文件元数据与进程状态。开发方文档（HANDOVER.md / REVIEW*.md）**只作为「被审查的主张」**，不作为证据
@@ -362,7 +362,7 @@ kernel 的越界语义也在源码层可核（`qwen4_moe_triton.py:29-30, 53` �
 
 | 用途 | 路径 / 命令 |
 |---|---|
-| Git 状态 | `git -C /root/private_data/qwen4_vllm log --oneline -15`；`git status --short`；`git diff --stat` |
+| Git 状态 | `git -C /data/models/qwen4_vllm log --oneline -15`；`git status --short`；`git diff --stat` |
 | 旧值验证 | `git show HEAD:prof_moe_breakdown_r0.txt`（8.0512 ms） |
 | 模型结构事实 | `model_qwen4_exp/config.json`（num_experts 256 / moe_inter 512 / 40 层） |
 | 真实 TP2 分片 | `logs/moe_verify_r0.txt:5-6`（`w1_shape=(256,512,2048)`） |

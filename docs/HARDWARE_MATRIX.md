@@ -17,7 +17,7 @@
 
 以下原文保留自 2026-12-10 早期超算登录节点检查（当时登录节点无 GPU），仅作历史追溯：
 
-Measured 2026-12-10 on ac9nhstknb (华中, [REDACTED_HOST]). No GPU present at time of test.
+Measured 2026-12-10 on __HPC_USER__ (华中, [REDACTED_HOST]). No GPU present at time of test.
 
 ## CPU / login node
 | item | value | how verified |

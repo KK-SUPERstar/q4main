@@ -149,3 +149,4 @@
 - 当前主线文档与基线代码：`main` 分支。
 - GEMV `mode=4` 完整证据与复现脚本目录：[`evidence/20261226_gemv_moe_p0/`](https://github.com/KK-SUPERstar/q4main/tree/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0)（位于集成分支 `q4/mono-runtime-v1-production-integration-20261226`；其报告见 https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0/REPORT.md）。
 - Mono Runtime v1 完整运行时源码包：位于 tag `v0.1.0-rc.1`（提交 `99dd54bc`）的 `runtime/mono_runtime/` 目录与 [Pre-release 附件](https://github.com/KK-SUPERstar/q4main/releases/tag/v0.1.0-rc.1)。
+- 开源边界与发布治理：[OPEN_CORE_POLICY.md](OPEN_CORE_POLICY.md)

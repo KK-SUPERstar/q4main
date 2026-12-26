@@ -154,3 +154,9 @@
 历史证据：`evidence/20261220/README.md`、`tools/cluster_shim/`、`docs/TP2_DECODE_20261213.md`。
 
 </details>
+
+---
+
+## 开源边界与治理
+
+本仓作为公开出口仓，仅发布审核后的版本快照、架构说明与验证证据；持续研发与实验主仓在私有仓维护。详见 [OPEN_CORE_POLICY.md](docs/OPEN_CORE_POLICY.md)。

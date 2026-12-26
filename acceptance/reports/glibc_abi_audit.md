@@ -1,7 +1,7 @@
 # A11 GLIBC / ABI 差异审计报告（Qwen4-35B-A3B, gfx936, TP2）
 
 - 专项：GLIBC / GLIBCXX / CXXABI 符号版本需求审计 + 裸机可导入性判定
-- 执行账号：ac9nhstknb　集群：[REDACTED_HOST]（[REDACTED_HOST] / 计算节点 [REDACTED_NODE]06）
+- 执行账号：__HPC_USER__　集群：[REDACTED_HOST]（[REDACTED_HOST] / 计算节点 [REDACTED_NODE]06）
 - 日期：2026-12-10（CST）
 - 配套脚本：`acceptance/tools/env_probe.sh`（登录节点已跑通，G0 真机可直接复用对比）
 - 配套容器评估：`acceptance/reports/apptainer_feasibility.md`
@@ -71,7 +71,7 @@ glibc 2.28
 ## 3. Python 解释器 ABI（静态审计）
 
 ```
-$Q4PY=/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10
+$Q4PY=/hpc/home/__HPC_USER__/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10
 $ $Q4PY -V
 Python 3.10.22
 $ readelf -l $Q4PY | grep -A2 INTERP

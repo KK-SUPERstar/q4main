@@ -166,7 +166,7 @@
 ### 2.14 [P2] `sys.path.insert` 每次 apply 调用做成员检查；模块名通用存在遮蔽风险
 
 - 文件:行号：`patches/apply_decode_fast.py:10-12`。
-- 现象：每次 `apply()` 都先判断 `"/root/private_data/qwen4_vllm" not in _sys.path` 再 `insert(0, ...)`；模块名 `qwen4_moe_decode` 较通用，`insert(0)` 优先于 site-packages，若环境内存在同名模块会被遮蔽。首次 import 后模块走 `sys.modules` 缓存，后续调用开销主要是一次 list 成员扫描，热路径开销很小。
+- 现象：每次 `apply()` 都先判断 `"/data/models/qwen4_vllm" not in _sys.path` 再 `insert(0, ...)`；模块名 `qwen4_moe_decode` 较通用，`insert(0)` 优先于 site-packages，若环境内存在同名模块会被遮蔽。首次 import 后模块走 `sys.modules` 缓存，后续调用开销主要是一次 list 成员扫描，热路径开销很小。
 - 修复建议：模块在 worker 启动时预 import 一次，hook 内只做 `sys.modules` 查找；改用更唯一的模块名。
 
 ### 2.15 [P2] 未区分 prefill / decode，仅按 token 数 ≤4 放行，与“prefill 走原路径”的设计意图不符
@@ -213,7 +213,7 @@
 
 1. **新源码与脚本全部未纳入版本管理**：`git status --short` 显示 `qwen4_moe_decode.py`、`qwen4_moe_triton.py`、`patches/apply_decode_fast.py`、`serve_vllm.sh`、`restart18.sh`、`restart19.sh`、`run20.sh`、`run21.sh` 及 `bench2.py`、`test_fast.py`、`test_triton_moe.py`、`moe_bench*.py`、`cmp_*.json` 等均为 untracked；`git log` 对上述文件无提交记录。venv310 整目录被 `.gitignore` 忽略，注入后的 site-packages 文件不进 git，只能靠备份目录 + 补丁脚本重建。
 2. **缺少“补丁应用顺序”的可执行记录**：`install_stack.sh` 只装 wheel，不调用任何 patch；四套补丁（fp16 → hygon → compat → decode_fast）的执行顺序、每步前后 md5 只存在于操作记忆，没有脚本或文档固化。`install-stack.log` 内容为解压文件清单噪音，不含 `pip install` 命令行与补丁时间线。
-3. **checkpoint 外部依赖未登记**：`model_qwen4_exp/model-0000{1..33}.safetensors` 全部是指向 `/public/home/acsi8ole6t/SothisAI/model/Aihub/Qwen4-35B-A3B/main/Qwen4-35B-A3B/` 的软链；该共享路径、checkpoint 版本/commit、`config.json` 改写说明未进仓库（`model_qwen4_exp/` 被 `.gitignore` 忽略）。
+3. **checkpoint 外部依赖未登记**：`model_qwen4_exp/model-0000{1..33}.safetensors` 全部是指向 `/hpc/home/__HPC_USER__/SothisAI/model/Aihub/Qwen4-35B-A3B/main/Qwen4-35B-A3B/` 的软链；该共享路径、checkpoint 版本/commit、`config.json` 改写说明未进仓库（`model_qwen4_exp/` 被 `.gitignore` 忽略）。
 4. **运行态 env 与启动命令无单一留档**：当前在跑的 serve22 没有对应 `run22.sh`；`QWEN4_MOE_FAST / QWEN4_MOE_TRITON / QWEN4_MOE_PROF / QWEN4_MOE_VERIFY / QWEN4_MOE_FAST_MAX_TOKENS` 的组合散落在各 restart/run 脚本里，无一份权威启动清单。
 5. **存在旧环境目录**：`venv/` 与 `venv310/` 并存，旧 venv 未标注废弃；重建时需确认只用 `venv310`。
 

@@ -2,7 +2,7 @@
 
 > 调研性质：**纯代码 / 文档静态调研**。全程未启动或停止 vLLM 服务、未跑任何 GPU 任务、未重编 PyTorch/DTK、未下载权重。所有结论来自远端工程源码、已安装包源码与既有服务日志 `logs/serve33.log`；查不到的项一律标注「未确认」并写明查过哪里。
 >
-> 调研时刻：2026-12-08（CST）。远端工程根 `/root/private_data/qwen4_vllm`，venv `venv310`，DTK `source /opt/dtk/env.sh`。
+> 调研时刻：2026-12-08（CST）。远端工程根 `/data/models/qwen4_vllm`，venv `venv310`，DTK `source /opt/dtk/env.sh`。
 
 ## 0. 环境基线（本表所有行号以此快照为准）
 

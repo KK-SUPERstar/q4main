@@ -60,14 +60,14 @@ HW: no GPU visible on this node (CPU-only)
 ## Usage
 
 ```bash
-source /public/home/scnlt6gwid/q4main/tools/activate_q4env.sh
-$Q4PY /public/home/scnlt6gwid/q4main/tools/q4ctl.py doctor   # full report
-$Q4PY /public/home/scnlt6gwid/q4main/tools/q4ctl.py check    # CI gate, non-zero on block
+source /hpc/home/__HPC_USER__/q4main/tools/activate_q4env.sh
+$Q4PY /hpc/home/__HPC_USER__/q4main/tools/q4ctl.py doctor   # full report
+$Q4PY /hpc/home/__HPC_USER__/q4main/tools/q4ctl.py check    # CI gate, non-zero on block
 ```
 
 ## Known defect found during audit
 
-`qwen4_vllm/launch_tp2_now.sh` hardcodes `cd /root/private_data/qwen4_vllm`
+`qwen4_vllm/launch_tp2_now.sh` hardcodes `cd /data/models/qwen4_vllm`
 and `source /opt/dtk/env.sh` - both are container paths that do not exist on
 the cluster. The file is left untouched (historical asset, read-only rule);
 the controller supersedes it rather than patching it.

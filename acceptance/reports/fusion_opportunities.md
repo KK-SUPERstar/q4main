@@ -6,8 +6,8 @@
 
 ## 0. 范围与边界
 
-- 仓库：`/public/home/ac9nhstknb/q4main`（main，HEAD `caee2ad`）。
-- 生产链路源码：`/public/home/ac9nhstknb/qwen4_vllm/vendor_patches/vllm/models/qwen4_exp/amd/{model,qsa,indexer_qsa}.py`、`vendor_patches/vllm_fl/ops/fused_moe/fused_moe.py`；vLLM 源码在 `qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`。
+- 仓库：`/hpc/home/__HPC_USER__/q4main`（main，HEAD `caee2ad`）。
+- 生产链路源码：`/hpc/home/__HPC_USER__/qwen4_vllm/vendor_patches/vllm/models/qwen4_exp/amd/{model,qsa,indexer_qsa}.py`、`vendor_patches/vllm_fl/ops/fused_moe/fused_moe.py`；vLLM 源码在 `qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`。
 - 本报告**不碰** kernel 源码、`third_party/`、`ops/`、`acceptance/model/`、`acceptance/memory/`、`acceptance/roofline/`、`acceptance/perf_candidates/`、`acceptance/g0g9/`。
 - 显存约束（背景，引自既有审计）：单卡可用 63.98 GiB、门槛 60.781 GiB、预算 48.208 GiB、余量 12.573 GiB；prefill T=2048 中间张量峰值 **0.388 GiB**（仿真已验证）。
 

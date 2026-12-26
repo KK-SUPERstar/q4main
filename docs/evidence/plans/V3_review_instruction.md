@@ -20,7 +20,7 @@ Qwen4-35B-A3B 海光高性能推理项目——独立技术审查指令
 
 服务器项目目录：
 
-"/root/private_data/qwen4_vllm"
+"/data/models/qwen4_vllm"
 
 模型：Qwen4-35B-A3B
 

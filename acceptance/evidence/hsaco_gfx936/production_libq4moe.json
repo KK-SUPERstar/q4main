@@ -1,14 +1,14 @@
 {
- "source_so": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+ "source_so": "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so",
  "so_sha256": "5e650aaab310c93d57a4ea11010ed06341518b0f7a557034babf7aa0105bfe51",
  "production_repo": {
-  "path": "/public/home/ac9nhstknb/qwen4_vllm",
+  "path": "/hpc/home/__HPC_USER__/qwen4_vllm",
   "git_sha": "05dcde6"
  },
  "unpacked_artifacts": {
-  "fat": "/public/home/ac9nhstknb/moe_fat.bin",
-  "device_bin": "/public/home/ac9nhstknb/moe_dev.bin",
-  "disasm": "/public/home/ac9nhstknb/moe_dev.s"
+  "fat": "/hpc/home/__HPC_USER__/moe_fat.bin",
+  "device_bin": "/hpc/home/__HPC_USER__/moe_dev.bin",
+  "disasm": "/hpc/home/__HPC_USER__/moe_dev.s"
  },
  "signature": "fp16",
  "kernels": 9,

@@ -12,7 +12,7 @@
  "opt": "-O3",
  "git_sha": "b153e53",
  "production_repo": {
-  "path": "/public/home/ac9nhstknb/qwen4_vllm",
+  "path": "/hpc/home/__HPC_USER__/qwen4_vllm",
   "git_sha": "05dcde6"
  },
  "generated_at": "2026-12-11T04:57:16+0800",

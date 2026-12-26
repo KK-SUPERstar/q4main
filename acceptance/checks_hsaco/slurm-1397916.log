@@ -32,11 +32,11 @@
 + eval '_LMFILES__modshare=/public/software/modules/lagacy/apps/apptainer/1.3.4:1;' export '_LMFILES__modshare;
 LOADEDMODULES_modshare=apps/apptainer/1.3.4:1;' export 'LOADEDMODULES_modshare;
 MODULES_LMCONFLICT_modshare=apps/apptainer/1.3.4\&apptainer:1;' export 'MODULES_LMCONFLICT_modshare;
-PATH=/public/software/apps/apptainer/1.3.4/bin:/public/home/ac9nhstknb/.local/bin:/public/home/ac9nhstknb/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin;' export 'PATH;
+PATH=/public/software/apps/apptainer/1.3.4/bin:/hpc/home/__HPC_USER__/.local/bin:/hpc/home/__HPC_USER__/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin;' export 'PATH;
 _LMFILES_=/public/software/modules/lagacy/apps/apptainer/1.3.4;' export '_LMFILES_;
 LOADEDMODULES=apps/apptainer/1.3.4;' export 'LOADEDMODULES;
 MODULES_LMCONFLICT=apps/apptainer/1.3.4\&apptainer;' export 'MODULES_LMCONFLICT;
-PATH_modshare=/usr/bin:1:/public/home/ac9nhstknb/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/public/home/ac9nhstknb/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1;' export 'PATH_modshare;
+PATH_modshare=/usr/bin:1:/hpc/home/__HPC_USER__/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/hpc/home/__HPC_USER__/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1;' export 'PATH_modshare;
 test' '0;'
 ++ _LMFILES__modshare=/public/software/modules/lagacy/apps/apptainer/1.3.4:1
 ++ export _LMFILES__modshare
@@ -44,7 +44,7 @@ test' '0;'
 ++ export LOADEDMODULES_modshare
 ++ MODULES_LMCONFLICT_modshare='apps/apptainer/1.3.4&apptainer:1'
 ++ export MODULES_LMCONFLICT_modshare
-++ PATH=/public/software/apps/apptainer/1.3.4/bin:/public/home/ac9nhstknb/.local/bin:/public/home/ac9nhstknb/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+++ PATH=/public/software/apps/apptainer/1.3.4/bin:/hpc/home/__HPC_USER__/.local/bin:/hpc/home/__HPC_USER__/bin:/usr/local/python3.12/bin:/opt/hpc/tools:/usr/share/Modules/bin:/opt/gridview/slurm/bin:/opt/gridview/slurm/sbin:/opt/gridview/munge/bin:/opt/gridview/munge/sbin:/opt/clusconf/bin:/opt/clusconf/libexec/tools:/opt/clusconf/libexec/tools/cam_init:/opt/clusbench/bin:/opt/clusbench/sbin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
 ++ export PATH
 ++ _LMFILES_=/public/software/modules/lagacy/apps/apptainer/1.3.4
 ++ export _LMFILES_
@@ -52,7 +52,7 @@ test' '0;'
 ++ export LOADEDMODULES
 ++ MODULES_LMCONFLICT='apps/apptainer/1.3.4&apptainer'
 ++ export MODULES_LMCONFLICT
-++ PATH_modshare=/usr/bin:1:/public/home/ac9nhstknb/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/public/home/ac9nhstknb/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1
+++ PATH_modshare=/usr/bin:1:/hpc/home/__HPC_USER__/bin:1:/usr/local/bin:1:/usr/share/Modules/bin:1:/opt/gridview/slurm/bin:1:/opt/clusconf/libexec/tools/cam_init:1:/opt/clusconf/bin:1:/opt/gridview/slurm/sbin:1:/opt/clusbench/bin:1:/usr/local/python3.12/bin:1:/opt/gridview/munge/sbin:1:/public/software/apps/apptainer/1.3.4/bin:1:/opt/clusconf/libexec/tools:1:/hpc/home/__HPC_USER__/.local/bin:1:/opt/clusbench/sbin:1:/opt/hpc/tools:1:/usr/sbin:1:/opt/gridview/munge/bin:1:/usr/local/sbin:1
 ++ export PATH_modshare
 ++ test 0
 + _mlstatus=0
@@ -68,21 +68,21 @@ test' '0;'
 + export APPTAINER_CACHEDIR=/tmp/atmp-1397916
 + APPTAINER_CACHEDIR=/tmp/atmp-1397916
 + mkdir -p /tmp/atmp-1397916
-+ Q4=/public/home/ac9nhstknb/q4main
++ Q4=/hpc/home/__HPC_USER__/q4main
 + DTK=/public/software/compiler/dtk-26.04
-+ VENV=/public/home/ac9nhstknb/qwen4_vllm/venv310
++ VENV=/hpc/home/__HPC_USER__/qwen4_vllm/venv310
 + IMG=/public/software/VersionHub/af3/ai4s-af3_dtk25042.sif
 + SANDBOX=/tmp/q4hsaco-1397916
-++ git -C /public/home/ac9nhstknb/q4main rev-parse --short HEAD
+++ git -C /hpc/home/__HPC_USER__/q4main rev-parse --short HEAD
 + echo git_sha=d1ce454
 git_sha=d1ce454
-++ git -C /public/home/ac9nhstknb/q4main rev-parse HEAD
+++ git -C /hpc/home/__HPC_USER__/q4main rev-parse HEAD
 + echo git_head=d1ce454b817137c4a0cc58d57193a0fdba5fd72f
 git_head=d1ce454b817137c4a0cc58d57193a0fdba5fd72f
 ++ hostname
 + echo node=[REDACTED_NODE]06
 node=[REDACTED_NODE]06
-+ source /public/home/ac9nhstknb/q4main/tools/activate_q4env.sh
++ source /hpc/home/__HPC_USER__/q4main/tools/activate_q4env.sh
 + set +u
 + . /public/software/compiler/dtk-26.04/env.sh
 + set -u
@@ -100,7 +100,7 @@ user	1m5.270s
 sys	0m19.756s
 + echo '== offline probe inside container =='
 == offline probe inside container ==
-+ apptainer exec --bind /public/home/ac9nhstknb/qwen4_vllm/venv310,/public/software/compiler/dtk-26.04,/public/home/ac9nhstknb/q4main,/public/home/ac9nhstknb/.q4lib,/public/home/ac9nhstknb/.q4py /tmp/q4hsaco-1397916 env ROCM_PATH=/public/software/compiler/dtk-26.04 TRITON_HIP_CLANG_PATH=/public/software/compiler/dtk-26.04/llvm/bin/clang Q4_HSACO_REPORT=/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json /public/home/ac9nhstknb/qwen4_vllm/venv310/bin/python3 /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_probe.py
++ apptainer exec --bind /hpc/home/__HPC_USER__/qwen4_vllm/venv310,/public/software/compiler/dtk-26.04,/hpc/home/__HPC_USER__/q4main,/hpc/home/__HPC_USER__/.q4lib,/hpc/home/__HPC_USER__/.q4py /tmp/q4hsaco-1397916 env ROCM_PATH=/public/software/compiler/dtk-26.04 TRITON_HIP_CLANG_PATH=/public/software/compiler/dtk-26.04/llvm/bin/clang Q4_HSACO_REPORT=/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/hsaco_report.json /hpc/home/__HPC_USER__/qwen4_vllm/venv310/bin/python3 /hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/hsaco_probe.py
 open hsa lib:libhsa-runtime64.so error
 load hsa library error
 open hydmilib:libhydmi.so error, reaseon:libhydmi.so: cannot open shared object file: No such file or directory
@@ -111,7 +111,7 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
   "python": "3.10.12",
   "torch": "2.10.0",
   "triton": "3.6.0",
-  "triton_file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
+  "triton_file": "/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
   "clang17": "/public/software/compiler/dtk-26.04/llvm/bin/clang",
   "clang18": "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
   "llc17": "/public/software/compiler/dtk-26.04/llvm/bin/llc",
@@ -129,10 +129,10 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17.s"
    ],
    "rc": 0,
    "stderr_tail": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?",
@@ -146,10 +146,10 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "amdgcn-amd-amdhsa",
     "-mcpu=gfx936:xnack-",
     "-O3",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -167,13 +167,13 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c18.s"
    ],
    "rc": 0,
-   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
+   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
    "out_exists": true,
    "out_bytes": 27303
   },
@@ -183,9 +183,9 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l17.o"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -198,9 +198,9 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l18.o"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -211,7 +211,7 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
  "minimal_dot": {
   "compiled": false,
   "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.amdgcn'\")",
-  "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
+  "llir": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
   "ir": {
    "hcu_mmac_sites": 4,
    "hcu_mfma_sites": 0,
@@ -330,7 +330,7 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
   }
  },
  "q4moe_so": {
-  "path": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+  "path": "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so",
   "meta": [],
   "isa": {
    "instructions": 0,
@@ -548,10 +548,10 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17.s"
    ],
    "rc": 0,
    "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
@@ -564,10 +564,10 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "amdgcn-amd-amdhsa",
     "-mcpu=gfx936:xnack-",
     "-O3",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
    ],
    "rc": 0,
    "stderr": "",
@@ -584,13 +584,13 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c18.s"
    ],
    "rc": 0,
-   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
+   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
    "stdout": ""
   },
   {
@@ -599,9 +599,9 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l17.o"
    ],
    "rc": 0,
    "stderr": "",
@@ -613,9 +613,9 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l18.o"
    ],
    "rc": 0,
    "stderr": "",
@@ -634,7 +634,7 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
    "argv": [
     "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
     "-n",
-    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+    "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so"
    ],
    "rc": 0,
    "stderr": "",
@@ -644,15 +644,15 @@ File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.am
    "argv": [
     "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
     "-d",
-    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+    "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so"
    ],
    "rc": 0,
    "stderr": "",
-   "stdout": "\n/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
+   "stdout": "\n/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
   }
  ]
 }
-report written: /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json
+report written: /hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/hsaco_report.json
 + rc=0
 + echo probe_rc=0
 probe_rc=0
@@ -661,13 +661,13 @@ probe_rc=0
 + rm -rf /tmp/q4hsaco-1397916 /tmp/atmp-1397916
 + echo '== report =='
 == report ==
-+ cat /public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/hsaco_report.json
++ cat /hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/hsaco_report.json
 {
  "env": {
   "python": "3.10.12",
   "torch": "2.10.0",
   "triton": "3.6.0",
-  "triton_file": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
+  "triton_file": "/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/__init__.py",
   "clang17": "/public/software/compiler/dtk-26.04/llvm/bin/clang",
   "clang18": "/public/software/compiler/dtk-26.04/aillvm/bin/clang-18",
   "llc17": "/public/software/compiler/dtk-26.04/llvm/bin/llc",
@@ -685,10 +685,10 @@ probe_rc=0
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17.s"
    ],
    "rc": 0,
    "stderr_tail": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?",
@@ -702,10 +702,10 @@ probe_rc=0
     "amdgcn-amd-amdhsa",
     "-mcpu=gfx936:xnack-",
     "-O3",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -723,13 +723,13 @@ probe_rc=0
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c18.s"
    ],
    "rc": 0,
-   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
+   "stderr_tail": "v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/oclc_abi_version_500.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'",
    "out_exists": true,
    "out_bytes": 27303
   },
@@ -739,9 +739,9 @@ probe_rc=0
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l17.o"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -754,9 +754,9 @@ probe_rc=0
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l18.o"
    ],
    "rc": 0,
    "stderr_tail": "",
@@ -767,7 +767,7 @@ probe_rc=0
  "minimal_dot": {
   "compiled": false,
   "error": "HSACOError(\"File operation failed: [Errno 2] No such file or directory: '/tmp/tmp445toza_.amdgcn'\")",
-  "llir": "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
+  "llir": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/evidence/minimal_dot.llir",
   "ir": {
    "hcu_mmac_sites": 4,
    "hcu_mfma_sites": 0,
@@ -886,7 +886,7 @@ probe_rc=0
   }
  },
  "q4moe_so": {
-  "path": "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so",
+  "path": "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so",
   "meta": [],
   "isa": {
    "instructions": 0,
@@ -1104,10 +1104,10 @@ probe_rc=0
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17.s"
    ],
    "rc": 0,
    "stderr": "clang (LLVM option parsing): Unknown command line argument '-check-valu-data-forward-hazards=0'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--check-dp-addrspace=0'?\nclang (LLVM option parsing): Unknown command line argument '-disable-cluster-lds-memops=true'.  Try: 'clang (LLVM option parsing) --help'\nclang (LLVM option parsing): Did you mean '--disable-atomic-lds-opt=true'?\n",
@@ -1120,10 +1120,10 @@ probe_rc=0
     "amdgcn-amd-amdhsa",
     "-mcpu=gfx936:xnack-",
     "-O3",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c17n.s"
    ],
    "rc": 0,
    "stderr": "",
@@ -1140,13 +1140,13 @@ probe_rc=0
     "-mllvm=-disable-cluster-lds-memops=true",
     "-mllvm=-hcu-pre-emit-load-store-opt=false",
     "-mllvm=-support-768-vgprs=true",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-S",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/c18.s"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/c18.s"
    ],
    "rc": 0,
-   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
+   "stderr": "warning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/opencl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ocml.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9'\n\nwarning: Linking two modules of different data layouts: '/public/software/compiler/dtk-26.04/amdgcn/bitcode/ockl.bc' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9-p7:160:256:256:32-p8:128:128-p9:192:256:256:32' whereas '/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll' is 'e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-",
    "stdout": ""
   },
   {
@@ -1155,9 +1155,9 @@ probe_rc=0
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l17.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l17.o"
    ],
    "rc": 0,
    "stderr": "",
@@ -1169,9 +1169,9 @@ probe_rc=0
     "-march=amdgcn",
     "-mcpu=gfx936",
     "-filetype=obj",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/k.ll",
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/k.ll",
     "-o",
-    "/public/home/ac9nhstknb/q4main/acceptance/checks_hsaco/toolchain/l18.o"
+    "/hpc/home/__HPC_USER__/q4main/acceptance/checks_hsaco/toolchain/l18.o"
    ],
    "rc": 0,
    "stderr": "",
@@ -1190,7 +1190,7 @@ probe_rc=0
    "argv": [
     "/public/software/compiler/dtk-26.04/llvm/bin/llvm-readelf",
     "-n",
-    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+    "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so"
    ],
    "rc": 0,
    "stderr": "",
@@ -1200,11 +1200,11 @@ probe_rc=0
    "argv": [
     "/public/software/compiler/dtk-26.04/aillvm/bin/llvm-objdump",
     "-d",
-    "/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so"
+    "/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so"
    ],
    "rc": 0,
    "stderr": "",
-   "stdout": "\n/public/home/ac9nhstknb/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
+   "stdout": "\n/hpc/home/__HPC_USER__/q4main/release/lib_gfx936/libq4moe.so:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n000000000000b6c0 <deregister_tm_clones>:\n    b6c0: 48 8d 3d 59 31 00 00         \tleaq\t0x3159(%rip), %rdi      # 0xe820 <__hip_fatbin_wrapper>\n    b6c7: 48 8d 05 52 31 00 00         \tleaq\t0x3152(%rip), %rax      # 0xe820 <__hip_fatbin_wrapper>\n    b6ce: 48 39 f8                     \tcmpq\t%rdi, %rax\n    b6d1: 74 15                        \tje\t0xb6e8 <deregister_tm_clones+0x28>\n  "
   }
  ]
 }+ exit 0

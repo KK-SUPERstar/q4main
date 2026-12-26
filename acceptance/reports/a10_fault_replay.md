@@ -1,6 +1,6 @@
 # A10 历史故障回放台账
 
-- 仓库：`/public/home/ac9nhstknb/q4main`，main 分支
+- 仓库：`/hpc/home/__HPC_USER__/q4main`，main 分支
 - 回归用例：`acceptance/g0g9/checks/test_a10_fault_replay.py`（文件名前缀 `test_a10_`）
 - 覆盖范围：4 个历史修复提交，6 条强断言用例（3469890、4e3bbb9 各拆两条）
 - 档位声明：全部为 **CPU / 静态 / 仿真** 覆盖；不申请 GPU/DCU，不加载正式模型权重，不打开设备。伪造的 `/proc` 形状树与 `FakeProc` 只用于钉住身份判定与进程状态语义。
@@ -8,7 +8,7 @@
 ## 目录归属现状（R7）
 
 - 共享 FS 上真正 root 占用、不可写的遗留目录是 `acceptance/g0g9/tests_rootlegacy_0121/` 与 `acceptance/g0g9/sim/`（`root:root 755`）；原先被改名的 root 遗留测试目录即前者。
-- 本监督者新建的 `acceptance/g0g9/tests/` 归属 `ac9nhstknb:ac9nhstknb 775`，实测可正常写入（在其中 `touch` 探针文件成功后删除）。但 `.gitignore:17` 仍把 `acceptance/g0g9/tests/` 标为 root-owned legacy，导致该目录被忽略、文件需 `-f` 才能跟踪。
+- 本监督者新建的 `acceptance/g0g9/tests/` 归属 `__HPC_USER__:__HPC_USER__ 775`，实测可正常写入（在其中 `touch` 探针文件成功后删除）。但 `.gitignore:17` 仍把 `acceptance/g0g9/tests/` 标为 root-owned legacy，导致该目录被忽略、文件需 `-f` 才能跟踪。
 - 为与其余 CPU 回归检查一致、落到非忽略的收集目录，本批 6 条用例已从 `tests/` 迁到 `acceptance/g0g9/checks/test_a10_fault_replay.py`（保留 `test_a10_` 前缀）；`tests/` 目录下不再保留本监督者的测试文件。`checks/__init__.py` 中“tests/ 归 root 所有”的注释已过时，建议维护者随 R7 一并更新。
 
 ## 用例清单与结果
@@ -25,7 +25,7 @@
 实测命令（登录节点，CPU，0.80s，未提交 Slurm 作业）：
 
 ```
-cd /public/home/ac9nhstknb/q4main
+cd /hpc/home/__HPC_USER__/q4main
 source tools/activate_q4env.sh >/dev/null 2>&1
 PYTHONPATH=$PWD:$Q4SP:$PWD/acceptance PYTHONDONTWRITEBYTECODE=1 \
   $Q4PY -m pytest -q --no-header -p no:cacheprovider \

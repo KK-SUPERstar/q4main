@@ -1,7 +1,7 @@
 # A06 gfx936 ISA 静态审计报告（生产口径 -O3 修正基线）
 
 - 离线审计作业：Slurm Job `1397824`（`[REDACTED_CLUSTER]`，`--gres=none --cpus-per-task=8 --mem=24G`，Elapsed 00:00:40，COMPLETED 0:0，MaxRSS 47884K），q4main HEAD `b153e53`。
-- 生产构建源：`/public/home/ac9nhstknb/qwen4_vllm`（HEAD `05dcde6`）；`q4main/ops/` 为副本。
+- 生产构建源：`/hpc/home/__HPC_USER__/qwen4_vllm`（HEAD `05dcde6`）；`q4main/ops/` 为副本。
 - 编参对齐 `tools/build_ops.sh`：`-O3 -std=c++17 -fPIC -shared`（设备 IR 发射取 `-O3 -std=c++17 -fPIC` 子集；`-shared` 为宿主链接位，不作用于设备 IR）。
 - 机器可读清单：`acceptance/reports/hsaco_manifest.json`；生产库解包证据：`acceptance/evidence/hsaco_gfx936/production_libq4moe.json`。
 - 口径：本报告为离线静态编译/反汇编结论（CPU/仿真已验证）；真实吞吐、占用率、数值正确性**待真机验证**。

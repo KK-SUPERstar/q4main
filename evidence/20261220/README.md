@@ -1,7 +1,7 @@
 # 2026-12-20 宿主侧 + 内核优化（runK 之后 → 111 tok/s）
 
 采集自 [REDACTED_USER] 容器 `[REDACTED_INSTANCE][REDACTED_USER]-48713`，
-`/root/private_data/q4-release-dist/q4-release`（末次运行 12-20 12:33）。
+`/opt/q4-release-dist/q4-release`（末次运行 12-20 12:33）。
 本目录只放**可在无卡环境保管**的产物：模块源码、压测 json、运行配置与日志。
 不包含：模型权重（105.8 GiB）、发布包二进制（1.71 GiB，见 packaging/ 与外部链接）、
 `runs/*/imports` 的完整 site-packages 镜像（仅保留 manifest 里的文件清单与哈希）。
