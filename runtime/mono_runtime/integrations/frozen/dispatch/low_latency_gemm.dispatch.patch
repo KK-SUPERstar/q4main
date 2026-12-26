@@ -1,0 +1,42 @@
+--- orig_low_latency_gemm.py	2026-12-26 04:34:13.332768000 +0800
++++ low_latency_gemm.patched.py	2026-12-26 04:34:26.861198000 +0800
+@@ -35,6 +35,12 @@
+ _DISPATCHED_FUSED = 0
+ _DISPATCHED_FUSED_CG = 0
+ _FALLBACKS = 0
++_DISPATCH_GEMM = 0
++# Q4_DISPATCH_M3: only (M,K,N) tuples measured faster on gfx936 GEMM path.
++_DISPATCH_M3_TABLE = frozenset({
++    (3, 2048, 6144), (3, 2048, 32), (3, 2048, 2048), (3, 2048, 4608),
++    (3, 8192, 272), (3, 8192, 256), (3, 256, 8192), (4, 2048, 1024),
++})
+ # Upper bound only on the opt-in prefill override. M<=16 is unaffected.
+ _PREFILL_LIMIT = int(os.getenv("Q4_GEMV_PREFILL_LIMIT", "0"))
+ _STATS_PATH = os.getenv("Q4_GEMV_STATS_FILE", "")
+@@ -155,7 +161,7 @@
+         x: torch.Tensor,
+         bias: torch.Tensor | None = None,
+     ) -> torch.Tensor:
+-        global _DISPATCHED, _DISPATCHED_FUSED, _DISPATCHED_FUSED_CG, _FALLBACKS
++        global _DISPATCHED, _DISPATCHED_FUSED, _DISPATCHED_FUSED_CG, _FALLBACKS, _DISPATCH_GEMM
+         _stats_maybe_export()
+         weight = getattr(layer, "weight", None)
+         if (
+@@ -175,6 +181,10 @@
+             k = int(weight.shape[1])
+             n = int(weight.shape[0])
+             m = int(x.numel() // k)
++            if (os.getenv("Q4_DISPATCH_M3", "0") == "1"
++                    and (m, k, n) in _DISPATCH_M3_TABLE):
++                _DISPATCH_GEMM += 1
++                return super().apply(layer, x, bias)
+             out = torch.empty((*x.shape[:-1], n), dtype=x.dtype, device=x.device)
+             stream = ctypes.c_void_p(torch.cuda.current_stream(x.device).cuda_stream)
+             use_fused = (_FUSED_AVAILABLE and self._counter is not None
+@@ -267,4 +277,5 @@
+             "fused_available": _FUSED_AVAILABLE,
+             "dispatched": _DISPATCHED, "dispatched_fused": _DISPATCHED_FUSED,
+             "dispatched_fused_cg": _DISPATCHED_FUSED_CG,
++            "dispatched_gemm": _DISPATCH_GEMM,
+             "fallbacks": _FALLBACKS}
+\ No newline at end of file
