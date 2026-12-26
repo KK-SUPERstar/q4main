@@ -198,7 +198,7 @@
    "id": "C6",
    "check": "ops/gfx906 directory name vs actual gfx936 target: source-level coupling",
    "status": "RISK",
-   "evidence": "tools/build_ops.sh:22: SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib",
+   "evidence": "tools/build_ops.sh:22: SRC=/hpc/home/__HPC_USER__/qwen4_vllm/ops/gfx906/lib",
    "note": "Directory/legacy source name says gfx906 while the production offload target is gfx936. engram_gather / ple_shortconv are arch-agnostic; gemm_dumma hardcodes 64-lane wave (tid>>6) and depends on the du_mma matrix core, whose header gates to gfx926/928/936/938 (not gfx906). Several older bench/diag kernels use width-32 __shfl_down. Naming mismatch is a maintainability hazard, not a runtime cross-arch pollution on its own."
   },
   {
@@ -280,7 +280,7 @@
    "arch": [
     "906"
    ],
-   "code": "SRC=/public/home/ac9nhstknb/qwen4_vllm/ops/gfx906/lib"
+   "code": "SRC=/hpc/home/__HPC_USER__/qwen4_vllm/ops/gfx906/lib"
   },
   {
    "file": "tools/build_ops.sh",
@@ -2487,7 +2487,7 @@
    "arch": [
     "906"
    ],
-   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemm/gemm_dumma.hip:90:48: error: 'row_major' does not refer to a value"
+   "code": "- front-end: /hpc/home/__HPC_USER__/q4main/ops/gfx906/src/gemm/gemm_dumma.hip:90:48: error: 'row_major' does not refer to a value"
   },
   {
    "file": "acceptance/reports/a06-1397677.audit.summary.txt",
@@ -3184,7 +3184,7 @@
    "arch": [
     "906"
    ],
-   "code": "- host: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemm/gemm_bench.hip:43:11: error: no matching function for call to 'hipblasGemmEx'"
+   "code": "- host: /hpc/home/__HPC_USER__/q4main/ops/gfx906/src/gemm/gemm_bench.hip:43:11: error: no matching function for call to 'hipblasGemmEx'"
   },
   {
    "file": "acceptance/reports/p3-1397582.summary.txt",
@@ -3202,7 +3202,7 @@
    "arch": [
     "906"
    ],
-   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:217:9: error: no matching function for call to 'hipblasGemmEx'"
+   "code": "- front-end: /hpc/home/__HPC_USER__/q4main/ops/gfx906/src/gemv/gemv_bench.hip:217:9: error: no matching function for call to 'hipblasGemmEx'"
   },
   {
    "file": "acceptance/reports/p3-1397582.summary.txt",
@@ -3211,7 +3211,7 @@
    "arch": [
     "906"
    ],
-   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:232:9: error: no matching function for call to 'hipblasGemmEx'"
+   "code": "- front-end: /hpc/home/__HPC_USER__/q4main/ops/gfx906/src/gemv/gemv_bench.hip:232:9: error: no matching function for call to 'hipblasGemmEx'"
   },
   {
    "file": "acceptance/reports/p3-1397582.summary.txt",
@@ -3220,7 +3220,7 @@
    "arch": [
     "906"
    ],
-   "code": "- front-end: /public/home/ac9nhstknb/q4main/ops/gfx906/src/gemv/gemv_bench.hip:238:11: error: no matching function for call to 'hipblasGemmEx'"
+   "code": "- front-end: /hpc/home/__HPC_USER__/q4main/ops/gfx906/src/gemv/gemv_bench.hip:238:11: error: no matching function for call to 'hipblasGemmEx'"
   },
   {
    "file": "acceptance/reports/p3-1397582.summary.txt",
@@ -5036,7 +5036,7 @@
    "arch": [
     "936"
    ],
-   "code": "\"/public/home/ac9nhstknb/q4main/release/lib_gfx936\"))"
+   "code": "\"/hpc/home/__HPC_USER__/q4main/release/lib_gfx936\"))"
   },
   {
    "file": "acceptance/checks_hsaco/hsaco_probe.py",
@@ -5351,7 +5351,7 @@
    "arch": [
     "936"
    ],
-   "code": "OUT=/public/home/ac9nhstknb/q4main/acceptance/evidence/hsaco_gfx936/mc_mca_probe.txt"
+   "code": "OUT=/hpc/home/__HPC_USER__/q4main/acceptance/evidence/hsaco_gfx936/mc_mca_probe.txt"
   },
   {
    "file": "acceptance/gpu_offline/a06_mfma_probe.sh",

@@ -4,7 +4,7 @@
   248320,
   2048
  ],
- "lm_head_memmap": "/public/home/ac9nhstknb/q4tmp/fullvocab_e2e/lm_head.dat",
+ "lm_head_memmap": "/hpc/home/__HPC_USER__/q4tmp/fullvocab_e2e/lm_head.dat",
  "prefill_tokens": 6,
  "logits_shape": [
   1,

@@ -1,6 +1,6 @@
 # B12 Engram / B13 MTP / PLE — BoltOPs 未覆盖的 Qwen4 特有算子验收审计
 
-- 仓库：`/public/home/ac9nhstknb/q4main`（main）
+- 仓库：`/hpc/home/__HPC_USER__/q4main`（main）
 - 基线 HEAD：见作业日志 `git rev-parse --short HEAD`（sbatch 记录）
 - 架构目标：gfx936:sramecc+:xnack-，DTK 26.04，编译 `-O3 -std=c++17 -fPIC -shared`
 - 范围边界：不重写 GEMM/GEMV/MoE/GDN/QSA/FA/MLA（BoltOPs 已覆盖，直接 vendor 集成）；本专项只做 Engram / MTP / PLE 三个 Qwen4 特有部分。

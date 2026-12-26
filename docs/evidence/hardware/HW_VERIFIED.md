@@ -1,8 +1,8 @@
 # gfx936 真机环境核验（2026-12-10 18:0x）
 
 机器：`[REDACTED_INSTANCE]`
-通道：`ssh -p [REDACTED_PORT] ac9nhstknb.2130966537216475138@[REDACTED_HOST]`
-仓库/权重：`/root/private_data/qwen4_vllm`，与上一台容器共享同一 private_data，
+通道：`ssh -p [REDACTED_PORT] __HPC_USER__.2130966537216475138@[REDACTED_HOST]`
+仓库/权重：`/data/models/qwen4_vllm`，与上一台容器共享同一 private_data，
 git HEAD `db64998`，9 个 tag 全在。代码与产物无需重传。
 
 ---

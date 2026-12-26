@@ -17,7 +17,7 @@
 ### 裸机对照（未进容器）
 
 - 裸机 triton 导入成功：**False**；libc：`glibc 2.28`
-- 裸机导入错误：`ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)`
+- 裸机导入错误：`ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)`
 
 ## 内核覆盖表
 

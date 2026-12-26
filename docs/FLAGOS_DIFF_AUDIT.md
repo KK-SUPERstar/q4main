@@ -44,7 +44,7 @@ V1的逐层编排是5.07 tok/s的主因；V2可能将Python开销压缩数倍。
 | # | 实验 | 预期 | 命令 |
 |---|---|---|---|
 | **1** | **V2 ModelRunner** | **最大嫌疑** | export VLLM_USE_V2_MODEL_RUNNER=1 + 标准graph serve |
-| 2 | 原版FlagOS launch脚本对照 | 基线 | /root/private_data/qwen4_vllm/launch_tp2_now.sh |
+| 2 | 原版FlagOS launch脚本对照 | 基线 | /data/models/qwen4_vllm/launch_tp2_now.sh |
 | 3 | FlagGems MoE原生路径 | 排除自研影响 | switch moe_up_gate off |
 | 4 | TP1对照（若显存够）| 排除TP2通信 | --tensor-parallel-size 1 |
 

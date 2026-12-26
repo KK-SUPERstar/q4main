@@ -38,7 +38,7 @@
    },
    "classification_ok": true,
    "stdout_path": "/tmp/c01-inj-uw4xbd9p/child.w.out",
-   "stderr_tail": "/fakes/fake_worker.py\", line 118, in <module>\n    raise SystemExit(main())\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 66, in main\n    raise RuntimeError(\"simulated profile_run failure: out of memory\")\nRuntimeError: simulated profile_run failure: out of memory\n"
+   "stderr_tail": "/fakes/fake_worker.py\", line 118, in <module>\n    raise SystemExit(main())\n  File \"/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 66, in main\n    raise RuntimeError(\"simulated profile_run failure: out of memory\")\nRuntimeError: simulated profile_run failure: out of memory\n"
   },
   {
    "mode": "nonzero",
@@ -118,7 +118,7 @@
    },
    "classification_ok": true,
    "stdout_path": "/tmp/c01-inj-bmoe8bxg/child.w.out",
-   "stderr_tail": "Fatal Python error: Segmentation fault\n\nCurrent thread 0x00007efd4ae47b80 (most recent call first):\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 95 in main\n  File \"/public/home/ac9nhstknb/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 118 in <module>\n"
+   "stderr_tail": "Fatal Python error: Segmentation fault\n\nCurrent thread 0x00007efd4ae47b80 (most recent call first):\n  File \"/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 95 in main\n  File \"/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/fakes/fake_worker.py\", line 118 in <module>\n"
   },
   {
    "mode": "hang",

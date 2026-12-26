@@ -1,6 +1,6 @@
 {
  "label": "stress_r2",
- "xml_dir": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2",
+ "xml_dir": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2",
  "collected": 270,
  "totals": {
   "passed": 269,
@@ -16,7 +16,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -25,7 +25,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -34,7 +34,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -43,7 +43,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -52,7 +52,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -61,7 +61,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -70,7 +70,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -79,7 +79,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -88,7 +88,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -97,7 +97,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -106,7 +106,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -115,7 +115,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -124,7 +124,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -133,7 +133,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -142,7 +142,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -151,7 +151,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -160,7 +160,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -169,7 +169,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a05_scenarios",
@@ -178,7 +178,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -187,7 +187,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -196,7 +196,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -205,7 +205,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -214,7 +214,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -223,7 +223,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -232,7 +232,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -241,7 +241,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -250,7 +250,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -259,7 +259,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -268,7 +268,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -277,7 +277,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -286,7 +286,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -295,7 +295,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -304,7 +304,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_identity",
@@ -313,7 +313,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.model.test_tiny_consistency",
@@ -322,7 +322,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.model.test_tiny_consistency",
@@ -331,7 +331,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.model.test_tiny_consistency",
@@ -340,7 +340,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.model.test_tiny_consistency",
@@ -349,7 +349,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -358,7 +358,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -367,7 +367,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -376,7 +376,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -385,7 +385,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -394,7 +394,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -403,7 +403,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -412,7 +412,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -421,7 +421,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -430,7 +430,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -439,7 +439,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.tests.test_runner",
@@ -448,7 +448,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard0.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -457,7 +457,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -466,7 +466,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -475,7 +475,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -484,7 +484,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -493,7 +493,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_a10_fault_replay",
@@ -502,7 +502,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -511,7 +511,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -520,7 +520,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -529,7 +529,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -538,7 +538,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -547,7 +547,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -556,7 +556,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -565,7 +565,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -574,7 +574,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -583,7 +583,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_registry",
@@ -592,7 +592,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -601,7 +601,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -610,7 +610,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -619,7 +619,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -628,7 +628,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -637,7 +637,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -646,7 +646,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -655,7 +655,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -664,7 +664,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -673,7 +673,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -682,7 +682,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -691,7 +691,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -700,7 +700,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -709,7 +709,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -718,7 +718,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -727,7 +727,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -736,7 +736,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -745,7 +745,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_ops_cpu",
@@ -754,7 +754,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "runtime.tests.test_controller",
@@ -763,7 +763,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "runtime.tests.test_controller",
@@ -772,7 +772,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "runtime.tests.test_controller",
@@ -781,7 +781,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "runtime.tests.test_controller",
@@ -790,7 +790,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "runtime.tests.test_controller",
@@ -799,7 +799,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard1.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -808,7 +808,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -817,7 +817,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -826,7 +826,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -835,7 +835,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -844,7 +844,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -853,7 +853,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -862,7 +862,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -871,7 +871,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -880,7 +880,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -889,7 +889,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_cleanup_safety",
@@ -898,7 +898,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -907,7 +907,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -916,7 +916,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -925,7 +925,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -934,7 +934,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -943,7 +943,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -952,7 +952,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -961,7 +961,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -970,7 +970,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -979,7 +979,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -988,7 +988,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -997,7 +997,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_proc_supervisor",
@@ -1006,7 +1006,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1015,7 +1015,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1024,7 +1024,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1033,7 +1033,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1042,7 +1042,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1051,7 +1051,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1060,7 +1060,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1069,7 +1069,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_tiny_model",
@@ -1078,7 +1078,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1087,7 +1087,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1096,7 +1096,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1105,7 +1105,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1114,7 +1114,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1123,7 +1123,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1132,7 +1132,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "runtime.tests.test_envcheck",
@@ -1141,7 +1141,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard2.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1150,7 +1150,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1159,7 +1159,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1168,7 +1168,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1177,7 +1177,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1186,7 +1186,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1195,7 +1195,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_crash_guard",
@@ -1204,7 +1204,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1213,7 +1213,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1222,7 +1222,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1231,7 +1231,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1240,7 +1240,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1249,7 +1249,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1258,7 +1258,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1267,7 +1267,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1276,7 +1276,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1285,7 +1285,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1294,7 +1294,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1303,7 +1303,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1312,7 +1312,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1321,7 +1321,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1330,7 +1330,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_runtime_sim",
@@ -1339,7 +1339,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_triton_interpret",
@@ -1348,7 +1348,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_triton_interpret",
@@ -1357,7 +1357,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.ops_cpu.test_triton_interpret",
@@ -1366,7 +1366,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "runtime.tests.test_hwcheck",
@@ -1375,7 +1375,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "runtime.tests.test_hwcheck",
@@ -1384,7 +1384,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "runtime.tests.test_hwcheck",
@@ -1393,7 +1393,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "runtime.tests.test_hwcheck",
@@ -1402,7 +1402,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "runtime.tests.test_hwcheck",
@@ -1411,7 +1411,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard3.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1420,7 +1420,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1429,7 +1429,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1438,7 +1438,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1447,7 +1447,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1456,7 +1456,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1465,7 +1465,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1474,7 +1474,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_fake_enginecore",
@@ -1483,7 +1483,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1492,7 +1492,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1501,7 +1501,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1510,7 +1510,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1519,7 +1519,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1528,7 +1528,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1537,7 +1537,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1546,7 +1546,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1555,7 +1555,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1564,7 +1564,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.memory.tests.test_budget",
@@ -1573,7 +1573,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1582,7 +1582,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1591,7 +1591,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1600,7 +1600,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1609,7 +1609,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1618,7 +1618,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1627,7 +1627,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1636,7 +1636,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1645,7 +1645,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.tests.test_base",
@@ -1654,7 +1654,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1663,7 +1663,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1672,7 +1672,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1681,7 +1681,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1690,7 +1690,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1699,7 +1699,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1708,7 +1708,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1717,7 +1717,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "runtime.tests.test_proc",
@@ -1726,7 +1726,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard4.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1735,7 +1735,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1744,7 +1744,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1753,7 +1753,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1762,7 +1762,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1771,7 +1771,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1780,7 +1780,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1789,7 +1789,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1798,7 +1798,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1807,7 +1807,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1816,7 +1816,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1825,7 +1825,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_gpu_gate",
@@ -1834,7 +1834,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.model.test_deform",
@@ -1843,7 +1843,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.model.test_deform",
@@ -1852,7 +1852,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1861,7 +1861,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1870,7 +1870,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1879,7 +1879,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1888,7 +1888,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1897,7 +1897,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1906,7 +1906,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.tests.test_fault_injection",
@@ -1915,7 +1915,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1924,7 +1924,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1933,7 +1933,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1942,7 +1942,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1951,7 +1951,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1960,7 +1960,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1969,7 +1969,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1978,7 +1978,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "runtime.tests.test_state",
@@ -1987,7 +1987,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard5.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -1996,7 +1996,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2005,7 +2005,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2014,7 +2014,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2023,7 +2023,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2032,7 +2032,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2041,7 +2041,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2050,7 +2050,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2059,7 +2059,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2068,7 +2068,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2077,7 +2077,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2086,7 +2086,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2095,7 +2095,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_instrument",
@@ -2104,7 +2104,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.model.test_layer_diff",
@@ -2113,7 +2113,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.model.test_layer_diff",
@@ -2122,7 +2122,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.model.test_layer_diff",
@@ -2131,7 +2131,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.model.test_layer_diff",
@@ -2140,7 +2140,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2149,7 +2149,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2158,7 +2158,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2167,7 +2167,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2176,7 +2176,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2185,7 +2185,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2194,7 +2194,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2203,7 +2203,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2212,7 +2212,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.tests.test_native_refs",
@@ -2221,7 +2221,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard6.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2230,7 +2230,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2239,16 +2239,16 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
    "name": "test_real_vllm_still_cannot_be_imported_here",
    "time": 14.877,
    "outcome": "skipped",
-   "message": "real worker module not importable on a CPU node [glibc_2.30]: ImportError: /lib64/libc.so.6: version `GLIBC_2.30' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so)",
-   "detail": "/public/home/ac9nhstknb/q4main/acceptance/g0g9/checks/test_probe_wiring.py:225: real worker module not importable on a CPU node [glibc_2.30]: ImportError: /lib64/libc.so.6: version `GLIBC_2.30' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so)",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "message": "real worker module not importable on a CPU node [glibc_2.30]: ImportError: /lib64/libc.so.6: version `GLIBC_2.30' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so)",
+   "detail": "/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/checks/test_probe_wiring.py:225: real worker module not importable on a CPU node [glibc_2.30]: ImportError: /lib64/libc.so.6: version `GLIBC_2.30' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/llguidance/_lib.abi3.so)",
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2257,7 +2257,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2266,7 +2266,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2275,7 +2275,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2284,7 +2284,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2293,7 +2293,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2302,7 +2302,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2311,7 +2311,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.g0g9.checks.test_probe_wiring",
@@ -2320,7 +2320,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2329,7 +2329,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2338,7 +2338,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2347,7 +2347,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2356,7 +2356,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2365,7 +2365,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2374,7 +2374,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.model.test_structure_audit",
@@ -2383,7 +2383,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2392,7 +2392,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2401,7 +2401,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2410,7 +2410,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2419,7 +2419,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2428,7 +2428,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   },
   {
    "classname": "acceptance.tests.test_report",
@@ -2437,7 +2437,7 @@
    "outcome": "passed",
    "message": "",
    "detail": "",
-   "file": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
+   "file": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds/round2/shard7.xml"
   }
  ],
  "failures": []

@@ -156,5 +156,5 @@
   "ple_gather_bytes": 2048,
   "total_bytes": 578048
  },
- "weights_dir": "/public/home/ac9nhstknb/qwen4_vllm/model_qwen4_exp"
+ "weights_dir": "/hpc/home/__HPC_USER__/qwen4_vllm/model_qwen4_exp"
 }

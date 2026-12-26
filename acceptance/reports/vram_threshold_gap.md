@@ -3,7 +3,7 @@
 - 专项：0.95 显存门槛 vs 实测可用显存缺口（独立监督清单第 14 项，判 0 分）
 - 目标环境：Qwen4-35B-A3B，BF16，TP2，海光 gfx936 BW×2，`enforce_eager=True`
 - 源码：vLLM 0.32.0 站点包
-  `/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`
+  `/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`
 - 复算脚本：`acceptance/vram/recompute.py`（纯 Python，CPU 可跑）；
   机读结果：`acceptance/vram/vram_gap_result.json`
 - 配套既有材料：`acceptance/reports/profile_run_budget.md`、`acceptance/reports/memory_audit.md`
@@ -91,7 +91,7 @@
 
 ## 2. vLLM 源码口径：分母是 total，不是 free
 
-站点包路径：`$Q4SP = /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages`。
+站点包路径：`$Q4SP = /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages`。
 
 1. 内存快照取值（`vllm/utils/mem_utils.py:143`）：
    ```python

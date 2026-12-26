@@ -93,7 +93,7 @@ cd q4-release
 1. 显式传入的 `Q4_MODEL_DIR`
 2. `<包>/q4home/qwen4_vllm/model_qwen4_exp`
 3. `<包>/../qwen4_vllm/model_qwen4_exp`
-4. `/root/private_data/qwen4_vllm/model_qwen4_exp`（Notebook 容器内）
+4. `/data/models/qwen4_vllm/model_qwen4_exp`（Notebook 容器内）
 5. `/public/home/<当前用户>/qwen4_vllm/model_qwen4_exp`
 6. 通配兜底：`../*qwen4*/`、`../qwen4_vllm/*/`、`../*model*/` 下含 `config.json` 的目录
 

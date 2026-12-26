@@ -1,6 +1,6 @@
 # A06 矩阵核专项结论（gfx936：DCU `v_mmac`，标准 `v_mfma` 不可用）
 
-- 离线审计基线作业：`1397824`（[REDACTED_CLUSTER]，8C/24G，COMPLETED 0:0，40s），q4main HEAD `b153e53`；生产仓 `/public/home/ac9nhstknb/qwen4_vllm` HEAD `05dcde6`。
+- 离线审计基线作业：`1397824`（[REDACTED_CLUSTER]，8C/24G，COMPLETED 0:0，40s），q4main HEAD `b153e53`；生产仓 `/hpc/home/__HPC_USER__/qwen4_vllm` HEAD `05dcde6`。
 - 重卷证据作业：`1397913`（[REDACTED_CLUSTER]，8C/24G，COMPLETED 0:0，4s），复核 llc 各优化级别下静态 `v_mmac` 条数。
 - 生产库证据：`acceptance/evidence/hsaco_gfx936/production_libq4moe.json`（解包 `$HOME/moe_dev.s`，未重新解包）。
 - 口径：IR 调用点 / 反汇编 / 内置 lowering 为**离线静态已验证**；真实吞吐、占用、数值正确性**待真机验证**。

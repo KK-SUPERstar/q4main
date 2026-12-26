@@ -62,12 +62,12 @@ n=128 稳态 step ledger 的既有中位仍为：`step_gpu_ms≈16.7315`、`targ
 
 ## 复现与回退
 
-- 环境文件：`/root/q4-release/evidence/20261226_night_mono/integration_l15.frozen.env`。
-- 生产模型补丁：`/root/q4-release/app/production_overlay/vllm/models/qwen4_exp/amd/model.py`，SHA256 `1b8ef8e12b0af670a3be7480b9e27647b3c01c6a5717c6feac7b330addbad1bc`。
+- 环境文件：`/opt/q4-release/evidence/20261226_night_mono/integration_l15.frozen.env`。
+- 生产模型补丁：`/opt/q4-release/app/production_overlay/vllm/models/qwen4_exp/amd/model.py`，SHA256 `1b8ef8e12b0af670a3be7480b9e27647b3c01c6a5717c6feac7b330addbad1bc`。
 - 补丁前备份：同目录 `model.py.bak_mono_l15_20261226_0112`，SHA256 `a0bf6fe3fa797efe1f288ffb70226efa0d65389bf98439ea1e35c6604f843ef4`。
-- Mono 重建库：`/root/q4-release/app/libs/q4mono_l15/libq4layersplit_optl15_rebuild.so`，SHA256 `bc6c5f27dd56b788fac139693896621dd57e8b202df45e92b374d75aa1c8f660`。
+- Mono 重建库：`/opt/q4-release/app/libs/q4mono_l15/libq4layersplit_optl15_rebuild.so`，SHA256 `bc6c5f27dd56b788fac139693896621dd57e8b202df45e92b374d75aa1c8f660`。
 - q4mono 源码：`/root/private_data/q4mono` HEAD `cbea4e1690a5e21439198bb3f38eccc861036159`。
-- q4main 本地：`/root/private_data/q4main` HEAD `cbae248120e255366209e848a9ddba4409a5151b`。
+- q4main 本地：`/opt/q4-data/q4main` HEAD `cbae248120e255366209e848a9ddba4409a5151b`。
 
 ## 原始证据
 
@@ -75,4 +75,4 @@ n=128 稳态 step ledger 的既有中位仍为：`step_gpu_ms≈16.7315`、`targ
 - `night_mono_on_256_baseline_r2.json` SHA256 `704ec2f445c99639753f8a14d786907d6a645982d2fc92ac80a9872fbe342743`
 - `night_mono_on_128_r1.json` SHA256 `dbd9b87d17c053cdfe5e4d73cf14b042a053421758084ba51f64fc2b86ae2c22`
 - `CURRENT_TRACE_ATTRIBUTION.json` SHA256 `9351d1678a66e3b083a9e3ac1b2e91a211fb10acdf6e247ff1487aa3831db3f4`
-- 集群目录：`/root/q4-release/evidence/20261226_night_mono/`
+- 集群目录：`/opt/q4-release/evidence/20261226_night_mono/`

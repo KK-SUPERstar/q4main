@@ -1,7 +1,7 @@
 # Qwen4-35B-A3B @ gfx936 BW 双卡 — 第一阶段末 / 第二阶段 整合验收报告
 
 - 报告版本：v1（2026-12-11 北京时间 07:xx 生成）
-- 仓库：`/public/home/ac9nhstknb/q4main`，分支 `main`
+- 仓库：`/hpc/home/__HPC_USER__/q4main`，分支 `main`
 - 覆盖区间：`83bcbb2..f43a834`（**28** 个 commit）
 - 编制：OrganizeAgent（本报告为 C08 节点交付物）
 
@@ -99,7 +99,7 @@
 | A08 Triton 覆盖 | 部分达成 | 37 内核，容器内 triton 3.6.0 可导入但解释器缺陷（`cannot add pointers together`），0 interpret-ok / 37 interpret-fail |
 | A10 历史故障回放 | 已达成 | `977c6ca`+`82d9cd0`，6 条强断言覆盖 4 commit 全 PASS，含反向验证 |
 | A11 GLIBC/ABI + Apptainer | 已达成 | `0c4d54b`；宿主 glibc 2.28，venv 需求上限 2.34；容器解 GLIBC/CXXABI 但不解 `vllm_fl/_C` 的 GLIBCXX 3.4.32 |
-| A01 四账号审计 | **部分达成** | 仅 `ac9nhstknb` 单一 assoc 可访问，其余账号无凭据不可审计 |
+| A01 四账号审计 | **部分达成** | 仅 `__HPC_USER__` 单一 assoc 可访问，其余账号无凭据不可审计 |
 
 ### B 系列
 | 节点 | 状态 | 依据 |
@@ -246,7 +246,7 @@
 → 结论：**裸节点不可行，容器也不足以完全消除**；这一条必须在开真机窗口前解决（要么提供 GLIBCXX 3.4.32 的 libstdc++，要么走不含 `vllm_fl/_C` 的降级路径并证明其正确性）。
 
 ### 6.4 A01 无法真正完成
-仅 `ac9nhstknb` 单一 assoc，无其他账号凭据，四账号历史成果对照无法完成。**不粉饰为已达成。**
+仅 `__HPC_USER__` 单一 assoc，无其他账号凭据，四账号历史成果对照无法完成。**不粉饰为已达成。**
 
 ### 6.5 提交污染事件（已整改）
 `3a38984`（feat(ple)）因多 Agent 共用同一 git index 竞态，混入工具化专项 11 文件 + 2 跨线文档。核查结论：**无截断/悬空/冲突，不需数据层补救，不改写历史**。整改：一律 `git commit --only -- <本人路径>` + 提交前核对 `git diff --cached --name-only`。后续提交均已生效。

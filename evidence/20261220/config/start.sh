@@ -13,8 +13,7 @@ if [ -z "${Q4_MODEL_DIR:-}" ]; then
     "$Q4HOME/qwen4_vllm/model_qwen4_exp" \
     "$BUNDLE/../qwen4_vllm/model_qwen4_exp" \
     "$BUNDLE/../model_qwen4_exp" \
-    "/root/private_data/qwen4_vllm/model_qwen4_exp" \
-    "/public/home/${USER:-}/qwen4_vllm/model_qwen4_exp" ; do
+    "${HOME:-/tmp}/qwen4_vllm/model_qwen4_exp" ; do
     if [ -f "$_cand/config.json" ]; then Q4_MODEL_DIR="$_cand"; break; fi
   done
 fi

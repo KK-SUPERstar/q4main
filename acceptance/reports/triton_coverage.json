@@ -1,5 +1,5 @@
 {
-  "root": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp",
+  "root": "/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp",
   "env": {
     "label": "container",
     "import_ok": true,

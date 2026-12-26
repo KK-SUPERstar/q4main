@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B @ 2×BW1000 (gfx936) decode MoE 快路径 —— 代码审查报告
 
-- 审查对象：`/root/private_data/qwen4_vllm/` 下的 decode MoE 快路径（注入式）+ gfx936 Triton decode MoE kernel + 运行态可复现性。
+- 审查对象：`/data/models/qwen4_vllm/` 下的 decode MoE 快路径（注入式）+ gfx936 Triton decode MoE kernel + 运行态可复现性。
 - 审查方式：**只读静态审查**（`cat/sed/grep/md5sum/stat/ls/diff/git log/pip list/py_compile`）。全程未修改任何源码/补丁/venv 文件，未重启或 kill 进程，未运行任何加载 GPU 或 import `vllm_fl`/`triton` 的脚本（两台卡上的推理服务未受任何干扰）。
 - 审查时刻：2026-12-08 03:00–03:12 CST。远端 `date` 基线 `2026-12-08 03:11:46 CST`。
 - 两条并行审查线交叉核对后合并；对冲突结论已按代码逐行复核（见 §3 R7 说明）。
@@ -213,7 +213,7 @@
 
 1. **新代码全未纳入版本管理**：`git status --short` 显示 `qwen4_moe_decode.py`、`qwen4_moe_triton.py`、`patches/apply_decode_fast.py`、`serve_vllm.sh`、`restart18/19.sh`、`run20/21.sh`、`bench2.py`、`test_triton_moe.py`、`moe_bench*.py` 等全部 untracked；venv310 被 `.gitignore` 忽略，注入后的 site-packages 只能靠备份 + 补丁重建。
 2. **没有"补丁应用顺序"的可执行记录**：`install_stack.sh` 只装 wheel、不调 patch；四套补丁（fp16 → hygon → compat → decode_fast）的顺序与每步前后 md5 只存在于操作记忆。`install-stack.log` 是解压清单噪音，不含 pip 命令行与补丁时间线。
-3. **checkpoint 外部依赖未登记**：`model_qwen4_exp/model-0000{1..33}.safetensors` 全是指向 `/public/home/acsi8ole6t/SothisAI/model/Aihub/Qwen4-35B-A3B/main/Qwen4-35B-A3B/` 的软链；共享路径、checkpoint 版本、`config.json` 改写说明均未进仓库（该目录被 `.gitignore` 忽略）。
+3. **checkpoint 外部依赖未登记**：`model_qwen4_exp/model-0000{1..33}.safetensors` 全是指向 `/hpc/home/__HPC_USER__/SothisAI/model/Aihub/Qwen4-35B-A3B/main/Qwen4-35B-A3B/` 的软链；共享路径、checkpoint 版本、`config.json` 改写说明均未进仓库（该目录被 `.gitignore` 忽略）。
 4. **运行态 env 无单一留档**：当前在跑的 serve22 没有对应 `run22.sh`；5 个 `QWEN4_MOE_*` 开关散落在各脚本里，无权威启动清单。
 5. **旧环境并存**：`venv/` 与 `venv310/` 同时存在，旧 venv 未标废弃。
 

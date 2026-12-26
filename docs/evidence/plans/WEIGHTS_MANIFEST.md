@@ -1,6 +1,6 @@
 # 模型权重完整性清单（2026-12-09）
 
-- 实体目录：`/root/private_data/qwen4_vllm/model_qwen4_exp`（33 个 safetensors 分片）
+- 实体目录：`/data/models/qwen4_vllm/model_qwen4_exp`（33 个 safetensors 分片）
 - 第二路径：`/root/private_data/SothisAI/model/Aihub/Qwen4-35B-A3B/main/Qwen4-35B-A3B`，**硬链接**指向同一 inode
 - 同 inode 分片：**33/33**；分片总字节：113,646,722,552
 - 校验方式：全量 SHA256，两目录逐行比对 **33/33 一致，0 mismatch**

@@ -1,7 +1,7 @@
 # gfx936 运行时攻坚冻结（2026-12-10 19:52）
 
 机器：`[REDACTED_INSTANCE]`（用户重启后新实例）
-仓库：`/root/private_data/qwen4_vllm`
+仓库：`/data/models/qwen4_vllm`
 冻结原因：用户要求暂停开发，保存现场。
 
 ---

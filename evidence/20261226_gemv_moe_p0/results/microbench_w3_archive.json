@@ -1,8 +1,8 @@
 {
   "meta": {
     "time": "2026-12-26 18:17:38",
-    "prod_gemv": "/root/q4-release/runs/single100.fzzm7P9a/imports/vllm/models/qwen4_exp/amd/lib/libq4gemv_nt_splitk_fused.so",
-    "prod_moe": "/root/q4-release/app/libs/q4mono_l15/libq4layersplit_optl15_rebuild.so"
+    "prod_gemv": "/opt/q4-release/runs/single100.fzzm7P9a/imports/vllm/models/qwen4_exp/amd/lib/libq4gemv_nt_splitk_fused.so",
+    "prod_moe": "/opt/q4-release/app/libs/q4mono_l15/libq4layersplit_optl15_rebuild.so"
   },
   "hw_roofline": {
     "hbm_read_bw": {
@@ -495,7 +495,7 @@
     "M": 3,
     "candidates": {
       "c1_dot": {
-        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c1_dot.so",
+        "lib": "/opt/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c1_dot.so",
         "single_layer_bit_exact": true,
         "single_rows": [
           {
@@ -571,7 +571,7 @@
         "proj_39_ms_delta_vs_base": -0.0029228702187538147
       },
       "c2_hc": {
-        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c2_hc.so",
+        "lib": "/opt/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c2_hc.so",
         "single_layer_bit_exact": true,
         "single_rows": [
           {
@@ -647,7 +647,7 @@
         "proj_39_ms_delta_vs_base": 0.0577210932970047
       },
       "c3_bar": {
-        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c3_bar.so",
+        "lib": "/opt/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c3_bar.so",
         "single_layer_bit_exact": true,
         "single_rows": [
           {
@@ -723,7 +723,7 @@
         "proj_39_ms_delta_vs_base": -0.024765215814113617
       },
       "all_opt": {
-        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_opt.so",
+        "lib": "/opt/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_opt.so",
         "single_layer_bit_exact": true,
         "single_rows": [
           {

@@ -1,6 +1,6 @@
 # 独立监督审计报告（A10 监督者）
 
-- 审计对象：`/public/home/ac9nhstknb/q4main`，main 分支，基线 HEAD `83bcbb2`
+- 审计对象：`/hpc/home/__HPC_USER__/q4main`，main 分支，基线 HEAD `83bcbb2`
 - 审计时间：2026-12-11（集群时区）
 - 审计方式：不信任声明，逐条回到命令输出、文件路径、行号与原始产物（junit XML / evidence JSON / sacct）对账；未加载模型权重，未申请任何 GPU/DCU。
 - 判定口径：**通过** / **不通过** / **证据不足**；带整改项的记为“部分通过”。
@@ -35,7 +35,7 @@ $ grep -rniE "gres=.*(dpu|gpu|dcu|hy100|bw1000)" acceptance/slurm/
 ```
 
 - `acceptance/slurm/a05_container_probe.sbatch` 无 `--gres` 指令，正文亦无 gpu/dcu/dpu/accelerator 字样（缺省即不申请加速器）；建议显式写 `--gres=none`（见整改 5）。
-- Slurm 历史（`sacct -a -u ac9nhstknb --format=JobID,JobName,Partition,ReqTRES,AllocCPUS,Elapsed,State,ExitCode`）：全部落在分区 `[REDACTED_CLUSTER]`；ReqTRES 仅 `billing=<n>+`，`grep -iE "gpu|dcu|dpu|accelerator"` 无命中。
+- Slurm 历史（`sacct -a -u __HPC_USER__ --format=JobID,JobName,Partition,ReqTRES,AllocCPUS,Elapsed,State,ExitCode`）：全部落在分区 `[REDACTED_CLUSTER]`；ReqTRES 仅 `billing=<n>+`，`grep -iE "gpu|dcu|dpu|accelerator"` 无命中。
 - 抽样作业：1397608（q4-p7-regress，8C，COMPLETED）、1397593（scale-16，16C）、1397607（p3-offline，8C），均无加速器 TRES。
 
 **判定：通过。** 未发现任何作业或脚本申请 GPU/DCU/DPU。
@@ -285,7 +285,7 @@ acceptance/reports/**/junit-*.xml
 
 | 节点 | 判定 | 证据（commit / 报告 / Job ID / 关键数字） | 缺口 |
 |------|------|--------------------------------------------|------|
-| A01 四账号历史成果审计 | **未达成** | `reports/slurm_account_audit.md` 仅审计本账号 `ac9nhstknb`（单 assoc、未绑定 Account）；`grep` 仓库/docs 未见其他账号历史作业或成果材料 | 无第二/第三/第四账号的 sacct/成果对照材料 |
+| A01 四账号历史成果审计 | **未达成** | `reports/slurm_account_audit.md` 仅审计本账号 `__HPC_USER__`（单 assoc、未绑定 Account）；`grep` 仓库/docs 未见其他账号历史作业或成果材料 | 无第二/第三/第四账号的 sacct/成果对照材料 |
 | A02 Slurm CPU 资源验证（多核是否真用多核） | **部分达成** | `slurm_account_audit.md`；Job `1397608` 8C/16G，AllocCPUS=8、TotalCPU 23.6s；32C 申请被 `AssocGrpCpuLimit` 硬拒（上限 16） | 无 cgroup cpuset / affinity / 每核利用率直证；“不是绑核失败”为推断，非直证 |
 | A03 CrashGuard / ProcSupervisor / model_probe / g8_model 接线 | **部分达成** | `g0g9/crash_guard.py`、`proc_supervisor.py`、`procs/model_probe.py`、`stages/g8_model.py`；`test_crash_guard.py`、`test_proc_supervisor.py` 在回归内 | 真机 worker / 模型链未闭环；接线在 CPU 故障注入层验证 |
 | A04 determine_available_memory / profile_run 插桩 | **部分达成** | `g0g9/instrument.py` + `checks/test_instrument.py`；profile_run 链插桩与探针监督落库 | 真机插桩读数 / 内存决策待上卡验证 |

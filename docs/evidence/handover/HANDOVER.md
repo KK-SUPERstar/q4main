@@ -1,7 +1,7 @@
 # Qwen4-35B-A3B / Hygon BW1000 项目交接文档
 
 生成时间：2026-12-08（实例本地时间）
-工程根：`/root/private_data/qwen4_vllm`（= `/public/home/acsi8ole6t/qwen4_vllm`，持久化盘）
+工程根：`/data/models/qwen4_vllm`（= `/hpc/home/__HPC_USER__/qwen4_vllm`，持久化盘）
 状态：研发暂停，GPU 已释放（无 vLLM 进程，两卡 VRAM 各 2 MiB），未启动完整模型。
 
 > 安全说明：SSH 口令与 API Key 不在本文档中记录。服务鉴权 Key 通过启动脚本注入，交接时单独交付。
@@ -59,11 +59,11 @@ ff55c4c decode MoE Triton kernel v1                                    [tag moe-
 **启动**（当前脚本 `run33.sh` / `run34.sh`，日志按时间戳落盘；API Key 由脚本内变量注入，勿写入文档）：
 
 ```bash
-cd /root/private_data/qwen4_vllm && source /opt/dtk/env.sh
+cd /data/models/qwen4_vllm && source /opt/dtk/env.sh
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 export QWEN4_MOE_FAST=1 QWEN4_MOE_TRITON=1 QWEN4_MOE_PROF=0 QWEN4_MOE_VERIFY=0
 export QWEN4_MOE_FAST_MAX_TOKENS=4
-setsid nohup venv310/bin/vllm serve /root/private_data/qwen4_vllm/model_qwen4_exp \
+setsid nohup venv310/bin/vllm serve /data/models/qwen4_vllm/model_qwen4_exp \
  --trust-remote-code --served-model-name qwen4 --port 8001 \
  --api-key <KEY_INJECTED_BY_SCRIPT> --chat-template ./chat_template.jinja \
  --tensor-parallel-size 2 --dtype float16 --max-model-len 2048 \
@@ -153,7 +153,7 @@ setsid nohup venv310/bin/vllm serve /root/private_data/qwen4_vllm/model_qwen4_ex
 **统一台架**：`tools/moe_stage_bench.py`（真实 FusedMoE 实例，E=256/H=2048/I_rank=256/TP2/EP1/fp16，双轨计时 device/host + dispatch_ms + kernels/iter + sync/d2h 计数）。
 
 ```bash
-cd /root/private_data/qwen4_vllm && source /opt/dtk/env.sh
+cd /data/models/qwen4_vllm && source /opt/dtk/env.sh
 venv310/bin/python tools/moe_stage_bench.py --iters 200 --T 1
 venv310/bin/python tools/bench_align_gems.py          # FlagGems align vs reference
 venv310/bin/python tools/bench_rccl_tp2.py            # TP2 allreduce（双进程）
@@ -184,7 +184,7 @@ bash tools/gpu_guard.sh run serve_run34 -- venv310/bin/vllm serve ...
 **核对命令**（建议每次集成验收前跑）：
 
 ```bash
-cd /root/private_data/qwen4_vllm
+cd /data/models/qwen4_vllm
 md5sum qwen4_moe_decode.py qwen4_moe_triton.py patches/flaggems_vllm.py \
        venv310/lib/python3.10/site-packages/flaggems_vllm.py
 git status --porcelain

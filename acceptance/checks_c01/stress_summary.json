@@ -1,6 +1,6 @@
 {
  "label": "stress",
- "xml_dir": "/public/home/ac9nhstknb/q4main/acceptance/checks_c01/rounds",
+ "xml_dir": "/hpc/home/__HPC_USER__/q4main/acceptance/checks_c01/rounds",
  "collected": 0,
  "totals": {
   "passed": 0,

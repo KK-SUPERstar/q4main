@@ -2,15 +2,15 @@
 
 > 专项边界：显式 bootstrap 注入插桩（`sitecustomize` 降级为兜底，可经 `Q4_DISABLE_SITECUSTOMIZE=1` 关闭）；
 > spawn 子进程环境/加载顺序实测审计；六类故障场景 `deepest_stage` 定位；入口参数错误防回归。
-> 所有证据来自远端集群 `/public/home/ac9nhstknb/q4main`（main 分支），审计原始数据存于
-> `/public/home/ac9nhstknb/a05_audit/`。本报告只覆盖本专项路径，不涉及 `src/`、`runtime/`、`ops/` 产品代码。
+> 所有证据来自远端集群 `/hpc/home/__HPC_USER__/q4main`（main 分支），审计原始数据存于
+> `/hpc/home/__HPC_USER__/a05_audit/`。本报告只覆盖本专项路径，不涉及 `src/`、`runtime/`、`ops/` 产品代码。
 
 ## 0. 结论摘要与作业台账
 
 | 项 | 值 | 档位 / 说明 |
 |---|---|---|
-| 仓库 / 分支 | `/public/home/ac9nhstknb/q4main` / `main` | 已实现 |
-| 解释器 | `/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10`（CPython 3.10.22） | 裸节点实测 |
+| 仓库 / 分支 | `/hpc/home/__HPC_USER__/q4main` / `main` | 已实现 |
+| 解释器 | `/hpc/home/__HPC_USER__/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10`（CPython 3.10.22） | 裸节点实测 |
 | vLLM 版本 | 0.32.0（`venv310`） | 裸节点实测 |
 | 宿主 glibc | 2.28 | 裸节点实测 |
 | DTK（生产 / 裸节点） | 26.04（`/public/software/compiler/dtk-26.04`） | 裸节点实测 |
@@ -35,18 +35,18 @@ JobID     Partition  AllocCPUS  Elapsed  State      ExitCode
 
 ## 1. 六个 spawn 审计问题（裸节点实测）
 
-证据原始文件（`/public/home/ac9nhstknb/a05_audit/`）：
+证据原始文件（`/hpc/home/__HPC_USER__/a05_audit/`）：
 `A_both.json`（双开：sitecustomize + 显式 audit_probe）、`B_nofallback.json`（`Q4_DISABLE_SITECUSTOMIZE=1`）、
 `C_parent.json` / `C_child.json`（multiprocessing spawn 父子实测）、`traces/stages-*.jsonl`（各进程 NDJSON 启动记录）。
 
 ### Q1 — 解释器绝对路径与 `argv[0]`
 
 - `sys.executable`（A / B / C 父子一致）：
-  `/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10`。
+  `/hpc/home/__HPC_USER__/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10`。
 - `argv0` 分阶段（NDJSON 实测，`traces/`）：
   - 解释器启动期（`-m` / spawn `-c` 引导）：`argv0` 为 `-m` 或 `-c`（sitecustomize 记录）。
   - 显式 bootstrap / audit_probe 模块被导入后：`argv0` 为脚本绝对路径，
-    如 `/public/home/ac9nhstknb/q4main/acceptance/g0g9/probe_hooks/audit_probe.py`。
+    如 `/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/probe_hooks/audit_probe.py`。
 - spawn 链路：子进程先经 `-c` 引导重 exec（中间进程 pid 2873694，仅留 sitecustomize 记录，`argv0="-c"`），
   随后主模块作为 `__mp_main__` 重导入（子进程 pid 2873696：sitecustomize 记录 `argv0="-c"`，audit_probe 记录 `argv0=<脚本绝对路径>`）。
 - 证据：`A_both.json::sys_executable/argv0`、`B_nofallback.json`、`C_parent.json`、`C_child.json`、
@@ -57,9 +57,9 @@ JobID     Partition  AllocCPUS  Elapsed  State      ExitCode
 实测 `PYTHONPATH`（A/B/C 一致）：
 
 ```
-/public/home/ac9nhstknb/q4main/acceptance/g0g9/probe_hooks
-:/public/home/ac9nhstknb/q4main
-:/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages
+/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/probe_hooks
+:/hpc/home/__HPC_USER__/q4main
+:/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages
 ```
 
 - 顺序来源（`stages/g8_model.py::probe_env`）：`probe_hooks` 第一（`bootstrap`/`sitecustomize` 可导入）→ 仓库根第二（`acceptance` 包可导入）→ venv site-packages 第三（vllm/torch）→ 继承的旧 `PYTHONPATH` 置末位。
@@ -71,9 +71,9 @@ JobID     Partition  AllocCPUS  Elapsed  State      ExitCode
 
 | 序号 | 路径 | 来源 |
 |---|---|---|
-| 0 | `/public/home/ac9nhstknb/q4main/acceptance` | 既有环境 / 启动器注入（`acceptance` 包根） |
-| 1 | `/public/home/ac9nhstknb/q4main` | `PYTHONPATH`（repo） |
-| 2 | `/public/home/ac9nhstknb/q4main/acceptance/g0g9/probe_hooks` | `PYTHONPATH`（hooks） |
+| 0 | `/hpc/home/__HPC_USER__/q4main/acceptance` | 既有环境 / 启动器注入（`acceptance` 包根） |
+| 1 | `/hpc/home/__HPC_USER__/q4main` | `PYTHONPATH`（repo） |
+| 2 | `/hpc/home/__HPC_USER__/q4main/acceptance/g0g9/probe_hooks` | `PYTHONPATH`（hooks） |
 
 - 完整 `sys.path` 另含 venv site-packages、q4py 标准库（`python310.zip`、`lib/python3.10`、`lib-dynload`、q4py site-packages）。
 - 注意：`sys.path[0]` 为 `-m` 启动下的当前工作目录解析结果，与 `PYTHONPATH` 顺序不逐位对齐； hooks 位于第 3 位。

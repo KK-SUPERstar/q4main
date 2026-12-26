@@ -1,7 +1,7 @@
 # C01 全量回归 + C02 并发/压力/故障注入报告
 
 - 专项：C01 全量回归、C02 并发/压力/故障注入、flaky 排查、孤儿进程审计
-- 执行账号：ac9nhstknb　集群：[REDACTED_HOST]（[REDACTED_CLUSTER]，计算节点 [REDACTED_NODE]06）
+- 执行账号：__HPC_USER__　集群：[REDACTED_HOST]（[REDACTED_CLUSTER]，计算节点 [REDACTED_NODE]06）
 - 日期：2026-12-10（CST）
 - 作业：**Slurm Job 1397901**（`q4-c01-regress`，`--cpus-per-task=16 --mem=32G --gres=none`）
 - 代码 HEAD：**caee2ad**（full `caee2ad8c8b1b6d9257031e8226cb2fa75157e32`）

@@ -1,5 +1,5 @@
 {
-  "local_git_repo": "/root/private_data/q4main",
+  "sanitization_note": "Public version: host filesystem paths and internal IPs replaced with generic placeholders; all commit SHAs, tree/blob hashes and file lists unchanged. Unredacted original archived in private repo.","local_git_repo": "/opt/q4-data/q4main",
   "local_branch": "q4/mono-runtime-v1-production-integration-20261226",
   "local_commit_sha": "9cd0683b68f465a35a6cd70601e8545af6f0c2f1",
   "local_parent_commit_sha": "d2f0d43adb80c40ccdb3e54200d902ecd0300553",
@@ -13,12 +13,12 @@
   ],
   "nfs_persistent_backups": {
     "full_bundle": {
-      "path": "/root/private_data/q4main_bundle_20261226.bundle",
+      "path": "/opt/q4-data/q4main_bundle_20261226.bundle",
       "sha256": "f1b037282258ae8140b15f30761c3f26f93bcb2bac83ccd8e8a20675efac3ecd",
       "size_bytes_approx": 139460608
     },
     "incremental_bundle_since_99dd54b": {
-      "path": "/root/private_data/q4main_since_v010rc1.bundle",
+      "path": "/opt/q4-data/q4main_since_v010rc1.bundle",
       "sha256": "78c25fb498424846f09bbef8d433c1353fdd03ecad91cb0ee08cfe08ba0a11f7"
     }
   },

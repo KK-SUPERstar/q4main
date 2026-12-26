@@ -1,13 +1,13 @@
 Traceback (most recent call last):
-  File "/public/home/ac9nhstknb/q4main/acceptance/math/htest_new_kernels.py", line 123, in <module>
+  File "/hpc/home/__HPC_USER__/q4main/acceptance/math/htest_new_kernels.py", line 123, in <module>
     main()
-  File "/public/home/ac9nhstknb/q4main/acceptance/math/htest_new_kernels.py", line 105, in main
+  File "/hpc/home/__HPC_USER__/q4main/acceptance/math/htest_new_kernels.py", line 105, in main
     h1_moe_mapping()
-  File "/public/home/ac9nhstknb/q4main/acceptance/math/htest_new_kernels.py", line 35, in h1_moe_mapping
+  File "/hpc/home/__HPC_USER__/q4main/acceptance/math/htest_new_kernels.py", line 35, in h1_moe_mapping
     @given(st.integers(min_value=0, max_value=255),
-  File "/public/home/ac9nhstknb/q4main/vendor/pylibs/hypothesis/core.py", line 2295, in wrapped_test
+  File "/hpc/home/__HPC_USER__/q4main/vendor/pylibs/hypothesis/core.py", line 2295, in wrapped_test
     raise the_error_hypothesis_found
-  File "/public/home/ac9nhstknb/q4main/acceptance/math/htest_new_kernels.py", line 51, in h1_moe_mapping
+  File "/hpc/home/__HPC_USER__/q4main/acceptance/math/htest_new_kernels.py", line 51, in h1_moe_mapping
     assert 0 <= row < N, f"row越界: {row} >= {N}"
 AssertionError: row越界: 1 >= 1
 Failing test case: h1_moe_mapping(

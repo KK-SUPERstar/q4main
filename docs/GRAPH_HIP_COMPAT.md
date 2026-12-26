@@ -59,14 +59,14 @@ Capturing CUDA graphs (FULL): 10/11 [00:29] + Q4-MOE-HYGON-HIT: M=1
 ```bash
 # 1. graph serve（已知参数：VLLM_FL_HYGON_GRAPH=1 + max-num-seqs 64
 #    + headroom patch 1.0 + weak_ref patches 已应用）
-cd /root/private_data/qwen4_vllm && source /opt/dtk/env.sh
+cd /data/models/qwen4_vllm && source /opt/dtk/env.sh
 export VLLM_WORKER_MULTIPROC_METHOD=spawn VLLM_FL_HYGON_GRAPH=1
 nohup venv310/bin/vllm serve model_qwen4_exp --trust-remote-code \
   --served-model-name qwen4 --port 8101 --tensor-parallel-size 2 --dtype bfloat16 \
   --max-model-len 8192 --gpu-memory-utilization 0.92 --max-num-seqs 64 \
   --engram-config '{"cpu_offload": false}' > gX_serve.log 2>&1 &
 # 2. 等待 startup complete（~8-10 分钟含 capture）
-# 3. perf: venv310/bin/python /public/home/scnlt6gwid/q4tmp/ttft_test.py
+# 3. perf: venv310/bin/python /hpc/home/__HPC_USER__/q4tmp/ttft_test.py
 ```
 
 ## 六、状态

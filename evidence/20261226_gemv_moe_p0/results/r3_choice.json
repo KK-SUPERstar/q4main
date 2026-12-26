@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so",
+  "lib": "/opt/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so",
   "mode": 4,
   "table": null,
   "table_all": "8192,272,8:2;256,8192,1:4;2048,6144,1:2;2048,64,8:1;2048,2048,1:2;2048,4608,1:2;2048,640,4:2",

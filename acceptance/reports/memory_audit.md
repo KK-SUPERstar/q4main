@@ -4,7 +4,7 @@
 - 目标环境：BF16，TP2，单卡 63.98 GiB，`gpu_memory_utilization=0.95`
   （请求预算 60.781 GiB），`enforce_eager=True`，max_model_len=4096，
   max_num_seqs=128，max_num_batched_tokens=2048
-- 源码：vLLM 0.32.0 站点包 `/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`；
+- 源码：vLLM 0.32.0 站点包 `/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`；
   模型包 `vllm/models/qwen4_exp/`
 - 预算模型：`acceptance/memory/budget.py`（可复算，纯 Python，CPU 可跑）
 - 配套清单：`acceptance/reports/profile_run_budget.md`

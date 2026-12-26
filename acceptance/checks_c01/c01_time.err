@@ -1,4 +1,4 @@
-	Command being timed: "/public/home/ac9nhstknb/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10 acceptance/checks_c01/run_c01.py"
+	Command being timed: "/hpc/home/__HPC_USER__/.q4py/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10 acceptance/checks_c01/run_c01.py"
 	User time (seconds): 447.95
 	System time (seconds): 76.34
 	Percent of CPU this job got: 172%

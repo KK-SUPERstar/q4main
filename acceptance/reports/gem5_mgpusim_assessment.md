@@ -145,7 +145,7 @@ clang=MISSING     hipcc=MISSING
 
 $ find /public/software -maxdepth 3 \( -iname '*gem5*' -o -iname '*mgpusim*' \)
 （无结果）
-$ find /public/home/ac9nhstknb -maxdepth 3 \( -iname '*gem5*' -o -iname '*mgpusim*' \)
+$ find /hpc/home/__HPC_USER__ -maxdepth 3 \( -iname '*gem5*' -o -iname '*mgpusim*' \)
 （无结果）
 $ ls …/venv310/lib/python3.10/site-packages | grep -iE 'gem5|mgpu|sim'
 （无结果）

@@ -1,5 +1,5 @@
 {
-  "root": "/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp",
+  "root": "/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/models/qwen4_exp",
   "env": {
     "label": "bare",
     "import_ok": false,
@@ -12,7 +12,7 @@
     "smoke_ok": null,
     "smoke_status": "",
     "smoke_error": "",
-    "error": "ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)",
+    "error": "ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so)",
     "note": "triton 无法在本环境导入；CPU interpreter 随之不可用。根因通常是 bundled libtriton.so 要求更新的 glibc / libstdc++。"
   },
   "total": 37,
@@ -25,7 +25,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "x_ptr",
         "w_ptr",
@@ -47,7 +47,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "x_ptr",
         "y_ptr",
@@ -66,7 +66,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "x_ptr",
         "g_ptr",
@@ -88,7 +88,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "block_ptr",
         "res_ptr",
@@ -112,7 +112,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "block_ptr",
         "res_ptr",
@@ -141,7 +141,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "q_ptr",
         "k_cache_ptr",
@@ -182,7 +182,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "block_indices_ptr",
         "query_positions_ptr",
@@ -210,7 +210,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "q_ptr",
         "k_cache_ptr",
@@ -256,7 +256,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "partial_output_ptr",
         "partial_lse_ptr",
@@ -278,7 +278,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "cache_ptr",
         "slots_ptr",
@@ -303,7 +303,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "raw_keys_ptr",
         "raw_positions_ptr",
@@ -349,7 +349,7 @@
       "status": "env-blocked",
       "blocker": "interpreter-defect",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
       "args": [
         "x",
         "pos_t",
@@ -372,7 +372,7 @@
       "status": "env-blocked",
       "blocker": "interpreter-defect",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
       "args": [
         "x",
         "dst",
@@ -387,7 +387,7 @@
       "status": "env-blocked",
       "blocker": "interpreter-defect",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 纯逐元素候选；本 fork interpreter 张量加法路径报错（合成 smoke 亦报 cannot add pointers together），未构造生产输入/grid",
       "args": [
         "dst",
         "y",
@@ -404,7 +404,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "q_ptr",
         "q_stride_token",
@@ -476,7 +476,7 @@
       "status": "env-blocked",
       "blocker": "pinned-host",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 访问 pinned host 内存（UVA），interpreter 无 pinned 内存后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 访问 pinned host 内存（UVA），interpreter 无 pinned 内存后端",
       "args": [
         "weight_ptr",
         "ids_ptr",
@@ -495,7 +495,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "input_ids_ptr",
         "qsl_ptr",
@@ -522,7 +522,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "key_ptr",
         "value_ptr",
@@ -549,7 +549,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "x_ptr",
         "state_ptr",
@@ -589,7 +589,7 @@
       "status": "env-blocked",
       "blocker": "stateful-attention",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); QSA 跨 kernel 分块协作（split-K/merge/store/compress/indexer/metadata），依赖 KV/状态 cache 与 slot 映射，单 kernel 解释无法复现端到端语义",
       "args": [
         "x_ptr",
         "state_ptr",
@@ -621,7 +621,7 @@
       "status": "env-blocked",
       "blocker": "arch-gdc-pdl",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); 调用 tl.extra.cuda GDC/PDL 扩展指令，CPU interpreter 无对应后端",
       "args": [
         "query_start_loc_ptr",
         "seq_lens_ptr",
@@ -658,7 +658,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "x_ptr",
         "w_ptr",
@@ -680,7 +680,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "x_ptr",
         "y_ptr",
@@ -699,7 +699,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "x_ptr",
         "g_ptr",
@@ -721,7 +721,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "block_ptr",
         "res_ptr",
@@ -745,7 +745,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "block_ptr",
         "res_ptr",
@@ -774,7 +774,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "q_ptr",
         "k_cache_ptr",
@@ -826,7 +826,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "partial_output_ptr",
         "partial_lse_ptr",
@@ -851,7 +851,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "cache_ptr",
         "slots_ptr",
@@ -876,7 +876,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "raw_keys_ptr",
         "raw_positions_ptr",
@@ -922,7 +922,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "q_ptr",
         "k_cache_ptr",
@@ -953,7 +953,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "q_ptr",
         "k_cache_ptr",
@@ -987,7 +987,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "block_indices_ptr",
         "query_positions_ptr",
@@ -1010,7 +1010,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "x",
         "pos_t",
@@ -1033,7 +1033,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "x",
         "dst",
@@ -1048,7 +1048,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "dst",
         "y",
@@ -1065,7 +1065,7 @@
       "status": "env-blocked",
       "blocker": "nvidia-branch",
       "max_rel_err": null,
-      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
+      "reason": "环境阻塞：ImportError: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/triton/_C/libtriton.so); NVIDIA 分支；本专项目标架构为 AMD/gfx936，该副本不在本侧验证范围",
       "args": [
         "q_ptr",
         "q_stride_token",

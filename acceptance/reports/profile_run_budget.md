@@ -4,7 +4,7 @@
 - 目标环境：Qwen4-35B-A3B，BF16，TP2，海光 gfx936 BW，单卡 63.98 GiB，
   `gpu_memory_utilization=0.95`（请求预算 60.781 GiB），`enforce_eager=True`
 - 源码口径：vLLM 0.32.0，站点包
-  `/public/home/ac9nhstknb/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`
+  `/hpc/home/__HPC_USER__/qwen4_vllm/venv310/lib/python3.10/site-packages/vllm/`
 - 状态标注：**CPU 已验证**（预算算术在本仓 CPU 单测通过）／**仿真已验证**
   （由 `acceptance/memory/budget.py` 公式推算，未上卡实测）／**待真机**
   （分片/dtype/工作区尺寸须在 gfx936 上实测确认）。

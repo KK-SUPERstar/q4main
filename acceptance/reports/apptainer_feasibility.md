@@ -1,7 +1,7 @@
 # A11 Apptainer 无卡同构研发环境可行性评估（Qwen4-35B-A3B, gfx936, TP2）
 
 - 专项：容器可用性、同构环境边界、DTK 版本差异核对
-- 执行账号：ac9nhstknb　集群：[REDACTED_HOST]（计算节点 [REDACTED_NODE]06）
+- 执行账号：__HPC_USER__　集群：[REDACTED_HOST]（计算节点 [REDACTED_NODE]06）
 - 日期：2026-12-10（CST）
 - 配套审计：`acceptance/reports/glibc_abi_audit.md`
 - 探测脚本：`acceptance/tools/env_probe.sh`；作业脚本：`acceptance/slurm/a11*.sbatch`

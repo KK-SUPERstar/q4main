@@ -50,7 +50,7 @@ The local Windows proxy at 127.0.0.1:9674 caused timeouts to this endpoint. A di
 
 ## Operation
 
-From /root/private_data/q4main:
+From /opt/q4-data/q4main:
 
 ```sh
 nohup python3 tools/start_openai_experience.py > /root/private_data/q4tmp/openai_experience_6666/startup.log 2>&1 < /dev/null &
