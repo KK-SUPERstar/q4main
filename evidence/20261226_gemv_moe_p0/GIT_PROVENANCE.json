@@ -1,0 +1,43 @@
+{
+  "local_git_repo": "/root/private_data/q4main",
+  "local_branch": "q4/mono-runtime-v1-production-integration-20261226",
+  "local_commit_sha": "9cd0683b68f465a35a6cd70601e8545af6f0c2f1",
+  "local_parent_commit_sha": "d2f0d43adb80c40ccdb3e54200d902ecd0300553",
+  "local_tag_v0_1_0_rc_1": "99dd54b (tag object/ref exists locally and in full bundle; NOT pushed as a Git tag because GitHub git push credentials are absent in isolated container and OAuth toolset exposes no tag-creation API)",
+  "github_branch": "https://github.com/KK-SUPERstar/q4main/tree/q4/mono-runtime-v1-production-integration-20261226",
+  "push_method": "Local native git commit preserved in repo and NFS git bundles (exact SHA). Pushed to GitHub via authenticated GitHub OAuth push_files API because GPU container has no network route to github.com and no git HTTPS credentials. OAuth commits create their own GitHub commit SHAs on top of origin/main; file contents below are SHA256-verified byte-identical to local commit 9cd0683.",
+  "github_push_commits_before_provenance": [
+    "2dd3a7506bcbe4b5a1856a8114672184f4ebe9b7",
+    "5ccb7a2920c7c451a6715a6c01cb333d57a14300",
+    "dda99ea12d1dafde856ccc3591648d034f25510a"
+  ],
+  "nfs_persistent_backups": {
+    "full_bundle": {
+      "path": "/root/private_data/q4main_bundle_20261226.bundle",
+      "sha256": "f1b037282258ae8140b15f30761c3f26f93bcb2bac83ccd8e8a20675efac3ecd",
+      "size_bytes_approx": 139460608
+    },
+    "incremental_bundle_since_99dd54b": {
+      "path": "/root/private_data/q4main_since_v010rc1.bundle",
+      "sha256": "78c25fb498424846f09bbef8d433c1353fdd03ecad91cb0ee08cfe08ba0a11f7"
+    }
+  },
+  "full_local_tree": "Complete 41-file commit (including all raw JSON evidence, scripts and gemv_opt.hip) is in local git commit 9cd0683 and both NFS bundles. A selected core subset is pushed on this GitHub branch and verified below.",
+  "verified_local_git_blob_sha256": {
+    "runtime/gemv_opt/gemv_opt_r3.hip": "6d4a73881644f06608e5b8789e45b2eb4cff20f2ec6418b76fc1e74f288bd1cd",
+    "runtime/gemv_opt/README.md": "264834ebdac16edd18de41a2c4ead8b82522452b802da683858a89f5fd0b0bba",
+    "runtime/gemv_opt/build_gemv_opt.sh": "bc4a692b30a36a4cd6b4c7c0e8aff5a41c688b7ec63a33850585809bb1f4e602",
+    "evidence/20261226_gemv_moe_p0/REPORT.md": "408a3dfaa365beedfb5cebeb52b73cfcb886445941e78d4eede91eb9558abb28",
+    "evidence/20261226_gemv_moe_p0/SHA256SUMS.txt": "816bba77b8694de322fa6b25d084225fbe5f25db6de3a8f4b1d8e526ab974a4a",
+    "evidence/20261226_gemv_moe_p0/results/w5_summary.json": "836d6afa5b1fcc4765727b152fb9024ee46fd03255f271e417f6e86e13017c98",
+    "evidence/20261226_gemv_moe_p0/results/ROW_BY_ROW_COMPARISON.json": "28a59157a8f26d277e82a7fb116f8e3a3d74e9d73f9384d16f780fc80204a94f",
+    "evidence/20261226_gemv_moe_p0/results/r3_choice.json": "3ff5e959c5dcffdc753fcf3c5439e28155693ed8e46542549e5397ded7299b70",
+    "evidence/20261226_gemv_moe_p0/patches/moe_c2_hc.diff": "25f744d2e744bae03ab4fe2df760edc28cf748141d0117b574e3ffd831daba28",
+    "evidence/20261226_gemv_moe_p0/patches/moe_ns_both.diff": "7cdf3c6bd7c19dcc74eeaeea7f281cd56977bb092d13739884f6f84ac23dfe6d",
+    "runtime/mono_runtime/hostar_guard.py": "eaf4cc829513f9ec47a28ad1cf57e61ce97c74c7fb42ace6ed8b6defbb124c28",
+    "runtime/mono_runtime/HOSTAR_GUARD.md": "f03ada5de0b4ab28e1c1e1541ee8b01c9be2284fc3cc738713c339ffff68eadc",
+    "evidence/20261226_gemv_moe_p0/results/full_w5/cand_maps_evidence.txt": "e37f8ed3d02dff952a4099c0a7d7d71f2ae29615b9f1dcab677eb1d2a6035993",
+    "evidence/20261226_gemv_moe_p0/results/w5_restore_status.json": "bd8c36c7a76989c014bb923923f12d86c582c58d668fdfe194ee39fd23001839"
+  },
+  "note_trailing_newline": "GitHub OAuth MCP server appends one trailing newline (\n) when file content lacks one. For runtime/mono_runtime/hostar_guard.py and runtime/mono_runtime/HOSTAR_GUARD.md (plus all files in the final provenance commit), GitHub content equals local commit bytes + b\"\\n\" (verified byte-for-byte); recorded hashes above for those two files are the actual GitHub file SHA256."
+}

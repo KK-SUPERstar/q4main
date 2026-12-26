@@ -1,0 +1,10 @@
+=== gemv_opt_r3 first-call log lines in server.log ===
+[gemv_opt_r3] pid=212742 first_call mode=4 table=(null)
+[gemv_opt_r3] pid=212741 first_call mode=4 table=(null)
+=== worker maps grep ===
+worker pid=212741: 4 mappings of r3 lib
+7f2d7841e000-7f2d784a6000 r--p 00000000 103:01 25836456                  /root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so
+7f2d784a6000-7f2d784b4000 r-xp 00087000 103:01 25836456                  /root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so
+worker pid=212742: 4 mappings of r3 lib
+7f2480648000-7f24806d0000 r--p 00000000 103:01 25836456                  /root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so
+7f24806d0000-7f24806de000 r-xp 00087000 103:01 25836456                  /root/q4-release/evidence/20261226_moe_gemv_p0/build/libgemv_opt_r3.so
