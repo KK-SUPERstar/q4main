@@ -1,77 +1,141 @@
-# Qwen4-35B-A3B · 海光 DCU 推理优化（q4main）
+# Qwen4-35B-A3B · 海光 DCU（gfx936）推理优化引擎（q4main）
 
-面向海光 DCU 的 BF16 TP2 推理研发工程，覆盖 vLLM/FlagOS 生产调用链、HIP 算子、运行时控制、图捕获、数值验证、性能建模与部署验收。不是模型权重仓库，也不是通用开箱即用推理镜像。
+面向海光 DCU（gfx936）的 Qwen4-35B-A3B BF16 TP2 推理工程，覆盖 vLLM / FlagOS 生产调用链适配、自研 HIP 算子（MoE / GEMV / HC / GDN / QSA / Head）、运行时控制、图捕获（FULL Graph）、MTP 投机解码、正确性门禁与独立运行时 **Mono Runtime**。
 
-## 最新发布与验收状态（2026-12-26，优先阅读）
+> 本仓库是源码、补丁、构建脚本、验收协议与实测证据仓库，**不是模型权重仓库，也不是开箱即用的预编译 Docker 镜像**。模型权重与部分二进制依赖需外部准备，详见 [快速部署指南](docs/QUICKSTART.md)。
 
-> 本节为 2026-12-26 收尾口径；下方「实测结果（2026-12-20）」为历史基线记录，保留用于追溯。
+## 1. 当前性能状态（2026-12-26，三个状态严格区分）
 
-### 1. 正式基线与 200 TPS 目标
+| 状态 | 单路性能 | 配置与统计口径 | 说明 |
+| --- | --- | --- | --- |
+| **正式生产基线** | **127.683 tok/s**（TPOT **7.832 ms/token**） | BF16 · TP2 · MTP K=2 · decode-only · 单并发 | 当前正式对外基线（窗口 5 当次基线 A1/A2 为 127.381 / 127.377 tok/s，属同基线的正常漂移） |
+| **已验证候选**（未默认启用） | **132.179 tok/s**（B2 复测 **132.148**） | Dense GEMV `mode=4` · `reference_exact=true` · `repeat_exact=true` | 全模型 A/B/A 净增约 **+4.77 TPS（+3.76%）**，精度与隔离门禁全过，作为候选归档 |
+| **下一阶段研发目标** | **200 tok/s**（目标 TPOT 5.000 ms/token） | 保持 BF16，不依赖 INT8/FP8 量化 | **未达成**：相对正式基线还需吞吐 **+56.64%** 或 TPOT 降低 **2.832 ms/token** |
 
-- **当前正式对外生产基线：127.683 TPS（TPOT 7.832 ms/token）**，配置为 BF16、TP2、MTP K=2。200 TPS（5.000 ms/token）目标**尚未达成**：仍需吞吐提升 **56.64%** 或 TPOT 降低 **2.832 ms**。
-- 本节所述 Mono Runtime v1 为**集成候选**，不是正式生产稳定版；局部 Graph/算子实测净收益不能直接等同于完整生产 Step 收益。
+> **口径提醒**：
+> - 上表 `tok/s` 为 **decode-only TPS**（不含 TTFT，由首个输出 token 到最后一个 token 的时间窗计算）；同一测试中 **含 TTFT 的端到端 `e2e_tps` 约为 102–116 tok/s**。单路 decode 结果**不能代表并发总吞吐或长上下文吞吐**。
+> - 下文历史快照中的 `111.472 tok/s` 是 2026-12-20 的旧基线，`20.5 tok/s` 是 v0.1 早期 48-token 基准；二者均**不是当前生产基线**，仅作历史留档。
+> - 全部指标的精确数学定义、`tps_median` 计算协议（含为何不是 4 个显示值的普通中位数）见 [性能与测试协议 BENCHMARK.md](docs/BENCHMARK.md)。
 
-### 2. Mono Runtime v1 预发布 `v0.1.0-rc.1`（Pre-release）
+## 2. Mono Runtime v1：预发布（Pre-release），非生产稳定版
 
-- **Git Tag**：[`v0.1.0-rc.1`](https://github.com/KK-SUPERstar/q4main/tree/v0.1.0-rc.1)（原生 annotated tag 对象 `a1ef5270`，指向原始提交 `99dd54bc`）。
-- **Pre-release**：https://github.com/KK-SUPERstar/q4main/releases/tag/v0.1.0-rc.1 （已勾选 Pre-release，非 Draft、非稳定版），附件 `q4_mono_runtime_v1_20261226.tar.gz`（351,596 B，SHA256 `f178ff69b867ad942a11facf4519960e10fb14344030c6890fe66b749dcd04f2`）。
-- **已验证能力**：第一代独立 Mono Runtime 源码、构建脚本与发布包；双卡 40 层连续执行、多 Graph 切换、100 步通信压力测试；独立 Runtime Graph 回放（40 层 Mono Runtime Graph 实测 **0.7775 ms**）；真实权重零拷贝绑定、Host All-Reduce、vLLM 生产桥接与真实完整模型 Layer 执行入口接入。
-- **未完成与默认关闭项**：
-  - 完整模型生产统一验收与端到端稳定收益尚未转正；不能将 40 层 Graph 0.7775 ms 当作生产已回收收益。
-  - **Host AR 通信异常处理**：Guard 见 [HOSTAR_GUARD.md](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/runtime/mono_runtime/HOSTAR_GUARD.md)（`Q4_MONO_COMM_GUARD=1` 开启，默认关闭）。核心原则：超时/错误后由守护线程置毒通信器、全 Rank 共享错误状态并 fail-closed，**严禁单个 Rank 擅自切回 RCCL** 导致另一 Rank 继续空等；Host AR 两轮实测存在波动，收益未认定稳定。
-  - **QSA HC Prep 跨模块融合**：已证明净收益很小，保持默认关闭，不再投入微调。
-- **源码路径与 Git 溯源说明**：
-  - 完整 Mono Runtime v1 包（`runtime.py`、`graph.py`、`comm.py`、`accept_tp2.py` 等）位于 tag `v0.1.0-rc.1`（提交 `99dd54bc`）的 `runtime/mono_runtime/` 目录及上述 Pre-release 附件。
-  - 集成分支 `q4/mono-runtime-v1-production-integration-20261226` 远端部分提交（如 tip `9eb0c6b5`）是早期容器无外网 git 凭据时经 OAuth 文件 API 同步的文件快照，与本地原始提交 `9cd0683` / 前置 `d2f0d43` 的文件 SHA256 映射见 [GIT_PROVENANCE.json](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0/GIT_PROVENANCE.json)。该 JSON 中“tag 未推送”字段为当时快照状态；此后 `v0.1.0-rc.1` 已通过原生 `git push` 推送，原始 SHA 完整保留。编译出的 `.so` 二进制不入 git，按构建脚本从源码编译。
+第一代独立运行时 **Mono Runtime v1** 已建立统一包结构、构建脚本、发布包与 Pre-release：
 
-### 3. 最新全模型候选：P0 Dense GEMV `mode=4`（尚未并入默认生产）
+- **Git Tag**：[`v0.1.0-rc.1`](https://github.com/KK-SUPERstar/q4main/tree/v0.1.0-rc.1)（annotated tag `a1ef5270`，指向原始提交 `99dd54bc`）
+- **GitHub Release（Pre-release）**：https://github.com/KK-SUPERstar/q4main/releases/tag/v0.1.0-rc.1
+- **发布包**：`q4_mono_runtime_v1_20261226.tar.gz`（351,596 字节，SHA256 `f178ff69b867ad942a11facf4519960e10fb14344030c6890fe66b749dcd04f2`）——该包是 **Mono Runtime 运行时覆盖包**，不包含模型权重或完整 vLLM 环境。
+- **完整源码位置**：tag `v0.1.0-rc.1` 的 `runtime/mono_runtime/`（`runtime.py`、`graph.py`、`comm.py`、`config.py`、`accept_tp2.py` 等）。集成候选分支 tip 上另有 `hostar_guard.py` 与 [HOSTAR_GUARD.md](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/runtime/mono_runtime/HOSTAR_GUARD.md)。
 
-来源：[evidence/20261226_gemv_moe_p0/REPORT.md](https://github.com/KK-SUPERstar/q4main/blob/q4/mono-runtime-v1-production-integration-20261226/evidence/20261226_gemv_moe_p0/REPORT.md)（窗口 5，2026-12-26 19:07:47 前完成并恢复基线；口径 256 tokens、BF16、TP2、MTP K=2、`--strict`）。
+### 关于 `0.7775 ms` 数字的唯一正确解释
 
-| 测试 | tps_median | TPOT mean (ms) | reference_exact / repeat_exact | performance_pass |
-|---|---:|---:|---|---|
-| A1 冻结基线 | 127.381 | 7.850 | true / true | true |
-| B1 候选 `mode=4` | **132.179** | 7.565 | true / true | true |
-| B2 候选 `mode=4` | **132.148** | 7.567 | true / true | true |
-| A2 恢复基线复测 | 127.377 | 7.851 | true / true | true |
+独立 40 层 Runtime（30 GDN + 10 QSA、BF16、TP2 双卡）Graph 对比实测中：
 
-- 候选相对恢复基线净收益约 **+4.77 ~ +4.80 TPS（约 +3.76%）**，TPOT 净降约 **0.285 ms**；同事件数 decode wall 净减 63–77 ms/次，非 MTP 接受率差异所致。
-- 精度与安全门禁全过：4 行逐位精确、`gate_sweep ok=true`、跨请求隔离与 abort/slot 复用通过；`libgemv_opt_r3.so` 命中条件 `M<=4` 且受支持 `rs`，其他形状回落原生产内核，不改变 split/累加顺序。
-- 临时启用（不改生产 `.so` 文件）：`Q4_GEMV_SPLITK_SO=<libgemv_opt_r3.so 路径>`、`Q4_GEMV_OPT_MODE=4`、`Q4_GEMV_SPLITK_FUSED=1`、`Q4_GEMV_SPLITK_CG=1`；构建：`runtime/gemv_opt/build_gemv_opt.sh`（`hipcc -O3 --offload-arch=gfx936 -shared -fPIC -std=c++17`）。**当前仍属候选留档，正式基线维持 127.683 TPS。**
+- **RCCL 参考路径：12.46 ms/step**
+- **Host AR 集成路径：11.68 ms/step**
+- **净回收（优化收益）：约 0.78 ms/step（实测 0.7775 ms）**，且与 RCCL 参考输出逐位一致（`neq=0`）。
 
-### 4. Target 耗时账本与下一阶段优先级
+**`0.7775 ms` 是这一步测试中回收的时间差（节省量），绝不是 40 层完整执行总耗时，也不能直接等同于完整生产 Step 的端到端收益。** 在完整模型上，Layer Entry moe-only + Host AR 实测净收益仅约 0.8%，Mono Runtime 与相关开关因此保持默认关闭。
 
-- **Target 性能分布（Host AR 候选最新 Trace，14.11 ms/event）**：MoE Fused **5.54 ms（39.3%）**、Dense GEMV **3.48 ms（24.7%**，约 209 次调用、均约 16.65 µs/次）、HC/memcpy/其他 1.87 ms（13.3%）、QSA+GDN 1.59 ms（11.3%）、RCCL 0.94 ms（6.7%）、Host AR 0.69 ms（4.9%，波动未定性）。MoE 与 Dense GEMV 合计 **9.02 ms（63.9%）**。
-- **MoE Fused 消融死路记录**：打散 `uint4` 合并访存换取少 shuffle 的方案使 M=3 从约 148.6 µs/层退化至约 182 µs/层，严禁再走此路；唯一微正的小融合净收益过小未入全模型。
-- **后续优先顺序（停止横向扩展零散开关）**：
-  1. **P0 Dense GEMV**：按 shape/M/频率精确 Dispatch，优先推进已通过门禁的 `mode=4` 并入统一生产验收。
-  2. **P0 MoE Fused**：优化小 M 合并访存效率（保持 warp 内 `uint4` 合并读，跨行重排放到 LDS），先实测真实有效 HBM 带宽距离天花板的空间。
-  3. **P1**：Attention 与 MLP 统一通信执行链；HC/GDN/QSA 跨模块融合（以全模型净收益为准）；MTP 接受率与草稿执行效率。
-  4. **发布门禁**：统一做完整模型故障注入（含 Host AR 超时多 Rank 同步 fail-closed）、动态 INV、隔离门禁与稳定 A/B/A，不再分别验收单个小开关。
+## 3. 整体技术架构（示意）
 
-## 项目目标与边界
+```text
+                 ┌──────────────────────────────────────┐
+                 │        OpenAI-Compatible API         │
+                 │    /v1/completions /v1/chat/...      │
+                 └──────────────────┬───────────────────┘
+                                    │
+                 ┌──────────────────▼───────────────────┐
+                 │            vLLM / FlagOS             │
+                 │  Scheduler · Model Runner · MTP K=2  │
+                 └──────────────────┬───────────────────┘
+                                    │
+          ┌─────────────────────────▼─────────────────────────┐
+          │        Q4 Mono Runtime（集成候选，默认关闭）        │
+          │  零拷贝权重绑定 · Graph 生命周期 · Shape Dispatch  │
+          │            Host AR / RCCL 通信与超时守护            │
+          └───┬──────────┬──────────┬──────────┬──────────┬──┘
+              │          │          │          │          │
+        ┌─────▼───┐  ┌───▼────┐ ┌───▼────┐ ┌───▼────┐ ┌───▼────┐
+        │   HC    │  │  MoE   │ │ GEMV   │ │ GDN    │ │ QSA/.. │ (Head)
+        └─────┬───┘  └───┬────┘ └───┬────┘ └───┬────┘ └───┬────┘
+              │          │          │          │          │
+        ┌─────▼──────────▼──────────▼──────────▼──────────▼───┐
+        │              gfx936 · Rank 0 / Rank 1（TP2）         │
+        └──────────────────────────────────────────────────────┘
 
-- 主目标：gfx936 双卡、单请求生成 ≥100 tok/s（2026-12-20 实测 111.472 tok/s，见下节）；挑战 200 tok/s（目标而非承诺）。
-- BF16 权重、FP32 GDN 状态；TP2 两卡协同同一个请求，不把单卡/双卡吞吐相乘；不将草稿 token 计入有效输出。
-- gfx906/gfx928/gfx936 的源码与编译产物按架构区分，不能把某一架构的验证结论直接迁移到另一架构。
-- 任务状态以 [唯一研发台账](docs/MASTER_TASK_LEDGER.md) 为准；[历史阶段实测](docs/TP2_DECODE_20261213.md) 与仿真预测分开。早期报告不是当前性能上限。未复核的外部结果不计作本仓实测。
+目标架构示意 · BF16 · TP2 · DTK 26.04 —— 不代表全部 Mono 模块已默认接入生产。
+当前生产默认路径为 vLLM/FlagOS + Q4 算子覆盖层（Mono Runtime 开关默认关闭）。
+```
 
-## 实测结果（2026-12-20，gfx936 ×2）
+模块关系、生产默认路径与候选路径的详细说明（含 Mermaid 图）见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)；各开关状态见 [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md)。
 
-环境：2×HCU gfx936（各 65520 MiB）、128 核、BF16、TP2、MTP 投机解码 K=2、8192 上下文、单并发、权重 105.84 GiB（33 个 safetensors）。
-口径：`n=256`、`ignore_eos`、固定 seed、单并发热态、四轮取中位、只计 decode 阶段（不含 TTFT）；每个候选须 `reference_exact=true` 且 `repeat_exact=true` 才计入基线，插桩轮只用于归因。
+## 4. 已验证硬件、软件与技术路线
+
+| 项目 | 已验证配置（截至 2026-12-26） |
+| --- | --- |
+| 加速硬件 | 2× 海光 HCU **gfx936**（各 **65,520 MiB** 显存），TP2 双卡服务同一请求（不可将两卡吞吐相加），双 NUMA 节点绑核 |
+| 工具链 / 驱动栈 | **DTK 26.04**（HIP runtime `6.3.26113`） |
+| Python / 框架 | Python **3.10.22**、PyTorch **2.10.0**（hip 6.3.26113）、vLLM **0.32.0+flagos**、vllm-plugin-FL `0.5.0.dev0+g4856534`、FlagGems `5.4.0` |
+| 模型与精度 | Qwen4-35B-A3B，**BF16 权重**（105.84 GiB，33 个 safetensors）+ **FP32 GDN 状态**；技术路线**不依赖 INT8/FP8 量化** |
+| 验证上下文与并发 | `max_model_len=8192`、`n=256`、`ignore_eos`、Greedy（`temperature=0, seed=123`）、`--max-num-seqs 1`（严格逐位一致性要求） |
+
+其他架构（gfx906 / gfx928）的源码/交叉编译产物与本目标机验证结论分开，不能互相替代；详见 [docs/HARDWARE_MATRIX.md](docs/HARDWARE_MATRIX.md)。
+
+## 5. 正确性与验收门禁
+
+项目所有正式基线与候选晋级均以双/多重门禁为前提，而非只看速度：
+
+- `reference_exact=true`：固定 prompt 输出 token 序列与冻结参考**逐位一致**（`first_difference_1based=[null,...]`）。
+- `repeat_exact=true`：末尾重复运行的 token 序列与首次运行逐位一致。
+- `gate_sweep` / 跨请求隔离：前缀一致性、跨请求 `cross_request_api`、abort / slot 复用检查（候选 `mode=4` 全过）。
+- `performance_pass`：**仅为速度阈值标志**（128-token 滑窗、端到端耗时、decode 窗口耗时上限），本身**不代表数值正确**。
+
+详细协议与原始 JSON 见 [docs/BENCHMARK.md](docs/BENCHMARK.md) 与 [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)。
+
+## 6. 文档导航与核心文档
+
+| 文档 | 用途 |
+| --- | --- |
+| [docs/README.md](docs/README.md) | **统一文档导航**（115+ 份研发文档分类索引、当前态/历史态治理规则） |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | vLLM、Mono Runtime、HC、MoE、GEMV、GDN、QSA、MTP 完整架构与通信路径 |
+| [docs/BENCHMARK.md](docs/BENCHMARK.md) | 统一性能基线、统计协议源码级解释、候选 A/B/A、Trace 账本与原始证据链接 |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | 从环境准备、外部依赖与权重、起停服务到 OpenAI API 调用的快速入门 |
+| [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) | 能力矩阵：生产默认启用 / 已验证候选 / 默认关闭 / 已证伪冻结 / 未完成 |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | `127.683 → 132+ → 150 → 200 TPS` 研发路线与晋级门禁 |
+| [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | 不支持场景、并发/长上下文边界、失败实验与已知风险 |
+| [packaging/RELEASE_NOTES.md](packaging/RELEASE_NOTES.md) | 当前发布说明（含 `v0.1.0-rc.1` Pre-release 与历史 v0.1 归档） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本与重要里程碑变更日志 |
+| [README.en.md](README.en.md) | English project overview |
+| [AGENTS.md](AGENTS.md) / [docs/UPSTREAM_PROVENANCE.md](docs/UPSTREAM_PROVENANCE.md) | 研发纪律规范 / 上游源码与许可证溯源审计 |
+
+## 7. 私有化部署与企业合作边界
+
+- **部署形态**：面向国产海光 DCU 私有化离线/内网部署，提供自研 HIP 算子源码、覆盖层补丁、起停/健康检查脚本与 OpenAI 兼容接口；具备明确的回滚开关（所有候选开关默认关闭，`Q4_MONO_RUNTIME=0` 可一键回退）。
+- **交付边界**：仓库不包含模型权重与商业授权；当前已验证性能为**单并发 decode** 指标，企业客户若需**多并发总吞吐、长上下文 TTFT/吞吐、多实例并发隔离或特定 SLA**，必须基于目标负载单独做验收测试（尤其注意多请求并发 near-tie 输出差异的已知限制，见 [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)）。
+- **商业技术支持与合作**：请通过本仓库 GitHub Issues 联系项目维护者 [@KK-SUPERstar](https://github.com/KK-SUPERstar) 对接需求与部署支持（不在文档中虚构未公开邮箱或电话）。
+
+## 8. 许可证与第三方代码
+
+本项目自研部分以 [Apache License 2.0](LICENSE) 授权（另见 [NOTICE](NOTICE) 界定适用范围）。仓库包含移植/改造的第三方 Apache-2.0 代码（如 vLLM、vllm-plugin-FL、FlagGems 相关文件）、MIT 许可的 vendored BoltOPs（`third_party/boltops/LICENSE`）以及外部厂商 DTK SDK；各组件版权与许可以其原始声明及 [上游溯源审计](docs/UPSTREAM_PROVENANCE.md) 为准。
+
+<details>
+<summary><strong>历史快照：2026-12-20 基线实测（111.472 tok/s，非当前生产基线，点击展开）</strong></summary>
+
+以下为 2026-12-20 的历史基线快照，原文数据保留未改动，用于追溯优化路径。**其中“生产基线”字样仅指当时（12-20）的阶段基线，当前正式基线见本文件第 1 节（127.683 TPS）。**
+
+### 当时环境（2026-12-20）
+
+2×HCU gfx936（各 65520 MiB）、128 核物理机、BF16、TP2、MTP K=2、8192 上下文、单并发、权重 105.84 GiB（33 个 safetensors）。当时口径：`n=256`、四轮取中位（后续协议已演进为 `bench_tpot_dist.py` 的 `rows[:-1]` 中位数协议，详见 [BENCHMARK.md](docs/BENCHMARK.md)）。
 
 | 基线 | decode tok/s | TPOT ms | 说明 |
 |---|---:|---:|---|
-| Greedy（final1） | **111.472** | **8.971** | 四轮 120.507 / 111.472 / 105.408 / 127.296，逐 token 与冻结基线一致 |
+| Greedy（final1，当时基线） | **111.472** | **8.971** | 四轮 120.507 / 111.472 / 105.408 / 127.296，逐 token 与冻结基线一致 |
 | Greedy（final2 复测） | 110.860 | 9.020 | 与 final1 同配置，波动 ±1% |
-| Sampling（T=0.7 / top_p=0.8 / top_k=20） | median **110.668** | 9.040 | 8 条中英混合 prompt，8/8 破 100 |
+| Sampling（T=0.7 / top_p=0.8 / top_k=20） | median 110.668 | 9.040 | 8 条中英混合 prompt，8/8 破 100 |
 | Sampling 高熵（T=1.0 / top_p=0.95） | median 107.474 | — | 3/8 低于 100（87.89–93.66），如实记录 |
 | 发布包实跑（pkg20261220） | 110.153 | 9.078 | 四轮 117.685 / 110.153 / 104.610 / 124.295 |
 
-单步 31.9 → **19.1 ms**，per-token p50 6.36 ms / p95 19.0 ms，平均 2.1 token/步（MTP K=2）。
-
-### 优化路径（每级为同口径 A/B，不是累加）
+### 历史优化路径（每级为同口径 A/B，不是累加）
 
 | 阶段 | decode tok/s | 主导改动 |
 |---|---:|---|
@@ -87,69 +151,6 @@
 | gemp1 | 109.93 | GDN `core_attn_out` zeros→empty，消 30 个 per-layer fill |
 | hcfg1 | 111.32 | lm_head 直调 Triton（563→419 µs）+ draft GEMV split-K |
 
-### NUMA 绑核与 TP rank 偏斜（runI：64.86 → 67.13 tok/s）
+历史证据：`evidence/20261220/README.md`、`tools/cluster_shim/`、`docs/TP2_DECODE_20261213.md`。
 
-TP2 下两个 rank 每步都要在 all-gather 处对齐，实际步长由慢的那个 rank 决定。把 host/GPU 时间线分开看，看到的是"互相掩盖"：TP0 host 侧准备慢，TP1 的 device 就在空等，只看整步耗时会误判成两边均衡。根因是进程默认核集横跨两个 NUMA node（128 核分两组，HCU0 属 node0、HCU1 属 node1），host 侧输入准备与 `pin_memory` 拷贝大量跨 node 访问。
-
-| 项 | 绑核前 | 绑核后 |
-|---|---:|---:|
-| attn_build（TP0） | 17.20 ms | **9.55 ms** |
-| attn_build（TP1） | 13.43 ms | **7.47 ms** |
-| 两 rank 单步偏斜 | 3.77 ms | **2.08 ms** |
-| decode tok/s | 64.86 | **67.13**（+3.5%，同口径 A/B） |
-
-做法（`tools/cluster_shim/q4_runtime_numa.py`，已内化为 runtime 能力、默认开）：
-
-- 在 `WorkerProc.__init__`（GPU context / 权重加载 / KV cache 分配之前）按 `local_rank` 读该卡 PCI 设备的 `numa_node`，再从节点实际 CPU 列表与当前 cgroup cpuset 取交集，不硬编码核号；
-- 每个 rank 只绑本卡所属 node 的核，并对该 node 做内存策略绑定（membind），使两 rank 对称、不再抢同一批核，host 侧拷贝不再跨 node 往返；
-- 与 vLLM 自带 `--numa-bind` 兼容：若进程已被 numactl 绑好，只做 `compat-verify` 校验并记录，绝不二次绑定或叠加；
-- 纯系统调优，不改变数值计算顺序，因此不可能影响 token 一致性；`Q4_RUNTIME_NUMA=0` 可一键关闭做干净 A/B，`DRYRUN=1` 只打印计划不落实；
-- 等价性已核：能力内化进 runtime 后与手写 numactl 启动的 runK 对照，同 seed 逐 token 一致、重复一致。
-
-证据：`evidence/20261220/README.md`（模块表与收益）、`tools/cluster_shim/q4_runtime_numa.py`、`evidence/20261220/results/` 对应 ledger 轮次。
-
-### 关键单点与已否决项
-
-- lm_head（N=124160, K=2048, M≤3）直调 Triton，tile `BM16/BN32/BK256/warps4/stages1`：**563 → 419 µs**，与 flag_gems linear 逐位 `neq=0`。
-- MoE grouped GEMM tile 空间穷举（`BM16/BN64/BK128/GM1/W4/ST3` = 849.6 µs）已是最优，其余配置持平或更慢，diffmax=0。
-- MTP 深度：K=3 为 103.197 tok/s（每步 ~23.8 ms）、K=1 为 75.495，均劣于 K=2 的 111.472。
-- 否决并回退：追加点算子黑名单（107.112，无收益）、`NCCL_PROTO=LL/ALGO=Ring`（110.699，无收益）、QSA 短上下文直通（`reference_exact=false`）、HC HIP 候选（`reference_exact=false` 且 47 tps）、自写 Triton argmax（166 µs vs torch.max 65 µs）。
-
-证据：`evidence/20261220/results/*.json`（53 份压测）、`evidence/20261220/logs/server.log`、模块源码 `tools/cluster_shim/`、说明 `evidence/20261220/README.md`。
-
-## 文档入口
-
-| 主题 | 文档 |
-|---|---|
-| 接手顺序、规则 | [交接总入口](docs/HANDOVER_MASTER.md)、[AGENTS](AGENTS.md) |
-| 研发状态 | [唯一台账](docs/MASTER_TASK_LEDGER.md)、[需求追踪](docs/REQ_TRACE_MATRIX.md) |
-| 技术方案 | [架构优化方案](docs/ARCH_OPT_PLAN_v2.md)、[内核映射](docs/KERNEL_MAPPING.md)、[调度研究](docs/DISPATCH_ARCH_RESEARCH.md) |
-| 运行环境 | [ABI 冻结](docs/ABI_FREEZE.md)、[硬件矩阵](docs/HARDWARE_MATRIX.md) |
-| 正确性与验收 | [BF16 验收](docs/BF16_ACCEPTANCE.md)、[证据边界](docs/EVIDENCE_BOUNDARY.md)、[验收说明](docs/ACCEPTANCE.md) |
-| 真机部署 | [真机 Runbook](docs/REAL_MACHINE_RUNBOOK.md)、[打包说明](packaging/README.md)、[发布清单](packaging/MANIFEST.md) |
-| 运行时 | [Runtime Controller](docs/RUNTIME_CONTROLLER.md) |
-
-## 目录
-
-- ops/：HIP/C++ 算子与不同架构的实现和记录。
-- production_overlay/：生产框架接入覆盖层；runtime/：运行时控制及测试。
-- tools/：环境激活、编译、预检、控制和性能验证。
-- acceptance/、tests/：数学、CPU、离线及真机验收。
-- packaging/、release/：发布脚本、清单和产物指纹；外部依赖按发布说明准备。
-- docs/：设计、台账、历史实测和证据。
-
-## 开发与复现
-
-先读 AGENTS.md 和交接文档，核对当前 commit、DTK、Python/vLLM/FlagOS、驱动和目标架构。CPU-only 环境按交接说明激活：
-
-```bash
-source tools/activate_q4env.sh
-source tools/activate_q4math.sh
-```
-
-真实服务启动入口为 tools/serve_tp2_decode.sh，发布入口为 packaging/scripts/start.sh。仅在获得硬件使用授权、核对权重/库指纹与环境后执行，详见 Runbook；不能假定仓库自带全部权重、依赖或二进制。
-
-## 验收口径
-
-记录模型、精度、架构、卡数、commit、并发、上下文、采样/MTP 配置、TTFT、TPOT、有效生成速度、错误与输出一致性。区分 CPU 通过、离线编译、仿真和硬件实测；不得用 Greedy 专项吞吐代表 Sampling，也不得以单个性能点替代完整回归。
-
+</details>

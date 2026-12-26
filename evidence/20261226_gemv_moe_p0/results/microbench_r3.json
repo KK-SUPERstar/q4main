@@ -1,0 +1,655 @@
+{
+  "meta": {
+    "time": "2026-12-26 18:46:27",
+    "done": true
+  },
+  "gemv_edge_exact": {
+    "ok": true,
+    "failures": []
+  },
+  "gemv": {
+    "attn_hc_down": {
+      "K": 8192,
+      "N": 272,
+      "rs": 8,
+      "split_plan": 8,
+      "kper": 1024,
+      "nbuf": 40,
+      "w_MB": 4.456448,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 12.65,
+        "mode1": 9.836,
+        "mode2": 9.804,
+        "mode4": 9.816,
+        "mode6": 10.732,
+        "mode7": 10.75,
+        "mode8": 10.74,
+        "mode9": 10.73,
+        "mode10": 10.748,
+        "mode11": 10.738,
+        "mode12": 10.74,
+        "mode13": 10.722
+      },
+      "best_exact_mode": 2,
+      "best_exact_us": 9.804
+    },
+    "attn_hc_up": {
+      "K": 256,
+      "N": 8192,
+      "rs": 1,
+      "split_plan": 1,
+      "kper": 256,
+      "nbuf": 40,
+      "w_MB": 4.194304,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 12.0,
+        "mode1": 10.752,
+        "mode2": 10.84,
+        "mode4": 10.712,
+        "mode6": 22.39,
+        "mode7": 19.85,
+        "mode8": 13.98,
+        "mode9": 19.78,
+        "mode10": 19.796,
+        "mode11": 12.848,
+        "mode12": 12.904,
+        "mode13": 15.964
+      },
+      "best_exact_mode": 4,
+      "best_exact_us": 10.712
+    },
+    "gdn_qkvz": {
+      "K": 2048,
+      "N": 6144,
+      "rs": 1,
+      "split_plan": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 25.165824,
+      "trace_calls": 30,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 34.472,
+        "mode1": 28.694,
+        "mode2": 26.428,
+        "mode4": 26.436,
+        "mode6": 49.542,
+        "mode7": 39.714,
+        "mode8": 30.696,
+        "mode9": 48.084,
+        "mode10": 51.972,
+        "mode11": 30.478,
+        "mode12": 28.39,
+        "mode13": 34.31
+      },
+      "best_exact_mode": 2,
+      "best_exact_us": 26.428
+    },
+    "gdn_ba": {
+      "K": 2048,
+      "N": 64,
+      "rs": 8,
+      "split_plan": 8,
+      "kper": 256,
+      "nbuf": 40,
+      "w_MB": 0.262144,
+      "trace_calls": 30,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 6.376,
+        "mode1": 4.988,
+        "mode2": 4.988,
+        "mode4": 4.988,
+        "mode6": 6.212,
+        "mode7": 6.212,
+        "mode8": 6.208,
+        "mode9": 6.212,
+        "mode10": 6.212,
+        "mode11": 6.208,
+        "mode12": 6.208,
+        "mode13": 6.208
+      },
+      "best_exact_mode": 1,
+      "best_exact_us": 4.988
+    },
+    "attn_out_proj": {
+      "K": 2048,
+      "N": 2048,
+      "rs": 1,
+      "split_plan": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 8.388608,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 18.986,
+        "mode1": 13.5,
+        "mode2": 13.228,
+        "mode4": 13.234,
+        "mode6": 20.918,
+        "mode7": 16.916,
+        "mode8": 16.928,
+        "mode9": 24.494,
+        "mode10": 26.866,
+        "mode11": 14.812,
+        "mode12": 16.924,
+        "mode13": 24.464
+      },
+      "best_exact_mode": 2,
+      "best_exact_us": 13.228
+    },
+    "qsa_qkv": {
+      "K": 2048,
+      "N": 4608,
+      "rs": 1,
+      "split_plan": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 18.874368,
+      "trace_calls": 10,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 24.484,
+        "mode1": 23.448,
+        "mode2": 21.842,
+        "mode4": 21.85,
+        "mode6": 39.832,
+        "mode7": 30.782,
+        "mode8": 23.97,
+        "mode9": 28.796,
+        "mode10": 31.052,
+        "mode11": 22.38,
+        "mode12": 24.056,
+        "mode13": 28.708
+      },
+      "best_exact_mode": 2,
+      "best_exact_us": 21.842
+    },
+    "qsa_index_qk": {
+      "K": 2048,
+      "N": 640,
+      "rs": 4,
+      "split_plan": 4,
+      "kper": 512,
+      "nbuf": 40,
+      "w_MB": 2.62144,
+      "trace_calls": 10,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode6": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode7": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode8": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode9": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode10": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode11": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode12": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode13": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        }
+      },
+      "us": {
+        "mode0": 9.084,
+        "mode1": 7.414,
+        "mode2": 7.412,
+        "mode4": 7.412,
+        "mode6": 9.084,
+        "mode7": 9.126,
+        "mode8": 9.18,
+        "mode9": 9.136,
+        "mode10": 9.114,
+        "mode11": 9.116,
+        "mode12": 9.152,
+        "mode13": 9.122
+      },
+      "best_exact_mode": 2,
+      "best_exact_us": 7.412
+    }
+  },
+  "gemv_summary": {
+    "baseline_ms": 3.3066,
+    "proj_ms": {
+      "mode0": 3.3066,
+      "mode1": 2.6826,
+      "mode2": 2.5899,
+      "mode4": 2.5858,
+      "mode6": 4.3234,
+      "mode7": 3.6775,
+      "mode8": 3.1045,
+      "mode9": 4.2084,
+      "mode10": 4.4436,
+      "mode11": 2.9515,
+      "mode12": 2.9927,
+      "mode13": 3.6398
+    },
+    "delta_ms": {
+      "mode0": -0.0,
+      "mode1": 0.624,
+      "mode2": 0.7167,
+      "mode4": 0.7208,
+      "mode6": -1.0168,
+      "mode7": -0.3709,
+      "mode8": 0.2021,
+      "mode9": -0.9018,
+      "mode10": -1.137,
+      "mode11": 0.3551,
+      "mode12": 0.3139,
+      "mode13": -0.3332
+    },
+    "best_per_shape_ms": 2.5848,
+    "best_per_shape_delta_ms": 0.7218,
+    "table_mode14": "8192,272,8:2;256,8192,1:4;2048,6144,1:2;2048,64,8:1;2048,2048,1:2;2048,4608,1:2;2048,640,4:2"
+  },
+  "mode14_dropin_exact": true,
+  "moe_phase_profile": {
+    "ok": false,
+    "wall_kernel_us_median": 156.88,
+    "span_ticks_median": -4294967300.0,
+    "ticks_per_us": 100.0,
+    "phases_us": {
+      "seg0_1": -42949672.98,
+      "seg1_2": 0.0,
+      "seg2_3": 0.0,
+      "seg3_4": 0.0,
+      "seg4_5": -0.01,
+      "seg5_6": 0.01,
+      "seg6_7": 0.0,
+      "seg7_8": -0.02
+    },
+    "raw_first_row": [
+      4294967299,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      -1
+    ]
+  }
+}

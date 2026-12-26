@@ -17,6 +17,8 @@
 
 ## 2. 端到端 A/B/A 数据表（256 tokens，BF16，TP2，MTP K=2，`--strict`）
 
+> **口径提示**：表中 `tps_median` 为 **decode-only TPS（不含 TTFT）**，`tpot_mean_median` 为按输出 token 摊薄的平均 decode 时间（`wall_ms/decode_n`）前三行中位数。精确统计协议见下方 **2.1 节**；`tps` 与含 TTFT 的 `e2e_tps`（本组约 101–117 TPS）不可混用。
+
 | 测试 | tps_median | tpot_mean_median (ms) | 4 行 TPS | reference_exact | repeat_exact | performance_pass |
 |---|---:|---:|---|---|---|---|
 | A1 冻结基线 | 127.381 | 7.850 | [145.181, 127.381, 120.622, 145.622] | true | true | true |
@@ -25,13 +27,27 @@
 | B2 候选 mode=4 | 132.148 | 7.567 | [150.976, 132.148, 125.174, 151.071] | true | true | true |
 | A2 恢复基线复测 | 127.377 | 7.851 | [144.532, 127.377, 120.582, 145.525] | true | true | true |
 
+### 2.1 统计协议说明（审计修订补充，2026-12-26）
+
+外部审计指出：A1 的 4 个 TPS `[145.181, 127.381, 120.622, 145.622]` 按普通数学中位数计算为 `136.281`，与表中 `tps_median=127.381` 不一致。经直接核对压测脚本源码与本轮原始 JSON，真实原因如下（**不是下中位数，也不是统计实现错误**）：
+
+1. `bench_tpot_dist.py` 默认 `PROMPTS` 为 **3 个 prompt**：`["The first ten prime numbers are", "The history of artificial intelligence began", "中国的首都是"]`；运行顺序为：
+   `rows = [run(p, a.n) for p in prompts]`（生成 Row 0、1、2 三个正式测量行），随后 `rows.append(run(prompts[0], a.n))`（末尾追加 Row 3，即 Row 0 同一 prompt 的重复校验行）。
+2. 脚本计算方式为：`"tps_median": round(statistics.median(r["tps"] for r in rows[:-1]), 3)` —— **排除末尾 repeat 行，对前 3 行正式测量值取标准数学中位数**：
+   - A1：`median([145.181, 127.381, 120.622]) = 127.381`（Row 3 `145.622` 仅用于 `repeat_exact` 比对，因此其数值与 Row 0 相近）。
+   - B1：`median([150.602, 132.179, 125.193]) = 132.179`；B2：`median([150.976, 132.148, 125.174]) = 132.148`；A2：`median([144.532, 127.377, 120.582]) = 127.377`。
+3. `w5_summary.json` 中的 `tps_rows` 由 `summarize_w5.py` 导出**全部 4 行（含 repeat 行）**，所以直接对列出的 4 个数字求中位数会得出不同结果。
+4. `tps` 指标定义为 `(n - 首token时累计token数) / (末token时间 - 首token时间)`（不含 TTFT 的 decode-only 吞吐）；含 TTFT 的端到端吞吐为 `e2e_tps`（A1 四行分别为 102.649 / 101.756 / 103.836 / 113.744 TPS，B1 为 105.276 / 105.02 / 107.466 / 116.445 TPS）。`performance_pass` 仅为速度阈值标志（128-token 滑窗 < 1.28 s、端到端与 decode 时间预算），不代表数值一致性；数值一致性以 `reference_exact` / `repeat_exact` 为准。
+5. 压测脚本快照已随本轮同步入仓：[scripts/bench_tpot_dist.py](scripts/bench_tpot_dist.py)；原始四轮结果 JSON 亦已全部同步至本目录 `results/`：
+   - [A1 基线](results/A1_baseline_frozen_256.json) · [B1 候选](results/full_w5/cand_B1.json) · [B2 候选](results/full_w5/cand_B2.json) · [A2 恢复基线](results/post_w5_base_A2.json) · [窗前基线 A_pre](results/pre_window3_baseline_256.json)
+
 ### 逐行同事件数对照（基线均值 A1/A2 vs 候选均值 B1/B2）
 - Row 0: events=[106, 106, 106, 106]，decode_wall 基线 1760.4 ms → 候选 1691.1 ms（净 -69.3 ms，均 -0.6534 ms/event）。
 - Row 1: events=[121, 121, 121, 121]，decode_wall 基线 2001.9 ms → 候选 1929.4 ms（净 -72.5 ms，均 -0.5989 ms/event）。
 - Row 2: events=[128, 128, 128, 128]，decode_wall 基线 2114.4 ms → 候选 2037.0 ms（净 -77.4 ms，均 -0.6045 ms/event）。
 - Row 3: events=[106, 106, 106, 106]，decode_wall 基线 1751.7 ms → 候选 1688.4 ms（净 -63.3 ms，均 -0.5968 ms/event）。
 
-说明：4 行 TPS 呈约 150/132/125/151 的周期分布，主要来自 4 次请求不同的 MTP 接受 token 数（`tokens_per_event_mean` 2.429 / 2.125 / 2.008 / 2.429）；候选 Row 0/2/3 的 `events` 与基线完全一致且 wall 显著缩短，Row 1 候选多 1 次事件总 wall 仍缩短 ~70 ms，故收益不是由提高 MTP 接受率换来。
+说明：表中前 3 行（Row 0/1/2）对应上述 3 个固定 prompt，第 4 行（Row 3）是第 0 个 prompt 的 repeat 复现行（tokens/event 同为 2.429、事件数同为 106），因此第 0 与第 3 行的高 TPS 接近，并非“4 种独立负载的周期分布”。本轮 `A1/A2/B1/B2` 在四行上的 `events` 完全相同（分别为 `[106,106,106,106]`、`[121,121,121,121]`、`[128,128,128,128]`、`[106,106,106,106]`），即**所有候选收益均发生在事件数完全相等的前提下**（纯每事件提速，不依赖增加或减少事件数，也不依赖提高 MTP 接受率）。
 
 ## 3. GEMV mode=4 设计、适用形状与无损证明
 
@@ -81,3 +97,7 @@ MoE 后续可行研究方向（未上机、不计收益）：
 - 回滚方式：去除上述 4 个环境变量并按基线快照重启；当前测试结束后的生产服务**已经恢复为未启用候选的原始基线**（A2 = 127.377 TPS）。
 - 复现窗口脚本：`scripts/run_window5.sh`（内置 `EXIT trap`：无论成功、失败或脚本提前退出，均执行 `stop.sh` → 等 GPU fd 清零 → 按基线快照恢复生产并复测 A2，最多两轮恢复尝试）。本窗口在真实运行中验证了 trap 恢复路径（窗口 2 MoE 空指针崩溃、窗口 1 路径错误均数秒内停候选并自动恢复生产）。
 - 完整测试在本轮全部完成后 commit & push；200 TPS 目标未达成（当前 127.683 为正式对外基线，本轮 mode=4 实测中位约 132.15–132.18 TPS 作为候选成果留档，尚未并入默认生产配置）。
+
+---
+
+> **2026-12-26 文档审计同步说明**：① 本报告早期版本正文中的 Row 1“候选多 1 次事件”与“4 次请求不同周期分布”表述已按 `ROW_BY_ROW_COMPARISON.json` 及原始 JSON 更正为一致事件数说明；② 本报告此前未同步到 GitHub 的原始 A1/A2/B1/B2 JSON、`gate_sweep`、跨请求隔离结果、微基准 JSON、`run_window5.sh` 等复现脚本、`patches/d2f0d43-host-ar-timeout-guard.patch` 与 `gemv_opt.hip` 现已全部同步到本分支证据目录（纯新增，未改动已有文件字节）；③ Tag `v0.1.0-rc.1`（原始提交 `99dd54bc`）及 Pre-release 已成功发布；④ 本报告的统计口径已同步收录进统一文档 [`docs/BENCHMARK.md`](../../docs/BENCHMARK.md)。

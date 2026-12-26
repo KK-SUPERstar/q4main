@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "time": "2026-12-26 18:17:38",
+    "prod_gemv": "/root/q4-release/runs/single100.fzzm7P9a/imports/vllm/models/qwen4_exp/amd/lib/libq4gemv_nt_splitk_fused.so",
+    "prod_moe": "/root/q4-release/app/libs/q4mono_l15/libq4layersplit_optl15_rebuild.so"
+  },
+  "hw_roofline": {
+    "hbm_read_bw": {
+      "640x512": {
+        "ms": 1.7951989769935608,
+        "GBps": 1196.2371166211417
+      },
+      "1280x512": {
+        "ms": 1.7933590412139893,
+        "GBps": 1197.4644221529065
+      },
+      "4096x256": {
+        "ms": 1.7906389832496643,
+        "GBps": 1199.2834223360485
+      }
+    },
+    "grid_barrier": {
+      "bar_base_us_per_barrier": 1.500000013038516,
+      "bar_sleep_us_per_barrier": 4.009999800473452,
+      "bar_vol_us_per_barrier": 1.477499958127737
+    }
+  },
+  "gemv": {
+    "attn_hc_down": {
+      "K": 8192,
+      "N": 272,
+      "split": 8,
+      "kper": 1024,
+      "nbuf": 40,
+      "w_MB": 4.456448,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 10880,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 12.6740001142025,
+          "graph_us_per_call_mean": 12.6757937297225,
+          "graph_us_per_call_min": 12.57999986410141,
+          "graph_us_per_call_p90": 12.703999876976013
+        },
+        "mode1": {
+          "graph_us_per_call_median": 9.799999743700027,
+          "graph_us_per_call_mean": 9.799394980072975,
+          "graph_us_per_call_min": 9.764000028371811,
+          "graph_us_per_call_p90": 9.81997475028038
+        },
+        "mode2": {
+          "graph_us_per_call_median": 9.79398749768734,
+          "graph_us_per_call_mean": 9.799394328147173,
+          "graph_us_per_call_min": 9.752000123262405,
+          "graph_us_per_call_p90": 9.823974967002869
+        },
+        "mode3": {
+          "graph_us_per_call_median": 9.79200005531311,
+          "graph_us_per_call_mean": 9.801194984465837,
+          "graph_us_per_call_min": 9.743999689817429,
+          "graph_us_per_call_p90": 9.824000298976898
+        },
+        "mode4": {
+          "graph_us_per_call_median": 9.809987619519234,
+          "graph_us_per_call_mean": 9.816395584493876,
+          "graph_us_per_call_min": 9.7680002450943,
+          "graph_us_per_call_p90": 9.836000204086304
+        }
+      }
+    },
+    "attn_hc_up": {
+      "K": 256,
+      "N": 8192,
+      "split": 1,
+      "kper": 256,
+      "nbuf": 40,
+      "w_MB": 4.194304,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 327680,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 12.02000007033348,
+          "graph_us_per_call_mean": 12.022494412958622,
+          "graph_us_per_call_min": 11.935999989509583,
+          "graph_us_per_call_p90": 12.080000340938568
+        },
+        "mode1": {
+          "graph_us_per_call_median": 10.755987465381622,
+          "graph_us_per_call_mean": 10.737994369119406,
+          "graph_us_per_call_min": 10.503999888896942,
+          "graph_us_per_call_p90": 10.87997481226921
+        },
+        "mode2": {
+          "graph_us_per_call_median": 10.841987654566765,
+          "graph_us_per_call_mean": 10.84629438817501,
+          "graph_us_per_call_min": 10.819999873638153,
+          "graph_us_per_call_p90": 10.8559750020504
+        },
+        "mode3": {
+          "graph_us_per_call_median": 14.215987175703049,
+          "graph_us_per_call_mean": 14.229491204023361,
+          "graph_us_per_call_min": 14.187975227832794,
+          "graph_us_per_call_p90": 14.275999367237091
+        },
+        "mode4": {
+          "graph_us_per_call_median": 10.739987343549728,
+          "graph_us_per_call_mean": 10.770193077623844,
+          "graph_us_per_call_min": 10.48400029540062,
+          "graph_us_per_call_p90": 10.871999710798264
+        }
+      }
+    },
+    "gdn_qkvz": {
+      "K": 2048,
+      "N": 6144,
+      "split": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 25.165824,
+      "trace_calls": 30,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 245760,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 34.50399935245514,
+          "graph_us_per_call_mean": 34.51019696891308,
+          "graph_us_per_call_min": 34.37600135803223,
+          "graph_us_per_call_p90": 34.619998931884766
+        },
+        "mode1": {
+          "graph_us_per_call_median": 28.729987144470215,
+          "graph_us_per_call_mean": 28.739586248993874,
+          "graph_us_per_call_min": 28.679975867271423,
+          "graph_us_per_call_p90": 28.775998950004578
+        },
+        "mode2": {
+          "graph_us_per_call_median": 26.441974937915802,
+          "graph_us_per_call_mean": 26.449486017227173,
+          "graph_us_per_call_min": 26.367974281311035,
+          "graph_us_per_call_p90": 26.499998569488525
+        },
+        "mode3": {
+          "graph_us_per_call_median": 31.0479998588562,
+          "graph_us_per_call_mean": 31.04258432984352,
+          "graph_us_per_call_min": 30.899998545646667,
+          "graph_us_per_call_p90": 31.095975637435913
+        },
+        "mode4": {
+          "graph_us_per_call_median": 26.441974937915802,
+          "graph_us_per_call_mean": 26.469686776399612,
+          "graph_us_per_call_min": 26.359999179840088,
+          "graph_us_per_call_p90": 26.548001170158386
+        }
+      }
+    },
+    "gdn_ba": {
+      "K": 2048,
+      "N": 64,
+      "split": 8,
+      "kper": 256,
+      "nbuf": 40,
+      "w_MB": 0.262144,
+      "trace_calls": 30,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 2560,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 6.373987719416618,
+          "graph_us_per_call_mean": 6.376196937635541,
+          "graph_us_per_call_min": 6.23599998652935,
+          "graph_us_per_call_p90": 6.412000209093094
+        },
+        "mode1": {
+          "graph_us_per_call_median": 4.871999844908714,
+          "graph_us_per_call_mean": 4.919696897268295,
+          "graph_us_per_call_min": 4.85600009560585,
+          "graph_us_per_call_p90": 4.983999952673912
+        },
+        "mode2": {
+          "graph_us_per_call_median": 4.879999905824661,
+          "graph_us_per_call_mean": 4.919996885582805,
+          "graph_us_per_call_min": 4.859999939799309,
+          "graph_us_per_call_p90": 5.000000074505806
+        },
+        "mode3": {
+          "graph_us_per_call_median": 4.975999891757965,
+          "graph_us_per_call_mean": 4.950898131355643,
+          "graph_us_per_call_min": 4.859974980354309,
+          "graph_us_per_call_p90": 4.995999857783318
+        },
+        "mode4": {
+          "graph_us_per_call_median": 4.9880001693964005,
+          "graph_us_per_call_mean": 4.974696878343821,
+          "graph_us_per_call_min": 4.867975041270256,
+          "graph_us_per_call_p90": 4.999975115060806
+        }
+      }
+    },
+    "attn_out_proj": {
+      "K": 2048,
+      "N": 2048,
+      "split": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 8.388608,
+      "trace_calls": 40,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 81920,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 18.783988058567047,
+          "graph_us_per_call_mean": 18.778889887034893,
+          "graph_us_per_call_min": 18.643975257873535,
+          "graph_us_per_call_p90": 18.851999938488007
+        },
+        "mode1": {
+          "graph_us_per_call_median": 13.524000346660614,
+          "graph_us_per_call_mean": 13.544893115758896,
+          "graph_us_per_call_min": 13.475975394248962,
+          "graph_us_per_call_p90": 13.556000590324402
+        },
+        "mode2": {
+          "graph_us_per_call_median": 13.229987770318985,
+          "graph_us_per_call_mean": 13.246893137693405,
+          "graph_us_per_call_min": 13.179999589920044,
+          "graph_us_per_call_p90": 13.287974894046783
+        },
+        "mode3": {
+          "graph_us_per_call_median": 17.01200008392334,
+          "graph_us_per_call_mean": 17.026701979339123,
+          "graph_us_per_call_min": 16.976000368595123,
+          "graph_us_per_call_p90": 17.044000327587128
+        },
+        "mode4": {
+          "graph_us_per_call_median": 13.232000172138214,
+          "graph_us_per_call_mean": 13.25079932808876,
+          "graph_us_per_call_min": 13.19197565317154,
+          "graph_us_per_call_p90": 13.279999792575836
+        }
+      }
+    },
+    "qsa_qkv": {
+      "K": 2048,
+      "N": 4608,
+      "split": 1,
+      "kper": 2048,
+      "nbuf": 40,
+      "w_MB": 18.874368,
+      "trace_calls": 10,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 184320,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 24.547987431287766,
+          "graph_us_per_call_mean": 24.521388113498688,
+          "graph_us_per_call_min": 24.347999691963196,
+          "graph_us_per_call_p90": 24.60000067949295
+        },
+        "mode1": {
+          "graph_us_per_call_median": 23.428000509738922,
+          "graph_us_per_call_mean": 23.424495570361614,
+          "graph_us_per_call_min": 23.37999939918518,
+          "graph_us_per_call_p90": 23.467974364757538
+        },
+        "mode2": {
+          "graph_us_per_call_median": 21.84000015258789,
+          "graph_us_per_call_mean": 21.85598749667406,
+          "graph_us_per_call_min": 21.799975633621216,
+          "graph_us_per_call_p90": 21.883974969387054
+        },
+        "mode3": {
+          "graph_us_per_call_median": 26.50998830795288,
+          "graph_us_per_call_mean": 26.496487259864807,
+          "graph_us_per_call_min": 26.388001441955566,
+          "graph_us_per_call_p90": 26.56397521495819
+        },
+        "mode4": {
+          "graph_us_per_call_median": 21.855975687503815,
+          "graph_us_per_call_mean": 21.85438748449087,
+          "graph_us_per_call_min": 21.772000193595886,
+          "graph_us_per_call_p90": 21.89597487449646
+        }
+      }
+    },
+    "qsa_index_qk": {
+      "K": 2048,
+      "N": 640,
+      "split": 4,
+      "kper": 512,
+      "nbuf": 40,
+      "w_MB": 2.62144,
+      "trace_calls": 10,
+      "bit_exact": {
+        "mode1": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode2": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode3": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        },
+        "mode4": {
+          "mismatches": 0,
+          "checked": 25600,
+          "exact": true
+        }
+      },
+      "timing": {
+        "mode0": {
+          "graph_us_per_call_median": 9.066000208258629,
+          "graph_us_per_call_mean": 9.07159499824047,
+          "graph_us_per_call_min": 9.008000046014786,
+          "graph_us_per_call_p90": 9.111999720335007
+        },
+        "mode1": {
+          "graph_us_per_call_median": 7.376000285148621,
+          "graph_us_per_call_mean": 7.37739622592926,
+          "graph_us_per_call_min": 7.332000136375427,
+          "graph_us_per_call_p90": 7.400000095367432
+        },
+        "mode2": {
+          "graph_us_per_call_median": 7.379999756813049,
+          "graph_us_per_call_mean": 7.392497472465038,
+          "graph_us_per_call_min": 7.348000258207321,
+          "graph_us_per_call_p90": 7.40400031208992
+        },
+        "mode3": {
+          "graph_us_per_call_median": 7.419999688863754,
+          "graph_us_per_call_mean": 7.419896274805069,
+          "graph_us_per_call_min": 7.388000190258026,
+          "graph_us_per_call_p90": 7.440000027418137
+        },
+        "mode4": {
+          "graph_us_per_call_median": 7.391975075006485,
+          "graph_us_per_call_mean": 7.390995603054762,
+          "graph_us_per_call_min": 7.360000163316727,
+          "graph_us_per_call_p90": 7.419999688863754
+        }
+      }
+    },
+    "weighted_summary": {
+      "baseline_200calls_ms": 3.3015990182757378,
+      "proj_ms": {
+        "mode1": 2.679299119859934,
+        "mode2": 2.586497761309147,
+        "mode3": 3.0608193650841713,
+        "mode4": 2.586657766252756
+      },
+      "delta_ms": {
+        "mode1": 0.6222998984158039,
+        "mode2": 0.7151012569665909,
+        "mode3": 0.24077965319156647,
+        "mode4": 0.7149412520229816
+      }
+    }
+  },
+  "moe_ablation": {
+    "base": {
+      "us_per_moe_median": 148.0749323964119,
+      "us_per_moe_mean": 148.09573233127594,
+      "us_per_moe_p10": 147.8099375963211,
+      "us_per_moe_p90": 148.48987758159637,
+      "proj_39_ms": 5.774922363460064
+    },
+    "nlayers_weights": 16,
+    "M": 3,
+    "candidates": {
+      "c1_dot": {
+        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c1_dot.so",
+        "single_layer_bit_exact": true,
+        "single_rows": [
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          }
+        ],
+        "graph_outputs_exact_vs_base": true,
+        "stats": {
+          "us_per_moe_median": 148.14987778663635,
+          "us_per_moe_mean": 148.22632372379303,
+          "us_per_moe_p10": 147.81993627548218,
+          "us_per_moe_p90": 148.73993396759033,
+          "proj_39_ms": 5.777845233678818
+        },
+        "delta_us_per_layer_vs_base": -0.07494539022445679,
+        "proj_39_ms_delta_vs_base": -0.0029228702187538147
+      },
+      "c2_hc": {
+        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c2_hc.so",
+        "single_layer_bit_exact": true,
+        "single_rows": [
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          }
+        ],
+        "graph_outputs_exact_vs_base": true,
+        "stats": {
+          "us_per_moe_median": 146.59490436315536,
+          "us_per_moe_mean": 146.63372725248337,
+          "us_per_moe_p10": 146.30994200706482,
+          "us_per_moe_p90": 146.9898819923401,
+          "proj_39_ms": 5.717201270163059
+        },
+        "delta_us_per_layer_vs_base": 1.4800280332565308,
+        "proj_39_ms_delta_vs_base": 0.0577210932970047
+      },
+      "c3_bar": {
+        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_c3_bar.so",
+        "single_layer_bit_exact": true,
+        "single_rows": [
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          }
+        ],
+        "graph_outputs_exact_vs_base": true,
+        "stats": {
+          "us_per_moe_median": 148.70993793010712,
+          "us_per_moe_mean": 148.72073382139206,
+          "us_per_moe_p10": 148.3699381351471,
+          "us_per_moe_p90": 149.07993376255035,
+          "proj_39_ms": 5.7996875792741776
+        },
+        "delta_us_per_layer_vs_base": -0.635005533695221,
+        "proj_39_ms_delta_vs_base": -0.024765215814113617
+      },
+      "all_opt": {
+        "lib": "/root/q4-release/evidence/20261226_moe_gemv_p0/build/libmoe_opt.so",
+        "single_layer_bit_exact": true,
+        "single_rows": [
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 0,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 1,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 2,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 4,
+            "exact": true,
+            "mismatches": {}
+          },
+          {
+            "layer_seed_idx": 1,
+            "M": 3,
+            "exact": true,
+            "mismatches": {}
+          }
+        ],
+        "graph_outputs_exact_vs_base": true,
+        "stats": {
+          "us_per_moe_median": 146.66993916034698,
+          "us_per_moe_mean": 146.66893482208252,
+          "us_per_moe_p10": 146.36993408203125,
+          "us_per_moe_p90": 146.9399333000183,
+          "proj_39_ms": 5.720127627253532
+        },
+        "delta_us_per_layer_vs_base": 1.4049932360649109,
+        "proj_39_ms_delta_vs_base": 0.054794736206531525
+      }
+    }
+  }
+}

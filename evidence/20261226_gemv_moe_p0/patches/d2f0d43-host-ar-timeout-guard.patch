@@ -1,0 +1,1652 @@
+From d2f0d43adb80c40ccdb3e54200d902ecd0300553 Mon Sep 17 00:00:00 2001
+From: q4-autorun <q4-autorun@local>
+Date: Sat, 26 Dec 2026 17:04:17 +0800
+Subject: [PATCH] runtime: add Host AR post-step timeout guard
+
+---
+ runtime/mono_runtime/HOSTAR_GUARD.md          |   61 +
+ runtime/mono_runtime/hostar_guard.py          |  222 ++++
+ .../frozen/hostar_guard/q4_step_ledger.py     | 1044 +++++++++++++++++
+ runtime/mono_runtime/q4_mono_layer.py         |    7 +
+ runtime/mono_runtime/test_hostar_guard.py     |   95 ++
+ runtime/mono_runtime/test_hostar_guard_tp2.py |  156 +++
+ 6 files changed, 1585 insertions(+)
+ create mode 100644 runtime/mono_runtime/HOSTAR_GUARD.md
+ create mode 100644 runtime/mono_runtime/hostar_guard.py
+ create mode 100644 runtime/mono_runtime/integrations/frozen/hostar_guard/q4_step_ledger.py
+ create mode 100644 runtime/mono_runtime/test_hostar_guard.py
+ create mode 100644 runtime/mono_runtime/test_hostar_guard_tp2.py
+
+diff --git a/runtime/mono_runtime/HOSTAR_GUARD.md b/runtime/mono_runtime/HOSTAR_GUARD.md
+new file mode 100644
+index 0000000..9e63534
+--- /dev/null
++++ b/runtime/mono_runtime/HOSTAR_GUARD.md
+@@ -0,0 +1,61 @@
++# Host AR post-step failure guard (2026-12-26)
++
++## Purpose
++
++Full-model `FULL_DECODE_ONLY` graph replay bypasses Python layer forward, so a
++Host AR communicator timeout/poison cannot be discovered at the Python
++all-reduce call site.  This guard polls the Host AR shared error page from a
++daemon thread (default every 5 ms) without CUDA stream queries or synchronizes.
++When the error page becomes non-zero it calls `HostArComm.check_errors()`, which
++records the concrete error and poisons the communicator.  `before_step()` and
++`after_step()` in the patched step ledger raise the saved error before the next
++execute/sample result is accepted.  A single rank never silently switches back
++to RCCL: all ranks observe the poisoned shared state and fail closed.
++
++## Switches
++
++- `Q4_MONO_COMM_GUARD=1` enables the guard (default off).
++- `Q4_MONO_COMM_GUARD_POLL_MS=5` sets the watcher poll interval.
++- `Q4_MONO_TP_COMM=hostar` selects the Host AR communicator.
++- `Q4_STEP_LEDGER=1` installs the patched ledger hooks even when
++  `Q4_LEDGER_RECORD=0` (the normal candidate path).
++
++## Files
++
++- `runtime/mono_runtime/hostar_guard.py`: non-blocking watcher, explicit comm
++  registration and module discovery.
++- `runtime/mono_runtime/q4_mono_layer.py`: registers each created/reused
++  `HostArComm` with the guard.
++- `runtime/mono_runtime/integrations/frozen/hostar_guard/q4_step_ledger.py`:
++  full-model runner hook overlay; baseline SHA256
++  `556658bdddee48298afae9761cfe1af16e206505de2b1135917fb58e41fbc607`, overlay
++  SHA256 `38b1b64b5a2f64c9b7af0f40be3b69c0cca0bcad505bca134b9c8acbcae78ec0`.
++- `runtime/mono_runtime/test_hostar_guard.py`: unit tests for watcher, hook
++  blocking, registration, and disabled path.
++- `runtime/mono_runtime/test_hostar_guard_tp2.py`: real two-rank HostArComm
++  timeout test; only rank 0 replays while rank 1 waits, both ranks observe the
++  timeout, poison, and block later collectives, with backend still `hostar`.
++
++## Live evidence (2026-12-26)
++
++- Candidate run `single100.uEvWN5NI` on port 8118 with
++  `Q4_MONO_LAYER_ENTRY=1 Q4_MONO_SEGMENTS=moe Q4_MONO_TP_COMM=hostar
++  Q4_MONO_COMM_GUARD=1 Q4_STEP_LEDGER=1 Q4_LEDGER_RECORD=0`.
++- Both workers logged `hostar_guard_hook`, `hostar_guard_armed`,
++  `hostar_guard_polling`; zero `hostar_guard_error`.
++- Gate sweep: 3 prompts x 14 lengths (1..256) all prefix exact, repeat exact.
++- Cross-request: A1/A2/A3/A4-after-abort/A5 token ids/text/logprobs identical
++  (`logprob_max_abs_diff=0.0`), abort HTTP 200.
++- 256-token benchmark: `128.271 TPS / 7.796 ms` (first), `127.426 TPS /
++  7.848 ms` (repeat), `reference_exact=true`, `repeat_exact=true`,
++  `performance_pass=true`; MTP rollback exercised (457 drafts / 914 draft
++  tokens / 570 accepted / 344 rejected) with final repeat exact.
++- Standalone two-rank timeout test: both ranks `pass=true`, guard detected in
++  ~12.4 ms, `check_raised=true`, `poisoned=true`, post-failure collective
++  blocked, backend remained `hostar`.
++
++## Rollback
++
++Unset `Q4_MONO_COMM_GUARD=0` or revert the commit containing these files; the
++runtime falls back to the previous Host AR communicator without the guard.
++Production baseline is unchanged and does not enable `Q4_MONO_LAYER_ENTRY`.
+\ No newline at end of file
+diff --git a/runtime/mono_runtime/hostar_guard.py b/runtime/mono_runtime/hostar_guard.py
+new file mode 100644
+index 0000000..44eedf8
+--- /dev/null
++++ b/runtime/mono_runtime/hostar_guard.py
+@@ -0,0 +1,222 @@
++"""Low-overhead Host AR failure guard for FULL graph decode.
++
++The Host AR kernel publishes per-rank timeout / peer-error words into a
++host-pinned shared page.  During FULL CUDA graph replay the Python layer
++forward is not executed, so the communicator's ``check_errors()`` helper is
++never reached by the normal runtime path.  This module runs a tiny daemon
++watcher on the worker process that reads only the shared error page (no CUDA
++synchronisation, no stream query), and converts any published error into a
++stored ``HostArCommError``.  The runner hooks call :meth:`before_step` and
++:meth:`after_step` around execute/sample, so the stored error is raised
++before another step is launched or a sampled result is returned.
++
++The watcher never retries or switches a single rank to RCCL: it invokes
++``comm.check_errors()`` once, which poisons the communicator and records the
++failure detail.  All polling is non-blocking and bounded to a host read.
++"""
++from __future__ import annotations
++
++import os
++import sys
++import threading
++import time
++from typing import Callable, Optional
++
++_TRUE = {"1", "true", "yes", "on"}
++
++
++_ACTIVE_LOCK = threading.Lock()
++_ACTIVE_COMM = None
++
++
++def register_comm(comm):
++    """Explicitly publish the active HostArComm for the watcher thread.
++
++    q4_mono_layer may be imported as either ``mono_runtime.q4_mono_layer`` or
++    top-level ``q4_mono_layer`` depending on PYTHONPATH; registering avoids
++    relying on module identity.
++    """
++    global _ACTIVE_COMM
++    if comm is None or getattr(comm, "name", "") != "hostar":
++        return
++    with _ACTIVE_LOCK:
++        _ACTIVE_COMM = comm
++
++
++def clear_registered_comm(comm=None):
++    global _ACTIVE_COMM
++    with _ACTIVE_LOCK:
++        if comm is None or _ACTIVE_COMM is comm:
++            _ACTIVE_COMM = None
++
++
++def get_registered_comm():
++    with _ACTIVE_LOCK:
++        return _ACTIVE_COMM
++
++
++def _comm_from_qml(qml):
++    rt = getattr(qml, "_RUNTIME", None)
++    comm = getattr(rt, "comm", None) if rt is not None else None
++    if comm is not None and getattr(comm, "name", "") == "hostar":
++        return comm
++    return None
++
++
++def _default_comm_getter():
++    comm = get_registered_comm()
++    if comm is not None:
++        return comm
++    # Fallbacks for unit tests and early import orders.  Do not import the
++    # module if it has not been loaded yet; the watcher retries.
++    for name in ("mono_runtime.q4_mono_layer", "q4_mono_layer"):
++        qml = sys.modules.get(name)
++        if qml is not None:
++            comm = _comm_from_qml(qml)
++            if comm is not None:
++                return comm
++    for qml in list(sys.modules.values()):
++        try:
++            mname = getattr(qml, "__name__", "")
++        except Exception:
++            continue
++        if mname.endswith("q4_mono_layer"):
++            comm = _comm_from_qml(qml)
++            if comm is not None:
++                return comm
++    return None
++
++
++class HostArStepGuard:
++    """Daemon host-page watcher plus per-step exception checkpoint."""
++
++    def __init__(
++        self,
++        *,
++        enabled: Optional[bool] = None,
++        comm_getter: Optional[Callable[[], object]] = None,
++        poll_interval_s: Optional[float] = None,
++        log: Optional[Callable[..., None]] = None,
++        start_thread: bool = True,
++    ):
++        if enabled is None:
++            enabled = os.environ.get("Q4_MONO_COMM_GUARD", "0").strip().lower() in _TRUE
++        if poll_interval_s is None:
++            try:
++                poll_interval_s = max(
++                    0.001, float(os.environ.get("Q4_MONO_COMM_GUARD_POLL_MS", "5")) / 1000.0
++                )
++            except Exception:
++                poll_interval_s = 0.005
++        self.enabled = bool(enabled)
++        self.poll_interval_s = float(poll_interval_s)
++        self._comm_getter = comm_getter or _default_comm_getter
++        self._log = log
++        self._lock = threading.Lock()
++        self._thread: Optional[threading.Thread] = None
++        self._stop = threading.Event()
++        self._error: Optional[BaseException] = None
++        self._armed = False
++        self._polls = 0
++        self._bad_reads = 0
++        self._error_logged = False
++        if start_thread and self.enabled:
++            self.start()
++
++    def _emit(self, event: str, **kw):
++        if self._log is None:
++            return
++        try:
++            self._log(event, **kw)
++        except Exception:
++            pass
++
++    def start(self):
++        if not self.enabled or self._thread is not None:
++            return
++        t = threading.Thread(target=self._watch, name="q4-hostar-guard", daemon=True)
++        self._thread = t
++        t.start()
++
++    def _watch(self):
++        while not self._stop.is_set():
++            try:
++                comm = self._comm_getter()
++            except Exception:
++                comm = None
++            if comm is None:
++                time.sleep(0.02)
++                continue
++            if not self._armed:
++                self._armed = True
++                self._emit(
++                    "hostar_guard_armed",
++                    backend=getattr(comm, "name", "unknown"),
++                    poll_ms=int(self.poll_interval_s * 1000),
++                )
++            try:
++                errs = comm.errors_host()
++                self._polls += 1
++                if self._polls == 1:
++                    self._emit("hostar_guard_polling", backend=getattr(comm, "name", "unknown"))
++                bad = []
++                for tag in ("local", "peer"):
++                    e = errs.get(tag, {})
++                    if int(e.get("code", 0)) != 0:
++                        bad.append(dict(tag=tag, **{k: e.get(k) for k in ("rank", "code", "gen")}))
++                if bad:
++                    try:
++                        comm.check_errors()
++                    except BaseException as exc:  # expected HostArCommError
++                        with self._lock:
++                            if self._error is None:
++                                self._error = exc
++                        self._emit(
++                            "hostar_guard_error",
++                            error=str(exc),
++                            detail=bad,
++                            polls=self._polls,
++                            failed=bool(getattr(comm, "failed", False)),
++                        )
++                        return
++                    # Defensive: nonzero error word but check_errors did not raise.
++                    exc = RuntimeError(
++                        f"Host AR error word published but check_errors did not raise: {bad}"
++                    )
++                    with self._lock:
++                        if self._error is None:
++                            self._error = exc
++                    self._emit("hostar_guard_error", error=str(exc), detail=bad)
++                    return
++            except Exception as exc:
++                self._bad_reads += 1
++                if self._bad_reads == 1:
++                    self._emit("hostar_guard_read_error", error=str(exc))
++            self._stop.wait(self.poll_interval_s)
++
++    def check(self):
++        with self._lock:
++            err = self._error
++        if err is not None:
++            raise err
++
++    def before_step(self):
++        self.check()
++
++    def after_step(self):
++        self.start()
++        self.check()
++
++    def stats(self):
++        with self._lock:
++            has_error = self._error is not None
++            error = str(self._error) if has_error else None
++        return {
++            "enabled": self.enabled,
++            "armed": self._armed,
++            "polls": self._polls,
++            "bad_reads": self._bad_reads,
++            "has_error": has_error,
++            "error": error,
++            "alive": bool(self._thread is not None and self._thread.is_alive()),
++        }
+\ No newline at end of file
+diff --git a/runtime/mono_runtime/integrations/frozen/hostar_guard/q4_step_ledger.py b/runtime/mono_runtime/integrations/frozen/hostar_guard/q4_step_ledger.py
+new file mode 100644
+index 0000000..4a61edf
+--- /dev/null
++++ b/runtime/mono_runtime/integrations/frozen/hostar_guard/q4_step_ledger.py
+@@ -0,0 +1,1044 @@
++"""Q4 TP2 one-shot step diagnostics for gfx936.
++
++Designed around the production FULL_CUDAGRAPH path: decode replay goes through
++CudaGraphManager.run_fullgraph and does NOT call Qwen4ExpModel.forward, so
++module-level forward wrappers cannot see decode. The primary ledger is therefore
++at GPUModelRunner.execute_model / sample_tokens, with:
++
++  * CPU perf_counter wall time for the two worker RPC stages;
++  * CUDA event GPU elapsed ranges for execute (target graph) and sample/draft;
++  * M / request count / full-cudagraph flag;
++  * optional one-step torch.profiler chrome trace after warmup.
++
++Runtime markers (same directory):
++  ENABLE   : install import hooks (pth already imports this module)
++  RECORD   : write runner JSONL records
++  PROF     : arm one M=3 torch.profiler trace
++
++All instrumentation is best-effort and must never break inference.
++"""
++import atexit
++import json
++import os
++import sys
++import threading
++import time
++import traceback
++
++DIR = os.environ.get("Q4_LEDGER_DIR", "/root/private_data/q4tmp/logs/ledger08")
++ENABLE_MARKER = os.path.join(DIR, "ENABLE")
++RECORD_MARKER = os.path.join(DIR, "RECORD")
++PROF_MARKER = os.path.join(DIR, "PROF")
++TARGET_MODEL = "vllm.models.qwen4_exp.amd.model"
++TARGET_RUNNER = "vllm.v1.worker.gpu.model_runner"
++_NS = time.perf_counter_ns
++_LOCK = threading.Lock()
++_PATCHED_MODEL = False
++_PATCHED_RUNNER = False
++_STATE = {
++    "decode_seen": 0,
++    "flush_every": 8,
++    "pending": [],
++    "prof": None,
++    "prof_done": False,
++    "prof_started_seq": None,
++}
++
++
++# --------------------------------------------------------------------------- #
++# basics
++# --------------------------------------------------------------------------- #
++def _marker(path):
++    try:
++        return os.path.exists(path)
++    except Exception:
++        return False
++
++
++def enabled():
++    return os.environ.get("Q4_STEP_LEDGER") == "1" or _marker(ENABLE_MARKER)
++
++
++def recording():
++    return os.environ.get("Q4_LEDGER_RECORD") == "1" or _marker(RECORD_MARKER)
++
++
++def profiling_armed():
++    return os.environ.get("Q4_LEDGER_PROF") == "1" or _marker(PROF_MARKER)
++
++
++def _role():
++    try:
++        with open("/proc/self/cmdline", "rb") as f:
++            cmd = f.read().replace(b"\0", b" ").decode("utf-8", "ignore")
++        if "Worker_TP" in cmd:
++            return "tp" + cmd.split("Worker_TP", 1)[1][:1]
++    except Exception:
++        pass
++    rank = os.environ.get("RANK", os.environ.get("LOCAL_RANK"))
++    return ("rank" + rank) if rank is not None else "p"
++
++
++def _path(kind):
++    return os.path.join(DIR, f"{kind}_{_role()}_pid{os.getpid()}.jsonl")
++
++
++def _write(kind, rec):
++    try:
++        os.makedirs(DIR, exist_ok=True)
++        rec["ts"] = time.time()
++        with open(_path(kind), "a") as f:
++            f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
++    except Exception:
++        pass
++
++
++def _status(msg, **kw):
++    try:
++        os.makedirs(DIR, exist_ok=True)
++        kw.update({"ts": time.time(), "pid": os.getpid(), "role": _role(),
++                   "msg": msg})
++        with open(os.path.join(DIR, "status.log"), "a") as f:
++            f.write(json.dumps(kw, ensure_ascii=False, default=str) + "\n")
++    except Exception:
++        pass
++
++
++def _err(where):
++    _status("error", where=where, tb=traceback.format_exc(limit=4))
++
++
++def _cuda_event():
++    try:
++        import torch
++        return torch.cuda.Event(enable_timing=True)
++    except Exception:
++        return None
++
++
++def _event_ms(a, b):
++    try:
++        if a is None or b is None:
++            return None
++        return float(a.elapsed_time(b))
++    except Exception:
++        return None
++
++
++def _sched_m(scheduler_output):
++    try:
++        n = getattr(scheduler_output, "total_num_scheduled_tokens", None)
++        if isinstance(n, int):
++            return n
++        d = getattr(scheduler_output, "num_scheduled_tokens", None)
++        if isinstance(d, dict):
++            return int(sum(int(v) for v in d.values()))
++    except Exception:
++        pass
++    return None
++
++
++def _batch_from_state(runner):
++    """Read InputBatch M/reqs from execute_model_state before sample consumes it."""
++    try:
++        st = getattr(runner, "execute_model_state", None)
++        ib = getattr(st, "input_batch", None)
++        if ib is not None:
++            return (getattr(ib, "num_tokens", None),
++                    getattr(ib, "num_reqs", None))
++    except Exception:
++        pass
++    return None, None
++
++
++def _full_flag(runner_mod):
++    try:
++        st = getattr(runner_mod, "step_timing", None)
++        batch = getattr(st, "_batch", None)
++        if batch and len(batch) >= 3:
++            return bool(batch[0]), int(batch[1]), int(batch[2])
++    except Exception:
++        pass
++    return None, None, None
++
++
++# --------------------------------------------------------------------------- #
++# GPU event flush
++# --------------------------------------------------------------------------- #
++_TIMING = threading.local()
++
++
++def _stamp():
++    try:
++        event = _cuda_event()
++        if event is not None:
++            event.record()
++        return event
++    except Exception:
++        return None
++
++
++# Call sites in GPUModelRunner.execute_model (the pinned Runner V2).
++# Method wrappers have identical arguments and return values to the originals.
++EXEC_HOST_HOOKS = {
++    "runner": {
++        "update_pp_decode_requests": "pp_requests",
++        "finish_requests": "finish_requests",
++        "free_states": "free_states",
++        "add_requests": "add_requests",
++        "update_requests": "update_requests",
++        "gather_batch_req_state": "batch_state",
++        "prepare_inputs": "prepare_inputs",
++        "prepare_attn": "prepare_attn",
++    },
++    "block_tables": {"apply_staged_writes": "block_table_writes"},
++    "sampler": {"apply_staged_writes": "sampler_upload"},
++    "model_state": {
++        "preprocess_state": "preprocess_state",
++        "prepare_attn": "attn_metadata",
++        "prepare_inputs_embeds": "input_embeds",
++        "prepare_inputs": "model_inputs",
++    },
++    "eplb": {"prepare_forward": "eplb_prepare"},
++    "kv_connector": {"pre_forward": "kv_pre_forward", "finish_forward": "kv_finish_forward"},
++    "runner_module": {
++        "dispatch_cg_and_sync_dp": "dispatch_graph",
++        "build_slot_mappings_by_layer": "slot_mappings",
++    },
++}
++
++
++# --------------------------------------------------------------------------- #
++# Per-attention-group split of build_attn_metadata (Q4_ATTN_SPLIT=1)
++# --------------------------------------------------------------------------- #
++_ATTN_SPLIT = {"patched": False, "span_list": None, "n": 0}
++
++
++def _split_wrap_group(group, idx):
++    builder_cls = "?"
++    builder = None
++    try:
++        builder = group.get_metadata_builder(0)
++        builder_cls = type(builder).__name__
++    except Exception:
++        builder = None
++    targets = []
++    for name, kind in (("build_metadata", "b"),
++                       ("update_block_table", "u"),
++                       ("build_metadata_for_cudagraph_capture", "c")):
++        fn = getattr(group, name, None)
++        if callable(fn):
++            targets.append((group, name, "g%d%s.%s" % (idx, kind, builder_cls)))
++    if builder is not None:
++        fn = getattr(builder, "update_block_table", None)
++        if callable(fn):
++            targets.append((builder, "update_block_table",
++                            "g%dB.%s" % (idx, builder_cls)))
++        fn = getattr(builder, "build", None)
++        if callable(fn):
++            targets.append((builder, "build", "g%ds.%s" % (idx, builder_cls)))
++    for obj, name, label in targets:
++        orig = getattr(obj, name, None)
++        if not callable(orig) or getattr(orig, "_q4split", False):
++            continue
++
++        def timed(*a, _o=orig, _l=label, **k):
++            spans = getattr(_TIMING, "spans", None)
++            if spans is None:
++                return _o(*a, **k)
++            t0 = _NS()
++            prev = _OP_SPAN.get("in")
++            _OP_SPAN["in"] = _l
++            try:
++                return _o(*a, **k)
++            finally:
++                _OP_SPAN["in"] = prev
++                spans.append((_l, None, None, _NS() - t0, t0))
++
++        timed._q4split = True
++        try:
++            setattr(obj, name, timed)
++        except (AttributeError, TypeError):
++            pass
++
++
++def _install_attn_split():
++    if _ATTN_SPLIT["patched"]:
++        return
++    for modname in ("vllm.v1.worker.gpu.attn_utils",
++                    "vllm.v1.worker.gpu.model_states.mamba_hybrid",
++                    "vllm.v1.worker.gpu.spec_decode.speculator"):
++        mod = sys.modules.get(modname)
++        if mod is None:
++            continue
++        orig = getattr(mod, "build_attn_metadata", None)
++        if not callable(orig) or getattr(orig, "_q4split_outer", False):
++            continue
++
++        def outer(*a, _o=orig, **k):
++            groups = a[0] if a else k.get("attn_groups")
++            if groups:
++                for i, gs in enumerate(groups):
++                    for g in gs:
++                        if not getattr(g, "_q4split_done", False):
++                            _split_wrap_group(g, i)
++                            try:
++                                g._q4split_done = True
++                            except Exception:
++                                pass
++            spans = getattr(_TIMING, "spans", None)
++            if spans is None:
++                return _o(*a, **k)
++            if _ATTN_SPLIT["span_list"] is not spans:
++                _ATTN_SPLIT["span_list"] = spans
++                _ATTN_SPLIT["n"] = 0
++            label = "buildcall%d" % _ATTN_SPLIT["n"]
++            _ATTN_SPLIT["n"] += 1
++            t0 = _NS()
++            try:
++                return _o(*a, **k)
++            finally:
++                spans.append((label, None, None, _NS() - t0, t0))
++
++        outer._q4split_outer = True
++        mod.build_attn_metadata = outer
++    _ATTN_SPLIT["patched"] = True
++
++
++# --------------------------------------------------------------------------- #
++# H2D copy spans + content cache inside attention metadata builders
++# (Q4_H2D_SPAN=1 to record, Q4_H2D_CACHE=1 to reuse identical uploads)
++# --------------------------------------------------------------------------- #
++_H2D = {"patched": False}
++
++
++def _h2d_key(data, device):
++    try:
++        if hasattr(data, "detach"):
++            t = data.detach()
++            if t.device.type != "cpu":
++                return None
++            t = t.cpu().contiguous()
++            return (str(t.dtype), tuple(t.shape), t.numpy().tobytes(), str(device))
++        return (type(data).__name__, repr(data)[:256], str(device))
++    except Exception:
++        return None
++
++
++# --------------------------------------------------------------------------- #
++# GC switch + per-op spans inside attention metadata builders
++# (Q4_GC_OFF=1 disables cyclic GC, Q4_OP_SPAN=1 times torch ops inside builders)
++# --------------------------------------------------------------------------- #
++if os.environ.get("Q4_GC_OFF") == "1":  # experiment only, not a shipping default
++    try:
++        import gc
++
++        gc.disable()
++        _status("gc_disabled")
++    except Exception:
++        _err("gc_off")
++
++_OP_SPAN = {"in": None, "patched": False}
++
++
++def _install_op_span():
++    if _OP_SPAN["patched"]:
++        return
++    import torch as _torch
++    names = ("diff", "cumsum", "argsort", "repeat_interleave", "gather",
++             "arange", "empty", "zeros", "full", "cat", "tensor", "stack",
++             "index_select", "nonzero")
++    for name in names:
++        orig = getattr(_torch, name, None)
++        if not callable(orig) or getattr(orig, "_q4op", False):
++            continue
++
++        def make(fn, label):
++            def w(*a, **k):
++                cur = _OP_SPAN["in"]
++                if cur is None:
++                    return fn(*a, **k)
++                spans = getattr(_TIMING, "spans", None)
++                if spans is None:
++                    return fn(*a, **k)
++                t0 = _NS()
++                try:
++                    return fn(*a, **k)
++                finally:
++                    spans.append(("op_%s" % label, None, None, _NS() - t0, t0))
++            w._q4op = True
++            return w
++        try:
++            setattr(_torch, name, make(orig, name))
++        except Exception:
++            _err("op_span")
++    _OP_SPAN["patched"] = True
++
++
++def mark(label, t0_ns):
++    """Append a host span measured from an external checkpoint."""
++    spans = getattr(_TIMING, "spans", None)
++    if spans is None:
++        return
++    spans.append((label, None, None, _NS() - t0_ns, t0_ns))
++
++
++_TSPAN = {"patched": False}
++
++
++def _install_tensor_span():
++    if _TSPAN["patched"]:
++        return
++    import torch as _torch
++
++    names = ("item", "copy_", "fill_", "zero_", "clamp_", "index_fill_", "to",
++             "sum", "max", "any", "squeeze", "unsqueeze", "contiguous",
++             "numel", "dim", "view", "reshape", "flatten", "tolist", "numpy")
++    for name in names:
++        orig = getattr(_torch.Tensor, name, None)
++        if not callable(orig) or getattr(orig, "_q4t", False):
++            continue
++
++        def make(fn, label):
++            def w(self, *a, **k):
++                cur = _OP_SPAN.get("in")
++                if cur is None:
++                    return fn(self, *a, **k)
++                spans = getattr(_TIMING, "spans", None)
++                if spans is None:
++                    return fn(self, *a, **k)
++                t0 = _NS()
++                try:
++                    return fn(self, *a, **k)
++                finally:
++                    spans.append(("t_%s" % label, None, None, _NS() - t0, t0))
++            w._q4t = True
++            return w
++        try:
++            setattr(_torch.Tensor, name, make(orig, name))
++        except Exception:
++            _err("tensor_span")
++    _TSPAN["patched"] = True
++
++
++# --------------------------------------------------------------------------- #
++# Callsite-tagged blocking calls + global sync probes (Q4_CALLSITE_SPAN=1)
++# --------------------------------------------------------------------------- #
++_CS = {"patched": False}
++
++
++def _callsite(depth=2):
++    try:
++        f = sys._getframe(depth)
++        return "%s:%d" % (f.f_code.co_filename.rsplit("/", 1)[-1], f.f_lineno)
++    except Exception:
++        return "?"
++
++
++def _install_callsite_span():
++    if _CS["patched"]:
++        return
++    import torch as _t
++
++    targets = (
++        ("copy_", True), ("fill_", True), ("to", True), ("clamp_", True),
++        ("index_fill_", True), ("item", True), ("cpu", True),
++        ("numpy", True), ("tolist", True),
++    )
++    for meth, gated in targets:
++        orig = getattr(_t.Tensor, meth, None)
++        if not callable(orig) or getattr(orig, "_q4cs", False):
++            continue
++
++        def make(fn, label, need_window):
++            def w(*a, **k):
++                spans = getattr(_TIMING, "spans", None)
++                if spans is None:
++                    return fn(*a, **k)
++                if need_window and _OP_SPAN.get("in") is None:
++                    return fn(*a, **k)
++                site = _callsite(2) if need_window else "all"
++                t0 = _NS()
++                try:
++                    return fn(*a, **k)
++                finally:
++                    try:
++                        spans.append(("cs.%s@%s" % (label, site), None, None,
++                                      _NS() - t0, t0))
++                    except Exception:
++                        pass
++            w._q4cs = True
++            return w
++        try:
++            setattr(_t.Tensor, meth, make(orig, meth, True))
++        except Exception:
++            _err("cs_wrap")
++
++    def wrap_global(obj, name, label):
++        orig = getattr(obj, name, None)
++        if not callable(orig) or getattr(orig, "_q4csg", False):
++            return
++
++        def wg(*a, **k):
++            spans = getattr(_TIMING, "spans", None)
++            if spans is None:
++                return orig(*a, **k)
++            t0 = _NS()
++            try:
++                return orig(*a, **k)
++            finally:
++                try:
++                    spans.append((label, None, None, _NS() - t0, t0))
++                except Exception:
++                    pass
++        wg._q4csg = True
++        try:
++            setattr(obj, name, wg)
++        except Exception:
++            pass
++
++    wrap_global(_t.cuda, "synchronize", "sync.cuda")
++    if hasattr(_t.cuda, "Stream"):
++        wrap_global(_t.cuda.Stream, "synchronize", "sync.stream")
++    if hasattr(_t.cuda, "Event"):
++        wrap_global(_t.cuda.Event, "synchronize", "sync.event")
++    try:
++        wrap_global(_t.cuda, "empty_cache", "sync.empty_cache")
++    except Exception:
++        pass
++    _CS["patched"] = True
++
++
++def _install_h2d():
++    if _H2D["patched"]:
++        return
++    cache = {}
++    keep = os.environ.get("Q4_H2D_CACHE") == "1"
++    record = os.environ.get("Q4_H2D_SPAN") == "1"
++    names = ("vllm.v1.attention.backends.short_conv_attn",
++             "vllm.v1.attention.backends.gdn_attn",
++             "vllm.v1.attention.backends.mamba_attn",
++             "vllm.v1.worker.gpu.model_states.mamba_hybrid")
++    for modname in names:
++        mod = sys.modules.get(modname)
++        if mod is None:
++            continue
++        tag = modname.rsplit(".", 1)[-1]
++        orig = getattr(mod, "async_tensor_h2d", None)
++        if callable(orig) and not getattr(orig, "_q4h2d", False):
++            def make_h2d(fn, t):
++                def w(data, device=None, dtype=None, out=None):
++                    spans = getattr(_TIMING, "spans", None)
++                    if out is not None or spans is None:
++                        return fn(data, device, dtype, out)
++                    if keep:
++                        key = _h2d_key(data, device)
++                        if key is not None:
++                            hit = cache.get(key)
++                            if hit is not None:
++                                if record:
++                                    spans.append(("%s.h2d_hit" % t, None, None, 0, _NS()))
++                                return hit
++                    t0 = _NS()
++                    r = fn(data, device, dtype, out)
++                    dt = _NS() - t0
++                    if record:
++                        spans.append(("%s.h2d" % t, None, None, dt, t0))
++                    if keep and key is not None and len(cache) < 512:
++                        cache[key] = r
++                    return r
++                w._q4h2d = True
++                return w
++            try:
++                setattr(mod, "async_tensor_h2d", make_h2d(orig, tag))
++            except Exception:
++                _err("h2d_wrap")
++        gather = getattr(mod, "mamba_get_block_table_tensor", None)
++        if callable(gather) and not getattr(gather, "_q4h2d", False):
++            def make_bt(fn, t):
++                def wg(*a, **k):
++                    spans = getattr(_TIMING, "spans", None)
++                    t0 = _NS()
++                    try:
++                        return fn(*a, **k)
++                    finally:
++                        if record and spans is not None:
++                            spans.append(("%s.blocktable" % t, None, None, _NS() - t0, t0))
++                wg._q4h2d = True
++                return wg
++            try:
++                setattr(mod, "mamba_get_block_table_tensor", make_bt(gather, tag))
++            except Exception:
++                _err("bt_wrap")
++    _H2D["patched"] = True
++
++
++def _instrument(runner, runner_module=None):
++    # Wrap the graph managers themselves, never a function inside a capture.
++    # Replays in an eager fallback are absent, not measured as zero.
++    def wrap(obj, name, label, *, device=True):
++        original = getattr(obj, name, None)
++        if not callable(original) or getattr(original, "_q4_timed", False):
++            return
++
++        def timed(*args, **kwargs):
++            spans = getattr(_TIMING, "spans", None)
++            if spans is None:
++                return original(*args, **kwargs)
++            start = _stamp() if device else None
++            t0 = _NS()
++            try:
++                return original(*args, **kwargs)
++            finally:
++                elapsed_ns = _NS() - t0
++                end = _stamp() if device else None
++                spans.append((label, start, end, elapsed_ns, t0))
++
++        timed._q4_timed = True
++        try:
++            setattr(obj, name, timed)
++        except (AttributeError, TypeError):
++            _status("unavailable", label=label)
++
++    draft = getattr(runner, "speculator", None)
++    wrap(getattr(runner, "cudagraph_manager", None), "run_fullgraph", "target")
++    wrap(getattr(runner, "model", None), "compute_logits", "head")
++    wrap(runner, "sample", "verify")
++    wrap(runner, "postprocess_sampled", "commit")
++    wrap(draft, "_build_uniform_attn_metadata", "draft_metadata")
++    wrap(draft, "propose", "propose")
++    wrap(getattr(draft, "prefill_cudagraph_manager", None), "run_fullgraph", "draft0")
++    wrap(getattr(draft, "decode_cudagraph_manager", None), "run_fullgraph", "draft_next")
++
++    for owner, methods in EXEC_HOST_HOOKS.items():
++        if owner == "runner":
++            obj = runner
++        elif owner == "runner_module":
++            obj = runner_module
++        else:
++            obj = getattr(runner, owner, None)
++        for name, label in methods.items():
++            wrap(obj, name, label, device=False)
++    hybrid_state = sys.modules.get("vllm.v1.worker.gpu.model_states.mamba_hybrid")
++    wrap(hybrid_state, "build_attn_metadata", "attn_build", device=False)
++
++    if os.environ.get("Q4_ATTN_SPLIT") == "1":
++        try:
++            _install_attn_split()
++        except Exception:
++            _err("attn_split")
++
++    if os.environ.get("Q4_H2D_SPAN") == "1":
++        try:
++            _install_h2d()
++        except Exception:
++            _err("h2d")
++
++    if os.environ.get("Q4_OP_SPAN") == "1":
++        try:
++            _install_op_span()
++        except Exception:
++            _err("op_span_install")
++
++    if os.environ.get("Q4_TENSOR_SPAN") == "1":
++        try:
++            _install_tensor_span()
++        except Exception:
++            _err("tensor_span_install")
++
++    if os.environ.get("Q4_CALLSITE_SPAN") == "1":
++        try:
++            _install_callsite_span()
++        except Exception:
++            _err("callsite_span_install")
++
++
++def _flush_pending(force=False):
++    # Nonblocking polling on the request path. Only shutdown may wait.
++    ready = []
++    with _LOCK:
++        pending = _STATE["pending"]
++        if not force and len(pending) < _STATE["flush_every"]:
++            return
++        for p in pending:
++            events = [v for k, v in p.items() if k.endswith("_ev") and v is not None]
++            events.extend(ev for sp in p["spans"] for ev in (sp[1], sp[2])
++                          if ev is not None)
++            if not force and not all(ev.query() for ev in events):
++                break
++            if force:
++                for ev in events:
++                    ev.synchronize()
++            ready.append(p)
++        del pending[:len(ready)]
++
++    out = []
++    for p in ready:
++        rec = {k: v for k, v in p.items() if not k.endswith("_ev") and k != "spans"}
++        rec["phase"] = "step"
++        for label, start, end in (
++            ("exec", "exec_start", "exec_end"),
++            ("sample", "sample_start", "sample_end"),
++            ("handoff", "exec_end", "sample_start"),
++            ("step", "exec_start", "sample_end"),
++            ("between_steps", "previous_end", "exec_start"),
++        ):
++            rec[label + "_gpu_ms"] = _event_ms(p.get(start + "_ev"), p.get(end + "_ev"))
++        for span in p["spans"]:
++            label, start, end = span[0], span[1], span[2]
++            host_ns = span[3] if len(span) > 3 else 0
++            counted = False
++            if host_ns:
++                hk = label + "_host_ms"
++                rec[hk] = rec.get(hk, 0.0) + host_ns / 1e6
++                counted = True
++            ms = _event_ms(start, end)
++            if ms is not None:
++                key = label + "_gpu_ms"
++                rec[key] = rec.get(key, 0.0) + ms
++                counted = True
++            if counted:
++                rec[label + "_calls"] = rec.get(label + "_calls", 0) + 1
++        if rec.get("target_calls"):
++            rec["full_cg"] = True
++        out.append(rec)
++        _write("step", rec)
++    return out
++
++
++def _maybe_profiler_exit(sample_result=None):
++    prof = _STATE.get("prof")
++    if prof is None:
++        return
++    try:
++        prof.__exit__(None, None, None)
++        fn = os.path.join(DIR, f"mtp_step_trace_{_role()}_pid{os.getpid()}.json")
++        prof.export_chrome_trace(fn)
++        _status("profiler_exported", path=fn)
++    except Exception:
++        _err("profiler_exit")
++    finally:
++        _STATE["prof"] = None
++        _STATE["prof_done"] = True
++        try:
++            if os.path.exists(PROF_MARKER):
++                os.remove(PROF_MARKER)
++        except Exception:
++            pass
++
++
++# --------------------------------------------------------------------------- #
++# Host AR failure guard (runs for both recording and non-recording paths)
++# --------------------------------------------------------------------------- #
++_HOSTAR_GUARD = None
++
++
++def hostar_guard_enabled():
++    return os.environ.get("Q4_MONO_COMM_GUARD", "0").strip().lower() in (
++        "1", "true", "yes", "on"
++    )
++
++
++def _hostar_guard():
++    global _HOSTAR_GUARD
++    if not hostar_guard_enabled():
++        return None
++    if _HOSTAR_GUARD is None:
++        from mono_runtime.hostar_guard import HostArStepGuard
++        g = HostArStepGuard(log=lambda event, **kw: _status(event, **kw))
++        _HOSTAR_GUARD = g
++        _status("hostar_guard_hook", enabled=g.enabled,
++                poll_ms=int(g.poll_interval_s * 1000))
++    return _HOSTAR_GUARD
++
++
++# --------------------------------------------------------------------------- #
++# GPUModelRunner patches
++# --------------------------------------------------------------------------- #
++def _patch_runner(mod):
++    global _PATCHED_RUNNER
++    if _PATCHED_RUNNER:
++        return True
++    cls = getattr(mod, "GPUModelRunner", None)
++    if cls is None:
++        return False
++
++    orig_exec = cls.execute_model
++    orig_sample = cls.sample_tokens
++
++    def execute_wrapped(self, *a, **k):
++        guard = _hostar_guard()
++        if guard is not None:
++            guard.before_step()
++        if not recording():
++            out = orig_exec(self, *a, **k)
++            if guard is not None:
++                guard.after_step()
++            return out
++
++        scheduler_output = a[0] if a else k.get("scheduler_output")
++        m_sched = _sched_m(scheduler_output)
++        if isinstance(m_sched, int) and 1 <= m_sched <= 8:
++            _STATE["decode_seen"] += 1
++        seq = _STATE["decode_seen"]
++
++        # One complete execute+sample step trace after warmup. Start before
++        # execute so the target graph replay is included; exit in sample().
++        if (not _STATE["prof_done"] and profiling_armed()
++                and _STATE["prof"] is None
++                and _STATE["decode_seen"] >= 12
++                and m_sched == 3
++                and not getattr(scheduler_output, "scheduled_new_reqs", None)
++                and getattr(scheduler_output, "scheduled_spec_decode_tokens", None)):
++            try:
++                from torch.profiler import profile, ProfilerActivity
++                acts = [ProfilerActivity.CPU]
++                if hasattr(ProfilerActivity, "CUDA"):
++                    acts.append(ProfilerActivity.CUDA)
++                p = profile(activities=acts, record_shapes=False,
++                            with_stack=False)
++                p.__enter__()
++                _STATE["prof"] = p
++                _STATE["prof_started_seq"] = seq
++                _status("profiler_start", seq=seq, m=m_sched)
++            except Exception:
++                _STATE["prof"] = None
++                _err("profiler_start")
++
++        try:
++            _instrument(self, mod)
++        except Exception:
++            _err("instrument")
++        previous_spans = getattr(_TIMING, "spans", None)
++        spans = []
++        _TIMING.spans = spans
++        es = _stamp()
++        m0 = _NS()
++        try:
++            out = orig_exec(self, *a, **k)
++            if guard is not None:
++                guard.after_step()
++            return out
++        finally:
++            host_ns = _NS() - m0
++            _TIMING.spans = previous_spans
++            ee = _stamp()
++            full, bm, reqs = _full_flag(mod)
++            ib_m, ib_reqs = _batch_from_state(self)
++            m = ib_m or bm or m_sched
++            reqs = ib_reqs or reqs
++            rec = {
++                "phase": "execute",
++                "seq": seq,
++                "m": m,
++                "m_sched": m_sched,
++                "reqs": reqs,
++                "full_cg": full,
++                "exec_host_us": host_ns / 1e3,
++                # Keep absolute times private to this process. These
++                # intervals are relative to execute entry and exclude sample.
++                "exec_host_intervals_ns": [
++                    [name, begin - m0, begin - m0 + elapsed]
++                    for name, _, _, elapsed, begin in spans
++                ],
++                "spans": spans,
++                "exec_start_ev": es,
++                "previous_end_ev": _STATE.get("last_sample_end"),
++                "exec_begin_ns": m0,
++                "exec_end_ev": ee,
++            }
++            with _LOCK:
++                # Bound diagnostics even if the driver stops reporting readiness.
++                if len(_STATE["pending"]) >= 128:
++                    _STATE["pending"].pop(0)
++                _STATE["pending"].append(rec)
++
++    def sample_wrapped(self, *a, **k):
++        guard = _hostar_guard()
++        if guard is not None:
++            guard.before_step()
++        if not recording():
++            out = orig_sample(self, *a, **k)
++            if guard is not None:
++                guard.after_step()
++            return out
++
++        ib_m, ib_reqs = _batch_from_state(self)
++        previous_spans = getattr(_TIMING, "spans", None)
++        spans = []
++        _TIMING.spans = spans
++        ss = _stamp()
++        t0 = _NS()
++        try:
++            out = orig_sample(self, *a, **k)
++            if guard is not None:
++                guard.after_step()
++            return out
++        finally:
++            host_ns = _NS() - t0
++            _TIMING.spans = previous_spans
++            se = _stamp()
++            _STATE["last_sample_end"] = se
++            seq = None
++            m = ib_m
++            reqs = ib_reqs
++            with _LOCK:
++                if _STATE["pending"]:
++                    p = _STATE["pending"][-1]
++                    # Pair only when sample M matches or execute had no M.
++                    if m is None or p.get("m") in (None, m):
++                        p["spans"].extend(spans)
++                        p["sample_host_us"] = host_ns / 1e3
++                        p["sample_begin_ns"] = t0
++                        p["sample_end_ns"] = t0 + host_ns
++                        p["sample_start_ev"] = ss
++                        p["sample_end_ev"] = se
++                        seq = p.get("seq")
++                        p["m_sample"] = m
++                        if reqs is not None:
++                            p["reqs_sample"] = reqs
++            try:
++                _flush_pending(False)
++            except Exception:
++                _err("flush")
++            if _STATE.get("prof") is not None:
++                _maybe_profiler_exit()
++
++    cls.execute_model = execute_wrapped
++    cls.sample_tokens = sample_wrapped
++    _PATCHED_RUNNER = True
++    _status("runner_patched")
++    atexit.register(lambda: _flush_pending(True))
++    return True
++
++
++# --------------------------------------------------------------------------- #
++# Eager/prefill model-level ledger (not used by FULL graph decode replay)
++# --------------------------------------------------------------------------- #
++def _patch_model(mod):
++    global _PATCHED_MODEL
++    if _PATCHED_MODEL:
++        return True
++    Decoder = getattr(mod, "Qwen4ExpDecoderLayer", None)
++    Backbone = getattr(mod, "Qwen4ExpModel", None)
++    if Decoder is None or Backbone is None:
++        return False
++
++    def wrap_child(module, attr, bucket):
++        m = getattr(module, attr, None)
++        if m is None or getattr(m, "_q4led", False):
++            return
++        orig = m.forward
++
++        def w(*a, **k):
++            rec = getattr(_LOCAL, "rec", None)
++            if rec is None:
++                return orig(*a, **k)
++            t0 = _NS()
++            try:
++                return orig(*a, **k)
++            finally:
++                dt = _NS() - t0
++                rec[bucket] = rec.get(bucket, 0) + dt
++                bn = bucket + "_n"
++                rec[bn] = rec.get(bn, 0) + 1
++        m.forward = w
++        try:
++            m._q4led = True
++        except Exception:
++            pass
++
++    _LOCAL = threading.local()
++    orig_init = Decoder.__init__
++
++    def init_w(self, *a, **k):
++        orig_init(self, *a, **k)
++        try:
++            wrap_child(self, "ple", "ple_ns")
++            wrap_child(self, "attn_hyper_connection", "hc_attn_ns")
++            wrap_child(self, "mlp_hyper_connection", "hc_mlp_ns")
++            if getattr(self, "linear_attn", None) is not None:
++                wrap_child(self, "linear_attn", "gdn_ns")
++            if getattr(self, "self_attn", None) is not None:
++                b = "qsa_ns" if "QSA" in type(self.self_attn).__name__ else "attn_ns"
++                wrap_child(self, "self_attn", b)
++            wrap_child(self, "mlp", "moe_ns")
++        except Exception:
++            pass
++
++    Decoder.__init__ = init_w
++    orig_fwd = Backbone.forward
++
++    def fwd_w(self, *a, **k):
++        if not recording():
++            return orig_fwd(self, *a, **k)
++        rec = {"pid": os.getpid(), "m_rows": None}
++        try:
++            import torch
++            for x in list(a) + list(k.values()):
++                if isinstance(x, torch.Tensor) and x.dim() >= 1:
++                    rec["m_rows"] = int(x.shape[0])
++                    break
++        except Exception:
++            pass
++        _LOCAL.rec = rec
++        t0 = _NS()
++        try:
++            return orig_fwd(self, *a, **k)
++        finally:
++            rec["wall_ns"] = _NS() - t0
++            for b in ("ple_ns", "hc_attn_ns", "hc_mlp_ns", "gdn_ns",
++                      "qsa_ns", "attn_ns", "moe_ns"):
++                rec[b] = rec.get(b, 0)
++            _write("eager_model", rec)
++            _LOCAL.rec = None
++
++    Backbone.forward = fwd_w
++    _PATCHED_MODEL = True
++    return True
++
++
++# --------------------------------------------------------------------------- #
++# import hook
++# --------------------------------------------------------------------------- #
++def _try_all():
++    ok_r = ok_m = False
++    try:
++        mr = sys.modules.get(TARGET_RUNNER)
++        if mr is not None:
++            ok_r = _patch_runner(mr)
++    except Exception:
++        _err("patch_runner")
++    try:
++        mm = sys.modules.get(TARGET_MODEL)
++        if mm is not None:
++            ok_m = _patch_model(mm)
++    except Exception:
++        _err("patch_model")
++    return ok_r and ok_m
++
++
++def install():
++    if not enabled():
++        return
++    _status("import", runner_in=TARGET_RUNNER in sys.modules,
++            model_in=TARGET_MODEL in sys.modules,
++            record=recording(), prof=profiling_armed())
++    if _try_all():
++        return
++    import builtins
++    orig_import = builtins.__import__
++
++    def hook(name, *a, **k):
++        m = orig_import(name, *a, **k)
++        try:
++            if name in (TARGET_RUNNER, TARGET_MODEL):
++                _try_all()
++        except Exception:
++            _err("import_hook")
++        return m
++
++    builtins.__import__ = hook
++
++
++install()
+diff --git a/runtime/mono_runtime/q4_mono_layer.py b/runtime/mono_runtime/q4_mono_layer.py
+index 7e17335..f6436e0 100644
+--- a/runtime/mono_runtime/q4_mono_layer.py
++++ b/runtime/mono_runtime/q4_mono_layer.py
+@@ -103,6 +103,13 @@ class MonoLayerRuntime:
+             # must share one PeerComm; re-zeroing the shm page would race peer state.
+             if hasattr(comm, "failed") and comm.failed:
+                 raise RuntimeError("cached Host AR communicator is poisoned")
++        try:
++            # Publish the active comm to the non-blocking runner guard.  Module
++            # may be imported as q4_mono_layer or mono_runtime.q4_mono_layer.
++            from mono_runtime.hostar_guard import register_comm as _register_hostar_comm
++            _register_hostar_comm(comm)
++        except Exception:
++            pass
+         print(
+             "[q4_mono_layer] hostar comm ready "
+             f"rank={self._rank()} shm={shm_name} stats={comm.stats()}",
+diff --git a/runtime/mono_runtime/test_hostar_guard.py b/runtime/mono_runtime/test_hostar_guard.py
+new file mode 100644
+index 0000000..172f7a2
+--- /dev/null
++++ b/runtime/mono_runtime/test_hostar_guard.py
+@@ -0,0 +1,95 @@
++import threading
++import time
++import unittest
++
++from mono_runtime.hostar_guard import HostArStepGuard
++
++
++class FakeComm:
++    name = "hostar"
++
++    def __init__(self):
++        self.failed = False
++        self.failed_detail = None
++        self.code = 0
++
++    def errors_host(self):
++        return {
++            "rank": 0,
++            "local": {"rank": 0, "code": self.code, "gen": 1 if self.code else 0},
++            "peer": {"rank": 1, "code": 0, "gen": 0},
++            "failed": bool(self.failed),
++        }
++
++    def check_errors(self):
++        if self.code:
++            self.failed = True
++            self.failed_detail = "timeout"
++            raise RuntimeError("Host AR communication failure: timeout; communicator poisoned")
++        return self.errors_host()
++
++
++class HostArGuardTest(unittest.TestCase):
++    def test_watcher_detects_error_and_raises_before_next_step(self):
++        comm = FakeComm()
++        logs = []
++        guard = HostArStepGuard(
++            enabled=True,
++            comm_getter=lambda: comm,
++            poll_interval_s=0.001,
++            log=lambda event, **kw: logs.append((event, kw)),
++        )
++        try:
++            guard.after_step()
++            deadline = time.time() + 1.0
++            while time.time() < deadline and not guard.stats()["armed"]:
++                time.sleep(0.005)
++            self.assertTrue(guard.stats()["armed"], logs)
++            self.assertGreater(guard.stats()["polls"], 0)
++            self.assertFalse(guard.stats()["has_error"])
++
++            comm.code = 1
++            deadline = time.time() + 1.0
++            while time.time() < deadline and not guard.stats()["has_error"]:
++                time.sleep(0.005)
++            self.assertTrue(guard.stats()["has_error"], logs)
++            self.assertTrue(comm.failed)
++            self.assertEqual(comm.failed_detail, "timeout")
++            with self.assertRaises(RuntimeError) as ctx:
++                guard.before_step()
++            self.assertIn("poisoned", str(ctx.exception))
++            events = [e for e, _ in logs]
++            self.assertIn("hostar_guard_armed", events)
++            self.assertIn("hostar_guard_error", events)
++            # Watchdog stops after first detected error.
++            deadline = time.time() + 0.2
++            while time.time() < deadline and guard.stats()["alive"]:
++                time.sleep(0.005)
++            self.assertFalse(guard.stats()["alive"])
++        finally:
++            guard._stop.set()
++
++    def test_register_comm_is_used_by_default_getter(self):
++        from mono_runtime import hostar_guard as hg
++
++        comm = FakeComm()
++        try:
++            hg.register_comm(comm)
++            self.assertIs(hg.get_registered_comm(), comm)
++            self.assertIs(hg._default_comm_getter(), comm)
++        finally:
++            hg.clear_registered_comm(comm)
++        self.assertIsNone(hg.get_registered_comm())
++
++    def test_disabled_guard_starts_no_thread(self):
++        comm = FakeComm()
++        comm.code = 1
++        guard = HostArStepGuard(enabled=False, comm_getter=lambda: comm)
++        guard.before_step()
++        guard.after_step()
++        self.assertFalse(guard.stats()["alive"])
++        self.assertFalse(comm.failed)
++
++
++if __name__ == "__main__":
++    unittest.main()
+\ No newline at end of file
+diff --git a/runtime/mono_runtime/test_hostar_guard_tp2.py b/runtime/mono_runtime/test_hostar_guard_tp2.py
+new file mode 100644
+index 0000000..8ce8917
+--- /dev/null
++++ b/runtime/mono_runtime/test_hostar_guard_tp2.py
+@@ -0,0 +1,156 @@
++#!/usr/bin/env python3
++"""Dual-GPU guard test: real Host AR graph-replay timeout is observed by the
++host-page watchdog, raises before the next step, poisons the communicator and
++never falls back to RCCL on only one rank.
++"""
++from __future__ import annotations
++
++import json
++import os
++from pathlib import Path
++import sys
++import time
++
++RUNTIME_ROOT = Path(__file__).resolve().parents[1]
++if str(RUNTIME_ROOT) not in sys.path:
++    sys.path.insert(0, str(RUNTIME_ROOT))
++
++import torch
++import torch.distributed as dist
++
++from mono_runtime.comm import HostArComm, HostArCommError
++from mono_runtime.hostar_guard import HostArStepGuard
++from mono_runtime.libs import default_build_dir, load_libs
++
++RANK = int(os.environ["RANK"])
++WORLD = 2
++DEV = torch.device("cuda:0")
++OUT = Path(os.environ.get("Q4_HOSTAR_GUARD_OUT", "/tmp/q4_hostar_guard"))
++OUT.mkdir(parents=True, exist_ok=True)
++PREFIX = os.environ.get("Q4_HOSTAR_SHM_PREFIX", "q4hguard")
++TIMEOUT_CYCLES = int(os.environ.get("Q4_HOSTAR_TIMEOUT_CYCLES", "15000000"))  # ~10 ms
++os.environ.setdefault("MASTER_ADDR", "127.0.0.1")
++os.environ.setdefault("MASTER_PORT", os.environ.get("Q4_HOSTAR_GUARD_TEST_PORT", "29697"))
++torch.cuda.set_device(0)
++dist.init_process_group("nccl", rank=RANK, world_size=WORLD)
++L = load_libs(default_build_dir())
++LOG = lambda *a: print(f"[r{RANK}]", *a, flush=True)
++
++
++def sync_barrier():
++    torch.cuda.synchronize()
++    dist.barrier()
++
++
++RESULT = {"rank": RANK, "timeout_cycles": TIMEOUT_CYCLES, "build_dir": str(default_build_dir())}
++sync_barrier()
++
++# Warm the Host AR kernel with the default timeout so first-launch module load
++# skew cannot be mistaken for the injected short-timeout fault.
++warm = HostArComm(RANK, 1, L["target"], nt=1024, shm_name=PREFIX + "_warm")
++wbuf = torch.ones(2048, dtype=torch.bfloat16, device=DEV)
++warm.allreduce(wbuf)
++sync_barrier()
++warm.check_errors()
++
++shm = PREFIX + "_graph"
++c = HostArComm(RANK, 1, L["target"], nt=1024, shm_name=shm, timeout_cycles=TIMEOUT_CYCLES)
++buf = torch.ones(2048, dtype=torch.bfloat16, device=DEV)
++for _ in range(2):
++    c.allreduce(buf)
++sync_barrier()
++c.check_errors()
++
++g = torch.cuda.CUDAGraph()
++sync_barrier()
++with torch.cuda.graph(g):
++    c.allreduce(buf)
++sync_barrier()
++c.check_errors()
++
++for _ in range(2):
++    g.replay()
++    sync_barrier()
++    c.check_errors()
++
++logs = []
++guard = HostArStepGuard(
++    enabled=True,
++    comm_getter=lambda: c,
++    poll_interval_s=0.001,
++    log=lambda event, **kw: logs.append((event, kw)),
++)
++guard.after_step()
++deadline = time.time() + 1.0
++while time.time() < deadline and not (guard.stats()["armed"] and guard.stats()["polls"] > 0):
++    time.sleep(0.002)
++RESULT["armed_before_fault"] = bool(guard.stats()["armed"])
++RESULT["polls_before_fault"] = int(guard.stats()["polls"])
++RESULT["has_error_before_fault"] = bool(guard.stats()["has_error"])
++sync_barrier()
++
++# Only rank 0 replays; rank 1 must observe the published peer error without
++# launching or switching to RCCL.
++rank0_replay_ms = None
++if RANK == 0:
++    t0 = time.perf_counter()
++    g.replay()
++    rank0_replay_ms = (time.perf_counter() - t0) * 1000.0
++
++t_wait = time.perf_counter()
++deadline = time.time() + 3.0
++while time.time() < deadline and not guard.stats()["has_error"]:
++    time.sleep(0.002)
++detect_ms = (time.perf_counter() - t_wait) * 1000.0
++
++sync_barrier()
++if RANK == 0:
++    torch.cuda.synchronize()
++
++check_raised = False
++check_error = None
++try:
++    guard.before_step()
++except HostArCommError as exc:
++    check_raised = True
++    check_error = str(exc)
++except Exception as exc:
++    check_error = f"unexpected:{type(exc).__name__}:{exc}"
++
++post_failure_allreduce_blocked = None
++try:
++    c.allreduce(buf)
++    post_failure_allreduce_blocked = False
++except HostArCommError:
++    post_failure_allreduce_blocked = True
++except Exception as exc:
++    post_failure_allreduce_blocked = f"unexpected:{type(exc).__name__}:{exc}"
++
++RESULT.update({
++    "rank0_replay_ms": rank0_replay_ms,
++    "detect_ms_after_launch": detect_ms if RANK == 0 else None,
++    "detect_ms_after_rank0_sync": detect_ms if RANK == 1 else None,
++    "guard_stats": guard.stats(),
++    "check_raised": check_raised,
++    "check_error": check_error,
++    "poisoned": bool(c.failed),
++    "failed_detail": c.failed_detail,
++    "post_failure_allreduce_blocked": post_failure_allreduce_blocked,
++    "backend_after_failure": c.name,
++    "stats_after_failure": c.stats(),
++    "log_events": [e for e, _ in logs],
++})
++RESULT["pass"] = bool(
++    RESULT["armed_before_fault"]
++    and RESULT["polls_before_fault"] > 0
++    and not RESULT["has_error_before_fault"]
++    and check_raised
++    and RESULT["poisoned"]
++    and post_failure_allreduce_blocked is True
++    and RESULT["backend_after_failure"] == "hostar"
++    and "hostar_guard_error" in RESULT["log_events"]
++)
++out_path = OUT / f"hostar_guard_timeout_r{RANK}.json"
++out_path.write_text(json.dumps(RESULT, indent=2, ensure_ascii=False) + "\n")
++LOG("pass", RESULT["pass"], "wrote", str(out_path))
++sync_barrier()
+\ No newline at end of file
+-- 
+2.34.1
+

@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "isolation": {
+    "a_token_ids_equal": true,
+    "a_text_equal": true,
+    "a_logprobs_equal": true,
+    "a_runs": [
+      "A1",
+      "A2_after_B",
+      "A3_after_C",
+      "A4_after_abort",
+      "A5_after_short_B"
+    ],
+    "logprob_max_abs_diff": 0.0
+  },
+  "abort": {
+    "ms": 624.290649779141,
+    "status": 200,
+    "client_error": null
+  },
+  "ms": {
+    "A1": 1484.6,
+    "B_long": 1884.7,
+    "A2_after_B": 1093.6,
+    "C_short": 760.1,
+    "A3_after_C": 1102.4,
+    "A4_after_abort": 1115.1,
+    "B2_different_length": 905.6,
+    "A5_after_short_B": 1119.7
+  }
+}
+/root/q4-release/evidence/20261226_moe_gemv_p0/results/full_w5/xreq/cross_request_api_20261226.json

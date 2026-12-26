@@ -1,0 +1,533 @@
+{
+  "started": "2026-12-26T18:56:55+0800",
+  "url": "http://127.0.0.1:8117",
+  "reference": "/root/q4-release/evidence/20261226_full_model_layer_entry/results/A1_baseline_256.json",
+  "prompts": [
+    "The first ten prime numbers are",
+    "The history of artificial intelligence began",
+    "中国的首都是"
+  ],
+  "lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    16,
+    37,
+    64,
+    127,
+    128,
+    129,
+    192,
+    256
+  ],
+  "metrics_before": {
+    "ok": true,
+    "lines": [
+      "# HELP vllm:spec_decode_num_drafts_total Number of spec decoding drafts.",
+      "# TYPE vllm:spec_decode_num_drafts_total counter",
+      "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"qwen4\"} 920.0",
+      "# HELP vllm:spec_decode_num_drafts_created Number of spec decoding drafts.",
+      "# TYPE vllm:spec_decode_num_drafts_created gauge",
+      "vllm:spec_decode_num_drafts_created{engine=\"0\",model_name=\"qwen4\"} 1.7982825843718572e+09",
+      "# HELP vllm:spec_decode_num_draft_tokens_total Number of draft tokens.",
+      "# TYPE vllm:spec_decode_num_draft_tokens_total counter",
+      "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"qwen4\"} 1840.0",
+      "# HELP vllm:spec_decode_num_draft_tokens_created Number of draft tokens.",
+      "# TYPE vllm:spec_decode_num_draft_tokens_created gauge",
+      "vllm:spec_decode_num_draft_tokens_created{engine=\"0\",model_name=\"qwen4\"} 1.798282584371899e+09",
+      "# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_total counter",
+      "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"qwen4\"} 1148.0",
+      "# HELP vllm:spec_decode_num_accepted_tokens_created Number of accepted tokens.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_created gauge",
+      "vllm:spec_decode_num_accepted_tokens_created{engine=\"0\",model_name=\"qwen4\"} 1.7982825843719296e+09",
+      "# HELP vllm:spec_decode_num_accepted_tokens_per_pos_total Accepted tokens per draft position.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_total counter",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen4\",position=\"0\"} 680.0",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen4\",position=\"1\"} 468.0",
+      "# HELP vllm:spec_decode_num_accepted_tokens_per_pos_created Accepted tokens per draft position.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_created gauge",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_created{engine=\"0\",model_name=\"qwen4\",position=\"0\"} 1.798282584371982e+09",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_created{engine=\"0\",model_name=\"qwen4\",position=\"1\"} 1.798282584371997e+09",
+      "# HELP vllm:admission_rejections_total Number of admission attempts rejected by a queue limit, by reason.",
+      "# HELP vllm:admission_rejections_created Number of admission attempts rejected by a queue limit, by reason."
+    ]
+  },
+  "requests": [
+    {
+      "prompt_idx": 0,
+      "n": 1,
+      "ms": 504.49,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "b022d439d70bbd7c48638504f94de6a5d91eb216409998615123bfba895f6287",
+      "token_count": 1
+    },
+    {
+      "prompt_idx": 0,
+      "n": 2,
+      "ms": 521.2,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "22fa525a539571bf7179ceec0f9e1e56344cbfd66d1754f9f43cd508c0ed1939",
+      "token_count": 2
+    },
+    {
+      "prompt_idx": 0,
+      "n": 3,
+      "ms": 523.34,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "d7665dc447c077aa8fdba96e45ab9bba45f3d7afa282a259584ed07e824af70e",
+      "token_count": 3
+    },
+    {
+      "prompt_idx": 0,
+      "n": 4,
+      "ms": 537.97,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "04a84f522599fa35f4012c544f66937bc80935950f25c871bd0a4b3aed860327",
+      "token_count": 4
+    },
+    {
+      "prompt_idx": 0,
+      "n": 5,
+      "ms": 571.26,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "26b1ead3948840ee994b9d587df940e408c95e356d7081b370961f867d475316",
+      "token_count": 5
+    },
+    {
+      "prompt_idx": 0,
+      "n": 8,
+      "ms": 571.84,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "75377a9be3360315c5e1da83f2ce9fb2e9cf630dc6fd0c9aa2dfbcbb1f51a3d2",
+      "token_count": 8
+    },
+    {
+      "prompt_idx": 0,
+      "n": 16,
+      "ms": 591.58,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "feb6e59dcc0a3b3c6bde4ebdf7abef67c1896b488a2c60460304b8b740c8bb26",
+      "token_count": 16
+    },
+    {
+      "prompt_idx": 0,
+      "n": 37,
+      "ms": 726.6,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "54f1653d3c461723f94eea0bbc66b64fb81a1f53d0b5c553255e9e85a1c0c363",
+      "token_count": 37
+    },
+    {
+      "prompt_idx": 0,
+      "n": 64,
+      "ms": 957.75,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "ea433d6de84d0b5e1ef1529b592e12946011a8d3759a0d3f89f6fed34e55f819",
+      "token_count": 64
+    },
+    {
+      "prompt_idx": 0,
+      "n": 127,
+      "ms": 1378.85,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "0494d4069676a93609d771a8ecdda507001bab8e8ac6d7c405043fe22b258ae0",
+      "token_count": 127
+    },
+    {
+      "prompt_idx": 0,
+      "n": 128,
+      "ms": 1382.95,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "e45f91467c7387a917159fef45bab1147081cbbeb46169a809bdc81c56627946",
+      "token_count": 128
+    },
+    {
+      "prompt_idx": 0,
+      "n": 129,
+      "ms": 1397.33,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "0f1c98c93d7c9b025c83ca11f424ffa3e8efa83a771c7c8bf61419fdcf604e42",
+      "token_count": 129
+    },
+    {
+      "prompt_idx": 0,
+      "n": 192,
+      "ms": 1800.09,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "6de6ccc6f0c5206653c7d25a220ff622356c31b5625e67a3b751c4760ef4f03d",
+      "token_count": 192
+    },
+    {
+      "prompt_idx": 0,
+      "n": 256,
+      "ms": 2235.83,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "59f6f81d3b64a0477d636ec7dacaeeb26b5d279f564982bbd8dee9415b8bd4ec",
+      "token_count": 256
+    },
+    {
+      "prompt_idx": 1,
+      "n": 1,
+      "ms": 516.88,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "a609f5cb07bcca961e19ada5fecd988053b977c755b5bcb2adaa2ce2bd438733",
+      "token_count": 1
+    },
+    {
+      "prompt_idx": 1,
+      "n": 2,
+      "ms": 538.05,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "2fa4acd91f05dc9728e0457ff35ee5530ea05689bc7f15be4492d49ea0a73481",
+      "token_count": 2
+    },
+    {
+      "prompt_idx": 1,
+      "n": 3,
+      "ms": 539.57,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "1a6f2674fc127f5879e96db67438ff9d5302de2db7280e90dec89ddeddba3138",
+      "token_count": 3
+    },
+    {
+      "prompt_idx": 1,
+      "n": 4,
+      "ms": 539.49,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "b9128dc75ac8325c7701b6b1be61981c8e3b1954084b9fb986ef273b02f105a3",
+      "token_count": 4
+    },
+    {
+      "prompt_idx": 1,
+      "n": 5,
+      "ms": 547.88,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "60ce822f72cc70b02ebbd1d3419c9c07e2e38aab64f34bd5aa9d420bdda5c40f",
+      "token_count": 5
+    },
+    {
+      "prompt_idx": 1,
+      "n": 8,
+      "ms": 582.31,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "b7746f32c42faf873806c6f80ee6dc05a85bef545f4b0a045634fa3f37f54f00",
+      "token_count": 8
+    },
+    {
+      "prompt_idx": 1,
+      "n": 16,
+      "ms": 662.8,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "5ea052feaae4603839b2e03f5c88f3ea835f648369f005c8d6aac6c2330f53a7",
+      "token_count": 16
+    },
+    {
+      "prompt_idx": 1,
+      "n": 37,
+      "ms": 799.02,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "18a8acdc0b4ca6353dabcf99c613122a55a064327a5b8550bd9414fdfcead763",
+      "token_count": 37
+    },
+    {
+      "prompt_idx": 1,
+      "n": 64,
+      "ms": 1027.74,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "4919f66f123a70418017ee2e6a039967574a9b4af8fc6c45bf66cf6dd4daa2bd",
+      "token_count": 64
+    },
+    {
+      "prompt_idx": 1,
+      "n": 127,
+      "ms": 1459.36,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "8977e0ad2b9c5763a9a60ed702ed870e4def629fda452e511ee417b90ac24b33",
+      "token_count": 127
+    },
+    {
+      "prompt_idx": 1,
+      "n": 128,
+      "ms": 1481.38,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "7287a03d0355f55ec9d8f13c014a295dd170677930822679860d45977b1c87cc",
+      "token_count": 128
+    },
+    {
+      "prompt_idx": 1,
+      "n": 129,
+      "ms": 1483.66,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "3ec13f3f04bb5386cd09d93b3dd4908ce3004409507ed1e4e8aaa5703e2cafe8",
+      "token_count": 129
+    },
+    {
+      "prompt_idx": 1,
+      "n": 192,
+      "ms": 1959.97,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "711221c30653a5a21ce209591b85ceff892e69d9eab15b9e5fda70fc98dcb3db",
+      "token_count": 192
+    },
+    {
+      "prompt_idx": 1,
+      "n": 256,
+      "ms": 2482.12,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "52660eaba94425d587e6767fcbc15162d3364632efc2bbf785bc0209414c7d9d",
+      "token_count": 256
+    },
+    {
+      "prompt_idx": 2,
+      "n": 1,
+      "ms": 290.23,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "7f7282db4a6ae3f94fb430f39f653288ed18a9fe5d43b541d0117383f0e47bcc",
+      "token_count": 1
+    },
+    {
+      "prompt_idx": 2,
+      "n": 2,
+      "ms": 304.54,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "3dfa6ad9fb88be279a4d25bf1f96defccad3a40fca13f287cb7f5a03c5dcaa70",
+      "token_count": 2
+    },
+    {
+      "prompt_idx": 2,
+      "n": 3,
+      "ms": 305.26,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "de015277cc25f4be033d809a90fc8b6d8497154e887f975d365a3c506054dd97",
+      "token_count": 3
+    },
+    {
+      "prompt_idx": 2,
+      "n": 4,
+      "ms": 332.73,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "06b64a432b83ca27fe6aa283db5da459600737338658c06a2d1ced2317e81f3a",
+      "token_count": 4
+    },
+    {
+      "prompt_idx": 2,
+      "n": 5,
+      "ms": 340.62,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "6ae5d23f7cb509860b4d7181d39b79c95f6d755a823f963102e76fd74a1578d5",
+      "token_count": 5
+    },
+    {
+      "prompt_idx": 2,
+      "n": 8,
+      "ms": 367.32,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "22940c5e1b5f7a1ef8f09b2b776f3261cdd633112eccbe9597f296a09d31a652",
+      "token_count": 8
+    },
+    {
+      "prompt_idx": 2,
+      "n": 16,
+      "ms": 437.09,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "fca3fdd5eb90f69c18b67a0bacc75c7ff5215369ebee87d356d4557e0223855a",
+      "token_count": 16
+    },
+    {
+      "prompt_idx": 2,
+      "n": 37,
+      "ms": 651.67,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "5e09c99903aad13ec8f570fb78fdaa9744bb7cf229bcbdd20b7d8a9bc622c059",
+      "token_count": 37
+    },
+    {
+      "prompt_idx": 2,
+      "n": 64,
+      "ms": 837.58,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "05c28d5a65bc06bfd5824405f3fb3f2be2d5acd58d91aeeabd5feed33dffc29b",
+      "token_count": 64
+    },
+    {
+      "prompt_idx": 2,
+      "n": 127,
+      "ms": 1421.83,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "14953332f4983e85c07545177fc44e47f700e90c84ffdf8b22c37f6bd8385c7f",
+      "token_count": 127
+    },
+    {
+      "prompt_idx": 2,
+      "n": 128,
+      "ms": 1462.42,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "bd12007c2b8fd70780dc9df52135ed3195e5fae020ed01745c9c4df2afb90656",
+      "token_count": 128
+    },
+    {
+      "prompt_idx": 2,
+      "n": 129,
+      "ms": 1484.74,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "14fd5c8f876c544c191b5060fac933961f9787ff7f2c94b26ea164e491db2cc6",
+      "token_count": 129
+    },
+    {
+      "prompt_idx": 2,
+      "n": 192,
+      "ms": 1953.52,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "c7620d1406849749b3226a90598e576156de28b18efaabd7be15f19cb7aee1f8",
+      "token_count": 192
+    },
+    {
+      "prompt_idx": 2,
+      "n": 256,
+      "ms": 2389.53,
+      "exact": true,
+      "first_diff_1based": null,
+      "finish_reason": "length",
+      "token_ids_sha256": "47417de7b9b1d74909f91978442f862ba200da79dc65538bbd5ec905dbf3916c",
+      "token_count": 256
+    }
+  ],
+  "repeat_exact": true,
+  "repeat_ref_exact": true,
+  "repeat_rows": [
+    {
+      "run": 0,
+      "ms": 2232.64
+    },
+    {
+      "run": 1,
+      "ms": 2234.48
+    },
+    {
+      "run": 2,
+      "ms": 2248.6
+    }
+  ],
+  "metrics_after": {
+    "ok": true,
+    "lines": [
+      "# HELP vllm:spec_decode_num_drafts_total Number of spec decoding drafts.",
+      "# TYPE vllm:spec_decode_num_drafts_total counter",
+      "vllm:spec_decode_num_drafts_total{engine=\"0\",model_name=\"qwen4\"} 2598.0",
+      "# HELP vllm:spec_decode_num_drafts_created Number of spec decoding drafts.",
+      "# TYPE vllm:spec_decode_num_drafts_created gauge",
+      "vllm:spec_decode_num_drafts_created{engine=\"0\",model_name=\"qwen4\"} 1.7982825843718572e+09",
+      "# HELP vllm:spec_decode_num_draft_tokens_total Number of draft tokens.",
+      "# TYPE vllm:spec_decode_num_draft_tokens_total counter",
+      "vllm:spec_decode_num_draft_tokens_total{engine=\"0\",model_name=\"qwen4\"} 5196.0",
+      "# HELP vllm:spec_decode_num_draft_tokens_created Number of draft tokens.",
+      "# TYPE vllm:spec_decode_num_draft_tokens_created gauge",
+      "vllm:spec_decode_num_draft_tokens_created{engine=\"0\",model_name=\"qwen4\"} 1.798282584371899e+09",
+      "# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_total counter",
+      "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"qwen4\"} 3152.0",
+      "# HELP vllm:spec_decode_num_accepted_tokens_created Number of accepted tokens.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_created gauge",
+      "vllm:spec_decode_num_accepted_tokens_created{engine=\"0\",model_name=\"qwen4\"} 1.7982825843719296e+09",
+      "# HELP vllm:spec_decode_num_accepted_tokens_per_pos_total Accepted tokens per draft position.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_total counter",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen4\",position=\"0\"} 1884.0",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_total{engine=\"0\",model_name=\"qwen4\",position=\"1\"} 1268.0",
+      "# HELP vllm:spec_decode_num_accepted_tokens_per_pos_created Accepted tokens per draft position.",
+      "# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_created gauge",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_created{engine=\"0\",model_name=\"qwen4\",position=\"0\"} 1.798282584371982e+09",
+      "vllm:spec_decode_num_accepted_tokens_per_pos_created{engine=\"0\",model_name=\"qwen4\",position=\"1\"} 1.798282584371997e+09",
+      "# HELP vllm:admission_rejections_total Number of admission attempts rejected by a queue limit, by reason.",
+      "# HELP vllm:admission_rejections_created Number of admission attempts rejected by a queue limit, by reason."
+    ]
+  },
+  "all_prefix_exact": true,
+  "ok": true,
+  "finished": "2026-12-26T18:57:44+0800"
+}
