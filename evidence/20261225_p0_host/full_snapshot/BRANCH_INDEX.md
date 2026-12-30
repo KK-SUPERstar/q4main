@@ -22,7 +22,7 @@
 
 ### 2.1 q4main 标签
 
-截至 2026-12-25，`KK-SUPERstar/q4main` 的 `list_tags` 为空：**q4main 当前没有 Git tags**。所有冻结标签实际保存在本地/[REDACTED_HOST] `q4mono` 仓库；`q4main` 分支通过提交 SHA、文件 SHA256 与 `monokernel/evidence/` 清单建立对应关系。
+截至 2026-12-25，`KK-SUPERstar/q4main` 的 `list_tags` 为空：**q4main 当前没有 Git tags**。所有冻结标签实际保存在本地/zzeshell `q4mono` 仓库；`q4main` 分支通过提交 SHA、文件 SHA256 与 `monokernel/evidence/` 清单建立对应关系。
 
 ### 2.2 q4mono 冻结标签（真实来源）
 
