@@ -1,5 +1,5 @@
 import os, sys, paramiko, time
-host=os.environ.get("Q4_SSH_HOST", "[REDACTED_Q4_SSH_ENDPOINT]"); port=int(os.environ.get("Q4_SSH_PORT", "[REDACTED_PORT]"))
+host=os.environ.get("Q4_SSH_HOST", "[REDACTED_Q4_SSH_ENDPOINT]"); port=int(os.environ.get("Q4_SSH_PORT", "58222"))
 user=os.environ.get("Q4_SSH_USER", "libaibai2.2135999996993581058"); pw=os.environ.get("Q4_SSH_PASSWORD", "")
 def conn():
     for i in range(5):

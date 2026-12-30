@@ -1,7 +1,7 @@
 
 ## 2026-12-24 真实权重/真实状态接入验证（生产服务 live 未改动）
 - 真实权重：`real_weights.py` 补齐全量元数据校验（40 层 / 30 GDN / 10 QSA / MTP，963 tensor）；`real_loader.py` 将单层真实 BF16 权重映射进 `GDNLayer`/`QSALayer` 权重对象。
-- 真机实测（[REDACTED_Q4_SSH_ENDPOINT]:[REDACTED_PORT], libaibai2, gfx936×2, live pid 11785 保持运行，每卡 ~5GB 空闲）：
+- 真机实测（[REDACTED_Q4_SSH_ENDPOINT]:58222, libaibai2, gfx936×2, live pid 11785 保持运行，每卡 ~5GB 空闲）：
   - `test_real_gdn_gpu.py`：真实 checkpoint layer0 rank0 GDN（单层加载 14.2s，821MiB）kernel vs torch 参考：core max_abs≈1e-5（ref rms≈6.7e-4）、normed max_abs≈7.7e-3（bf16 gate 边界）、ssm state max_abs≈1.24e-4（ref rms 6.74e-3）、conv state max_abs≈2.44e-4；PASS。
   - `test_real_qsa_prepare_gpu.py`：真实 layer3 rank1 QSA prepare：qkv max_abs≈1.2e-4、q_out≈1.9e-6、gate≈1.2e-4、K/V cache 写入逐位一致（exact=1.000）；PASS。
 - MTP 状态协议（GPU 实测）：GDN kernel 新增 device 侧 `accepted_dev`（Params 末尾，graph-safe），candidate 模式写入 `[M,4096,3]` conv / `[M,16,128,128]` ssm 快照且不触碰 committed state；`test_real_state_gpu.py` 证明 row t 与独立非 candidate 前缀运行逐位一致（exact True），`mtp_commit`（新增 `sel_dev` = accepted-1）按 accepted=1/2/3 提交逐位一致；`REAL_STATE_GPU_PASS`。

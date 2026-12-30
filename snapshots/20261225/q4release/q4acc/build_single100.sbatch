@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --partition=[REDACTED_CLUSTER]
+#SBATCH --partition=hx1hdtest
 #SBATCH --gres=none
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G

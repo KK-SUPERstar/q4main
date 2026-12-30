@@ -7,7 +7,7 @@ class Params(ctypes.Structure):
       ("norm_out",ctypes.c_void_p),("out_partial",ctypes.c_void_p),("sync_cnt",ctypes.c_void_p),("sync_rel",ctypes.c_void_p),
       ("slot",ctypes.c_int),("ssm_stride",ctypes.c_int),("conv_stride",ctypes.c_int),("eps",ctypes.c_float),("scale",ctypes.c_float),
       ("epoch_base",ctypes.c_int),("state_bf16",ctypes.c_int),("M",ctypes.c_int),("accepted",ctypes.c_int)]
-lib = ctypes.CDLL("/public/home/[REDACTED_USER]/q4prep/mono/libq4gdnseg1m.so")
+lib = ctypes.CDLL("/public/home/heiban/q4prep/mono/libq4gdnseg1m.so")
 lib.q4gdn_seg1m_launch.argtypes=[ctypes.c_void_p, ctypes.c_void_p]
 torch.manual_seed(11); dev=torch.device("cuda:0")
 HID,KEY,VAL,HK,HV,D,M=2048,1024,2048,8,16,128,3

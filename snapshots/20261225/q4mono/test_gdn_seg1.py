@@ -16,7 +16,7 @@ class Params(ctypes.Structure):
         ("epoch_base", ctypes.c_int), ("state_bf16", ctypes.c_int),
     ]
 
-lib = ctypes.CDLL("/public/home/[REDACTED_USER]/q4prep/mono/libq4gdnseg1.so")
+lib = ctypes.CDLL("/public/home/heiban/q4prep/mono/libq4gdnseg1.so")
 lib.q4gdn_seg1_launch.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
 
 torch.manual_seed(7)

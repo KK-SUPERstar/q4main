@@ -4,7 +4,7 @@ class Params(ctypes.Structure):
       ("logits",ctypes.c_void_p),("eid",ctypes.c_void_p),("wt",ctypes.c_void_p),("H",ctypes.c_void_p),("gu",ctypes.c_void_p),("out_partial",ctypes.c_void_p),
       ("sync_cnt",ctypes.c_void_p),("sync_rel",ctypes.c_void_p),("mb_tag",ctypes.c_void_p),("M",ctypes.c_int),("epoch_base",ctypes.c_int),
       ("w13_s",ctypes.c_void_p),("w2_s",ctypes.c_void_p),("wgate_s",ctypes.c_void_p),("Hs",ctypes.c_void_p),("gu_s",ctypes.c_void_p),("sg",ctypes.c_void_p)]
-lib=ctypes.CDLL("/public/home/[REDACTED_USER]/q4prep/mono/libq4moeseg2.so"); lib.q4moe_seg2_launch.argtypes=[ctypes.c_void_p,ctypes.c_void_p]
+lib=ctypes.CDLL("/public/home/heiban/q4prep/mono/libq4moeseg2.so"); lib.q4moe_seg2_launch.argtypes=[ctypes.c_void_p,ctypes.c_void_p]
 torch.manual_seed(5); dev=torch.device("cuda:0"); M=3; HID=2048; E=256; K=8; I=256; GN=512
 bf=lambda t:t.to(torch.bfloat16).contiguous()
 x=bf(torch.randn(M,HID)*0.5); wr=bf(torch.randn(E,HID)*0.05); w13=bf(torch.randn(E,GN,HID)*0.02); w2=bf(torch.randn(E,HID,I)*0.02)

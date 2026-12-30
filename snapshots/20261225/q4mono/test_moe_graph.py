@@ -1,5 +1,5 @@
 import runpy, ctypes, torch
-ns=runpy.run_path('/public/home/[REDACTED_USER]/q4prep/mono/test_moe_seg2.py')
+ns=runpy.run_path('/public/home/heiban/q4prep/mono/test_moe_seg2.py')
 p=ns['mk'](0); lib=ns['lib']; out=ns['out']; ref=ns['out_ref']
 def launch():
     st=ctypes.c_void_p(torch.cuda.current_stream().cuda_stream)
