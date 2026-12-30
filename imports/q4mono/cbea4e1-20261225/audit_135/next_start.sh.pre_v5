@@ -3,7 +3,7 @@ set -e
 R=/root/private_data/q4-release-dist/q4-release
 SP=$R/q4home/qwen4_vllm/venv310/lib/python3.10/site-packages
 S=$R/app/tools/cluster_shim
-P=/public/home/[REDACTED_USER]/q4prep/next_patch; Q=/public/home/[REDACTED_USER]/q4prep
+P=/public/home/heiban/q4prep/next_patch; Q=/public/home/heiban/q4prep
 cp $Q/runs/server.log $Q/runs/server_moeb_tp2_v1.log 2>/dev/null || true
 pkill -KILL -f "VLLM::[A-Z]" 2>/dev/null || true
 for i in $(seq 1 60); do
